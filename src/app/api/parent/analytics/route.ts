@@ -2,12 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseClient, STUDENT_ID } from "@/lib/supabaseClient";
 import { isValidParentPin } from "@/lib/parentAuth";
 import { generateRoadblockSummary } from "@/lib/gemini";
-import type {
-  AnalyticsKpis,
-  ChatAuditSession,
-  DayActivity,
-  ParentAnalyticsRequestBody,
-} from "@/types/parent";
+import { groupChatRowsBySession } from "@/lib/chatSync";
+import type { AnalyticsKpis, DayActivity, ParentAnalyticsRequestBody } from "@/types/parent";
 
 const LOOKBACK_DAYS = 7;
 const MAX_CHAT_ROWS = 150;
@@ -134,21 +130,7 @@ export async function POST(req: NextRequest) {
     const last7Days = Array.from(byDate.values()).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 
     // --- Chat audit, grouped by session -------------------------------------------------------
-    const sessionOrder: string[] = [];
-    const sessionMap = new Map<string, ChatAuditSession>();
-    for (const row of chatRowsDesc) {
-      if (!sessionMap.has(row.session_id)) {
-        sessionOrder.push(row.session_id);
-        sessionMap.set(row.session_id, { sessionId: row.session_id, lessonId: row.lesson_id, turns: [] });
-      }
-      sessionMap.get(row.session_id)!.turns.push({ role: row.role, content: row.content, createdAt: row.created_at });
-    }
-    const chatSessions = sessionOrder.slice(0, MAX_CHAT_SESSIONS).map((id) => {
-      const session = sessionMap.get(id)!;
-      // Rows arrived newest-first; turns within a session should read oldest-first.
-      session.turns.reverse();
-      return session;
-    });
+    const chatSessions = groupChatRowsBySession(chatRowsDesc, MAX_CHAT_SESSIONS);
 
     let roadblockSummary: string;
     try {

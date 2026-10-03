@@ -148,9 +148,18 @@ export interface WorksheetPractice {
 
 export type PracticeExercise = TextbookPractice | WorksheetPractice;
 
+/** Theme metadata for one week of the timetable (see src/data/curriculum.ts's WEEK_META). */
+export interface WeekMeta {
+  week: number;
+  title: string;
+  theme: string;
+}
+
 export interface Lesson {
   id: string;
   status: LessonStatus;
+  /** 1-indexed week number — see WEEK_META for that week's title/theme. */
+  week: number;
   day: DayOfWeek;
   weekLabel: string;
   date: string;

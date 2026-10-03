@@ -82,6 +82,8 @@ export async function POST(req: NextRequest) {
       videoWatchPercent: summary.videoWatchPercent,
       visualModelOpened: summary.visualModelOpened,
       onSchedule: summary.onSchedule,
+      answers: summary.answers,
+      scratchpadDataUrl: summary.scratchpadDataUrl,
       xp: body.progress.xp,
       streak: body.progress.streak,
       badges: body.progress.badges,

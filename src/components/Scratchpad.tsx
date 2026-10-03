@@ -1,15 +1,25 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { Eraser, PenLine } from "lucide-react";
 
 const STROKE_COLORS = ["#0f172a", "#2563eb", "#dc2626", "#16a34a"];
 
-export default function Scratchpad() {
+export interface ScratchpadHandle {
+  /** A PNG data URL snapshot of the canvas, or null if nothing has been drawn. */
+  getSnapshot: () => string | null;
+}
+
+const Scratchpad = forwardRef<ScratchpadHandle>(function Scratchpad(_props, ref) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawing = useRef(false);
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
+  const hasDrawn = useRef(false);
   const [color, setColor] = useState(STROKE_COLORS[0]);
+
+  useImperativeHandle(ref, () => ({
+    getSnapshot: () => (hasDrawn.current ? (canvasRef.current?.toDataURL("image/png") ?? null) : null),
+  }));
 
   function getContext() {
     const canvas = canvasRef.current;
@@ -38,6 +48,7 @@ export default function Scratchpad() {
     // Stylus input (Samsung S Pen, Apple Pencil, etc.) reports real pressure; mouse/touch report
     // 0, so fall back to a comfortable fixed width for those.
     const pressure = e.pressure > 0 ? e.pressure : 0.5;
+    hasDrawn.current = true;
     ctx.strokeStyle = color;
     ctx.lineWidth = 2 + pressure * 3;
     ctx.lineCap = "round";
@@ -60,6 +71,7 @@ export default function Scratchpad() {
     const ctx = getContext();
     if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasDrawn.current = false;
   }
 
   return (
@@ -100,7 +112,12 @@ export default function Scratchpad() {
         onPointerCancel={handlePointerUp}
         className="w-full touch-none rounded-xl border border-dashed border-slate-300 bg-slate-50"
       />
-      <p className="mt-2 text-xs text-slate-400">Use your mouse or finger to jot down working — this isn&apos;t saved, it&apos;s just for scratch calculations.</p>
+      <p className="mt-2 text-xs text-slate-400">
+        Use your mouse, finger, or stylus to jot down working — a snapshot is saved with this session so it can be
+        reviewed later in the Weekly Archive.
+      </p>
     </div>
   );
-}
+});
+
+export default Scratchpad;

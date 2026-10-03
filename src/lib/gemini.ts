@@ -106,7 +106,13 @@ export async function generateRoadblockSummary(transcript: TutorChatTurn[]): Pro
   const response = await ai.models.generateContent({
     model: MODEL,
     contents: prompt,
-    config: { temperature: 0.4, maxOutputTokens: 200 },
+    config: {
+      temperature: 0.4,
+      maxOutputTokens: 200,
+      // A short, fixed 2-sentence summary doesn't benefit from extended reasoning — without this,
+      // the default thinking budget can consume the whole token allowance before any visible text.
+      thinkingConfig: { thinkingBudget: 0 },
+    },
   });
 
   const text = response.text;
@@ -179,4 +185,81 @@ export async function generateTutorChatReply(params: TutorChatParams): Promise<s
     throw new Error("Gemini returned an empty response.");
   }
   return text.trim();
+}
+
+export interface WeeklyReportCardInput {
+  weekTitle: string;
+  weekTheme: string;
+  completedCount: number;
+  totalCount: number;
+  totalXP: number;
+  days: {
+    day: string;
+    topic: string;
+    subject: string;
+    quiz: { correct: number; total: number } | null;
+    flashcardsReviewed: number;
+    durationMinutes: number;
+  }[];
+}
+
+export interface WeeklyReportCardOutput {
+  badge: string;
+  strengths: string;
+  focusArea: string;
+}
+
+const REPORT_LINE_PATTERN = /^(BADGE|STRENGTHS|FOCUS):\s*(.+)$/i;
+
+/**
+ * For the Weekly Progress Hub's AI Report Card (see POST /api/weekly-summary) — turns one week's
+ * completed-lesson data into a short, encouraging, Year-7-friendly evaluation. Asks for a fixed
+ * 3-line labeled format (rather than JSON mode) to match this codebase's existing "plain text,
+ * best-effort parsing" style elsewhere in this file; throws if Gemini's reply doesn't contain all
+ * three labeled lines so the caller can fall back to a placeholder card.
+ */
+export async function generateWeeklyReportCard(input: WeeklyReportCardInput): Promise<WeeklyReportCardOutput> {
+  const ai = getClient();
+
+  const daysText = input.days
+    .map((d) => {
+      const quizPart = d.quiz && d.quiz.total > 0 ? `, quiz ${d.quiz.correct}/${d.quiz.total}` : "";
+      return `- ${d.day}: ${d.topic} (${d.subject}) — ${d.durationMinutes} min, ${d.flashcardsReviewed} flashcards reviewed${quizPart}`;
+    })
+    .join("\n");
+
+  const prompt = `Steve is a Year 7 student (age 11-12) in Auckland, New Zealand, following a dual NZ/Vietnam curriculum. Here is his performance this week, "${input.weekTitle}" (theme: ${input.weekTheme}):\n\n${daysText || "No sessions completed yet this week."}\n\nHe completed ${input.completedCount} of ${input.totalCount} scheduled lessons and earned ${input.totalXP} XP.\n\nWrite an encouraging, Year-7-friendly weekly evaluation as exactly these 3 lines, each starting with its label and nothing else before it:\nBADGE: a short, fun "Pulsar Badge of the Week" name (e.g. "Cosmic Problem Solver") that fits what he actually did well this week\nSTRENGTHS: 1-2 sentences on the key strengths he showed this week\nFOCUS: 1 short sentence naming one focus area for next week\n\nPlain text only, no markdown, no extra commentary before or after the 3 lines.`;
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+    config: {
+      temperature: 0.6,
+      maxOutputTokens: 300,
+      // A short, fixed 3-line format doesn't benefit from extended reasoning — without this, the
+      // default thinking budget can consume the whole token allowance before any visible text.
+      thinkingConfig: { thinkingBudget: 0 },
+    },
+  });
+
+  const text = response.text;
+  if (!text) {
+    throw new Error("Gemini returned an empty response.");
+  }
+
+  const parsed: Partial<WeeklyReportCardOutput> = {};
+  for (const line of text.trim().split("\n")) {
+    const match = REPORT_LINE_PATTERN.exec(line.trim());
+    if (!match) continue;
+    const [, label, value] = match;
+    if (/badge/i.test(label)) parsed.badge = value.trim();
+    else if (/strengths/i.test(label)) parsed.strengths = value.trim();
+    else if (/focus/i.test(label)) parsed.focusArea = value.trim();
+  }
+
+  if (!parsed.badge || !parsed.strengths || !parsed.focusArea) {
+    throw new Error("Gemini's reply didn't include all 3 expected report-card lines.");
+  }
+
+  return { badge: parsed.badge, strengths: parsed.strengths, focusArea: parsed.focusArea };
 }

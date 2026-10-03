@@ -8,6 +8,8 @@ export interface SessionSummary {
   videoWatchPercent?: number;
   visualModelOpened?: boolean;
   onSchedule?: boolean;
+  answers?: Record<string, string>;
+  scratchpadDataUrl?: string;
 }
 
 export interface ProgressSnapshot {

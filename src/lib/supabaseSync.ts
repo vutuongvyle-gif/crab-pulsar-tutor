@@ -16,6 +16,8 @@ export interface ProgressSyncPayload {
   videoWatchPercent?: number;
   visualModelOpened?: boolean;
   onSchedule?: boolean;
+  answers?: Record<string, string>;
+  scratchpadDataUrl?: string;
 }
 
 export interface SyncResult {
@@ -60,6 +62,8 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
       is_on_schedule: payload.onSchedule ?? null,
       // This insert only ever runs after a successful parent-PIN sign-off (see /api/notify).
       parent_signed_off: true,
+      answers: payload.answers ?? null,
+      scratchpad_png: payload.scratchpadDataUrl ?? null,
     });
     if (historyError) throw new Error(historyError.message);
 

@@ -1,4 +1,17 @@
-import type { CurriculumModule, Lesson } from "@/types/curriculum";
+import type { CurriculumModule, Lesson, WeekMeta } from "@/types/curriculum";
+
+/**
+ * Theme metadata for each seeded week — see the Weekly Progress Hub (src/components/
+ * WeeklyProgressHub.tsx). Only Week 1 has real lesson content so far; adding Week 2+ here is just
+ * a matter of appending an entry and seeding its 7 Lesson objects in LESSONS with `week: 2`.
+ */
+export const WEEK_META: WeekMeta[] = [
+  {
+    week: 1,
+    title: "Liftoff Week",
+    theme: "Building sentence and number foundations — sets, strong verbs, and order of operations.",
+  },
+];
 
 /** The 6 seeded Maths modules (Vietnam Grade 6 SGK topics, paced against NZ levels). */
 export const MODULES: CurriculumModule[] = [
@@ -75,6 +88,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-mon-sentence-architecture",
+    week: 1,
     status: "ready",
     day: "Monday",
     weekLabel: "Week 1 · Term 4",
@@ -227,6 +241,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-tue-peel-paragraphs",
+    week: 1,
     status: "coming-soon",
     day: "Tuesday",
     weekLabel: "Week 1 · Term 4",
@@ -249,6 +264,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-wed-sets-natural-numbers",
+    week: 1,
     status: "ready",
     day: "Wednesday",
     weekLabel: "Week 1 · Term 4",
@@ -410,6 +426,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-thu-order-of-operations",
+    week: 1,
     status: "ready",
     day: "Thursday",
     weekLabel: "Week 1 · Term 4",
@@ -581,6 +598,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-fri-logic-coding",
+    week: 1,
     status: "coming-soon",
     day: "Friday",
     weekLabel: "Week 1 · Term 4",
@@ -603,6 +621,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-sat-extended-composition",
+    week: 1,
     status: "coming-soon",
     day: "Saturday",
     weekLabel: "Week 1 · Term 4",
@@ -625,6 +644,7 @@ export const LESSONS: Lesson[] = [
   // ---------------------------------------------------------------------
   {
     id: "w1-sun-review-prep",
+    week: 1,
     status: "coming-soon",
     day: "Sunday",
     weekLabel: "Week 1 · Term 4",
@@ -645,6 +665,11 @@ export const LESSONS: Lesson[] = [
 
 export function getLessonById(id: string): Lesson | undefined {
   return LESSONS.find((lesson) => lesson.id === id);
+}
+
+/** All 7 lessons for a given week, in Monday-Sunday timetable order (LESSONS is seeded that way). */
+export function getLessonsForWeek(week: number): Lesson[] {
+  return LESSONS.filter((lesson) => lesson.week === week);
 }
 
 export function getModuleById(id: string): CurriculumModule | undefined {

@@ -24,7 +24,7 @@ import PrintWorksheetButton from "./PrintWorksheetButton";
 import ParentSignoffModal from "./ParentSignoffModal";
 import MathText from "./MathText";
 import TutorChat from "./TutorChat";
-import Scratchpad from "./Scratchpad";
+import Scratchpad, { type ScratchpadHandle } from "./Scratchpad";
 import NaturalNumberLine from "./visuals/NaturalNumberLine";
 import SentenceDiagram from "./visuals/SentenceDiagram";
 import OperationsStaircase from "./visuals/OperationsStaircase";
@@ -63,6 +63,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const attempts = useProgressStore((s) => s.attempts);
   const videoWatchPercentRef = useRef(0);
   const visualModelOpenedRef = useRef(!lesson.visualModel.interactive);
+  const scratchpadRef = useRef<ScratchpadHandle>(null);
 
   // Lessons with no real video (coming-soon placeholders) never gate progress on watch time.
   const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
@@ -142,6 +143,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
     const elapsedMs = Date.now() - (startedAt.current ?? Date.now());
     const now = new Date();
     const onSchedule = now.toLocaleDateString("en-NZ", { weekday: "long" }) === lesson.day;
+    const scratchpadDataUrl = scratchpadRef.current?.getSnapshot() ?? undefined;
     const newSummary: SessionSummary = {
       dateISO: now.toISOString(),
       durationMinutes: Math.max(1, Math.round(elapsedMs / 60000)),
@@ -152,6 +154,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       videoWatchPercent: videoWatchPercentRef.current,
       visualModelOpened: visualModelOpenedRef.current,
       onSchedule,
+      answers,
+      scratchpadDataUrl,
     };
     setSummary(newSummary);
     recordCompletion({
@@ -166,6 +170,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       videoWatchPercent: newSummary.videoWatchPercent,
       visualModelOpened: newSummary.visualModelOpened,
       onSchedule: newSummary.onSchedule,
+      answers: newSummary.answers,
+      scratchpadDataUrl: newSummary.scratchpadDataUrl,
     });
     setModalOpen(true);
   }
@@ -173,7 +179,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="print:hidden mb-6">
-        <Link href="/" className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700">
+        <Link href="/student" className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700">
           <ArrowLeft className="h-4 w-4" /> Back to timetable
         </Link>
 
@@ -412,7 +418,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             </div>
           )}
 
-          <Scratchpad />
+          <Scratchpad ref={scratchpadRef} />
 
           <TutorChat
             lessonId={lesson.id}
@@ -440,7 +446,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             This session is signed off and Mum &amp; Dad have been notified on Telegram.
           </p>
           <Link
-            href="/"
+            href="/student"
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
           >
             Back to Timetable

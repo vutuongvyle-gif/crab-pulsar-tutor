@@ -2,12 +2,15 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import type { LessonAttempt } from "@/types/progress";
+import type { LessonAttempt, WeeklyReportCard } from "@/types/progress";
 
 interface ProgressState {
   attempts: LessonAttempt[];
   recordCompletion: (attempt: LessonAttempt) => void;
   markSignedOff: (lessonId: string, dateISO: string) => void;
+  /** Cached AI weekly report cards (see /api/weekly-summary), keyed by week number. */
+  weeklyReportCards: Record<number, WeeklyReportCard>;
+  setWeeklyReportCard: (card: WeeklyReportCard) => void;
 }
 
 function sameCalendarDay(aISO: string, bISO: string): boolean {
@@ -18,6 +21,9 @@ export const useProgressStore = create<ProgressState>()(
   persist(
     (set) => ({
       attempts: [],
+      weeklyReportCards: {},
+      setWeeklyReportCard: (card) =>
+        set((state) => ({ weeklyReportCards: { ...state.weeklyReportCards, [card.week]: card } })),
       recordCompletion: (attempt) =>
         set((state) => ({
           // Re-finishing the same lesson on the same day updates the entry instead of

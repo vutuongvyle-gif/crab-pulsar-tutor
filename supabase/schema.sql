@@ -44,6 +44,10 @@ create table if not exists lesson_history (
   video_watch_pct integer,
   visual_model_opened boolean,
   parent_signed_off boolean not null default true,
+  -- Weekly Archive review data (see /api/lesson-chat-history and LessonReviewModal) — Steve's
+  -- submitted free-text practice answers and a PNG snapshot of his Scratchpad, both optional.
+  answers jsonb,
+  scratchpad_png text,
   signed_off_at timestamptz not null default now()
 );
 
@@ -51,6 +55,8 @@ alter table lesson_history add column if not exists is_on_schedule boolean;
 alter table lesson_history add column if not exists video_watch_pct integer;
 alter table lesson_history add column if not exists visual_model_opened boolean;
 alter table lesson_history add column if not exists parent_signed_off boolean not null default true;
+alter table lesson_history add column if not exists answers jsonb;
+alter table lesson_history add column if not exists scratchpad_png text;
 
 create index if not exists lesson_history_student_id_idx on lesson_history (student_id, signed_off_at desc);
 
@@ -83,6 +89,24 @@ create table if not exists chat_messages (
 
 create index if not exists chat_messages_session_id_idx on chat_messages (session_id, created_at);
 
+-- One row per AI-generated Weekly Report Card (see POST /api/weekly-summary and
+-- src/components/WeeklyReportCard.tsx) — Pulsar Badge, strengths, and focus area for that week.
+create table if not exists weekly_evaluations (
+  id uuid primary key default gen_random_uuid(),
+  student_id text not null references profiles (id),
+  week_number integer not null,
+  week_start_date date not null,
+  badge text not null,
+  strengths text not null,
+  focus_area text not null,
+  total_xp integer not null default 0,
+  completed_count integer not null default 0,
+  total_count integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create unique index if not exists weekly_evaluations_student_week_idx on weekly_evaluations (student_id, week_number);
+
 -- Seed the one student row this app expects (safe to re-run).
 insert into profiles (id) values ('steve')
 on conflict (id) do nothing;
@@ -92,6 +116,7 @@ on conflict (id) do nothing;
 -- alter table lesson_history enable row level security;
 -- alter table student_memory enable row level security;
 -- alter table chat_messages enable row level security;
+-- alter table weekly_evaluations enable row level security;
 --
 -- create policy "anon can read/write profiles" on profiles
 --   for all using (true) with check (true);
@@ -100,4 +125,6 @@ on conflict (id) do nothing;
 -- create policy "anon can read/write student_memory" on student_memory
 --   for all using (true) with check (true);
 -- create policy "anon can read/write chat_messages" on chat_messages
+--   for all using (true) with check (true);
+-- create policy "anon can read/write weekly_evaluations" on weekly_evaluations
 --   for all using (true) with check (true);

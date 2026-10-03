@@ -1,0 +1,65 @@
+"use client";
+
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { computeWeekStatus } from "@/lib/weeks";
+import type { WeekMeta } from "@/types/curriculum";
+
+const STATUS_LABEL = { completed: "Completed", current: "Current", locked: "Locked" } as const;
+const STATUS_CLASS = {
+  completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  current: "bg-sky-50 text-sky-700 border-sky-200",
+  locked: "bg-slate-100 text-slate-400 border-slate-200",
+} as const;
+
+export default function WeekSelector({
+  weeks,
+  selectedWeek,
+  currentWeek,
+  onChange,
+}: {
+  weeks: WeekMeta[];
+  selectedWeek: number;
+  currentWeek: number;
+  onChange: (week: number) => void;
+}) {
+  const minWeek = weeks[0]?.week ?? 1;
+  const meta = weeks.find((w) => w.week === selectedWeek);
+  const status = computeWeekStatus(selectedWeek, currentWeek);
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+      <button
+        type="button"
+        onClick={() => onChange(selectedWeek - 1)}
+        disabled={selectedWeek <= minWeek}
+        aria-label="Previous week"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+
+      <div className="text-center">
+        <p className="text-sm font-bold text-slate-800">
+          Week {selectedWeek}
+          {meta ? ` — ${meta.title}` : ""}
+        </p>
+        <span
+          className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STATUS_CLASS[status]}`}
+        >
+          {STATUS_LABEL[status]}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onChange(selectedWeek + 1)}
+        disabled={selectedWeek >= currentWeek}
+        aria-label="Next week"
+        title={selectedWeek >= currentWeek ? "Next week unlocks once this week is underway" : undefined}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
