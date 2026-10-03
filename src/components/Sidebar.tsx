@@ -1,0 +1,59 @@
+import type { ComponentType } from "react";
+import Link from "next/link";
+import { BookOpenText, Calculator, FlaskConical, GraduationCap, Trophy } from "lucide-react";
+import { LESSONS } from "@/data/curriculum";
+import type { Subject } from "@/types/curriculum";
+
+const SUBJECT_ICON: Record<Subject, ComponentType<{ className?: string }>> = {
+  english: BookOpenText,
+  maths: Calculator,
+  stem: FlaskConical,
+};
+
+export default function Sidebar() {
+  return (
+    <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 sm:flex">
+      <Link href="/" className="mb-6 flex items-center gap-2 px-2">
+        <GraduationCap className="h-6 w-6 text-sky-600" />
+        <span className="text-lg font-bold text-slate-800">Crab Pulsar Tutor</span>
+      </Link>
+
+      <Link
+        href="/progress"
+        className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-amber-50"
+      >
+        <Trophy className="h-4 w-4 shrink-0 text-amber-500" />
+        <span className="font-semibold text-slate-700 group-hover:text-amber-700">My Progress</span>
+      </Link>
+
+      <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+        Week 1 · Term 4
+      </p>
+      <nav className="flex flex-col gap-1">
+        {LESSONS.map((lesson) => {
+          const Icon = SUBJECT_ICON[lesson.subject];
+          return (
+            <Link
+              key={lesson.id}
+              href={`/lesson/${lesson.id}`}
+              className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
+            >
+              <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-600" />
+              <span className="flex-1">
+                <span className="block text-xs font-semibold text-slate-400">{lesson.day}</span>
+                <span className="block font-medium leading-snug text-slate-700 group-hover:text-sky-700">
+                  {lesson.title}
+                </span>
+              </span>
+              {lesson.status === "coming-soon" && (
+                <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                  soon
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+}

@@ -1,0 +1,71 @@
+import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+
+export interface ProgressSyncPayload {
+  lessonId: string;
+  dateISO: string;
+  subject: string;
+  topic: string;
+  quiz: { correct: number; total: number } | null;
+  flashcardsReviewed: number;
+  durationMinutes: number;
+  xp: number;
+  streak: number;
+  badges: string[];
+  performanceNotes: string[];
+  weakTopics: string[];
+}
+
+export interface SyncResult {
+  synced: boolean;
+  error?: string;
+}
+
+/**
+ * Best-effort mirror of this session's progress into Supabase (profiles / lesson_history /
+ * student_memory — see supabase/schema.sql). Never throws: the app's source of truth is the
+ * browser's localStorage (src/store/progressStore.ts), so a Supabase hiccup — or it simply not
+ * being configured — should never block the parent sign-off flow.
+ */
+export async function syncProgressToSupabase(payload: ProgressSyncPayload): Promise<SyncResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { synced: false, error: "Supabase is not configured — skipping cloud sync." };
+  }
+
+  try {
+    const { error: profileError } = await supabase.from("profiles").upsert({
+      id: STUDENT_ID,
+      xp: payload.xp,
+      streak: payload.streak,
+      badges: payload.badges,
+      updated_at: new Date().toISOString(),
+    });
+    if (profileError) throw new Error(profileError.message);
+
+    const { error: historyError } = await supabase.from("lesson_history").insert({
+      student_id: STUDENT_ID,
+      lesson_id: payload.lessonId,
+      lesson_date: payload.dateISO.slice(0, 10),
+      subject: payload.subject,
+      topic: payload.topic,
+      quiz_correct: payload.quiz?.correct ?? null,
+      quiz_total: payload.quiz?.total ?? null,
+      flashcards_reviewed: payload.flashcardsReviewed,
+      duration_minutes: payload.durationMinutes,
+    });
+    if (historyError) throw new Error(historyError.message);
+
+    if (payload.performanceNotes.length > 0 || payload.weakTopics.length > 0) {
+      const { error: memoryError } = await supabase.from("student_memory").insert({
+        student_id: STUDENT_ID,
+        summary: payload.performanceNotes.join(" "),
+        weak_topics: payload.weakTopics,
+      });
+      if (memoryError) throw new Error(memoryError.message);
+    }
+
+    return { synced: true };
+  } catch (err) {
+    return { synced: false, error: err instanceof Error ? err.message : "Unknown Supabase sync error." };
+  }
+}

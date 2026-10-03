@@ -1,0 +1,170 @@
+export type Subject = "english" | "maths" | "stem";
+
+export type DayOfWeek =
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday"
+  | "Sunday";
+
+export type LessonStatus = "ready" | "coming-soon";
+
+/** A bilingual (English / Vietnamese) glossary entry. */
+export interface GlossaryTerm {
+  en: string;
+  vi: string;
+  note?: string;
+}
+
+/** One weekly row of the overall timetable (Section 2 of the spec). */
+export interface TimetableEntry {
+  day: DayOfWeek;
+  subject: Subject;
+  durationMinutes: number;
+  focus: string;
+}
+
+/** A Maths curriculum module. Six are seeded; only some weeks are fully populated. */
+export interface CurriculumModule {
+  id: string;
+  order: number;
+  name: string;
+  vietnameseName: string;
+  nzLevel: string;
+  description: string;
+}
+
+export interface VideoResource {
+  title: string;
+  titleVi?: string;
+  /** Full YouTube URL (or bare video id) for the English-language video. */
+  videoUrlEn: string;
+  /** Full YouTube URL (or bare video id) for the Vietnamese-language video. */
+  videoUrlVi: string;
+  durationMinutes: number;
+}
+
+export interface MultipleChoiceItem {
+  id: string;
+  /** Prompt text. May contain inline KaTeX delimited with $...$. */
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+/** An interactive Mafs-rendered number line, highlighting a subset of 0..max. */
+export interface NumberLineVisual {
+  kind: "number-line";
+  max: number;
+  highlighted: number[];
+  caption?: string;
+}
+
+/** A colour-coded sentence diagram (subject / verb / object chunks). */
+export interface SentenceDiagramVisual {
+  kind: "sentence-diagram";
+  sentence: string;
+  parts: {
+    text: string;
+    role: "subject" | "verb" | "object";
+  }[];
+}
+
+/** An interactive BEDMAS "operations staircase" with a worked example. */
+export interface BedmasStaircaseVisual {
+  kind: "bedmas-staircase";
+  /** The worked example expression, e.g. "6 × (2 + 1)²". */
+  expression: string;
+  steps: {
+    label: string;
+    symbol: string;
+    /** What the expression looks like immediately after this step is applied. */
+    expressionAfter: string;
+    note: string;
+  }[];
+}
+
+export type InteractiveVisual = NumberLineVisual | SentenceDiagramVisual | BedmasStaircaseVisual;
+
+export interface FlashcardItem {
+  id: string;
+  front: string;
+  back: string;
+}
+
+export interface ConceptCheck {
+  multipleChoice: MultipleChoiceItem[];
+  flashcards: FlashcardItem[];
+}
+
+/** A single free-text practice question (Case A, textbook-referenced practice). */
+export interface TextAnswerItem {
+  id: string;
+  /** Prompt text. May contain inline KaTeX delimited with $...$. */
+  prompt: string;
+  placeholder?: string;
+  multiline?: boolean;
+  /** Used only for client-side self-check feedback, not graded against a server. */
+  sampleAnswer?: string;
+}
+
+/** Case A: practice referenced from a physical/NZ textbook. */
+export interface TextbookPractice {
+  kind: "textbook";
+  textbookName: string;
+  pageNumber: number;
+  exerciseNumber: string;
+  description: string;
+  items: TextAnswerItem[];
+}
+
+/** One problem on a printable A4 worksheet. */
+export interface WorksheetProblem {
+  id: string;
+  /** Problem text. May contain inline KaTeX ($...$) or block KaTeX ($$...$$). */
+  prompt: string;
+  /** Number of dotted working lines to render beneath the problem. */
+  workingLines: number;
+  /** Render an empty square grid box for diagrams/graphs instead of (or in addition to) lines. */
+  graphBox?: boolean;
+  bilingualTag?: GlossaryTerm;
+}
+
+export interface Worksheet {
+  title: string;
+  topicLabel: string;
+  instructions: string;
+  problems: WorksheetProblem[];
+}
+
+/** Case B: practice rendered onto a printable A4 worksheet (Vietnam SGK style). */
+export interface WorksheetPractice {
+  kind: "worksheet";
+  worksheet: Worksheet;
+}
+
+export type PracticeExercise = TextbookPractice | WorksheetPractice;
+
+export interface Lesson {
+  id: string;
+  status: LessonStatus;
+  day: DayOfWeek;
+  weekLabel: string;
+  date: string;
+  subject: Subject;
+  moduleId?: string;
+  title: string;
+  learningIntentions: string[];
+  video: VideoResource;
+  visualModel: {
+    description: string;
+    glossary: GlossaryTerm[];
+    interactive?: InteractiveVisual;
+  };
+  conceptCheck: ConceptCheck;
+  breakMinutes: number;
+  practice: PracticeExercise;
+}

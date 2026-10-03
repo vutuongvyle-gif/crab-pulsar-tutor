@@ -1,0 +1,68 @@
+import { NextRequest, NextResponse, after } from "next/server";
+import { generateTutorChatReply } from "@/lib/gemini";
+import { fetchRecentChatContext, persistChatMessages } from "@/lib/chatSync";
+import type { TutorChatRequestBody } from "@/types/tutor";
+
+const MAX_HISTORY_TURNS = 12;
+const MAX_MESSAGE_LENGTH = 1000;
+
+export async function POST(req: NextRequest) {
+  let body: TutorChatRequestBody;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ success: false, error: "Invalid request body." }, { status: 400 });
+  }
+
+  const message = body?.message?.trim();
+  if (!message) {
+    return NextResponse.json({ success: false, error: "Missing message." }, { status: 400 });
+  }
+  if (message.length > MAX_MESSAGE_LENGTH) {
+    return NextResponse.json({ success: false, error: "Message is too long." }, { status: 400 });
+  }
+  if (!body?.sessionId) {
+    return NextResponse.json({ success: false, error: "Missing sessionId." }, { status: 400 });
+  }
+
+  const clientHistory = (body.history ?? []).slice(-MAX_HISTORY_TURNS);
+
+  // A fresh conversation (empty client-side history — the panel was just opened) gets primed
+  // with whatever continuity Supabase can offer; once a conversation is under way, the client's
+  // own accumulated history already carries that context, so there's no need to re-fetch it
+  // on every turn.
+  let priorTurns: { role: "user" | "model"; text: string }[] = [];
+  let memoryNotes: string[] = [];
+  if (clientHistory.length === 0) {
+    const context = await fetchRecentChatContext();
+    priorTurns = context.priorTurns.map((t) => ({ role: t.role, text: t.content }));
+    memoryNotes = context.memoryNotes;
+  }
+
+  let reply: string;
+  try {
+    reply = await generateTutorChatReply({
+      lessonTitle: body.lessonTitle ?? "",
+      subject: body.subject ?? "",
+      learningIntentions: body.learningIntentions ?? [],
+      stage: body.stage ?? "",
+      history: [...priorTurns, ...clientHistory],
+      memoryNotes,
+      message,
+    });
+  } catch (err) {
+    const errorMessage = err instanceof Error ? err.message : "Unknown error generating tutor reply.";
+    return NextResponse.json({ success: false, error: errorMessage }, { status: 502 });
+  }
+
+  // Best-effort cloud mirror (see src/lib/chatSync.ts), scheduled to run after the response
+  // below is sent so a slow or unconfigured Supabase never adds latency to Steve's reply.
+  after(() =>
+    persistChatMessages([
+      { sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "user", content: message },
+      { sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "model", content: reply },
+    ])
+  );
+
+  return NextResponse.json({ success: true, reply });
+}

@@ -1,0 +1,30 @@
+export interface SessionSummary {
+  dateISO: string;
+  durationMinutes: number;
+  subject: string;
+  topic: string;
+  quiz: { correct: number; total: number } | null;
+  flashcardsReviewed: number;
+}
+
+export interface ProgressSnapshot {
+  xp: number;
+  streak: number;
+  badges: string[];
+  weakTopics: string[];
+  performanceNotes: string[];
+}
+
+export interface NotifyRequestBody {
+  pin: string;
+  summary: SessionSummary;
+  lessonId?: string;
+  progress?: ProgressSnapshot;
+}
+
+export interface NotifyResponseBody {
+  success: boolean;
+  error?: string;
+  /** Best-effort — false just means Supabase isn't configured or the mirror write failed. */
+  cloudSynced?: boolean;
+}

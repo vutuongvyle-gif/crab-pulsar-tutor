@@ -1,0 +1,133 @@
+# Crab Pulsar Tutor — Specification
+
+**App Name:** Crab Pulsar Tutor
+**Year / Cycle:** School Year 2026, starting Term 4 (October 2026)
+**Slogan:** "Auckland Mind, Global Edge — Year 7 Dual-Curriculum Quest"
+**Persona:** Steve Tutor (Crab Pulsar AI) — an encouraging, witty, intellectually stimulating STEM & English mentor.
+**Target Learner:** Steve Huynh (Boy, Year 7, Auckland, New Zealand)
+**Primary Language for Steve:** English, with bilingual (English / Vietnamese) tags for core academic terms.
+**Core Objectives:** Dual-curriculum integration — NZ Curriculum Level 3/4 and Vietnam Grade 6 Maths/Science/Coding.
+
+---
+
+## 1. System Architecture & Tech Stack
+
+- **Framework:** Next.js (App Router), React, Tailwind CSS, TypeScript.
+- **Math Rendering:** KaTeX (`katex` + `react-katex`) for LaTeX rendering ($...$ and $$...$$).
+- **Interactive Canvas & Scratchpad:** a custom HTML5 Canvas component (`src/components/Scratchpad.tsx`) for freehand pencil/mouse working, shown during Practice.
+- **Interactive Graphs/Simulations:** `mafs` for interactive number lines and coordinate-plane visuals (e.g. the Sets & Natural Numbers lesson's number line), plus hand-built interactive SVGs (the BEDMAS operations staircase, the sentence-diagram) for lessons where a graph isn't the right shape. See `src/types/curriculum.ts`'s `InteractiveVisual` union and `src/components/visuals/`.
+- **Video:** `src/components/VideoEmbed.tsx` drives the official YouTube IFrame API (not a plain `<iframe src>`) so playback can be measured and controlled. Each `VideoResource` carries both `videoUrlEn` and `videoUrlVi`; Steve switches between them with "🇬🇧 English Video" / "🇻🇳 Tiếng Việt Video" tabs, and progress (the furthest point actually reached) is tracked per language. See Section 5, Step 1 for the 80%-watched gate this enables.
+- **Video curation:** `src/lib/videoCuration.ts` + `GET /api/curate-video?videoId=` validate a YouTube video against three rules — a trusted educational channel (Math Antics, Khan Academy, Don't Memorise, VTV7, HOCMAI, matched case-insensitively), >50,000 views, and a 3–10 minute runtime. It prefers a live YouTube Data API v3 lookup when `YOUTUBE_API_KEY` is set; without one, it falls back to `CURATED_METADATA`, a small table of real numbers looked up by hand for the videos this app actually seeds (channel via YouTube's oEmbed endpoint, views/duration by reading each watch page — not guessed). `VideoEmbed` fetches this per language on mount and shows a green "✅ Verified Quality • High Views" tag next to the tab selector only when all three rules pass, plus a "⭐ {views} views" badge either way — real numbers, never fabricated, so an unverified-but-legitimate video (e.g. a solid Vietnamese teacher's channel under the view threshold) is shown honestly rather than hidden or faked. If the YT player's `onError` event fires (the embed is broken/disallowed), it swaps to that video's pre-vetted `fallbackVideoId` instantly and shows a small notice.
+  - As of this writing, the three English videos are genuinely verified (Khan Academy ×2, Math Antics ×1, all >50k views, all 3–10 min); the three Vietnamese videos are real, legitimate, topically-accurate lessons that are honestly *not* all independently verified by this allowlist (smaller channels / view counts) — the system reports that truthfully rather than mislabeling them.
+- **Progressive Web App:** `src/app/manifest.ts` (Next's `MetadataRoute.Manifest` file convention → auto-served at `/manifest.webmanifest`) plus `icons`/`appleWebApp` metadata in `src/app/layout.tsx`. One manifest serves every installable surface (Android/Samsung tablet, ChromeOS, macOS, Windows) — there's no per-OS manifest in the spec, just fields each OS reads differently: a 512px **maskable** icon for Android/ChromeOS adaptive icons, `display_override` with `window-controls-overlay` for desktop window chrome, `orientation: "any"` for tablet rotation, and `appleWebApp` meta tags for macOS/iPadOS Safari (which ignores the manifest for "add to dock"). Icons live in `public/icons/`.
+- **AI Core:** Google Gemini via the official `@google/genai` SDK. Model id is `gemini-flash-latest` — the spec'd `gemini-1.5-flash` has since been retired from the API; `-latest` is the maintained alias for "the current flash model" (resolves to `gemini-3.8-flash` at time of writing) so this doesn't need manual bumping. See Section 3 for the Socratic guardrail + persistent chat memory, and Section 4 for the tutor-memory greeting.
+- **State Persistence (on-device):** Zustand (`persist` middleware) writing to the browser's `localStorage` — this is the source of truth the app actually reads from (dashboard, streaks, badges), so everything works fully offline with zero setup.
+- **Database & Cloud Memory (optional):** Supabase Postgres (`@supabase/supabase-js`), configured via `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Schema in `supabase/schema.sql`:
+  - `profiles` — one row per student: `xp`, `streak`, `badges`.
+  - `lesson_history` — one row per signed-off session: lesson id, date, subject/topic, quiz score, duration.
+  - `student_memory` — a short natural-language ledger of recent performance + weak topics, written after each sign-off.
+  - `chat_messages` — every `TutorChat` turn (both Steve's question and the tutor's reply), grouped by a per-panel-open `session_id`. See Section 3.
+  - If these env vars are absent, `src/lib/supabaseClient.ts` returns `null` and every write in `src/lib/supabaseSync.ts` / `src/lib/chatSync.ts` becomes a no-op — the app is fully functional without Supabase, and Supabase can be turned on at any time by adding credentials.
+- **Notification Pipeline:** Telegram Bot API (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) — sends a session-complete summary to Mom on parent sign-off.
+- **Export Engine:** Print-friendly CSS (`@media print`) formatting the Vietnam-SGK-style practice onto a single A4 page.
+- **Deployment Target:** Vercel. All API routes run on the default Node.js serverless runtime (the Gemini, Supabase, and Telegram SDKs all expect Node APIs) rather than Edge.
+
+---
+
+## 2. Dual-Curriculum Architecture & Schedule
+
+Blends the **NZ Curriculum** (Level 3–4 / Year 7: visual models, proportional thinking, real-world context, estimation, open-ended problem solving) with the **Vietnam Grade 6 Curriculum** (rigorous arithmetic precision, set theory, divisibility, prime factorization, sign rules, formal geometry).
+
+**Language policy:** 100% English instructional text, exercises, quizzes, and UI. Bilingual vocabulary tags — English (Vietnamese) — appear in parentheses for core maths/science terms, via `GlossaryTerm { en, vi, note? }`.
+
+**Weekly timetable (7.5 hours total)** — seeded in `src/data/timetable.ts`:
+
+| Day | Duration | Focus |
+|---|---|---|
+| Monday | 60 min | English Writing — Grammar Mechanics & Sentence Architecture |
+| Tuesday | 60 min | English Writing — Paragraph Structure (PEEL) & Argumentation |
+| Wednesday | 60 min | Maths — Core Concepts & SGK Vietnam Grade 6 Foundation |
+| Thursday | 60 min | Maths — Real-world Word Problems & Equations (NZ Curriculum) |
+| Friday | 90 min | Deep Maths & STEM — Advanced Problem Solving, Logic & Coding (Python) |
+| Saturday AM | 60 min | English Writing — Extended Composition & Proofreading |
+| Sunday PM | 60 min | Review & Prep — 30m Visual Maths Wrap-up + 30m Critical Reading |
+
+The Maths curriculum modules (Sets & Natural Numbers, Exponents & Powers, Divisibility, Integers, Fractions, Geometry) are seeded in `src/data/curriculum.ts`.
+
+---
+
+## 3. Pedagogical Guardrails — Strict Socratic Tutoring
+
+`TutorChat` (`src/components/TutorChat.tsx` + `/api/tutor-chat`) is available during the Introduction and Practice stages so Steve can ask questions in English or Vietnamese. Its system instruction (`src/lib/gemini.ts`) enforces:
+
+- **Never** a direct final answer, a finished numerical solution, or completed code for a practice/worksheet problem — regardless of how the question is phrased or insisted upon.
+- If Steve asks for the answer or an answer key, the model must reply (verbatim, translated naturally if asked in Vietnamese):
+  > "I can help guide your thinking, but I cannot give you the answer! If you really need the full answer key, please let me know and I will ask Mom and Dad to review and provide it to you."
+- Otherwise: guiding questions, smaller steps, an analogous simpler example, first-principles explanations — never finishing the exercise for him.
+- General conceptual questions (e.g. "what does a prime number mean?") are answered normally — the no-answers rule is specifically about *his current practice problems*.
+
+This is a strong system-prompt instruction, not a hard content filter — it's a best-effort guardrail appropriate for a trusted, single-family tutoring app, not a safety-critical system.
+
+**Persistent, multi-device memory.** Every chat turn is mirrored into Supabase's `chat_messages` (best-effort, scheduled via Next's `after()` so it never adds latency to Steve's reply — see `src/lib/chatSync.ts`). When Steve opens a *fresh* `TutorChat` panel (no messages yet in that panel — e.g. a new session, or the same lesson reopened on a different device), the server pulls his last ~10 `chat_messages` rows plus the latest `student_memory` summaries and injects them into Gemini's context as background the model should quietly use for continuity — not something Steve said just now. Once a conversation is under way, the client's own accumulated history already carries that context, so there's no repeated DB round-trip per message. If Supabase isn't configured, the chat still works exactly as before — just without memory carried in from elsewhere.
+
+---
+
+## 4. Persistence & Learning Memory
+
+On "Finish Session," the client records one **`LessonAttempt`** (lesson id, date, subject/topic, quiz score, flashcards reviewed, duration) to the Zustand store — independent of parent sign-off, since this tracks Steve's own learning record rather than the parent notification.
+
+- **Progress Dashboard (`/progress`):** completed-lesson count, current day-streak, badges earned, XP, topics to revisit, and recent activity. Linked from the sidebar ("My Progress").
+- **XP:** 10 per completed session + 2 per correct quiz answer + 1 per flashcard reviewed.
+- **Streak:** consecutive calendar days (UTC) with at least one completed lesson.
+- **Weak topics:** the most recent quiz score per topic, where accuracy is below 70%.
+- **Badges:** derived from the attempt history — First Steps, Rising Star (5 lessons), Dedicated Learner (10 lessons), Quiz Whiz (100% on a quiz), 3-Day Streak, 7-Day Streak.
+- **Tutor memory → Gemini:** before showing the Greeting (Section 5, Step 1), the client builds short performance notes from the last 3 attempts plus any weak topics and POSTs them to `/api/tutor-intro`, which asks Gemini for a short, encouraging note referencing that history (e.g. *"You did great on prime factors yesterday — let's build on that today!"*). If Gemini is unavailable or there's no prior history, the static greeting is shown alone.
+- **Cloud mirror:** on successful parent sign-off, the same aggregates (XP, streak, badges, weak topics, performance notes) are sent to `/api/notify`, which best-effort mirrors them into Supabase (`profiles` upsert, `lesson_history` insert, `student_memory` insert) if configured — see Section 1.
+
+---
+
+## 5. Session Flow — 6 Steps
+
+1. **Greeting & Video/Visual Hook (2 mins):**
+   *"Are you ready to start learning today? Today is about \<Topic\>. We are going to walk through \<Learning Intentions\>. This video is about N minutes long for you to understand this point. Let me know (in English or Vietnamese) if you have any questions before the practice exercises."*
+   Followed by the Gemini-generated personal note (Section 4) when prior history exists. Embeds a curated YouTube video (with "🇬🇧 English Video" / "🇻🇳 Tiếng Việt Video" tabs — both point at a genuinely matching video for that topic, not a placeholder id) + an interactive visual (Mafs number line, BEDMAS staircase, or sentence diagram — see Section 1) and the bilingual glossary. `TutorChat` is available here for pre-practice questions.
+   - **80% watch gate:** the player polls playback position; reaching ≥80% of the furthest point in *either* language unlocks "Next Step: Flashcards & Quiz" (shown locked with a 🔒 otherwise). Dragging the scrubber ahead of that furthest point snaps back — Steve can rewind and re-watch freely, just not skip ahead unwatched. Lessons without a real video (the `coming-soon` placeholders) never gate on this.
+2. **Flashcards & Rapid Quiz (5 mins):** flip cards (click or spacebar) + multiple-choice questions with instant feedback and explanations.
+3. **Break (5 mins):** animated circular countdown timer with a hydration/eye-rest reminder.
+4. **Practice & Scratchpad (25–30 mins):**
+   - **Case A (textbook-referenced, e.g. Start Up / Start Right):** textbook name, page number, exercise number, free-text answer fields.
+   - **Case B (Vietnam SGK Grade 6):** rendered on-screen *and* exportable via a "Print A4 Worksheet" button (`window.print()`), formatted for a single A4 page (`@media print`): header ("Crab Pulsar Tutor"), student name ("Steve Huynh"), date, topic, KaTeX problems, dotted working lines, and a parent grade/sign-off box. All navigation/buttons are `print:hidden`.
+   - The `Scratchpad` canvas and `TutorChat` are both available alongside the exercises. The canvas uses Pointer Events (`touch-action: none`, pointer capture, pressure-sensitive line width) so it's comfortable with a finger, mouse, or stylus (Samsung S Pen, etc.) on a tablet.
+5. **Parent Sign-off (3–5 mins):** modal prompting for the 4-digit `PARENT_PIN`.
+6. **Telegram Alert & Cloud Sync:** on a valid PIN, `/api/notify` sends the Telegram summary to Mom and best-effort mirrors progress into Supabase (Section 4).
+
+---
+
+## 6. Seed Content (Week 1, Term 4 2026)
+
+Fully populated, `status: "ready"`:
+- **Monday** — English Writing: Sentence Architecture & Strong Verbs.
+- **Wednesday** — Maths: Sets & Natural Numbers (SGK Vietnam Gr.6 + NZ place-value context), printable A4, with the interactive Mafs number line.
+- **Thursday** — Maths: Real-world Word Problems & Order of Operations (BEDMAS).
+
+Remaining days (Tuesday, Friday, Saturday, Sunday) are seeded as `status: "coming-soon"` placeholders.
+
+---
+
+## 7. Environment Configuration
+
+See `.env.example`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=""
+NEXT_PUBLIC_SUPABASE_ANON_KEY=""
+GEMINI_API_KEY=""
+YOUTUBE_API_KEY=""
+TELEGRAM_BOT_TOKEN=""
+TELEGRAM_CHAT_ID=""
+PARENT_PIN="1234"
+```
+
+`YOUTUBE_API_KEY` is optional (Section 1) — without it, video curation falls back to its curated metadata table instead of a live YouTube Data API v3 lookup.
+
+Supabase vars are optional (Section 1/4). Run `supabase/schema.sql` once in the Supabase SQL Editor before setting them, if you choose to turn cloud sync on.

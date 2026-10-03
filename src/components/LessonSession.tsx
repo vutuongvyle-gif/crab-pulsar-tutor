@@ -1,0 +1,442 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookMarked,
+  CheckCircle2,
+  Coffee,
+  Languages,
+  ListChecks,
+  Lock,
+  NotebookPen,
+  Sparkles,
+} from "lucide-react";
+import VideoEmbed from "./VideoEmbed";
+import MultipleChoiceCard from "./MultipleChoiceCard";
+import FlashcardDeck from "./FlashcardDeck";
+import CountdownTimer from "./CountdownTimer";
+import TextAnswerField from "./TextAnswerField";
+import WorksheetA4 from "./WorksheetA4";
+import PrintWorksheetButton from "./PrintWorksheetButton";
+import ParentSignoffModal from "./ParentSignoffModal";
+import MathText from "./MathText";
+import TutorChat from "./TutorChat";
+import Scratchpad from "./Scratchpad";
+import NaturalNumberLine from "./visuals/NaturalNumberLine";
+import SentenceDiagram from "./visuals/SentenceDiagram";
+import OperationsStaircase from "./visuals/OperationsStaircase";
+import { extractYouTubeId } from "@/lib/youtube";
+import type { Lesson } from "@/types/curriculum";
+import type { SessionSummary } from "@/types/session";
+import type { TutorIntroResponseBody } from "@/types/tutor";
+import { useProgressStore } from "@/store/progressStore";
+import { buildPerformanceNotes, computeWeakTopics } from "@/lib/progress";
+
+const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
+type Stage = (typeof STAGES)[number];
+
+const STAGE_LABEL: Record<Stage, string> = {
+  intro: "Introduction",
+  "concept-check": "Concept Check",
+  break: "Break",
+  practice: "Practice",
+  signoff: "Sign-off",
+};
+
+export default function LessonSession({ lesson }: { lesson: Lesson }) {
+  const [stage, setStage] = useState<Stage>("intro");
+  const [modalOpen, setModalOpen] = useState(false);
+  const [signedOff, setSignedOff] = useState(false);
+  const [mcCorrect, setMcCorrect] = useState<Record<string, boolean>>({});
+  const [reviewedCards, setReviewedCards] = useState<Set<string>>(new Set());
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [summary, setSummary] = useState<SessionSummary | null>(null);
+  const [tutorGreeting, setTutorGreeting] = useState<string | null>(null);
+  const [tutorLoading, setTutorLoading] = useState(false);
+  const startedAt = useRef<number | null>(null);
+  const greetingFetchedForLesson = useRef<string | null>(null);
+  const recordCompletion = useProgressStore((s) => s.recordCompletion);
+  const attempts = useProgressStore((s) => s.attempts);
+
+  // Lessons with no real video (coming-soon placeholders) never gate progress on watch time.
+  const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
+  const [videoWatched, setVideoWatched] = useState(!hasVideo);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    // Zustand's persist middleware hydrates from localStorage asynchronously, so `attempts`
+    // starts empty on mount and updates a tick later — wait for that before deciding there's
+    // nothing to reference, and only fetch once per lesson once we do.
+    if (greetingFetchedForLesson.current === lesson.id) return;
+
+    const performanceNotes = buildPerformanceNotes(attempts);
+    const weakTopics = computeWeakTopics(attempts).map((w) => w.topic);
+    if (performanceNotes.length === 0 && weakTopics.length === 0) return;
+
+    greetingFetchedForLesson.current = lesson.id;
+    let cancelled = false;
+
+    async function fetchGreeting() {
+      setTutorLoading(true);
+      try {
+        const res = await fetch("/api/tutor-intro", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            lessonTitle: lesson.title,
+            subject: lesson.subject,
+            learningIntentions: lesson.learningIntentions,
+            performanceNotes,
+            weakTopics,
+          }),
+        });
+        const data = (await res.json()) as TutorIntroResponseBody;
+        if (!cancelled && data.success && data.message) {
+          setTutorGreeting(data.message);
+        }
+      } catch {
+        // Silently fall back to the static greeting below.
+      } finally {
+        if (!cancelled) setTutorLoading(false);
+      }
+    }
+
+    fetchGreeting();
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson.id, attempts]);
+
+  const stageIndex = STAGES.indexOf(stage);
+
+  function goTo(next: Stage) {
+    setStage(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const quiz = useMemo(() => {
+    const total = lesson.conceptCheck.multipleChoice.length;
+    if (total === 0) return null;
+    const correct = Object.values(mcCorrect).filter(Boolean).length;
+    return { correct, total };
+  }, [mcCorrect, lesson.conceptCheck.multipleChoice.length]);
+
+  function handleFinishSession() {
+    const elapsedMs = Date.now() - (startedAt.current ?? Date.now());
+    const newSummary: SessionSummary = {
+      dateISO: new Date().toISOString(),
+      durationMinutes: Math.max(1, Math.round(elapsedMs / 60000)),
+      subject: lesson.subject,
+      topic: lesson.title,
+      quiz,
+      flashcardsReviewed: reviewedCards.size,
+    };
+    setSummary(newSummary);
+    recordCompletion({
+      lessonId: lesson.id,
+      dateISO: newSummary.dateISO,
+      subject: lesson.subject,
+      topic: lesson.title,
+      moduleId: lesson.moduleId,
+      quiz: newSummary.quiz,
+      flashcardsReviewed: newSummary.flashcardsReviewed,
+      durationMinutes: newSummary.durationMinutes,
+    });
+    setModalOpen(true);
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl">
+      <div className="print:hidden mb-6">
+        <Link href="/" className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700">
+          <ArrowLeft className="h-4 w-4" /> Back to timetable
+        </Link>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
+          {STAGES.map((s, i) => (
+            <span key={s} className="flex items-center gap-2">
+              <span
+                className={`rounded-full px-2.5 py-1 ${
+                  i === stageIndex
+                    ? "bg-sky-600 text-white"
+                    : i < stageIndex
+                      ? "bg-sky-100 text-sky-700"
+                      : "bg-slate-100 text-slate-400"
+                }`}
+              >
+                {STAGE_LABEL[s]}
+              </span>
+              {i < STAGES.length - 1 && <span className="text-slate-300">→</span>}
+            </span>
+          ))}
+        </div>
+
+        <h1 className="mt-4 text-2xl font-bold text-slate-900">{lesson.title}</h1>
+        <p className="text-sm text-slate-500">
+          {lesson.day} · {lesson.weekLabel} · {lesson.subject.toUpperCase()}
+        </p>
+      </div>
+
+      {stage === "intro" && (
+        <section className="space-y-6">
+          <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 text-sky-900">
+            <p className="flex items-center gap-2 font-semibold">
+              <Sparkles className="h-4 w-4" /> Your Tutor says:
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Are you ready to start learning today, Steve? Today is about{" "}
+              <strong>{lesson.title}</strong>. We are going to walk through:
+            </p>
+            <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
+              {lesson.learningIntentions.map((li) => (
+                <li key={li}>{li}</li>
+              ))}
+            </ul>
+            <p className="mt-2 text-sm leading-relaxed">
+              This video is about {lesson.video.durationMinutes} minutes long — watch it to understand the
+              key idea. Let me know (in English or Vietnamese) if you have any questions before we start the
+              practice exercises.
+            </p>
+
+            {tutorLoading && (
+              <p className="mt-3 text-xs italic text-sky-700/70">Your tutor is thinking of a personal note for you...</p>
+            )}
+            {tutorGreeting && (
+              <p className="mt-3 rounded-lg bg-white/60 p-3 text-sm italic leading-relaxed text-sky-900">
+                &ldquo;{tutorGreeting}&rdquo;
+              </p>
+            )}
+          </div>
+
+          <VideoEmbed video={lesson.video} onWatchedChange={setVideoWatched} />
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
+              <BookMarked className="h-4 w-4 text-sky-600" /> Visual Model
+            </p>
+            <p className="text-sm leading-relaxed text-slate-600">{lesson.visualModel.description}</p>
+            {lesson.visualModel.interactive?.kind === "number-line" && (
+              <div className="mt-4">
+                <NaturalNumberLine
+                  max={lesson.visualModel.interactive.max}
+                  highlighted={lesson.visualModel.interactive.highlighted}
+                  caption={lesson.visualModel.interactive.caption}
+                />
+              </div>
+            )}
+            {lesson.visualModel.interactive?.kind === "sentence-diagram" && (
+              <div className="mt-4">
+                <SentenceDiagram visual={lesson.visualModel.interactive} glossary={lesson.visualModel.glossary} />
+              </div>
+            )}
+            {lesson.visualModel.interactive?.kind === "bedmas-staircase" && (
+              <div className="mt-4">
+                <OperationsStaircase visual={lesson.visualModel.interactive} />
+              </div>
+            )}
+          </div>
+
+          {lesson.visualModel.glossary.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
+                <Languages className="h-4 w-4 text-sky-600" /> Bilingual Glossary
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {lesson.visualModel.glossary.map((term) => (
+                  <div key={term.en} className="rounded-lg bg-slate-50 p-3 text-sm">
+                    <p className="font-semibold text-slate-800">
+                      {term.en} <span className="font-normal text-slate-400">/ {term.vi}</span>
+                    </p>
+                    {term.note && <p className="mt-0.5 text-slate-500">{term.note}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <TutorChat
+            lessonId={lesson.id}
+            lessonTitle={lesson.title}
+            subject={lesson.subject}
+            learningIntentions={lesson.learningIntentions}
+            stage={STAGE_LABEL.intro}
+          />
+
+          <button
+            type="button"
+            onClick={() => goTo("concept-check")}
+            disabled={!videoWatched}
+            title={videoWatched ? undefined : "Watch at least 80% of the video above to unlock this step"}
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300"
+          >
+            {videoWatched ? (
+              <>
+                I&apos;m ready for the Concept Check <ArrowRight className="h-4 w-4" />
+              </>
+            ) : (
+              <>
+                <Lock className="h-4 w-4" /> Watch the video to continue
+              </>
+            )}
+          </button>
+        </section>
+      )}
+
+      {stage === "concept-check" && (
+        <section className="space-y-6">
+          {lesson.conceptCheck.multipleChoice.length > 0 && (
+            <div className="space-y-4">
+              <p className="flex items-center gap-2 font-semibold text-slate-800">
+                <ListChecks className="h-4 w-4 text-sky-600" /> Quick Quiz
+              </p>
+              {lesson.conceptCheck.multipleChoice.map((item, i) => (
+                <MultipleChoiceCard
+                  key={item.id}
+                  item={item}
+                  index={i}
+                  total={lesson.conceptCheck.multipleChoice.length}
+                  onAnswered={(correct) => setMcCorrect((prev) => ({ ...prev, [item.id]: correct }))}
+                />
+              ))}
+            </div>
+          )}
+
+          {lesson.conceptCheck.flashcards.length > 0 && (
+            <div>
+              <p className="mb-3 font-semibold text-slate-800">Flashcards</p>
+              <FlashcardDeck
+                cards={lesson.conceptCheck.flashcards}
+                onReviewed={(id) => setReviewedCards((prev) => new Set(prev).add(id))}
+              />
+            </div>
+          )}
+
+          {lesson.conceptCheck.multipleChoice.length === 0 && lesson.conceptCheck.flashcards.length === 0 && (
+            <p className="text-sm text-slate-500">This lesson&apos;s concept check hasn&apos;t been written yet.</p>
+          )}
+
+          <button
+            type="button"
+            onClick={() => goTo("break")}
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
+          >
+            Take a Break <Coffee className="h-4 w-4" />
+          </button>
+        </section>
+      )}
+
+      {stage === "break" && (
+        <section className="space-y-6">
+          <CountdownTimer minutes={lesson.breakMinutes} />
+          <button
+            type="button"
+            onClick={() => goTo("practice")}
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
+          >
+            Continue to Practice <ArrowRight className="h-4 w-4" />
+          </button>
+        </section>
+      )}
+
+      {stage === "practice" && (
+        <section className="space-y-6">
+          {lesson.practice.kind === "worksheet" ? (
+            <>
+              <div className="print:hidden flex items-center justify-between">
+                <p className="flex items-center gap-2 font-semibold text-slate-800">
+                  <NotebookPen className="h-4 w-4 text-sky-600" /> Printable Worksheet
+                </p>
+                <PrintWorksheetButton />
+              </div>
+              <WorksheetA4 worksheet={lesson.practice.worksheet} />
+            </>
+          ) : (
+            <div className="print:hidden space-y-4">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                <p className="flex items-center gap-2 font-semibold text-slate-800">
+                  <NotebookPen className="h-4 w-4 text-sky-600" /> {lesson.practice.textbookName}
+                </p>
+                <p className="text-sm text-slate-500">
+                  Page {lesson.practice.pageNumber} · {lesson.practice.exerciseNumber}
+                </p>
+                <p className="mt-2 text-sm text-slate-600">
+                  <MathText text={lesson.practice.description} />
+                </p>
+              </div>
+              {lesson.practice.items.length === 0 ? (
+                <p className="text-sm text-slate-500">This lesson&apos;s practice hasn&apos;t been written yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {lesson.practice.items.map((item, i) => (
+                    <TextAnswerField
+                      key={item.id}
+                      item={item}
+                      index={i}
+                      value={answers[item.id] ?? ""}
+                      onChange={(value) => setAnswers((prev) => ({ ...prev, [item.id]: value }))}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          <Scratchpad />
+
+          <TutorChat
+            lessonId={lesson.id}
+            lessonTitle={lesson.title}
+            subject={lesson.subject}
+            learningIntentions={lesson.learningIntentions}
+            stage={STAGE_LABEL.practice}
+          />
+
+          <button
+            type="button"
+            onClick={handleFinishSession}
+            className="print:hidden flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            <CheckCircle2 className="h-4 w-4" /> Finish Session
+          </button>
+        </section>
+      )}
+
+      {signedOff && (
+        <section className="print:hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
+          <p className="mt-2 text-lg font-bold text-emerald-900">Great work, Steve!</p>
+          <p className="text-sm text-emerald-700">
+            This session is signed off and Mum &amp; Dad have been notified on Telegram.
+          </p>
+          <Link
+            href="/"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            Back to Timetable
+          </Link>
+        </section>
+      )}
+
+      {summary && (
+        <ParentSignoffModal
+          open={modalOpen}
+          onClose={() => setModalOpen(false)}
+          summary={summary}
+          lessonId={lesson.id}
+          onSuccess={() => {
+            setSignedOff(true);
+            setModalOpen(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}

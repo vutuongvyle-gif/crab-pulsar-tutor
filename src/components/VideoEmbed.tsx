@@ -1,0 +1,276 @@
+/// <reference types="youtube" />
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { CheckCircle2, Clock, Film, Lock, ShieldCheck, Star } from "lucide-react";
+import { useYouTubeIframeApi } from "@/lib/useYouTubeIframeApi";
+import { extractYouTubeId } from "@/lib/youtube";
+import { formatViewCount, type VideoCurationResult } from "@/lib/videoCuration";
+import type { VideoResource } from "@/types/curriculum";
+
+type Lang = "en" | "vi";
+
+const WATCH_THRESHOLD = 0.8;
+const POLL_MS = 500;
+const SEEK_SLACK_SECONDS = 3;
+
+export default function VideoEmbed({
+  video,
+  onWatchedChange,
+}: {
+  video: VideoResource;
+  onWatchedChange?: (watched: boolean) => void;
+}) {
+  const idFor = (lang: Lang) => extractYouTubeId(lang === "en" ? video.videoUrlEn : video.videoUrlVi);
+  const idEn = idFor("en");
+  const idVi = idFor("vi");
+
+  const apiReady = useYouTubeIframeApi();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const playerRef = useRef<YT.Player | null>(null);
+  const playerCreatedRef = useRef(false);
+  const langRef = useRef<Lang>("en");
+  const maxReachedRef = useRef<{ en: number; vi: number }>({ en: 0, vi: 0 });
+  const watchedRef = useRef<{ en: boolean; vi: boolean }>({ en: false, vi: false });
+  // The video id actually loaded per language — starts as the primary id, but can be swapped to
+  // a curated fallback if the primary one fails to embed (see handlePlaybackError).
+  const activeIdRef = useRef<{ en: string | null; vi: string | null }>({ en: idEn, vi: idVi });
+  const curationRef = useRef<Partial<Record<Lang, VideoCurationResult>>>({});
+
+  const [lang, setLang] = useState<Lang>("en");
+  const [duration, setDuration] = useState(0);
+  const [progressSeconds, setProgressSeconds] = useState(0);
+  const [watched, setWatched] = useState<{ en: boolean; vi: boolean }>({ en: false, vi: false });
+  const [curation, setCuration] = useState<Partial<Record<Lang, VideoCurationResult>>>({});
+  const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
+
+  const anyWatched = watched.en || watched.vi;
+  const activeCuration = curation[lang];
+
+  useEffect(() => {
+    onWatchedChange?.(anyWatched);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anyWatched]);
+
+  useEffect(() => {
+    curationRef.current = curation;
+  }, [curation]);
+
+  // Look up each language's video against the curation rules (trusted channel, >50k views,
+  // 3-10 min) — see src/lib/videoCuration.ts. Best-effort: a failed fetch just means no badge.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCuration(curLang: Lang, videoId: string) {
+      try {
+        const res = await fetch(`/api/curate-video?videoId=${encodeURIComponent(videoId)}`);
+        if (!res.ok) return;
+        const data: VideoCurationResult = await res.json();
+        if (!cancelled) setCuration((prev) => ({ ...prev, [curLang]: data }));
+      } catch {
+        // No badge — not critical to the learning experience.
+      }
+    }
+
+    if (idEn) loadCuration("en", idEn);
+    if (idVi) loadCuration("vi", idVi);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [idEn, idVi]);
+
+  function handlePlaybackError() {
+    const failedLang = langRef.current;
+    const fallbackId = curationRef.current[failedLang]?.fallbackVideoId;
+    const player = playerRef.current;
+    if (!fallbackId || !player) {
+      setFallbackNotice("This video isn't available right now, and no backup video is configured yet.");
+      return;
+    }
+
+    activeIdRef.current[failedLang] = fallbackId;
+    maxReachedRef.current[failedLang] = 0;
+    watchedRef.current = { ...watchedRef.current, [failedLang]: false };
+    setWatched((prev) => ({ ...prev, [failedLang]: false }));
+    setProgressSeconds(0);
+    setFallbackNotice("This video couldn't play, so we've switched to a backup video.");
+    player.loadVideoById(fallbackId);
+
+    fetch(`/api/curate-video?videoId=${encodeURIComponent(fallbackId)}`)
+      .then((res) => (res.ok ? (res.json() as Promise<VideoCurationResult>) : null))
+      .then((data) => {
+        if (data) setCuration((prev) => ({ ...prev, [failedLang]: data }));
+      })
+      .catch(() => {});
+  }
+
+  // Create the player once the IFrame API script is loaded.
+  useEffect(() => {
+    if (!apiReady || playerCreatedRef.current || !containerRef.current) return;
+    const initialId = activeIdRef.current.en ?? activeIdRef.current.vi;
+    if (!initialId) return;
+
+    playerCreatedRef.current = true;
+    playerRef.current = new window.YT!.Player(containerRef.current, {
+      videoId: initialId,
+      width: 640,
+      height: 360,
+      playerVars: {
+        controls: 1,
+        disablekb: 1, // arrow-key seeking would bypass the anti-skip clamp below
+        rel: 0,
+        modestbranding: 1,
+      },
+      events: {
+        onReady: (e: YT.PlayerEvent) => {
+          setDuration(e.target.getDuration());
+          const iframe = e.target.getIframe();
+          iframe.classList.add("h-full", "w-full");
+        },
+        onError: () => handlePlaybackError(),
+      },
+    });
+  }, [apiReady]);
+
+  // Poll playback position: clamp forward seeks back to the furthest point actually watched,
+  // and flag "watched" once 80% of the current language's video has been reached.
+  useEffect(() => {
+    if (!apiReady) return;
+    const interval = setInterval(() => {
+      const player = playerRef.current;
+      if (!player || typeof player.getCurrentTime !== "function") return;
+
+      let current: number;
+      let total: number;
+      try {
+        current = player.getCurrentTime();
+        total = player.getDuration();
+      } catch {
+        return;
+      }
+      if (!total) return;
+      setDuration(total);
+
+      const activeLang = langRef.current;
+      const maxReached = maxReachedRef.current[activeLang];
+
+      if (current > maxReached + SEEK_SLACK_SECONDS) {
+        player.seekTo(maxReached, true);
+        current = maxReached;
+      } else {
+        maxReachedRef.current[activeLang] = Math.max(maxReached, current);
+      }
+
+      setProgressSeconds(maxReachedRef.current[activeLang]);
+
+      const fraction = maxReachedRef.current[activeLang] / total;
+      if (fraction >= WATCH_THRESHOLD && !watchedRef.current[activeLang]) {
+        watchedRef.current = { ...watchedRef.current, [activeLang]: true };
+        setWatched((prev) => ({ ...prev, [activeLang]: true }));
+      }
+    }, POLL_MS);
+
+    return () => clearInterval(interval);
+  }, [apiReady]);
+
+  useEffect(() => {
+    return () => {
+      playerRef.current?.destroy();
+    };
+  }, []);
+
+  function switchLang(next: Lang) {
+    if (next === lang) return;
+    const id = activeIdRef.current[next];
+    if (!id) return;
+
+    setLang(next);
+    langRef.current = next;
+    setProgressSeconds(maxReachedRef.current[next]);
+    setFallbackNotice(null);
+    playerRef.current?.cueVideoById(id, maxReachedRef.current[next]);
+  }
+
+  if (!idEn && !idVi) {
+    return (
+      <div className="print:hidden flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-slate-400">
+        <Film className="h-8 w-8" />
+        <p className="text-sm">Video coming soon</p>
+      </div>
+    );
+  }
+
+  const progressPercent = duration > 0 ? Math.min(100, Math.round((progressSeconds / duration) * 100)) : 0;
+
+  return (
+    <div className="print:hidden">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        {idEn && idVi && (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => switchLang("en")}
+              className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
+                lang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              🇬🇧 English Video
+            </button>
+            <button
+              type="button"
+              onClick={() => switchLang("vi")}
+              className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
+                lang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              🇻🇳 Tiếng Việt Video
+            </button>
+          </div>
+        )}
+        {activeCuration?.verified && (
+          <span className="flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+            <ShieldCheck className="h-3.5 w-3.5" /> Verified Quality • High Views
+          </span>
+        )}
+      </div>
+
+      <div className="aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <div ref={containerRef} className="h-full w-full" />
+      </div>
+
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div
+          className="h-full rounded-full bg-sky-500 transition-all duration-300"
+          style={{ width: `${progressPercent}%` }}
+        />
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
+        <span className="font-medium text-slate-700">{lang === "vi" && video.titleVi ? video.titleVi : video.title}</span>
+        <span className="flex items-center gap-3">
+          {activeCuration?.viewCount != null && (
+            <span className="flex items-center gap-1 font-medium text-amber-600">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {formatViewCount(activeCuration.viewCount)} views
+            </span>
+          )}
+          <span className="flex items-center gap-1">
+            <Clock className="h-3.5 w-3.5" /> ~{video.durationMinutes} min
+          </span>
+        </span>
+      </div>
+
+      {fallbackNotice && <p className="mt-2 text-xs font-medium text-amber-600">⚠️ {fallbackNotice}</p>}
+
+      {anyWatched ? (
+        <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
+          <CheckCircle2 className="h-4 w-4" /> Completed (80% Watched)
+        </div>
+      ) : (
+        <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-700">
+          <Lock className="h-4 w-4" /> Watch at least 80% of a video to unlock the next step ({progressPercent}%)
+        </div>
+      )}
+    </div>
+  );
+}

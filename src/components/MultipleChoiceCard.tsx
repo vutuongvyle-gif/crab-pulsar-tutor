@@ -1,0 +1,76 @@
+"use client";
+
+import { useState } from "react";
+import { CheckCircle2, XCircle } from "lucide-react";
+import MathText from "./MathText";
+import type { MultipleChoiceItem } from "@/types/curriculum";
+
+export default function MultipleChoiceCard({
+  item,
+  index,
+  total,
+  onAnswered,
+}: {
+  item: MultipleChoiceItem;
+  index: number;
+  total: number;
+  onAnswered: (correct: boolean) => void;
+}) {
+  const [selected, setSelected] = useState<number | null>(null);
+
+  function choose(optionIndex: number) {
+    if (selected !== null) return;
+    setSelected(optionIndex);
+    onAnswered(optionIndex === item.correctIndex);
+  }
+
+  const revealed = selected !== null;
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-sky-600">
+        Question {index + 1} of {total}
+      </p>
+      <div className="mb-4 text-base font-medium text-slate-800">
+        <MathText text={item.prompt} />
+      </div>
+      <div className="grid gap-2">
+        {item.options.map((option, i) => {
+          const isCorrect = i === item.correctIndex;
+          const isSelected = i === selected;
+          let style = "border-slate-200 bg-slate-50 hover:border-sky-300 hover:bg-sky-50";
+          if (revealed && isCorrect) {
+            style = "border-green-400 bg-green-50";
+          } else if (revealed && isSelected && !isCorrect) {
+            style = "border-red-400 bg-red-50";
+          } else if (revealed) {
+            style = "border-slate-200 bg-slate-50 opacity-60";
+          }
+          return (
+            <button
+              key={i}
+              type="button"
+              disabled={revealed}
+              onClick={() => choose(i)}
+              className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-medium text-slate-700 transition ${style}`}
+            >
+              <span>
+                <MathText text={option} />
+              </span>
+              {revealed && isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" />}
+              {revealed && isSelected && !isCorrect && <XCircle className="h-5 w-5 shrink-0 text-red-500" />}
+            </button>
+          );
+        })}
+      </div>
+      {revealed && (
+        <div className="mt-4 rounded-xl bg-sky-50 p-4 text-sm text-sky-900">
+          <p className="mb-1 font-semibold">
+            {selected === item.correctIndex ? "Correct! 🎉" : "Not quite — here's why:"}
+          </p>
+          <MathText text={item.explanation} />
+        </div>
+      )}
+    </div>
+  );
+}
