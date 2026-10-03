@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import Link from "next/link";
-import { BookOpenText, Calculator, FlaskConical, GraduationCap, Trophy } from "lucide-react";
+import { BookOpenText, Calculator, FlaskConical, GraduationCap, LayoutDashboard, ShieldCheck, Trophy } from "lucide-react";
 import { LESSONS } from "@/data/curriculum";
 import type { Subject } from "@/types/curriculum";
 
@@ -16,6 +16,14 @@ export default function Sidebar() {
       <Link href="/" className="mb-6 flex items-center gap-2 px-2">
         <GraduationCap className="h-6 w-6 text-sky-600" />
         <span className="text-lg font-bold text-slate-800">Crab Pulsar Tutor</span>
+      </Link>
+
+      <Link
+        href="/student"
+        className="group mb-1 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
+      >
+        <LayoutDashboard className="h-4 w-4 shrink-0 text-sky-500" />
+        <span className="font-semibold text-slate-700 group-hover:text-sky-700">My Dashboard</span>
       </Link>
 
       <Link
@@ -54,6 +62,14 @@ export default function Sidebar() {
           );
         })}
       </nav>
+
+      <Link
+        href="/parent-dashboard"
+        className="group mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-violet-50"
+      >
+        <ShieldCheck className="h-4 w-4 shrink-0 text-violet-500" />
+        <span className="font-semibold text-slate-700 group-hover:text-violet-700">Parent Dashboard</span>
+      </Link>
     </aside>
   );
 }

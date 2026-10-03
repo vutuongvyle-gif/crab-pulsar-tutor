@@ -7,6 +7,7 @@ import type { LessonAttempt } from "@/types/progress";
 interface ProgressState {
   attempts: LessonAttempt[];
   recordCompletion: (attempt: LessonAttempt) => void;
+  markSignedOff: (lessonId: string, dateISO: string) => void;
 }
 
 function sameCalendarDay(aISO: string, bISO: string): boolean {
@@ -27,6 +28,12 @@ export const useProgressStore = create<ProgressState>()(
             ),
             attempt,
           ],
+        })),
+      markSignedOff: (lessonId, dateISO) =>
+        set((state) => ({
+          attempts: state.attempts.map((a) =>
+            a.lessonId === lessonId && sameCalendarDay(a.dateISO, dateISO) ? { ...a, signedOff: true } : a
+          ),
         })),
     }),
     {

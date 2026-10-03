@@ -17,9 +17,12 @@ const SEEK_SLACK_SECONDS = 3;
 export default function VideoEmbed({
   video,
   onWatchedChange,
+  onProgressPercent,
 }: {
   video: VideoResource;
   onWatchedChange?: (watched: boolean) => void;
+  /** Furthest point reached in either language, as a 0-100 percentage — for parent telemetry. */
+  onProgressPercent?: (percent: number) => void;
 }) {
   const idFor = (lang: Lang) => extractYouTubeId(lang === "en" ? video.videoUrlEn : video.videoUrlVi);
   const idEn = idFor("en");
@@ -51,6 +54,13 @@ export default function VideoEmbed({
     onWatchedChange?.(anyWatched);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [anyWatched]);
+
+  useEffect(() => {
+    if (!onProgressPercent) return;
+    const percent = duration > 0 ? Math.min(100, Math.round((progressSeconds / duration) * 100)) : 0;
+    onProgressPercent(percent);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progressSeconds, duration]);
 
   useEffect(() => {
     curationRef.current = curation;

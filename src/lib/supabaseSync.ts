@@ -13,6 +13,9 @@ export interface ProgressSyncPayload {
   badges: string[];
   performanceNotes: string[];
   weakTopics: string[];
+  videoWatchPercent?: number;
+  visualModelOpened?: boolean;
+  onSchedule?: boolean;
 }
 
 export interface SyncResult {
@@ -52,6 +55,11 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
       quiz_total: payload.quiz?.total ?? null,
       flashcards_reviewed: payload.flashcardsReviewed,
       duration_minutes: payload.durationMinutes,
+      video_watch_pct: payload.videoWatchPercent ?? null,
+      visual_model_opened: payload.visualModelOpened ?? null,
+      is_on_schedule: payload.onSchedule ?? null,
+      // This insert only ever runs after a successful parent-PIN sign-off (see /api/notify).
+      parent_signed_off: true,
     });
     if (historyError) throw new Error(historyError.message);
 

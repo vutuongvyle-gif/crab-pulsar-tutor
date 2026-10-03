@@ -59,11 +59,20 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const startedAt = useRef<number | null>(null);
   const greetingFetchedForLesson = useRef<string | null>(null);
   const recordCompletion = useProgressStore((s) => s.recordCompletion);
+  const markSignedOff = useProgressStore((s) => s.markSignedOff);
   const attempts = useProgressStore((s) => s.attempts);
+  const videoWatchPercentRef = useRef(0);
+  const visualModelOpenedRef = useRef(!lesson.visualModel.interactive);
 
   // Lessons with no real video (coming-soon placeholders) never gate progress on watch time.
   const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
   const [videoWatched, setVideoWatched] = useState(!hasVideo);
+
+  useEffect(() => {
+    // The intro stage (where the visual model renders) is always shown first, so reaching it at
+    // all counts as "opened" for this telemetry — this is a presence signal, not a dwell-time one.
+    if (lesson.visualModel.interactive) visualModelOpenedRef.current = true;
+  }, [lesson.visualModel.interactive]);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -131,13 +140,18 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
 
   function handleFinishSession() {
     const elapsedMs = Date.now() - (startedAt.current ?? Date.now());
+    const now = new Date();
+    const onSchedule = now.toLocaleDateString("en-NZ", { weekday: "long" }) === lesson.day;
     const newSummary: SessionSummary = {
-      dateISO: new Date().toISOString(),
+      dateISO: now.toISOString(),
       durationMinutes: Math.max(1, Math.round(elapsedMs / 60000)),
       subject: lesson.subject,
       topic: lesson.title,
       quiz,
       flashcardsReviewed: reviewedCards.size,
+      videoWatchPercent: videoWatchPercentRef.current,
+      visualModelOpened: visualModelOpenedRef.current,
+      onSchedule,
     };
     setSummary(newSummary);
     recordCompletion({
@@ -149,6 +163,9 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       quiz: newSummary.quiz,
       flashcardsReviewed: newSummary.flashcardsReviewed,
       durationMinutes: newSummary.durationMinutes,
+      videoWatchPercent: newSummary.videoWatchPercent,
+      visualModelOpened: newSummary.visualModelOpened,
+      onSchedule: newSummary.onSchedule,
     });
     setModalOpen(true);
   }
@@ -216,7 +233,13 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             )}
           </div>
 
-          <VideoEmbed video={lesson.video} onWatchedChange={setVideoWatched} />
+          <VideoEmbed
+            video={lesson.video}
+            onWatchedChange={setVideoWatched}
+            onProgressPercent={(percent) => {
+              videoWatchPercentRef.current = Math.max(videoWatchPercentRef.current, percent);
+            }}
+          />
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
@@ -432,6 +455,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           summary={summary}
           lessonId={lesson.id}
           onSuccess={() => {
+            markSignedOff(lesson.id, summary.dateISO);
             setSignedOff(true);
             setModalOpen(false);
           }}

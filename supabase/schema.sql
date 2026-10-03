@@ -13,13 +13,18 @@
 create extension if not exists pgcrypto;
 
 -- One row per student. Updated (upserted) after every parent sign-off.
+-- `role` is schema-complete for a future multi-user setup, but this app's actual access control
+-- is the PARENT_PIN env var (see /api/verify-pin) rather than a Supabase-authenticated role.
 create table if not exists profiles (
   id text primary key,
   xp integer not null default 0,
   streak integer not null default 0,
   badges text[] not null default '{}',
+  role text not null default 'student' check (role in ('student', 'parent')),
   updated_at timestamptz not null default now()
 );
+
+alter table profiles add column if not exists role text not null default 'student';
 
 -- One row per completed, parent-signed-off lesson.
 create table if not exists lesson_history (
@@ -33,8 +38,19 @@ create table if not exists lesson_history (
   quiz_total integer,
   flashcards_reviewed integer not null default 0,
   duration_minutes integer not null default 0,
+  -- Telemetry for the parent analytics dashboard (see /api/parent/analytics) — all nullable
+  -- since older rows (written before these columns existed) won't have them.
+  is_on_schedule boolean,
+  video_watch_pct integer,
+  visual_model_opened boolean,
+  parent_signed_off boolean not null default true,
   signed_off_at timestamptz not null default now()
 );
+
+alter table lesson_history add column if not exists is_on_schedule boolean;
+alter table lesson_history add column if not exists video_watch_pct integer;
+alter table lesson_history add column if not exists visual_model_opened boolean;
+alter table lesson_history add column if not exists parent_signed_off boolean not null default true;
 
 create index if not exists lesson_history_student_id_idx on lesson_history (student_id, signed_off_at desc);
 

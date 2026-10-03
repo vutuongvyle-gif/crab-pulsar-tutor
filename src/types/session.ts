@@ -5,6 +5,9 @@ export interface SessionSummary {
   topic: string;
   quiz: { correct: number; total: number } | null;
   flashcardsReviewed: number;
+  videoWatchPercent?: number;
+  visualModelOpened?: boolean;
+  onSchedule?: boolean;
 }
 
 export interface ProgressSnapshot {

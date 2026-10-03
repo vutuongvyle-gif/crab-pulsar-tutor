@@ -1,94 +1,74 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenText, Calculator, Clock, FlaskConical } from "lucide-react";
-import { LESSONS, MODULES } from "@/data/curriculum";
-import { WEEKLY_TIMETABLE } from "@/data/timetable";
-import type { Subject } from "@/types/curriculum";
+import { ArrowRight, ShieldCheck, Sparkles, UserRound } from "lucide-react";
+import StudentPortalBadge from "@/components/StudentPortalBadge";
 
-const SUBJECT_STYLE: Record<Subject, { icon: typeof BookOpenText; chip: string }> = {
-  english: { icon: BookOpenText, chip: "bg-amber-50 text-amber-700 border-amber-200" },
-  maths: { icon: Calculator, chip: "bg-sky-50 text-sky-700 border-sky-200" },
-  stem: { icon: FlaskConical, chip: "bg-violet-50 text-violet-700 border-violet-200" },
-};
-
-export default function Home() {
-  const lessonByDay = new Map(LESSONS.map((lesson) => [lesson.day, lesson]));
-
+export default function LandingPage() {
   return (
-    <div className="mx-auto max-w-4xl">
-      <section className="mb-10">
-        <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Crab Pulsar Tutor</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">Kia ora, Steve! 👋</h1>
-        <p className="mt-1 text-sm font-medium italic text-slate-500">
-          Auckland Mind, Global Edge — Year 7 Dual-Curriculum Quest
-        </p>
-        <p className="mt-2 max-w-xl text-slate-600">
-          Here&apos;s your learning plan for Week 1 of Term 4, 2026 — 7.5 hours a week across English Writing
-          and Maths &amp; STEM. Pick a day below to start a session.
-        </p>
-      </section>
+    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-slate-100">
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-sky-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 translate-x-1/3 translate-y-1/3 rounded-full bg-violet-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute left-0 top-1/3 h-72 w-72 -translate-x-1/3 rounded-full bg-amber-400/10 blur-3xl" />
 
-      <section className="mb-10">
-        <h2 className="mb-3 text-lg font-bold text-slate-800">This Week&apos;s Timetable</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {WEEKLY_TIMETABLE.map((entry) => {
-            const lesson = lessonByDay.get(entry.day);
-            const { icon: Icon, chip } = SUBJECT_STYLE[entry.subject];
-            const ready = lesson?.status === "ready";
-
-            const card = (
-              <div
-                className={`flex h-full flex-col gap-2 rounded-2xl border bg-white p-4 shadow-sm transition ${
-                  ready ? "hover:-translate-y-0.5 hover:shadow-md" : "opacity-70"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wide text-slate-400">{entry.day}</span>
-                  <span className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${chip}`}>
-                    <Icon className="h-3 w-3" />
-                    {entry.subject}
-                  </span>
-                </div>
-                <p className="text-sm font-semibold text-slate-800">{lesson?.title ?? entry.focus}</p>
-                <div className="mt-auto flex items-center justify-between pt-2 text-xs text-slate-400">
-                  <span className="flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" /> {entry.durationMinutes} min
-                  </span>
-                  {ready ? (
-                    <span className="flex items-center gap-1 font-semibold text-sky-600">
-                      Start <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  ) : (
-                    <span className="font-medium text-slate-400">Coming soon</span>
-                  )}
-                </div>
-              </div>
-            );
-
-            return ready && lesson ? (
-              <Link key={entry.day} href={`/lesson/${lesson.id}`}>
-                {card}
-              </Link>
-            ) : (
-              <div key={entry.day}>{card}</div>
-            );
-          })}
+      <main className="relative mx-auto flex min-h-screen max-w-3xl flex-col items-center px-6 py-16 text-center">
+        <div className="relative mb-6 flex h-10 w-10 items-center justify-center">
+          <span className="absolute h-3 w-3 rounded-full bg-sky-400" />
+          <span className="absolute h-3 w-3 animate-ping rounded-full bg-sky-400/70" />
+          <span className="absolute h-8 w-8 rounded-full border border-sky-400/30" />
+          <span className="absolute h-10 w-10 rounded-full border border-sky-400/10" />
         </div>
-      </section>
 
-      <section>
-        <h2 className="mb-3 text-lg font-bold text-slate-800">Maths Modules (Vietnam Grade 6 + NZ pacing)</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {MODULES.map((module) => (
-            <div key={module.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <span className="text-xs font-bold text-slate-400">Module {module.order}</span>
-              <p className="mt-1 font-semibold text-slate-800">{module.name}</p>
-              <p className="text-xs text-slate-400">{module.vietnameseName}</p>
-              <p className="mt-2 text-sm text-slate-600">{module.description}</p>
-              <p className="mt-2 text-[11px] font-medium text-sky-600">{module.nzLevel}</p>
-            </div>
-          ))}
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-sky-400">Crab Pulsar Tutor</p>
+        <h1 className="mt-3 bg-gradient-to-br from-white via-sky-100 to-sky-300 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
+          Auckland Mind, Global Edge
+        </h1>
+        <p className="mt-2 text-base italic text-slate-400">Year 7 Dual-Curriculum Quest</p>
+
+        <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left backdrop-blur">
+          <p className="flex items-center gap-2 text-sm font-semibold text-sky-300">
+            <Sparkles className="h-4 w-4" /> Origin Story
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            Inspired by the Crab Pulsar — one of the most energetic, rhythmic, and persistent neutron stars in deep
+            space. A beacon of curiosity, precision, and relentless exploration for young scientific minds.
+          </p>
         </div>
-      </section>
+
+        <div className="mt-8 grid w-full gap-4 sm:grid-cols-2">
+          <Link
+            href="/student"
+            className="group flex flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-sky-500/50 hover:bg-slate-900"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500/10 text-sky-400">
+              <UserRound className="h-5 w-5" />
+            </span>
+            <span className="mt-4 font-semibold text-slate-100">Steve&apos;s Portal (Student)</span>
+            <span className="mt-1 text-xs text-slate-400">One-click entry to today&apos;s scheduled lesson.</span>
+            <StudentPortalBadge />
+            <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-sky-400 group-hover:text-sky-300">
+              Start learning <ArrowRight className="h-4 w-4" />
+            </span>
+          </Link>
+
+          <Link
+            href="/parent-dashboard"
+            className="group flex flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-violet-500/50 hover:bg-slate-900"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-500/10 text-violet-400">
+              <ShieldCheck className="h-5 w-5" />
+            </span>
+            <span className="mt-4 font-semibold text-slate-100">Parent / Teacher Portal</span>
+            <span className="mt-1 text-xs text-slate-400">Serena & Loc — protected by a 4-digit PIN.</span>
+            <span className="mt-3 inline-block rounded-full border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-400">
+              🔒 PIN required
+            </span>
+            <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-violet-400 group-hover:text-violet-300">
+              Enter dashboard <ArrowRight className="h-4 w-4" />
+            </span>
+          </Link>
+        </div>
+
+        <p className="mt-12 text-xs text-slate-500">Built with passion by Serena Le — LocVy Project (Auckland, 2026)</p>
+      </main>
     </div>
   );
 }

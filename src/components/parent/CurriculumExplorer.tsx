@@ -1,0 +1,257 @@
+"use client";
+
+import { useState } from "react";
+import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer } from "lucide-react";
+import { LESSONS } from "@/data/curriculum";
+import { extractYouTubeId } from "@/lib/youtube";
+import MathText from "@/components/MathText";
+import WorksheetA4 from "@/components/WorksheetA4";
+import NaturalNumberLine from "@/components/visuals/NaturalNumberLine";
+import SentenceDiagram from "@/components/visuals/SentenceDiagram";
+import OperationsStaircase from "@/components/visuals/OperationsStaircase";
+import type { Lesson } from "@/types/curriculum";
+
+function VideoPreview({ lesson }: { lesson: Lesson }) {
+  const [lang, setLang] = useState<"en" | "vi">("en");
+  const idEn = extractYouTubeId(lesson.video.videoUrlEn);
+  const idVi = extractYouTubeId(lesson.video.videoUrlVi);
+  const activeId = lang === "en" ? idEn : idVi;
+
+  if (!idEn && !idVi) {
+    return <p className="text-sm text-slate-500">No video configured for this lesson yet.</p>;
+  }
+
+  return (
+    <div>
+      <div className="mb-2 flex gap-2">
+        {idEn && (
+          <button
+            type="button"
+            onClick={() => setLang("en")}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+              lang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            }`}
+          >
+            🇬🇧 English Video
+          </button>
+        )}
+        {idVi && (
+          <button
+            type="button"
+            onClick={() => setLang("vi")}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+              lang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            }`}
+          >
+            🇻🇳 Video Tiếng Việt
+          </button>
+        )}
+      </div>
+      {activeId && (
+        <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
+          <iframe
+            key={activeId}
+            className="h-full w-full"
+            src={`https://www.youtube.com/embed/${activeId}`}
+            title="Lesson video preview"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+      )}
+      <p className="mt-1 text-xs text-slate-400">
+        Preview only — no watch-time gating here (that applies in Steve&apos;s own session view).
+      </p>
+    </div>
+  );
+}
+
+function LessonDetail({ lesson }: { lesson: Lesson }) {
+  return (
+    <div className="space-y-6">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          {lesson.day} · {lesson.weekLabel} · {lesson.subject.toUpperCase()}
+        </p>
+        <h2 className="mt-1 text-xl font-bold text-slate-900">{lesson.title}</h2>
+        <ul className="mt-2 list-inside list-disc text-sm text-slate-600">
+          {lesson.learningIntentions.map((li) => (
+            <li key={li}>{li}</li>
+          ))}
+        </ul>
+      </div>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="mb-2 font-semibold text-slate-800">Video</p>
+        <VideoPreview lesson={lesson} />
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="mb-2 font-semibold text-slate-800">Visual Model</p>
+        <p className="text-sm text-slate-600">{lesson.visualModel.description}</p>
+        {lesson.visualModel.interactive?.kind === "number-line" && (
+          <div className="mt-3">
+            <NaturalNumberLine
+              max={lesson.visualModel.interactive.max}
+              highlighted={lesson.visualModel.interactive.highlighted}
+              caption={lesson.visualModel.interactive.caption}
+            />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "sentence-diagram" && (
+          <div className="mt-3">
+            <SentenceDiagram visual={lesson.visualModel.interactive} glossary={lesson.visualModel.glossary} />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "bedmas-staircase" && (
+          <div className="mt-3">
+            <OperationsStaircase visual={lesson.visualModel.interactive} />
+          </div>
+        )}
+        {lesson.visualModel.glossary.length > 0 && (
+          <div className="mt-4 border-t border-slate-100 pt-3">
+            <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              <Languages className="h-3.5 w-3.5" /> Bilingual Glossary
+            </p>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {lesson.visualModel.glossary.map((term) => (
+                <p key={term.en} className="text-xs text-slate-600">
+                  <span className="font-semibold">{term.en}</span> / {term.vi}
+                  {term.note && <span className="text-slate-400"> — {term.note}</span>}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {lesson.conceptCheck.flashcards.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="mb-3 font-semibold text-slate-800">Flashcards ({lesson.conceptCheck.flashcards.length})</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {lesson.conceptCheck.flashcards.map((card) => (
+              <div key={card.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm">
+                <p className="font-semibold text-slate-800">{card.front}</p>
+                <p className="mt-1 text-slate-600">→ {card.back}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {lesson.conceptCheck.multipleChoice.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
+            <ListChecks className="h-4 w-4 text-sky-600" /> Quiz — Answer Key
+          </p>
+          <div className="space-y-4">
+            {lesson.conceptCheck.multipleChoice.map((item, i) => (
+              <div key={item.id} className="rounded-xl border border-slate-100 p-3">
+                <p className="text-sm font-medium text-slate-800">
+                  {i + 1}. <MathText text={item.prompt} />
+                </p>
+                <div className="mt-2 space-y-1">
+                  {item.options.map((opt, oi) => (
+                    <p
+                      key={oi}
+                      className={`flex items-center gap-1.5 text-sm ${
+                        oi === item.correctIndex ? "font-semibold text-emerald-700" : "text-slate-500"
+                      }`}
+                    >
+                      {oi === item.correctIndex ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <Circle className="h-3.5 w-3.5 shrink-0 text-slate-300" />
+                      )}
+                      <MathText text={opt} />
+                    </p>
+                  ))}
+                </div>
+                <p className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+                  <span className="font-semibold">Explanation:</span> {item.explanation}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
+          <FileText className="h-4 w-4 text-sky-600" /> Practice
+        </p>
+        {lesson.practice.kind === "worksheet" ? (
+          <div>
+            <div className="mb-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              >
+                <Printer className="h-3.5 w-3.5" /> Print A4 Worksheet
+              </button>
+            </div>
+            <WorksheetA4 worksheet={lesson.practice.worksheet} />
+          </div>
+        ) : (
+          <div>
+            <p className="text-sm text-slate-600">
+              {lesson.practice.textbookName} — Page {lesson.practice.pageNumber} · {lesson.practice.exerciseNumber}
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              <MathText text={lesson.practice.description} />
+            </p>
+            <ol className="mt-3 space-y-2">
+              {lesson.practice.items.map((item, i) => (
+                <li key={item.id} className="text-sm text-slate-700">
+                  <span className="font-semibold">{i + 1}.</span> <MathText text={item.prompt} />
+                  {item.sampleAnswer && (
+                    <span className="ml-2 rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
+                      Sample: {item.sampleAnswer}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+export default function CurriculumExplorer() {
+  const [selectedId, setSelectedId] = useState(LESSONS[0]?.id ?? "");
+  const selected = LESSONS.find((l) => l.id === selectedId) ?? LESSONS[0];
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+        {LESSONS.map((lesson) => (
+          <button
+            key={lesson.id}
+            type="button"
+            onClick={() => setSelectedId(lesson.id)}
+            className={`shrink-0 rounded-xl border px-3 py-2 text-left text-xs lg:w-full ${
+              lesson.id === selected?.id
+                ? "border-sky-300 bg-sky-50 text-sky-800"
+                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            <span className="block font-semibold uppercase tracking-wide text-[10px] text-slate-400">
+              {lesson.day}
+            </span>
+            <span className="block font-medium leading-snug">{lesson.title}</span>
+            {lesson.status === "coming-soon" && (
+              <span className="mt-1 inline-block rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-400">
+                coming soon
+              </span>
+            )}
+          </button>
+        ))}
+      </nav>
+
+      <div>{selected && <LessonDetail lesson={selected} />}</div>
+    </div>
+  );
+}

@@ -84,6 +84,38 @@ export async function generateTutorGreeting(params: TutorGreetingParams): Promis
   return text.trim();
 }
 
+const MAX_ROADBLOCK_TRANSCRIPT_TURNS = 40;
+
+/**
+ * For the Parent Dashboard's "Socratic AI Chat Audit" — summarizes recent TutorChat transcripts
+ * into a short, parent-facing note about Steve's learning roadblocks. Best-effort: throws on
+ * failure (missing GEMINI_API_KEY, API error) so the caller can fall back to a placeholder
+ * string rather than fail the whole analytics request.
+ */
+export async function generateRoadblockSummary(transcript: TutorChatTurn[]): Promise<string> {
+  if (transcript.length === 0) {
+    return "No tutor chat activity recorded yet — nothing to summarize.";
+  }
+
+  const ai = getClient();
+  const recent = transcript.slice(-MAX_ROADBLOCK_TRANSCRIPT_TURNS);
+  const convoText = recent.map((t) => `${t.role === "user" ? "Steve" : "Tutor"}: ${t.text}`).join("\n");
+
+  const prompt = `Below is a transcript of a Year 7 student's (Steve) questions to his AI tutor and the tutor's Socratic replies, across one or more recent lessons:\n\n${convoText}\n\nIn exactly 2 sentences, written for Steve's parents, summarize what this transcript reveals about his learning roadblocks or recurring misconceptions — or note that he seems to be coping well if nothing concerning stands out. Plain text, no markdown.`;
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: prompt,
+    config: { temperature: 0.4, maxOutputTokens: 200 },
+  });
+
+  const text = response.text;
+  if (!text) {
+    throw new Error("Gemini returned an empty response.");
+  }
+  return text.trim();
+}
+
 export interface TutorChatTurn {
   role: "user" | "model";
   text: string;
