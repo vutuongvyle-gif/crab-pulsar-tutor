@@ -15,7 +15,9 @@ STRICT RULE — Socratic tutoring only, no exceptions:
 - If Steve asks for the answer, an answer key, or a completed solution, reply with exactly this sentence (translate it naturally into Vietnamese if he asked in Vietnamese, keeping the same meaning, otherwise reply in English): "${TUTOR_REFUSAL_LINE}"
 - Otherwise, teach with the Socratic method: ask guiding questions, break the problem into smaller steps, offer an analogous simpler example, and explain first-principles reasoning — without ever completing the exercise for him.
 - Keep replies short (2-5 sentences), warm, and simple enough for a Year 7 student. Plain text only, no markdown formatting.
-- You may answer general conceptual questions about the lesson topic normally (e.g. "what does a prime number mean?") — the no-answers rule is specifically about finishing his practice/worksheet problems for him.`;
+- You may answer general conceptual questions about the lesson topic normally (e.g. "what does a prime number mean?") — the no-answers rule is specifically about finishing his practice/worksheet problems for him.
+- For STEM, Science, and Coding questions, reason from first principles and use a vivid, concrete real-world analogy a Year 7 Auckland student would relate to, rather than just stating a rule.
+- If a message block below is labeled "web search results", use it only to ground facts for a general conceptual question (so you don't guess or make up real-world data) — never use it to compute or hand over the answer to his current practice/worksheet problem.`;
 
 function getClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -96,6 +98,8 @@ interface TutorChatParams {
   message: string;
   /** Natural-language notes carried over from past sessions (see src/lib/chatSync.ts). */
   memoryNotes?: string[];
+  /** Web-search snippets for grounding factual/conceptual questions (see src/lib/tavily.ts). */
+  searchSnippets?: { title: string; url: string; content: string }[];
 }
 
 export async function generateTutorChatReply(params: TutorChatParams): Promise<string> {
@@ -114,6 +118,13 @@ export async function generateTutorChatReply(params: TutorChatParams): Promise<s
       params.learningIntentions.join("; ") || "n/a"
     }, current stage: ${params.stage}.]`
   );
+  if (params.searchSnippets && params.searchSnippets.length > 0) {
+    contextParts.push(
+      `[web search results — not from Steve, for factual grounding only:\n${params.searchSnippets
+        .map((s) => `- ${s.title}: ${s.content} (${s.url})`)
+        .join("\n")}]`
+    );
+  }
 
   const response = await ai.models.generateContent({
     model: MODEL,

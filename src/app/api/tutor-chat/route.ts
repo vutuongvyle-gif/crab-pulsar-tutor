@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { generateTutorChatReply } from "@/lib/gemini";
 import { fetchRecentChatContext, persistChatMessages } from "@/lib/chatSync";
+import { looksLikeFactualQuestion, searchWeb } from "@/lib/tavily";
 import type { TutorChatRequestBody } from "@/types/tutor";
 
 const MAX_HISTORY_TURNS = 12;
@@ -39,6 +40,12 @@ export async function POST(req: NextRequest) {
     memoryNotes = context.memoryNotes;
   }
 
+  // Best-effort grounding for general conceptual/factual questions only (see
+  // looksLikeFactualQuestion) — skipped for practice-problem-shaped messages so a search can never
+  // end up handing Steve his answer, and a no-op (empty snippets) whenever TAVILY_API_KEY isn't
+  // configured or the search fails.
+  const searchSnippets = looksLikeFactualQuestion(message) ? (await searchWeb(message)).snippets : [];
+
   let reply: string;
   try {
     reply = await generateTutorChatReply({
@@ -48,6 +55,7 @@ export async function POST(req: NextRequest) {
       stage: body.stage ?? "",
       history: [...priorTurns, ...clientHistory],
       memoryNotes,
+      searchSnippets,
       message,
     });
   } catch (err) {

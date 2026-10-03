@@ -28,6 +28,7 @@
   - `student_memory` — a short natural-language ledger of recent performance + weak topics, written after each sign-off.
   - `chat_messages` — every `TutorChat` turn (both Steve's question and the tutor's reply), grouped by a per-panel-open `session_id`. See Section 3.
   - If these env vars are absent, `src/lib/supabaseClient.ts` returns `null` and every write in `src/lib/supabaseSync.ts` / `src/lib/chatSync.ts` becomes a no-op — the app is fully functional without Supabase, and Supabase can be turned on at any time by adding credentials.
+- **Grounding Web Search:** `src/lib/tavily.ts` + standalone `POST /api/tutor-search` wrap the Tavily Search API (`TAVILY_API_KEY`, optional — a no-op "unavailable" result without it, same fallback pattern as `YOUTUBE_API_KEY`). `/api/tutor-chat` calls it best-effort for messages that look like a general conceptual/factual question (`looksLikeFactualQuestion` — e.g. "what is...", "why does...", excludes anything shaped like a reference to a specific practice/worksheet question so a search can never hand over an answer), and feeds up to 3 result snippets into Gemini's context, labeled for factual grounding only — never for computing or finishing Steve's current practice problem.
 - **Notification Pipeline:** Telegram Bot API (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) — sends a session-complete summary to Mom on parent sign-off.
 - **Export Engine:** Print-friendly CSS (`@media print`) formatting the Vietnam-SGK-style practice onto a single A4 page.
 - **Deployment Target:** Vercel. All API routes run on the default Node.js serverless runtime (the Gemini, Supabase, and Telegram SDKs all expect Node APIs) rather than Edge.
@@ -123,11 +124,14 @@ NEXT_PUBLIC_SUPABASE_URL=""
 NEXT_PUBLIC_SUPABASE_ANON_KEY=""
 GEMINI_API_KEY=""
 YOUTUBE_API_KEY=""
+TAVILY_API_KEY=""
 TELEGRAM_BOT_TOKEN=""
 TELEGRAM_CHAT_ID=""
 PARENT_PIN="1234"
 ```
 
 `YOUTUBE_API_KEY` is optional (Section 1) — without it, video curation falls back to its curated metadata table instead of a live YouTube Data API v3 lookup.
+
+`TAVILY_API_KEY` is optional (Section 1) — without it, `/api/tutor-search` and the tutor chat's grounding step both return an empty/no-op result and the tutor relies on Gemini's own knowledge instead.
 
 Supabase vars are optional (Section 1/4). Run `supabase/schema.sql` once in the Supabase SQL Editor before setting them, if you choose to turn cloud sync on.
