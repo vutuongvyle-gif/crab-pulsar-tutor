@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Loader2, MessageCircleQuestion, Send, Sparkles } from "lucide-react";
 import type { TutorChatResponseBody, TutorChatTurnDTO } from "@/types/tutor";
+import { useSettingsStore } from "@/store/settingsStore";
 
 interface ChatMessage {
   role: "user" | "model";
@@ -40,6 +41,7 @@ export default function TutorChat({
   if (sessionIdRef.current === null) {
     sessionIdRef.current = generateSessionId();
   }
+  const aiCustomGuidance = useSettingsStore((s) => s.aiCustomGuidance);
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -65,6 +67,7 @@ export default function TutorChat({
           stage,
           history,
           message,
+          customGuidanceFallback: aiCustomGuidance,
         }),
       });
       const data: TutorChatResponseBody = await res.json();

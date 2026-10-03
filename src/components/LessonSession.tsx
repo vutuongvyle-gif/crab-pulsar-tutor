@@ -34,6 +34,7 @@ import type { SessionSummary } from "@/types/session";
 import type { TutorIntroResponseBody } from "@/types/tutor";
 import { useProgressStore } from "@/store/progressStore";
 import { buildPerformanceNotes, computeWeakTopics } from "@/lib/progress";
+import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 
 const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
 type Stage = (typeof STAGES)[number];
@@ -64,6 +65,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const videoWatchPercentRef = useRef(0);
   const visualModelOpenedRef = useRef(!lesson.visualModel.interactive);
   const scratchpadRef = useRef<ScratchpadHandle>(null);
+  const { videoWatchThreshold } = useEffectiveParentSettings();
 
   // Lessons with no real video (coming-soon placeholders) never gate progress on watch time.
   const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
@@ -245,6 +247,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             onProgressPercent={(percent) => {
               videoWatchPercentRef.current = Math.max(videoWatchPercentRef.current, percent);
             }}
+            watchThresholdPercent={videoWatchThreshold}
           />
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
@@ -303,7 +306,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             type="button"
             onClick={() => goTo("concept-check")}
             disabled={!videoWatched}
-            title={videoWatched ? undefined : "Watch at least 80% of the video above to unlock this step"}
+            title={videoWatched ? undefined : `Watch at least ${videoWatchThreshold}% of the video above to unlock this step`}
             className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300"
           >
             {videoWatched ? (

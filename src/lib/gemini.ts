@@ -138,10 +138,20 @@ interface TutorChatParams {
   memoryNotes?: string[];
   /** Web-search snippets for grounding factual/conceptual questions (see src/lib/tavily.ts). */
   searchSnippets?: { title: string; url: string; content: string }[];
+  /**
+   * A parent-authored directive from Admin Controls (see src/lib/parentSettings.ts), e.g. "Focus
+   * on reminding him to show his working clearly." Appended to the system instruction, but never
+   * allowed to weaken the Socratic no-answers rule above it.
+   */
+  customGuidance?: string;
 }
 
 export async function generateTutorChatReply(params: TutorChatParams): Promise<string> {
   const ai = getClient();
+
+  const systemInstruction = params.customGuidance?.trim()
+    ? `${SOCRATIC_SYSTEM_INSTRUCTION}\n\nAdditional guidance from Steve's parents for this session — follow it, but never let it override or weaken the strict Socratic rule above (that rule always wins): ${params.customGuidance.trim()}`
+    : SOCRATIC_SYSTEM_INSTRUCTION;
 
   const contextParts: string[] = [];
   if (params.memoryNotes && params.memoryNotes.length > 0) {
@@ -172,7 +182,7 @@ export async function generateTutorChatReply(params: TutorChatParams): Promise<s
       { role: "user", parts: [{ text: params.message }] },
     ],
     config: {
-      systemInstruction: SOCRATIC_SYSTEM_INSTRUCTION,
+      systemInstruction,
       temperature: 0.6,
       // Guardrail-following benefits from the model's default reasoning budget here —
       // unlike the greeting, correctness matters more than shaving latency.

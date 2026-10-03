@@ -107,6 +107,17 @@ create table if not exists weekly_evaluations (
 
 create unique index if not exists weekly_evaluations_student_week_idx on weekly_evaluations (student_id, week_number);
 
+-- One row per student — parent-configured settings from the Parent Dashboard's Admin Controls
+-- tab (see src/lib/parentSettings.ts). `ai_custom_guidance` is only ever read server-side (by
+-- /api/tutor-chat), never exposed to Steve's own browser via GET /api/parent/settings.
+create table if not exists parent_settings (
+  student_id text primary key references profiles (id),
+  lesson_lock_override boolean not null default false,
+  video_watch_threshold integer not null default 80,
+  ai_custom_guidance text not null default '',
+  updated_at timestamptz not null default now()
+);
+
 -- Seed the one student row this app expects (safe to re-run).
 insert into profiles (id) values ('steve')
 on conflict (id) do nothing;
@@ -117,6 +128,7 @@ on conflict (id) do nothing;
 -- alter table student_memory enable row level security;
 -- alter table chat_messages enable row level security;
 -- alter table weekly_evaluations enable row level security;
+-- alter table parent_settings enable row level security;
 --
 -- create policy "anon can read/write profiles" on profiles
 --   for all using (true) with check (true);
@@ -127,4 +139,6 @@ on conflict (id) do nothing;
 -- create policy "anon can read/write chat_messages" on chat_messages
 --   for all using (true) with check (true);
 -- create policy "anon can read/write weekly_evaluations" on weekly_evaluations
+--   for all using (true) with check (true);
+-- create policy "anon can read/write parent_settings" on parent_settings
 --   for all using (true) with check (true);

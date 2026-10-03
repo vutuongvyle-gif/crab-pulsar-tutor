@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpenText, LineChart, LogOut } from "lucide-react";
+import { BookOpenText, LineChart, LogOut, ShieldAlert } from "lucide-react";
 import ParentPinGate from "@/components/parent/ParentPinGate";
 import CurriculumExplorer from "@/components/parent/CurriculumExplorer";
 import AnalyticsDashboard from "@/components/parent/AnalyticsDashboard";
+import AdminControls from "@/components/parent/AdminControls";
 
 const PIN_SESSION_KEY = "cpt_parent_pin";
-type Tab = "explorer" | "analytics";
+type Tab = "explorer" | "analytics" | "admin";
 
 export default function ParentDashboardPage() {
   const [pin, setPin] = useState<string | null>(null);
@@ -89,9 +90,20 @@ export default function ParentDashboardPage() {
         >
           <LineChart className="h-4 w-4" /> Analytics & Telemetry
         </button>
+        <button
+          type="button"
+          onClick={() => setTab("admin")}
+          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
+            tab === "admin" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+          }`}
+        >
+          <ShieldAlert className="h-4 w-4" /> Admin & Reset
+        </button>
       </div>
 
-      {tab === "explorer" ? <CurriculumExplorer /> : <AnalyticsDashboard pin={pin} />}
+      {tab === "explorer" && <CurriculumExplorer />}
+      {tab === "analytics" && <AnalyticsDashboard pin={pin} />}
+      {tab === "admin" && <AdminControls pin={pin} />}
     </div>
   );
 }

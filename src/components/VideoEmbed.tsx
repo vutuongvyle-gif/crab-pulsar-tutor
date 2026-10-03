@@ -10,7 +10,7 @@ import type { VideoResource } from "@/types/curriculum";
 
 type Lang = "en" | "vi";
 
-const WATCH_THRESHOLD = 0.8;
+const DEFAULT_WATCH_THRESHOLD_PERCENT = 80;
 const POLL_MS = 500;
 const SEEK_SLACK_SECONDS = 3;
 
@@ -18,12 +18,16 @@ export default function VideoEmbed({
   video,
   onWatchedChange,
   onProgressPercent,
+  watchThresholdPercent = DEFAULT_WATCH_THRESHOLD_PERCENT,
 }: {
   video: VideoResource;
   onWatchedChange?: (watched: boolean) => void;
   /** Furthest point reached in either language, as a 0-100 percentage — for parent telemetry. */
   onProgressPercent?: (percent: number) => void;
+  /** 1-100 — parent-configurable via Admin Controls (see useEffectiveParentSettings). */
+  watchThresholdPercent?: number;
 }) {
+  const watchThreshold = Math.min(1, Math.max(0.01, watchThresholdPercent / 100));
   const idFor = (lang: Lang) => extractYouTubeId(lang === "en" ? video.videoUrlEn : video.videoUrlVi);
   const idEn = idFor("en");
   const idVi = idFor("vi");
@@ -175,14 +179,14 @@ export default function VideoEmbed({
       setProgressSeconds(maxReachedRef.current[activeLang]);
 
       const fraction = maxReachedRef.current[activeLang] / total;
-      if (fraction >= WATCH_THRESHOLD && !watchedRef.current[activeLang]) {
+      if (fraction >= watchThreshold && !watchedRef.current[activeLang]) {
         watchedRef.current = { ...watchedRef.current, [activeLang]: true };
         setWatched((prev) => ({ ...prev, [activeLang]: true }));
       }
     }, POLL_MS);
 
     return () => clearInterval(interval);
-  }, [apiReady]);
+  }, [apiReady, watchThreshold]);
 
   useEffect(() => {
     return () => {
@@ -274,11 +278,12 @@ export default function VideoEmbed({
 
       {anyWatched ? (
         <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
-          <CheckCircle2 className="h-4 w-4" /> Completed (80% Watched)
+          <CheckCircle2 className="h-4 w-4" /> Completed ({Math.round(watchThreshold * 100)}% Watched)
         </div>
       ) : (
         <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-700">
-          <Lock className="h-4 w-4" /> Watch at least 80% of a video to unlock the next step ({progressPercent}%)
+          <Lock className="h-4 w-4" /> Watch at least {Math.round(watchThreshold * 100)}% of a video to unlock the
+          next step ({progressPercent}%)
         </div>
       )}
     </div>

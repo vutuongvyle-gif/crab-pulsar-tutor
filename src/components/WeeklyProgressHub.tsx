@@ -11,6 +11,7 @@ import {
   FlaskConical,
   Lock,
   Sparkles,
+  Unlock,
   Zap,
 } from "lucide-react";
 import { computeDayStatus, computeWeeklyXP, getWeekDateRange, type DayStatus } from "@/lib/weeks";
@@ -130,6 +131,37 @@ function DayCard({
     );
   }
 
+  if (status === "early-access") {
+    const clickable = lesson.status === "ready";
+    const card = (
+      <div
+        className={`flex h-full flex-col gap-2 rounded-2xl border border-violet-200 bg-violet-50 p-4 ${
+          clickable ? "transition hover:-translate-y-0.5 hover:shadow-md" : "opacity-70"
+        }`}
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold uppercase tracking-wide text-violet-500">{lesson.day}</span>
+          <span className="flex items-center gap-1 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">
+            <Unlock className="h-2.5 w-2.5" /> Unlocked Early
+          </span>
+        </div>
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-violet-900">
+          <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
+        </p>
+        <div className="mt-auto text-xs font-medium text-violet-600">
+          {clickable ? "A parent unlocked this early — tap to start" : "Coming soon"}
+        </div>
+      </div>
+    );
+    return clickable ? (
+      <Link href={`/lesson/${lesson.id}`} className="block h-full">
+        {card}
+      </Link>
+    ) : (
+      card
+    );
+  }
+
   // "upcoming" (current week, locked preview) or "not-completed" (a past week, permanently over)
   return (
     <div className="flex h-full flex-col gap-2 rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-4 opacity-70">
@@ -151,6 +183,7 @@ export default function WeeklyProgressHub({
   lessons,
   attempts,
   isCurrentWeek,
+  lockOverride = false,
   onReview,
 }: {
   weekTitle: string;
@@ -158,6 +191,8 @@ export default function WeeklyProgressHub({
   lessons: Lesson[];
   attempts: LessonAttempt[];
   isCurrentWeek: boolean;
+  /** Parent-enabled Lesson Lock Override (see Admin Controls) — lets Steve open future days early. */
+  lockOverride?: boolean;
   onReview: (lessonId: string) => void;
 }) {
   const range = getWeekDateRange(lessons);
@@ -201,7 +236,7 @@ export default function WeeklyProgressHub({
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         {lessons.map((lesson) => {
           const attempt = attemptByLessonId.get(lesson.id);
-          const status = computeDayStatus({ lesson, completed: Boolean(attempt), isCurrentWeek });
+          const status = computeDayStatus({ lesson, completed: Boolean(attempt), isCurrentWeek, lockOverride });
           return <DayCard key={lesson.id} lesson={lesson} attempt={attempt} status={status} onReview={onReview} />;
         })}
       </div>

@@ -60,20 +60,22 @@ export function computeWeekStatus(week: number, currentWeek: number): WeekStatus
   return "locked";
 }
 
-export type DayStatus = "completed" | "today" | "catch-up" | "upcoming" | "not-completed";
+export type DayStatus = "completed" | "today" | "catch-up" | "upcoming" | "not-completed" | "early-access";
 
 /**
  * A day's card status. Within the current week: completed / today / catch-up (past, not done
- * yet — still clickable) / upcoming (future, locked). Within a past week, anything not completed
- * is permanently "not-completed" (the week is over — no catch-up, nothing to unlock).
+ * yet — still clickable) / upcoming (future, locked) / early-access (future, but a parent has
+ * enabled the Lesson Lock Override — see Admin Controls). Within a past week, anything not
+ * completed is permanently "not-completed" (the week is over — no catch-up, nothing to unlock).
  */
 export function computeDayStatus(params: {
   lesson: Lesson;
   completed: boolean;
   isCurrentWeek: boolean;
+  lockOverride?: boolean;
   today?: Date;
 }): DayStatus {
-  const { lesson, completed, isCurrentWeek } = params;
+  const { lesson, completed, isCurrentWeek, lockOverride } = params;
   if (completed) return "completed";
   if (!isCurrentWeek) return "not-completed";
 
@@ -83,6 +85,7 @@ export function computeDayStatus(params: {
 
   if (lessonIdx === todayIdx) return "today";
   if (lessonIdx < todayIdx) return "catch-up";
+  if (lockOverride) return "early-access";
   return "upcoming";
 }
 

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { getLessonsForWeek, MODULES, WEEK_META } from "@/data/curriculum";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useProgressStore } from "@/store/progressStore";
+import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import WeekSelector from "@/components/WeekSelector";
 import WeeklyProgressHub from "@/components/WeeklyProgressHub";
 import WeeklyReportCard from "@/components/WeeklyReportCard";
@@ -11,6 +12,7 @@ import LessonReviewModal from "@/components/LessonReviewModal";
 
 export default function StudentDashboard() {
   const attempts = useProgressStore((s) => s.attempts);
+  const { lessonLockOverride } = useEffectiveParentSettings();
 
   const weekRanges = useMemo(
     () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
@@ -58,6 +60,7 @@ export default function StudentDashboard() {
               lessons={lessons}
               attempts={attempts}
               isCurrentWeek={selectedWeek === currentWeek}
+              lockOverride={lessonLockOverride}
               onReview={setReviewLessonId}
             />
           </section>

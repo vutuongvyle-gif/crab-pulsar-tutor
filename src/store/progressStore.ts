@@ -11,6 +11,11 @@ interface ProgressState {
   /** Cached AI weekly report cards (see /api/weekly-summary), keyed by week number. */
   weeklyReportCards: Record<number, WeeklyReportCard>;
   setWeeklyReportCard: (card: WeeklyReportCard) => void;
+  /** Local-fallback counterparts to the Admin Controls' reset actions (see /api/parent/reset). */
+  clearAttemptsOnDate: (dateISO: string) => void;
+  clearAttemptsInRange: (startISO: string, endISO: string) => void;
+  clearWeeklyReportCard: (week: number) => void;
+  resetAll: () => void;
 }
 
 function sameCalendarDay(aISO: string, bISO: string): boolean {
@@ -41,6 +46,22 @@ export const useProgressStore = create<ProgressState>()(
             a.lessonId === lessonId && sameCalendarDay(a.dateISO, dateISO) ? { ...a, signedOff: true } : a
           ),
         })),
+      clearAttemptsOnDate: (dateISO) =>
+        set((state) => ({ attempts: state.attempts.filter((a) => !sameCalendarDay(a.dateISO, dateISO)) })),
+      clearAttemptsInRange: (startISO, endISO) =>
+        set((state) => ({
+          attempts: state.attempts.filter((a) => {
+            const day = a.dateISO.slice(0, 10);
+            return day < startISO || day > endISO;
+          }),
+        })),
+      clearWeeklyReportCard: (week) =>
+        set((state) => {
+          const next = { ...state.weeklyReportCards };
+          delete next[week];
+          return { weeklyReportCards: next };
+        }),
+      resetAll: () => set({ attempts: [], weeklyReportCards: {} }),
     }),
     {
       name: "crab-pulsar-tutor-progress",

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { generateTutorChatReply } from "@/lib/gemini";
 import { fetchRecentChatContext, persistChatMessages } from "@/lib/chatSync";
 import { looksLikeFactualQuestion, searchWeb } from "@/lib/tavily";
+import { getParentSettings } from "@/lib/parentSettings";
 import type { TutorChatRequestBody } from "@/types/tutor";
 
 const MAX_HISTORY_TURNS = 12;
@@ -46,6 +47,15 @@ export async function POST(req: NextRequest) {
   // configured or the search fails.
   const searchSnippets = looksLikeFactualQuestion(message) ? (await searchWeb(message)).snippets : [];
 
+  // AI Custom Guidance (see Admin Controls): when Supabase is configured it's the sole source of
+  // truth, read fresh on every request — never a client-sent value, since Steve's own browser
+  // could otherwise spoof it to weaken his own tutor's guardrail. Without Supabase there's no
+  // trusted server-side store at all, so this falls back to whatever this same browser's
+  // Admin Controls tab last saved to localStorage (see src/store/settingsStore.ts) — consistent
+  // with the rest of the app's "no Supabase = single trusted device" model.
+  const { supabaseConfigured, settings } = await getParentSettings();
+  const customGuidance = supabaseConfigured ? settings.aiCustomGuidance : (body.customGuidanceFallback ?? "");
+
   let reply: string;
   try {
     reply = await generateTutorChatReply({
@@ -56,6 +66,7 @@ export async function POST(req: NextRequest) {
       history: [...priorTurns, ...clientHistory],
       memoryNotes,
       searchSnippets,
+      customGuidance,
       message,
     });
   } catch (err) {
