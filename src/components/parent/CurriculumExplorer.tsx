@@ -51,23 +51,12 @@ function WeekBankPanel({ week }: { week: number }) {
                     <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                       {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
                     </p>
-                    {item.bookRef && (
-                      <p className="mt-1 text-slate-700">
-                        <span className="font-semibold">{item.bookRef.bookTitle}</span>
-                        {item.bookRef.page ? ` — p.${item.bookRef.page}` : ""} · {item.bookRef.exercises}
-                      </p>
-                    )}
                     {item.worksheetData && (
                       <div className="mt-1 space-y-1">
                         <p className="text-slate-700">
                           <span className="font-semibold">{i + 1}.</span>{" "}
                           <MathText text={item.worksheetData.questionEn} />
                         </p>
-                        {item.worksheetData.mathLatex && (
-                          <p className="text-slate-600">
-                            <MathText text={`$$${item.worksheetData.mathLatex}$$`} />
-                          </p>
-                        )}
                         <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
                           <span className="font-semibold">Answer:</span> {item.worksheetData.answerKey}
                         </p>

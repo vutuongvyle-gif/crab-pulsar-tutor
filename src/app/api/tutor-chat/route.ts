@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   const bankKey = body.week != null && body.day != null ? `week-${body.week}-day-${body.day}` : null;
   const bankExercises: TutorChatExerciseDTO[] = bankKey
     ? (DUAL_CURRICULUM_BANK[bankKey] ?? []).map((item) => ({
-        prompt: item.worksheetData?.questionEn ?? item.bookRef?.exercises ?? "",
+        prompt: item.worksheetData?.questionEn ?? "",
         options: undefined,
       })).filter((e) => e.prompt.length > 0)
     : [];

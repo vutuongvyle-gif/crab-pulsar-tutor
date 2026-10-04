@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DUAL_CURRICULUM_BANK, type ExerciseItem } from "@/data/curriculum_exercises";
+import { DUAL_CURRICULUM_BANK, type CurriculumExercise } from "@/data/curriculum_exercises";
 import { WEEK_META } from "@/data/curriculum";
 import MathText from "@/components/MathText";
 
@@ -64,7 +64,7 @@ export default function CurriculumExplorer() {
       <div className="space-y-4">
         {DAYS.map(({ dayIndex, label, nameVi }) => {
           const bankKey = `week-${selectedWeek}-day-${dayIndex}`;
-          const exercises: ExerciseItem[] = DUAL_CURRICULUM_BANK[bankKey] ?? [];
+          const exercises: CurriculumExercise[] = DUAL_CURRICULUM_BANK[bankKey] ?? [];
 
           return (
             <div
@@ -107,18 +107,7 @@ export default function CurriculumExplorer() {
                           >
                             {isNZ ? "Start Up Maths (NZ)" : "SGK Việt Nam (Localized)"}
                           </span>
-                          {item.bookRef && (
-                            <span className="text-xs font-medium text-amber-800">
-                              {item.bookRef.bookTitle}
-                              {item.bookRef.page ? ` · Page ${item.bookRef.page}` : ""}
-                            </span>
-                          )}
                         </div>
-
-                        {/* NZ textbook reference */}
-                        {item.bookRef && (
-                          <p className="text-slate-700">{item.bookRef.exercises}</p>
-                        )}
 
                         {/* SGK question content */}
                         {item.worksheetData?.questionEn && (
@@ -127,17 +116,10 @@ export default function CurriculumExplorer() {
                           </div>
                         )}
 
-                        {/* KaTeX formula (if present) */}
-                        {item.worksheetData?.mathLatex && (
-                          <div className="py-1">
-                            <MathText text={`$$${item.worksheetData.mathLatex}$$`} />
-                          </div>
-                        )}
-
                         {/* Hints */}
                         {item.worksheetData?.hints && item.worksheetData.hints.length > 0 && (
                           <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-slate-500">
-                            {item.worksheetData.hints.map((hint, hIdx) => (
+                            {item.worksheetData.hints.map((hint: string, hIdx: number) => (
                               <li key={hIdx}>
                                 <MathText text={hint} />
                               </li>
