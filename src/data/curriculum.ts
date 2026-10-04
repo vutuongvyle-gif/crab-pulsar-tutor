@@ -1700,8 +1700,8 @@ function weekVideo(week: number, title: string, titleVi: string, durationMinutes
   return {
     title,
     titleVi,
-    videoUrlEn: meta?.videos.en ?? "",
-    videoUrlVi: meta?.videos.vi ?? "",
+    videoUrlEn: meta?.videos?.en ?? "",
+    videoUrlVi: meta?.videos?.vi ?? "",
     durationMinutes,
   };
 }
