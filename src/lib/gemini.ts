@@ -4,7 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 // Gemini API — `gemini-flash-latest` is the maintained alias for "the current flash model"
 // (resolves to gemini-3.8-flash at time of writing) and avoids needing to bump this by hand.
 // Overridable via GEMINI_MODEL so a deployment can pin a specific model id without a code change.
-const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+export const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
 export const TUTOR_REFUSAL_LINE =
   "I can help guide your thinking, but I cannot give you the answer! If you really need the full answer key, please let me know and I will ask Mom and Dad to review and provide it to you.";
@@ -35,7 +35,7 @@ STRICT RULE — Socratic tutoring only, no exceptions:
 - If a message block below is labeled "web search results", use it only to ground facts for a general conceptual question (so you don't guess or make up real-world data) — never use it to compute or hand over the answer to the current practice/worksheet problem.`;
 }
 
-function getClient(): GoogleGenAI {
+export function getClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not configured on the server.");
