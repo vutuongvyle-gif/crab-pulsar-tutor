@@ -28,7 +28,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Thứ tự thực hiện phép tính",
     theme: "Applying BEDMAS to multi-step expressions and real-world word problems.",
     themeVi: "Áp dụng BEDMAS vào biểu thức nhiều bước và bài toán thực tế.",
-    videos: { en: "ClYdw4d4OmA", vi: "7UaF6UoIe1M" },
+    videos: { en: "ClYdw4d4OmA", vi: "9g3_1b0G1k8" },
   },
   {
     week: 4,
@@ -864,12 +864,12 @@ export const LESSONS: Lesson[] = [
         {
           id: "thu-mc-3",
           prompt:
-            "Steve buys 3 packs of pens at $4 each, plus a $5 ruler. Which expression finds the total cost?",
-          promptVi: "Steve mua 3 hộp bút giá $4 mỗi hộp, cộng thêm một cây thước $5. Biểu thức nào tính tổng chi phí?",
+            "Steve buys 3 packs of pens at \\$4 each, plus a \\$5 ruler. Which expression finds the total cost?",
+          promptVi: "Steve mua 3 hộp bút giá \\$4 mỗi hộp, cộng thêm một cây thước \\$5. Biểu thức nào tính tổng chi phí?",
           options: ["$3+4\\times5$", "$3\\times4+5$", "$(3+4)\\times5$", "$3\\times(4+5)$"],
           correctIndex: 1,
-          explanation: "3 packs at $4 each is $3\\times4$, plus the $5 ruler: $3\\times4+5$.",
-          explanationVi: "3 hộp giá $4 mỗi hộp là $3\\times4$, cộng thêm cây thước $5: $3\\times4+5$.",
+          explanation: "3 packs at \\$4 each is $3\\times4$, plus the \\$5 ruler: $3\\times4+5$.",
+          explanationVi: "3 hộp giá \\$4 mỗi hộp là $3\\times4$, cộng thêm cây thước \\$5: $3\\times4+5$.",
         },
         {
           id: "thu-mc-4",
@@ -943,9 +943,9 @@ export const LESSONS: Lesson[] = [
         {
           id: "thu-ta-1",
           prompt:
-            "Mum buys 4 boxes of eggs at $6 each and a carton of milk for $3. Write an expression for the total cost, then solve it.",
+            "Mum buys 4 boxes of eggs at \\$6 each and a carton of milk for \\$3. Write an expression for the total cost, then solve it.",
           promptVi:
-            "Mẹ mua 4 hộp trứng giá $6 mỗi hộp và một hộp sữa giá $3. Viết biểu thức tính tổng chi phí, rồi giải.",
+            "Mẹ mua 4 hộp trứng giá \\$6 mỗi hộp và một hộp sữa giá \\$3. Viết biểu thức tính tổng chi phí, rồi giải.",
           multiline: true,
           placeholder: "Expression: ... Answer: ...",
         },
@@ -1952,9 +1952,9 @@ const WEEK3_LESSONS: Lesson[] = [
     video: weekVideo(3, "Order of Operations Word Problems", "Bài toán thực tế về thứ tự phép tính", 11),
     visualModel: {
       description:
-        "Model the situation with an expression, then evaluate. Example: 3 tickets at $8 each plus a $5 booking fee is $3 \\times 8 + 5 = 29$.",
+        "Model the situation with an expression, then evaluate. Example: 3 tickets at \\$8 each plus a \\$5 booking fee is $3 \\times 8 + 5 = 29$.",
       descriptionVi:
-        "Mô hình hóa tình huống bằng biểu thức, rồi tính giá trị. Ví dụ: 3 vé giá $8 mỗi vé cộng phí đặt $5 là $3 \\times 8 + 5 = 29$.",
+        "Mô hình hóa tình huống bằng biểu thức, rồi tính giá trị. Ví dụ: 3 vé giá \\$8 mỗi vé cộng phí đặt \\$5 là $3 \\times 8 + 5 = 29$.",
       glossary: [
         { en: "expression", vi: "biểu thức", note: "a combination of numbers and operations" },
         { en: "context", vi: "ngữ cảnh", note: "the real-world situation the problem describes" },
@@ -1965,18 +1965,18 @@ const WEEK3_LESSONS: Lesson[] = [
       multipleChoice: [
         {
           id: "w3-thu-mc-1",
-          prompt: "A taxi charges $3 plus $2 per km. What is the cost of a 5 km trip?",
-          promptVi: "Taxi tính $3 cộng $2 mỗi km. Đi 5 km tốn bao nhiêu?",
-          options: ["$10$", "$13$", "$15$", "$25$"],
+          prompt: "A taxi charges \\$3 base fare plus \\$2 per km. What is the cost of a 5 km trip?",
+          promptVi: "Taxi tính \\$3 giá mở cửa cộng \\$2 mỗi km. Đi 5 km tốn bao nhiêu?",
+          options: ["\\$10", "\\$13", "\\$15", "\\$25"],
           correctIndex: 1,
           explanation: "$3 + 2 \\times 5 = 3 + 10 = 13$.",
           explanationVi: "$3 + 2 \\times 5 = 3 + 10 = 13$.",
         },
         {
           id: "w3-thu-mc-2",
-          prompt: "A shop sells 4 pens at $2 each and 3 notebooks at $5 each. Total cost?",
-          promptVi: "Cửa hàng bán 4 bút giá $2 mỗi cây và 3 vở giá $5 mỗi quyển. Tổng tiền?",
-          options: ["$23$", "$20$", "$26$", "$15$"],
+          prompt: "A shop sells 4 pens at \\$2 each and 3 notebooks at \\$5 each. Total cost?",
+          promptVi: "Cửa hàng bán 4 bút giá \\$2 mỗi cây và 3 vở giá \\$5 mỗi quyển. Tổng tiền?",
+          options: ["\\$23", "\\$20", "\\$26", "\\$15"],
           correctIndex: 0,
           explanation: "$4 \\times 2 + 3 \\times 5 = 8 + 15 = 23$.",
           explanationVi: "$4 \\times 2 + 3 \\times 5 = 8 + 15 = 23$.",
@@ -1993,7 +1993,7 @@ const WEEK3_LESSONS: Lesson[] = [
       ],
       flashcards: [
         { id: "w3-thu-fc-1", front: "First step in a word problem", frontVi: "Bước đầu tiên của bài toán có lời văn", back: "Write an expression for the situation", backVi: "Viết biểu thức cho tình huống" },
-        { id: "w3-thu-fc-2", front: "Cost of 3 items at $7 each", frontVi: "Giá 3 món $7 mỗi món", back: "$3 \\times 7 = 21$", backVi: "$3 \\times 7 = 21$" },
+        { id: "w3-thu-fc-2", front: "Cost of 3 items at \\$7 each", frontVi: "Giá 3 món \\$7 mỗi món", back: "$3 \\times 7 = 21$", backVi: "$3 \\times 7 = 21$" },
         { id: "w3-thu-fc-3", front: "Why check the answer?", frontVi: "Tại sao cần kiểm tra đáp số?", back: "To make sure it makes sense in context", backVi: "Để chắc chắn đáp số hợp lý với ngữ cảnh" },
       ],
     },
@@ -4040,12 +4040,12 @@ const WEEK9_LESSONS: Lesson[] = [
         },
         {
           id: "w9-wed-mc-3",
-          prompt: "A shop sells 3 pens for $6. How much do 12 pens cost?",
-          promptVi: "Cửa hàng bán 3 bút giá $6. 12 bút giá bao nhiêu?",
-          options: ["$12$", "$18$", "$24$", "$36$"],
+          prompt: "A shop sells 3 pens for \\$6. How much do 12 pens cost?",
+          promptVi: "Cửa hàng bán 3 bút giá \\$6. 12 bút giá bao nhiêu?",
+          options: ["\\$12", "\\$18", "\\$24", "\\$36"],
           correctIndex: 2,
-          explanation: "Each pen is $2, so 12 pens cost $24.",
-          explanationVi: "Mỗi bút giá $2, nên 12 bút giá $24.",
+          explanation: "Each pen is \\$2, so 12 pens cost \\$24.",
+          explanationVi: "Mỗi bút giá \\$2, nên 12 bút giá \\$24.",
         },
       ],
       flashcards: [
