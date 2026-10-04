@@ -493,8 +493,10 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
   const selectedWeek = useWeekStore((s) => s.selectedWeek);
   const setSelectedWeek = useWeekStore((s) => s.setSelectedWeek);
   const setMaxWeek = useWeekStore((s) => s.setMaxWeek);
+  const selectedDay = useWeekStore((s) => s.selectedDay);
+  const setSelectedDay = useWeekStore((s) => s.setSelectedDay);
 
-  // Seed the store from `?week=N` on first mount, then keep the URL in sync as the user navigates.
+  // Seed the store from `?week=N&day=...` on first mount, then keep the URL in sync as the user navigates.
   useEffect(() => {
     const raw = searchParams.get("week");
     const parsed = raw ? Number.parseInt(raw, 10) : NaN;
@@ -503,18 +505,27 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
     } else {
       setSelectedWeek(currentWeek);
     }
+    const rawDay = searchParams.get("day");
+    setSelectedDay(rawDay ? rawDay.toLowerCase() : null);
     setMaxWeek(maxWeek);
-    // Only run on mount / when the URL's week param changes.
+    // Only run on mount / when the URL's week/day params change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
-    if (params.get("week") === String(selectedWeek)) return;
+    const weekMatches = params.get("week") === String(selectedWeek);
+    const dayMatches = (params.get("day") ?? null) === (selectedDay ?? null);
+    if (weekMatches && dayMatches) return;
     params.set("week", String(selectedWeek));
+    if (selectedDay) {
+      params.set("day", selectedDay);
+    } else {
+      params.delete("day");
+    }
     router.replace(`?${params.toString()}`, { scroll: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedWeek]);
+  }, [selectedWeek, selectedDay]);
 
   const weekLessons = useMemo(() => getLessonsForWeek(selectedWeek), [selectedWeek]);
 
@@ -531,6 +542,11 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
     setSelectedWeek(next);
   }
 
+  // Parent-mode day selection: render the full lesson preview in-place (never route to /lesson/[id]).
+  const dayLesson = selectedDay
+    ? weekLessons.find((l) => l.day.toLowerCase() === selectedDay)
+    : undefined;
+
   return (
     <div className="space-y-4">
       <WeekSelector
@@ -541,7 +557,20 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
         maxWeek={maxWeek}
         previewMode={adminView}
       />
-      <WeekBankPanel week={selectedWeek} />
+      {dayLesson ? (
+        <div className="space-y-4">
+          <button
+            type="button"
+            onClick={() => setSelectedDay(null)}
+            className="text-xs font-semibold text-sky-600 hover:underline"
+          >
+            ← {useLocaleStore.getState().locale === "vi" ? "Quay lại tổng quan tuần" : "Back to week overview"}
+          </button>
+          <LessonDetail lesson={dayLesson} />
+        </div>
+      ) : (
+        <WeekBankPanel week={selectedWeek} />
+      )}
     </div>
   );
 }

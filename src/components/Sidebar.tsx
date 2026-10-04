@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { BookOpenText, Calculator, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, ShieldCheck, Trophy } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
@@ -27,9 +28,16 @@ const FALLBACK_DAYS: { en: string; vi: string }[] = [
 export default function Sidebar() {
   const locale = useLocale();
   const t = useT();
+  const pathname = usePathname();
+  const router = useRouter();
   const selectedWeek = useWeekStore((s) => s.selectedWeek);
   const maxWeek = useWeekStore((s) => s.maxWeek);
   const setSelectedWeek = useWeekStore((s) => s.setSelectedWeek);
+  const selectedDay = useWeekStore((s) => s.selectedDay);
+  const setSelectedDay = useWeekStore((s) => s.setSelectedDay);
+
+  // Parent portal: lesson clicks must stay in-page (no /lesson/[id] navigation).
+  const isParentMode = pathname?.startsWith("/parent-dashboard") ?? false;
 
   const minWeek = WEEK_META[0]?.week ?? 1;
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
@@ -37,6 +45,16 @@ export default function Sidebar() {
 
   function changeWeek(week: number) {
     setSelectedWeek(Math.min(maxWeek, Math.max(minWeek, week)));
+  }
+
+  /** Parent-mode day click: update shared state + URL query, never route to /lesson/[id]. */
+  function selectDay(day: string) {
+    const lower = day.toLowerCase();
+    setSelectedDay(lower);
+    const params = new URLSearchParams();
+    params.set("week", String(selectedWeek));
+    params.set("day", lower);
+    router.replace(`/parent-dashboard?${params.toString()}`, { scroll: false });
   }
 
   return (
@@ -117,22 +135,57 @@ export default function Sidebar() {
             {weekLessons.map((lesson) => {
               const Icon = SUBJECT_ICON[lesson.subject];
               const title = localizeLesson(lesson, locale).title;
-              return (
-                <Link
-                  key={lesson.id}
-                  href={`/lesson/${lesson.id}`}
-                  className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
-                >
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-600" />
+              const isActive = isParentMode && selectedDay === lesson.day.toLowerCase();
+
+              const inner = (
+                <>
+                  <Icon
+                    className={`mt-0.5 h-4 w-4 shrink-0 ${
+                      isActive ? "text-sky-600" : "text-slate-400 group-hover:text-sky-600"
+                    }`}
+                  />
                   <span className="flex-1">
                     <span className="block text-xs font-semibold text-slate-400">{lesson.day}</span>
-                    <span className="block font-medium leading-snug text-slate-700 group-hover:text-sky-700">{title}</span>
+                    <span
+                      className={`block font-medium leading-snug ${
+                        isActive ? "text-sky-700" : "text-slate-700 group-hover:text-sky-700"
+                      }`}
+                    >
+                      {title}
+                    </span>
                   </span>
                   {lesson.status === "coming-soon" && (
                     <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
                       {t("sidebarSoon")}
                     </span>
                   )}
+                </>
+              );
+
+              // Parent portal: in-page selector, never a route push to /lesson/[id].
+              if (isParentMode) {
+                return (
+                  <button
+                    key={lesson.id}
+                    type="button"
+                    onClick={() => selectDay(lesson.day)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`group flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm ${
+                      isActive ? "bg-sky-50" : "hover:bg-sky-50"
+                    }`}
+                  >
+                    {inner}
+                  </button>
+                );
+              }
+
+              return (
+                <Link
+                  key={lesson.id}
+                  href={`/lesson/${lesson.id}`}
+                  className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
+                >
+                  {inner}
                 </Link>
               );
             })}
