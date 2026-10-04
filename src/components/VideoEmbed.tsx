@@ -51,6 +51,11 @@ export default function VideoEmbed({
   const curationRef = useRef<Partial<Record<Lang, VideoCurationResult>>>({});
 
   const [lang, setLang] = useState<Lang>(initialLang);
+  // Mirrors the id the player *should* be showing. Kept in state so that if the YT player
+  // object isn't ready yet (or lacks cueVideoById), a re-render can still swap the iframe src.
+  const [currentVideoId, setCurrentVideoId] = useState<string | null>(
+    activeIdRef.current[initialLang] ?? activeIdRef.current.en ?? activeIdRef.current.vi
+  );
   const [duration, setDuration] = useState(0);
   const [progressSeconds, setProgressSeconds] = useState(0);
   const [watched, setWatched] = useState<{ en: boolean; vi: boolean }>({ en: false, vi: false });
@@ -115,7 +120,10 @@ export default function VideoEmbed({
     setWatched((prev) => ({ ...prev, [failedLang]: false }));
     setProgressSeconds(0);
     setFallbackNotice("This video couldn't play, so we've switched to a backup video.");
-    player.loadVideoById(fallbackId);
+    setCurrentVideoId(fallbackId);
+    if (typeof player.loadVideoById === "function") {
+      player.loadVideoById(fallbackId);
+    }
 
     fetch(`/api/curate-video?videoId=${encodeURIComponent(fallbackId)}`)
       .then((res) => (res.ok ? (res.json() as Promise<VideoCurationResult>) : null))
@@ -132,6 +140,7 @@ export default function VideoEmbed({
     if (!initialId) return;
 
     playerCreatedRef.current = true;
+    setCurrentVideoId(initialId);
     playerRef.current = new window.YT!.Player(containerRef.current, {
       videoId: initialId,
       width: 640,
@@ -218,7 +227,14 @@ export default function VideoEmbed({
     langRef.current = next;
     setProgressSeconds(maxReachedRef.current[next]);
     setFallbackNotice(null);
-    playerRef.current?.cueVideoById(id, maxReachedRef.current[next]);
+
+    if (playerRef.current && typeof playerRef.current.cueVideoById === "function") {
+      playerRef.current.cueVideoById(id, maxReachedRef.current[next]);
+    } else {
+      // Player not ready (or API object incomplete) — fall back to state so the iframe
+      // re-renders with the new video id instead of throwing.
+      setCurrentVideoId(id);
+    }
   }
 
   if (!idEn && !idVi) {
@@ -265,7 +281,20 @@ export default function VideoEmbed({
       </div>
 
       <div className="aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-        <div ref={containerRef} className="h-full w-full" />
+        {playerCreatedRef.current ? (
+          <div ref={containerRef} className="h-full w-full" />
+        ) : (
+          // Pre-player fallback: render a plain iframe so a language switch before the YT API
+          // finishes loading still shows the correct video instead of a blank box.
+          <iframe
+            key={currentVideoId ?? "none"}
+            src={currentVideoId ? `https://www.youtube.com/embed/${currentVideoId}` : undefined}
+            title={video.title}
+            className="h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        )}
       </div>
 
       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
