@@ -26,13 +26,14 @@ export interface WeeklySummaryRequestBody {
 export interface WeeklySummaryResponseBody {
   success: boolean;
   error?: string;
-  badge?: string;
+  /** The week's "Pulsar Badge" name. */
+  pulsarBadge?: string;
   /** Concise, professional English evaluation (parent-facing). */
-  strengths?: string;
-  focusArea?: string;
+  summaryEn?: string;
   /** In-depth pedagogical Vietnamese evaluation (parent-facing, for the Vietnamese curriculum side). */
-  strengthsVi?: string;
-  focusAreaVi?: string;
+  summaryVi?: string;
+  /** 0-100 — derived from the week's quiz accuracy; 0 when no quizzes were taken. */
+  masteryScore?: number;
   /** Best-effort — false just means Supabase isn't configured or the mirror write failed. */
   cloudSynced?: boolean;
 }
