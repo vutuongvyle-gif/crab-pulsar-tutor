@@ -1690,6 +1690,2517 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
+// =====================================================================
+// WEEKS 3-9 — one Lesson per weekday (Mon-Fri), seeded from WEEK_META themes.
+// =====================================================================
+
+/** Small helper so each week's 5 lessons share the week's video pair from WEEK_META. */
+function weekVideo(week: number, title: string, titleVi: string, durationMinutes: number) {
+  const meta = WEEK_META.find((w) => w.week === week);
+  return {
+    title,
+    titleVi,
+    videoUrlEn: meta?.videos.en ?? "",
+    videoUrlVi: meta?.videos.vi ?? "",
+    durationMinutes,
+  };
+}
+
+/** Small helper for a "coming soon"-free practice stub pointing at the week's bank set. */
+function weekPractice(week: number, dayIndex: number, description: string, descriptionVi: string) {
+  return {
+    kind: "textbook" as const,
+    textbookName: "Start Right Maths 7",
+    pageNumber: 60 + week * 4 + dayIndex,
+    exerciseNumber: `Exercise ${week}.${dayIndex + 1}`,
+    description,
+    descriptionVi,
+    items: [],
+  };
+}
+
+const WEEK3_LESSONS: Lesson[] = [
+  {
+    id: "w3-mon-ops-nobrackets",
+    week: 3,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 3 · Term 4",
+    date: "2026-10-19",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "Operations without Brackets",
+    titleVi: "Thứ tự thực hiện phép tính không có dấu ngoặc",
+    learningIntentions: [
+      "Apply the order of operations to expressions with no brackets.",
+      "Evaluate expressions involving +, −, ×, ÷ and exponents left to right.",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng thứ tự thực hiện phép tính cho biểu thức không có dấu ngoặc.",
+      "Tính giá trị biểu thức có +, −, ×, ÷ và lũy thừa theo thứ tự từ trái sang phải.",
+    ],
+    video: weekVideo(3, "Order of Operations — No Brackets", "Thứ tự phép tính không có dấu ngoặc", 10),
+    visualModel: {
+      description:
+        "Without brackets, evaluate in this order: exponents first, then $\\times$ and $\\div$ (left to right), then $+$ and $-$ (left to right). Example: $3 + 4 \\times 2^2 = 3 + 4 \\times 4 = 3 + 16 = 19$.",
+      descriptionVi:
+        "Khi không có dấu ngoặc, thực hiện theo thứ tự: lũy thừa trước, rồi $\\times$ và $\\div$ (trái sang phải), rồi $+$ và $-$ (trái sang phải). Ví dụ: $3 + 4 \\times 2^2 = 3 + 4 \\times 4 = 3 + 16 = 19$.",
+      glossary: [
+        { en: "order of operations", vi: "thứ tự thực hiện phép tính", note: "the agreed sequence for evaluating an expression" },
+        { en: "exponent", vi: "lũy thừa", note: "evaluated before multiplication and division" },
+        { en: "left to right", vi: "từ trái sang phải", note: "the direction for same-priority operations" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w3-mon-mc-1",
+          prompt: "Evaluate $5 + 3 \\times 4$.",
+          promptVi: "Tính $5 + 3 \\times 4$.",
+          options: ["$32$", "$17$", "$23$", "$12$"],
+          correctIndex: 1,
+          explanation: "Multiply first: $3 \\times 4 = 12$, then add: $5 + 12 = 17$.",
+          explanationVi: "Nhân trước: $3 \\times 4 = 12$, rồi cộng: $5 + 12 = 17$.",
+        },
+        {
+          id: "w3-mon-mc-2",
+          prompt: "Evaluate $20 - 12 \\div 4$.",
+          promptVi: "Tính $20 - 12 \\div 4$.",
+          options: ["$2$", "$17$", "$8$", "$16$"],
+          correctIndex: 1,
+          explanation: "Divide first: $12 \\div 4 = 3$, then subtract: $20 - 3 = 17$.",
+          explanationVi: "Chia trước: $12 \\div 4 = 3$, rồi trừ: $20 - 3 = 17$.",
+        },
+        {
+          id: "w3-mon-mc-3",
+          prompt: "Evaluate $2^3 + 4 \\times 2$.",
+          promptVi: "Tính $2^3 + 4 \\times 2$.",
+          options: ["$16$", "$24$", "$14$", "$12$"],
+          correctIndex: 0,
+          explanation: "Exponent first: $2^3 = 8$. Multiply: $4 \\times 2 = 8$. Add: $8 + 8 = 16$.",
+          explanationVi: "Lũy thừa trước: $2^3 = 8$. Nhân: $4 \\times 2 = 8$. Cộng: $8 + 8 = 16$.",
+        },
+      ],
+      flashcards: [
+        { id: "w3-mon-fc-1", front: "BEDMAS order", frontVi: "Thứ tự BEDMAS", back: "Brackets, Exponents, ×÷, +−", backVi: "Ngoặc, Lũy thừa, ×÷, +−" },
+        { id: "w3-mon-fc-2", front: "$8 \\div 2 \\times 3$", frontVi: "$8 \\div 2 \\times 3$", back: "$12$ (left to right)", backVi: "$12$ (trái sang phải)" },
+        { id: "w3-mon-fc-3", front: "$10 - 2 - 3$", frontVi: "$10 - 2 - 3$", back: "$5$ (left to right)", backVi: "$5$ (trái sang phải)" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(3, 0, "Evaluate each expression using the order of operations (no brackets).", "Tính giá trị mỗi biểu thức theo thứ tự phép tính (không có dấu ngoặc)."),
+  },
+  {
+    id: "w3-tue-ops-brackets",
+    week: 3,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 3 · Term 4",
+    date: "2026-10-20",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "Operations with Parentheses (), [], {}",
+    titleVi: "Thứ tự phép tính có dấu ngoặc tròn, vuông, nhọn",
+    learningIntentions: [
+      "Evaluate expressions with nested brackets: (), then [], then {}.",
+      "Recognise that brackets override the usual order of operations.",
+    ],
+    learningIntentionsVi: [
+      "Tính giá trị biểu thức có dấu ngoặc lồng nhau: (), rồi [], rồi {}.",
+      "Nhận biết dấu ngoặc làm thay đổi thứ tự phép tính thông thường.",
+    ],
+    video: weekVideo(3, "Order of Operations with Brackets", "Thứ tự phép tính có dấu ngoặc", 11),
+    visualModel: {
+      description:
+        "Work from the innermost bracket outwards: $\\{\\,[\\,(\\,)\\,]\\,\\}$. Example: $2 \\times \\{3 + [4 - (1 + 1)]\\} = 2 \\times \\{3 + [4 - 2]\\} = 2 \\times \\{3 + 2\\} = 2 \\times 5 = 10$.",
+      descriptionVi:
+        "Làm từ dấu ngoặc trong cùng ra ngoài: $\\{\\,[\\,(\\,)\\,]\\,\\}$. Ví dụ: $2 \\times \\{3 + [4 - (1 + 1)]\\} = 2 \\times \\{3 + [4 - 2]\\} = 2 \\times \\{3 + 2\\} = 2 \\times 5 = 10$.",
+      glossary: [
+        { en: "parentheses", vi: "dấu ngoặc tròn", note: "the innermost bracket ( )" },
+        { en: "square brackets", vi: "dấu ngoặc vuông", note: "the middle bracket [ ]" },
+        { en: "braces", vi: "dấu ngoặc nhọn", note: "the outermost bracket { }" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w3-tue-mc-1",
+          prompt: "Evaluate $(3 + 5) \\times 2$.",
+          promptVi: "Tính $(3 + 5) \\times 2$.",
+          options: ["$11$", "$16$", "$13$", "$10$"],
+          correctIndex: 1,
+          explanation: "Brackets first: $3 + 5 = 8$, then multiply: $8 \\times 2 = 16$.",
+          explanationVi: "Ngoặc trước: $3 + 5 = 8$, rồi nhân: $8 \\times 2 = 16$.",
+        },
+        {
+          id: "w3-tue-mc-2",
+          prompt: "Evaluate $[10 - (2 + 3)] \\times 4$.",
+          promptVi: "Tính $[10 - (2 + 3)] \\times 4$.",
+          options: ["$20$", "$40$", "$28$", "$12$"],
+          correctIndex: 0,
+          explanation: "Innermost first: $2 + 3 = 5$. Then $10 - 5 = 5$. Then $5 \\times 4 = 20$.",
+          explanationVi: "Trong cùng trước: $2 + 3 = 5$. Rồi $10 - 5 = 5$. Rồi $5 \\times 4 = 20$.",
+        },
+        {
+          id: "w3-tue-mc-3",
+          prompt: "Evaluate $\\{2 \\times [3 + (4 - 1)]\\}$.",
+          promptVi: "Tính $\\{2 \\times [3 + (4 - 1)]\\}$.",
+          options: ["$12$", "$14$", "$10$", "$16$"],
+          correctIndex: 0,
+          explanation: "$4 - 1 = 3$; $3 + 3 = 6$; $2 \\times 6 = 12$.",
+          explanationVi: "$4 - 1 = 3$; $3 + 3 = 6$; $2 \\times 6 = 12$.",
+        },
+      ],
+      flashcards: [
+        { id: "w3-tue-fc-1", front: "Innermost bracket first", frontVi: "Ngoặc trong cùng trước", back: "(), then [], then {}", backVi: "(), rồi [], rồi {}" },
+        { id: "w3-tue-fc-2", front: "$(2 + 3) \\times 4$", frontVi: "$(2 + 3) \\times 4$", back: "$20$", backVi: "$20$" },
+        { id: "w3-tue-fc-3", front: "$2 + 3 \\times 4$", frontVi: "$2 + 3 \\times 4$", back: "$14$ (no brackets)", backVi: "$14$ (không ngoặc)" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(3, 1, "Evaluate each expression, working from the innermost bracket outwards.", "Tính giá trị mỗi biểu thức, làm từ dấu ngoặc trong cùng ra ngoài."),
+  },
+  {
+    id: "w3-wed-find-unknowns",
+    week: 3,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 3 · Term 4",
+    date: "2026-10-21",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "Finding Unknowns with Multi-level Expressions",
+    titleVi: "Tìm số tự nhiên x với biểu thức nhiều bước",
+    learningIntentions: [
+      "Solve for an unknown $x$ inside a multi-step expression.",
+      "Use inverse operations to isolate $x$.",
+    ],
+    learningIntentionsVi: [
+      "Giải tìm số chưa biết $x$ trong biểu thức nhiều bước.",
+      "Dùng phép tính ngược để tách $x$.",
+    ],
+    video: weekVideo(3, "Solving for x with Order of Operations", "Tìm x với thứ tự phép tính", 12),
+    visualModel: {
+      description:
+        "To find $x$, undo operations in reverse order. Example: $2x + 3 = 11 \\Rightarrow 2x = 8 \\Rightarrow x = 4$.",
+      descriptionVi:
+        "Để tìm $x$, ta làm ngược lại các phép tính theo thứ tự ngược. Ví dụ: $2x + 3 = 11 \\Rightarrow 2x = 8 \\Rightarrow x = 4$.",
+      glossary: [
+        { en: "unknown", vi: "số chưa biết", note: "the value we are solving for, often written x" },
+        { en: "inverse operation", vi: "phép tính ngược", note: "the operation that undoes another (e.g. + undoes −)" },
+        { en: "isolate", vi: "tách riêng", note: "get the unknown alone on one side of the equation" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w3-wed-mc-1",
+          prompt: "Solve for $x$: $x + 5 = 12$.",
+          promptVi: "Tìm $x$: $x + 5 = 12$.",
+          options: ["$x = 5$", "$x = 7$", "$x = 17$", "$x = 6$"],
+          correctIndex: 1,
+          explanation: "Subtract 5 from both sides: $x = 12 - 5 = 7$.",
+          explanationVi: "Trừ 5 ở cả hai vế: $x = 12 - 5 = 7$.",
+        },
+        {
+          id: "w3-wed-mc-2",
+          prompt: "Solve for $x$: $3x = 21$.",
+          promptVi: "Tìm $x$: $3x = 21$.",
+          options: ["$x = 6$", "$x = 7$", "$x = 8$", "$x = 18$"],
+          correctIndex: 1,
+          explanation: "Divide both sides by 3: $x = 21 \\div 3 = 7$.",
+          explanationVi: "Chia cả hai vế cho 3: $x = 21 \\div 3 = 7$.",
+        },
+        {
+          id: "w3-wed-mc-3",
+          prompt: "Solve for $x$: $2x + 3 = 11$.",
+          promptVi: "Tìm $x$: $2x + 3 = 11$.",
+          options: ["$x = 4$", "$x = 5$", "$x = 7$", "$x = 3$"],
+          correctIndex: 0,
+          explanation: "Subtract 3: $2x = 8$. Divide by 2: $x = 4$.",
+          explanationVi: "Trừ 3: $2x = 8$. Chia cho 2: $x = 4$.",
+        },
+      ],
+      flashcards: [
+        { id: "w3-wed-fc-1", front: "Undo $+$ with...", frontVi: "Làm ngược phép $+$ bằng...", back: "$-$", backVi: "$-$" },
+        { id: "w3-wed-fc-2", front: "Undo $\\times$ with...", frontVi: "Làm ngược phép $\\times$ bằng...", back: "$\\div$", backVi: "$\\div$" },
+        { id: "w3-wed-fc-3", front: "$4x = 20$", frontVi: "$4x = 20$", back: "$x = 5$", backVi: "$x = 5$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(3, 2, "Solve each equation for the unknown x, showing each inverse step.", "Giải mỗi phương trình tìm x, trình bày từng bước làm ngược."),
+  },
+  {
+    id: "w3-thu-word-problems",
+    week: 3,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 3 · Term 4",
+    date: "2026-10-22",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "Applied Real-world Word Problems",
+    titleVi: "Bài toán thực tế áp dụng thứ tự phép tính",
+    learningIntentions: [
+      "Translate a real-world situation into a multi-step expression.",
+      "Apply BEDMAS to solve and interpret the answer in context.",
+    ],
+    learningIntentionsVi: [
+      "Chuyển tình huống thực tế thành biểu thức nhiều bước.",
+      "Áp dụng BEDMAS để giải và diễn giải đáp số theo ngữ cảnh.",
+    ],
+    video: weekVideo(3, "Order of Operations Word Problems", "Bài toán thực tế về thứ tự phép tính", 11),
+    visualModel: {
+      description:
+        "Model the situation with an expression, then evaluate. Example: 3 tickets at $8 each plus a $5 booking fee is $3 \\times 8 + 5 = 29$.",
+      descriptionVi:
+        "Mô hình hóa tình huống bằng biểu thức, rồi tính giá trị. Ví dụ: 3 vé giá $8 mỗi vé cộng phí đặt $5 là $3 \\times 8 + 5 = 29$.",
+      glossary: [
+        { en: "expression", vi: "biểu thức", note: "a combination of numbers and operations" },
+        { en: "context", vi: "ngữ cảnh", note: "the real-world situation the problem describes" },
+        { en: "interpret", vi: "diễn giải", note: "explain what the numeric answer means in the situation" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w3-thu-mc-1",
+          prompt: "A taxi charges $3 plus $2 per km. What is the cost of a 5 km trip?",
+          promptVi: "Taxi tính $3 cộng $2 mỗi km. Đi 5 km tốn bao nhiêu?",
+          options: ["$10$", "$13$", "$15$", "$25$"],
+          correctIndex: 1,
+          explanation: "$3 + 2 \\times 5 = 3 + 10 = 13$.",
+          explanationVi: "$3 + 2 \\times 5 = 3 + 10 = 13$.",
+        },
+        {
+          id: "w3-thu-mc-2",
+          prompt: "A shop sells 4 pens at $2 each and 3 notebooks at $5 each. Total cost?",
+          promptVi: "Cửa hàng bán 4 bút giá $2 mỗi cây và 3 vở giá $5 mỗi quyển. Tổng tiền?",
+          options: ["$23$", "$20$", "$26$", "$15$"],
+          correctIndex: 0,
+          explanation: "$4 \\times 2 + 3 \\times 5 = 8 + 15 = 23$.",
+          explanationVi: "$4 \\times 2 + 3 \\times 5 = 8 + 15 = 23$.",
+        },
+        {
+          id: "w3-thu-mc-3",
+          prompt: "A class of 30 splits into 5 equal groups, then 2 students leave each group. How many remain per group?",
+          promptVi: "Lớp 30 học sinh chia thành 5 nhóm đều, rồi 2 học sinh rời mỗi nhóm. Mỗi nhóm còn lại bao nhiêu?",
+          options: ["$4$", "$6$", "$8$", "$2$"],
+          correctIndex: 0,
+          explanation: "$30 \\div 5 - 2 = 6 - 2 = 4$.",
+          explanationVi: "$30 \\div 5 - 2 = 6 - 2 = 4$.",
+        },
+      ],
+      flashcards: [
+        { id: "w3-thu-fc-1", front: "First step in a word problem", frontVi: "Bước đầu tiên của bài toán có lời văn", back: "Write an expression for the situation", backVi: "Viết biểu thức cho tình huống" },
+        { id: "w3-thu-fc-2", front: "Cost of 3 items at $7 each", frontVi: "Giá 3 món $7 mỗi món", back: "$3 \\times 7 = 21$", backVi: "$3 \\times 7 = 21$" },
+        { id: "w3-thu-fc-3", front: "Why check the answer?", frontVi: "Tại sao cần kiểm tra đáp số?", back: "To make sure it makes sense in context", backVi: "Để chắc chắn đáp số hợp lý với ngữ cảnh" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(3, 3, "Write an expression for each situation, then solve and interpret the answer.", "Viết biểu thức cho mỗi tình huống, rồi giải và diễn giải đáp số."),
+  },
+  {
+    id: "w3-fri-bedmas-synthesis",
+    week: 3,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 3 · Term 4",
+    date: "2026-10-23",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "BEDMAS Synthesis & Formative Checkpoint",
+    titleVi: "Tổng kết & Phân tích lỗi sai thường gặp",
+    learningIntentions: [
+      "Consolidate BEDMAS across brackets, exponents, and mixed operations.",
+      "Identify and correct common order-of-operations mistakes.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố BEDMAS qua ngoặc, lũy thừa và các phép tính hỗn hợp.",
+      "Nhận biết và sửa các lỗi sai thường gặp về thứ tự phép tính.",
+    ],
+    video: weekVideo(3, "BEDMAS Review & Common Mistakes", "Ôn tập BEDMAS & lỗi thường gặp", 13),
+    visualModel: {
+      description:
+        "Common mistake: $2 + 3 \\times 4 \\neq (2 + 3) \\times 4$. Always check whether brackets change the meaning before evaluating.",
+      descriptionVi:
+        "Lỗi thường gặp: $2 + 3 \\times 4 \\neq (2 + 3) \\times 4$. Luôn kiểm tra xem dấu ngoặc có làm thay đổi ý nghĩa biểu thức không trước khi tính.",
+      glossary: [
+        { en: "synthesis", vi: "tổng hợp", note: "combining everything learned in the week" },
+        { en: "checkpoint", vi: "bài kiểm tra nhanh", note: "a short formative check of understanding" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w3-fri-mc-1",
+          prompt: "Evaluate $6 + 2 \\times (5 - 3)^2$.",
+          promptVi: "Tính $6 + 2 \\times (5 - 3)^2$.",
+          options: ["$14$", "$16$", "$22$", "$10$"],
+          correctIndex: 0,
+          explanation: "Brackets: $5 - 3 = 2$. Exponent: $2^2 = 4$. Multiply: $2 \\times 4 = 8$. Add: $6 + 8 = 14$.",
+          explanationVi: "Ngoặc: $5 - 3 = 2$. Lũy thừa: $2^2 = 4$. Nhân: $2 \\times 4 = 8$. Cộng: $6 + 8 = 14$.",
+        },
+        {
+          id: "w3-fri-mc-2",
+          prompt: "Which expression equals $20$?",
+          promptVi: "Biểu thức nào bằng $20$?",
+          options: ["$2 + 3 \\times 6$", "$(2 + 3) \\times 4$", "$2 \\times 3 + 6$", "$2 + 3 + 6$"],
+          correctIndex: 1,
+          explanation: "$(2 + 3) \\times 4 = 5 \\times 4 = 20$.",
+          explanationVi: "$(2 + 3) \\times 4 = 5 \\times 4 = 20$.",
+        },
+        {
+          id: "w3-fri-mc-3",
+          prompt: "Find the mistake: $10 - 2 \\times 3 = 8 \\times 3 = 24$.",
+          promptVi: "Tìm lỗi sai: $10 - 2 \\times 3 = 8 \\times 3 = 24$.",
+          options: [
+            "Nothing is wrong",
+            "Multiplication should be done before subtraction",
+            "Subtraction should be done first",
+            "The answer should be 30",
+          ],
+          correctIndex: 1,
+          explanation: "Multiply first: $2 \\times 3 = 6$, then subtract: $10 - 6 = 4$.",
+          explanationVi: "Nhân trước: $2 \\times 3 = 6$, rồi trừ: $10 - 6 = 4$.",
+        },
+      ],
+      flashcards: [
+        { id: "w3-fri-fc-1", front: "$2 + 3 \\times 4$", frontVi: "$2 + 3 \\times 4$", back: "$14$", backVi: "$14$" },
+        { id: "w3-fri-fc-2", front: "$(2 + 3) \\times 4$", frontVi: "$(2 + 3) \\times 4$", back: "$20$", backVi: "$20$" },
+        { id: "w3-fri-fc-3", front: "BEDMAS priority", frontVi: "Ưu tiên BEDMAS", back: "B → E → ×÷ → +−", backVi: "B → E → ×÷ → +−" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(3, 4, "Mixed BEDMAS review: evaluate, spot the mistake, and correct it.", "Ôn tập BEDMAS tổng hợp: tính giá trị, tìm lỗi sai và sửa lại."),
+  },
+];
+
+const WEEK4_LESSONS: Lesson[] = [
+  {
+    id: "w4-mon-divisibility-definition",
+    week: 4,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 4 · Term 4",
+    date: "2026-10-26",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Divisibility Definition & Quotient-Remainder",
+    titleVi: "Định nghĩa chia hết & thương - số dư",
+    learningIntentions: [
+      "State the definition of divisibility: $a \\vdots b$ when $a = b \\cdot q$ for some natural number $q$.",
+      "Write a division with remainder as $a = b \\cdot q + r$ with $0 \\le r < b$.",
+    ],
+    learningIntentionsVi: [
+      "Phát biểu định nghĩa chia hết: $a \\vdots b$ khi $a = b \\cdot q$ với $q$ là số tự nhiên.",
+      "Viết phép chia có dư dưới dạng $a = b \\cdot q + r$ với $0 \\le r < b$.",
+    ],
+    video: weekVideo(4, "Divisibility and Remainders", "Quan hệ chia hết và phép chia có dư", 10),
+    visualModel: {
+      description:
+        "Division with remainder: $a = b \\cdot q + r$, where $0 \\le r < b$. If $r = 0$, then $a$ is divisible by $b$ (written $a \\vdots b$).",
+      descriptionVi:
+        "Phép chia có dư: $a = b \\cdot q + r$, với $0 \\le r < b$. Nếu $r = 0$ thì $a$ chia hết cho $b$ (viết $a \\vdots b$).",
+      glossary: [
+        { en: "divisible", vi: "chia hết", note: "a is divisible by b when the remainder is 0" },
+        { en: "quotient", vi: "thương", note: "the result of the division, q" },
+        { en: "remainder", vi: "số dư", note: "what is left over, r, always less than the divisor" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w4-mon-mc-1",
+          prompt: "Is $48$ divisible by $6$?",
+          promptVi: "$48$ có chia hết cho $6$ không?",
+          options: ["Yes, $48 = 6 \\times 8$", "No, remainder 2", "No, remainder 4", "Yes, $48 = 6 \\times 7$"],
+          correctIndex: 0,
+          explanation: "$48 = 6 \\times 8$ with remainder 0, so yes.",
+          explanationVi: "$48 = 6 \\times 8$ với số dư 0, nên có.",
+        },
+        {
+          id: "w4-mon-mc-2",
+          prompt: "Write $29 = 5 \\cdot q + r$ with $0 \\le r < 5$.",
+          promptVi: "Viết $29 = 5 \\cdot q + r$ với $0 \\le r < 5$.",
+          options: ["$q = 5, r = 4$", "$q = 6, r = -1$", "$q = 5, r = 5$", "$q = 4, r = 9$"],
+          correctIndex: 0,
+          explanation: "$29 = 5 \\times 5 + 4$, so $q = 5$ and $r = 4$.",
+          explanationVi: "$29 = 5 \\times 5 + 4$, nên $q = 5$ và $r = 4$.",
+        },
+        {
+          id: "w4-mon-mc-3",
+          prompt: "What is the remainder when $100$ is divided by $7$?",
+          promptVi: "Số dư khi chia $100$ cho $7$ là bao nhiêu?",
+          options: ["$0$", "$1$", "$2$", "$3$"],
+          correctIndex: 2,
+          explanation: "$100 = 7 \\times 14 + 2$, so the remainder is 2.",
+          explanationVi: "$100 = 7 \\times 14 + 2$, nên số dư là 2.",
+        },
+      ],
+      flashcards: [
+        { id: "w4-mon-fc-1", front: "$a \\vdots b$ means...", frontVi: "$a \\vdots b$ nghĩa là...", back: "a is divisible by b (remainder 0)", backVi: "a chia hết cho b (số dư 0)" },
+        { id: "w4-mon-fc-2", front: "$a = b \\cdot q + r$", frontVi: "$a = b \\cdot q + r$", back: "Division with remainder, $0 \\le r < b$", backVi: "Phép chia có dư, $0 \\le r < b$" },
+        { id: "w4-mon-fc-3", front: "$37 \\div 5$", frontVi: "$37 \\div 5$", back: "$q = 7, r = 2$", backVi: "$q = 7, r = 2$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(4, 0, "Decide whether each division is exact, and write each as a = b·q + r.", "Xác định mỗi phép chia có hết không, và viết dưới dạng a = b·q + r."),
+  },
+  {
+    id: "w4-tue-divisibility-sum-diff",
+    week: 4,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 4 · Term 4",
+    date: "2026-10-27",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Divisibility of a Sum and Difference",
+    titleVi: "Tính chất chia hết của một tổng và một hiệu",
+    learningIntentions: [
+      "Apply: if $a \\vdots m$ and $b \\vdots m$, then $(a + b) \\vdots m$ and $(a - b) \\vdots m$.",
+      "Use the property to test divisibility without full division.",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng: nếu $a \\vdots m$ và $b \\vdots m$ thì $(a + b) \\vdots m$ và $(a - b) \\vdots m$.",
+      "Dùng tính chất để kiểm tra chia hết mà không cần chia đầy đủ.",
+    ],
+    video: weekVideo(4, "Divisibility of Sums and Differences", "Tính chất chia hết của tổng và hiệu", 11),
+    visualModel: {
+      description:
+        "If both terms share a divisor, so does their sum or difference: $a \\vdots m$ and $b \\vdots m \\Rightarrow (a \\pm b) \\vdots m$. Example: $12 \\vdots 3$ and $9 \\vdots 3$, so $12 + 9 = 21 \\vdots 3$.",
+      descriptionVi:
+        "Nếu cả hai số hạng cùng chia hết cho một số thì tổng hoặc hiệu của chúng cũng chia hết cho số đó: $a \\vdots m$ và $b \\vdots m \\Rightarrow (a \\pm b) \\vdots m$. Ví dụ: $12 \\vdots 3$ và $9 \\vdots 3$, nên $12 + 9 = 21 \\vdots 3$.",
+      glossary: [
+        { en: "sum", vi: "tổng", note: "the result of an addition" },
+        { en: "difference", vi: "hiệu", note: "the result of a subtraction" },
+        { en: "common divisor", vi: "ước chung", note: "a number that divides both terms exactly" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w4-tue-mc-1",
+          prompt: "If $15 \\vdots 5$ and $20 \\vdots 5$, is $15 + 20$ divisible by $5$?",
+          promptVi: "Nếu $15 \\vdots 5$ và $20 \\vdots 5$, thì $15 + 20$ có chia hết cho $5$ không?",
+          options: ["Yes, $35 \\vdots 5$", "No", "Only if both are even", "Cannot tell"],
+          correctIndex: 0,
+          explanation: "$15 + 20 = 35 = 5 \\times 7$, so yes.",
+          explanationVi: "$15 + 20 = 35 = 5 \\times 7$, nên có.",
+        },
+        {
+          id: "w4-tue-mc-2",
+          prompt: "If $24 \\vdots 4$ and $16 \\vdots 4$, is $24 - 16$ divisible by $4$?",
+          promptVi: "Nếu $24 \\vdots 4$ và $16 \\vdots 4$, thì $24 - 16$ có chia hết cho $4$ không?",
+          options: ["Yes, $8 \\vdots 4$", "No", "Only if both are odd", "Cannot tell"],
+          correctIndex: 0,
+          explanation: "$24 - 16 = 8 = 4 \\times 2$, so yes.",
+          explanationVi: "$24 - 16 = 8 = 4 \\times 2$, nên có.",
+        },
+        {
+          id: "w4-tue-mc-3",
+          prompt: "Which statement is FALSE?",
+          promptVi: "Phát biểu nào SAI?",
+          options: [
+            "If a and b are both divisible by m, then a + b is divisible by m.",
+            "If a is divisible by m but b is not, then a + b is divisible by m.",
+            "If a and b are both divisible by m, then a − b is divisible by m.",
+            "If a is divisible by m, then k·a is divisible by m for any natural k.",
+          ],
+          correctIndex: 1,
+          explanation: "If b is not divisible by m, then a + b is generally not divisible by m.",
+          explanationVi: "Nếu b không chia hết cho m thì a + b nói chung không chia hết cho m.",
+        },
+      ],
+      flashcards: [
+        { id: "w4-tue-fc-1", front: "$a \\vdots m, b \\vdots m \\Rightarrow$", frontVi: "$a \\vdots m, b \\vdots m \\Rightarrow$", back: "$(a + b) \\vdots m$", backVi: "$(a + b) \\vdots m$" },
+        { id: "w4-tue-fc-2", front: "$a \\vdots m, b \\vdots m \\Rightarrow$", frontVi: "$a \\vdots m, b \\vdots m \\Rightarrow$", back: "$(a - b) \\vdots m$", backVi: "$(a - b) \\vdots m$" },
+        { id: "w4-tue-fc-3", front: "$18 \\vdots 6$ and $12 \\vdots 6$", frontVi: "$18 \\vdots 6$ và $12 \\vdots 6$", back: "$18 + 12 = 30 \\vdots 6$", backVi: "$18 + 12 = 30 \\vdots 6$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(4, 1, "Use the sum/difference property to decide divisibility without full division.", "Dùng tính chất tổng/hiệu để xét chia hết mà không cần chia đầy đủ."),
+  },
+  {
+    id: "w4-wed-multiples-factors",
+    week: 4,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 4 · Term 4",
+    date: "2026-10-28",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Finding Multiples and Factors",
+    titleVi: "Tìm bội và ước của một số",
+    learningIntentions: [
+      "List the multiples of a natural number.",
+      "List all factors (divisors) of a natural number.",
+    ],
+    learningIntentionsVi: [
+      "Liệt kê các bội của một số tự nhiên.",
+      "Liệt kê tất cả các ước của một số tự nhiên.",
+    ],
+    video: weekVideo(4, "Multiples and Factors", "Bội và ước của một số", 10),
+    visualModel: {
+      description:
+        "Multiples of $m$: $m, 2m, 3m, \\dots$ (infinite). Factors of $n$: all natural numbers $d$ with $n \\vdots d$ (finite). Example: factors of $12$ are $1, 2, 3, 4, 6, 12$.",
+      descriptionVi:
+        "Bội của $m$: $m, 2m, 3m, \\dots$ (vô hạn). Ước của $n$: các số tự nhiên $d$ sao cho $n \\vdots d$ (hữu hạn). Ví dụ: ước của $12$ là $1, 2, 3, 4, 6, 12$.",
+      glossary: [
+        { en: "multiple", vi: "bội", note: "the result of multiplying a number by a natural number" },
+        { en: "factor", vi: "ước", note: "a number that divides another exactly" },
+        { en: "prime", vi: "số nguyên tố", note: "a number with exactly two factors: 1 and itself" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w4-wed-mc-1",
+          prompt: "Which of these is a multiple of $7$?",
+          promptVi: "Số nào sau đây là bội của $7$?",
+          options: ["$13$", "$21$", "$24$", "$30$"],
+          correctIndex: 1,
+          explanation: "$21 = 7 \\times 3$, so 21 is a multiple of 7.",
+          explanationVi: "$21 = 7 \\times 3$, nên 21 là bội của 7.",
+        },
+        {
+          id: "w4-wed-mc-2",
+          prompt: "How many factors does $12$ have?",
+          promptVi: "Số $12$ có bao nhiêu ước?",
+          options: ["$4$", "$5$", "$6$", "$12$"],
+          correctIndex: 2,
+          explanation: "Factors of 12: 1, 2, 3, 4, 6, 12 — six factors.",
+          explanationVi: "Ước của 12: 1, 2, 3, 4, 6, 12 — sáu ước.",
+        },
+        {
+          id: "w4-wed-mc-3",
+          prompt: "Which number is prime?",
+          promptVi: "Số nào là số nguyên tố?",
+          options: ["$9$", "$15$", "$17$", "$21$"],
+          correctIndex: 2,
+          explanation: "17 has only two factors: 1 and 17.",
+          explanationVi: "17 chỉ có hai ước: 1 và 17.",
+        },
+      ],
+      flashcards: [
+        { id: "w4-wed-fc-1", front: "Multiples of 5", frontVi: "Bội của 5", back: "5, 10, 15, 20, ...", backVi: "5, 10, 15, 20, ..." },
+        { id: "w4-wed-fc-2", front: "Factors of 18", frontVi: "Ước của 18", back: "1, 2, 3, 6, 9, 18", backVi: "1, 2, 3, 6, 9, 18" },
+        { id: "w4-wed-fc-3", front: "Prime number", frontVi: "Số nguyên tố", back: "Exactly two factors: 1 and itself", backVi: "Đúng hai ước: 1 và chính nó" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(4, 2, "List multiples and factors, and identify prime numbers.", "Liệt kê bội và ước, và nhận biết số nguyên tố."),
+  },
+  {
+    id: "w4-thu-word-problems",
+    week: 4,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 4 · Term 4",
+    date: "2026-10-29",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Word Problems: Grouping & Distributing",
+    titleVi: "Bài toán thực tế: chia nhóm và phân phối",
+    learningIntentions: [
+      "Solve grouping problems using divisibility and remainders.",
+      "Interpret the remainder correctly in context.",
+    ],
+    learningIntentionsVi: [
+      "Giải bài toán chia nhóm bằng quan hệ chia hết và số dư.",
+      "Diễn giải số dư đúng theo ngữ cảnh.",
+    ],
+    video: weekVideo(4, "Grouping and Remainder Word Problems", "Bài toán chia nhóm và số dư", 11),
+    visualModel: {
+      description:
+        "Grouping: if $n$ items are packed $k$ per box, the number of full boxes is $q$ and the leftover is $r$, where $n = k \\cdot q + r$.",
+      descriptionVi:
+        "Chia nhóm: nếu $n$ đồ vật được đóng $k$ mỗi hộp, số hộp đầy là $q$ và số còn lại là $r$, với $n = k \\cdot q + r$.",
+      glossary: [
+        { en: "grouping", vi: "chia nhóm", note: "splitting items into equal groups" },
+        { en: "leftover", vi: "còn lại", note: "the remainder after grouping" },
+        { en: "context", vi: "ngữ cảnh", note: "the real-world meaning of the remainder" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w4-thu-mc-1",
+          prompt: "47 students are split into groups of 5. How many full groups, and how many left over?",
+          promptVi: "47 học sinh chia thành nhóm 5. Có bao nhiêu nhóm đầy, còn lại bao nhiêu?",
+          options: ["9 groups, 2 left", "8 groups, 7 left", "10 groups, 0 left", "9 groups, 5 left"],
+          correctIndex: 0,
+          explanation: "$47 = 5 \\times 9 + 2$, so 9 full groups and 2 left over.",
+          explanationVi: "$47 = 5 \\times 9 + 2$, nên 9 nhóm đầy và 2 còn lại.",
+        },
+        {
+          id: "w4-thu-mc-2",
+          prompt: "Eggs are packed 12 per carton. How many cartons are needed for 100 eggs?",
+          promptVi: "Trứng đóng 12 quả mỗi vỉ. Cần bao nhiêu vỉ cho 100 quả trứng?",
+          options: ["$8$", "$9$", "$10$", "$12$"],
+          correctIndex: 1,
+          explanation: "$100 = 12 \\times 8 + 4$, so 8 full cartons plus 1 more for the leftover 4 — 9 cartons.",
+          explanationVi: "$100 = 12 \\times 8 + 4$, nên 8 vỉ đầy cộng 1 vỉ cho 4 quả còn lại — 9 vỉ.",
+        },
+        {
+          id: "w4-thu-mc-3",
+          prompt: "A number leaves remainder 3 when divided by 7. Which could it be?",
+          promptVi: "Một số chia cho 7 dư 3. Số đó có thể là số nào?",
+          options: ["$21$", "$24$", "$28$", "$35$"],
+          correctIndex: 1,
+          explanation: "$24 = 7 \\times 3 + 3$, so the remainder is 3.",
+          explanationVi: "$24 = 7 \\times 3 + 3$, nên số dư là 3.",
+        },
+      ],
+      flashcards: [
+        { id: "w4-thu-fc-1", front: "47 ÷ 5", frontVi: "47 ÷ 5", back: "9 remainder 2", backVi: "9 dư 2" },
+        { id: "w4-thu-fc-2", front: "100 ÷ 12", frontVi: "100 ÷ 12", back: "8 remainder 4", backVi: "8 dư 4" },
+        { id: "w4-thu-fc-3", front: "When do we round up the quotient?", frontVi: "Khi nào ta làm tròn thương lên?", back: "When the remainder means we need one more group/box", backVi: "Khi số dư nghĩa là cần thêm một nhóm/hộp" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(4, 3, "Solve grouping and distributing problems, interpreting the remainder in context.", "Giải bài toán chia nhóm và phân phối, diễn giải số dư theo ngữ cảnh."),
+  },
+  {
+    id: "w4-fri-divisibility-challenge",
+    week: 4,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 4 · Term 4",
+    date: "2026-10-30",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Divisibility Practice & Challenge",
+    titleVi: "Luyện tập & bài toán chia hết nâng cao",
+    learningIntentions: [
+      "Consolidate divisibility, factors, multiples, and remainders.",
+      "Solve multi-step challenge problems combining these ideas.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố chia hết, ước, bội và số dư.",
+      "Giải bài toán nâng cao nhiều bước kết hợp các kiến thức này.",
+    ],
+    video: weekVideo(4, "Divisibility Review & Challenge", "Ôn tập chia hết & bài toán nâng cao", 13),
+    visualModel: {
+      description:
+        "Week 4 summary: $a = b \\cdot q + r$; if $r = 0$ then $a \\vdots b$; sums and differences of multiples of $m$ are also multiples of $m$.",
+      descriptionVi:
+        "Tóm tắt Tuần 4: $a = b \\cdot q + r$; nếu $r = 0$ thì $a \\vdots b$; tổng và hiệu của các bội của $m$ cũng là bội của $m$.",
+      glossary: [
+        { en: "review", vi: "ôn tập", note: "revisiting the week's key ideas" },
+        { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining several ideas" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w4-fri-mc-1",
+          prompt: "If $a \\vdots 6$ and $b \\vdots 6$, which is NOT necessarily true?",
+          promptVi: "Nếu $a \\vdots 6$ và $b \\vdots 6$, điều nào KHÔNG chắc chắn đúng?",
+          options: ["$(a + b) \\vdots 6$", "$(a - b) \\vdots 6$", "$(a \\times b) \\vdots 6$", "$(a \\div b) \\vdots 6$"],
+          correctIndex: 3,
+          explanation: "Division of a by b is not guaranteed to be a whole number, let alone divisible by 6.",
+          explanationVi: "Phép chia a cho b không chắc là số tự nhiên, càng không chắc chia hết cho 6.",
+        },
+        {
+          id: "w4-fri-mc-2",
+          prompt: "What is the smallest natural number that leaves remainder 1 when divided by 2, 3, and 5?",
+          promptVi: "Số tự nhiên nhỏ nhất chia cho 2, 3, 5 đều dư 1 là số nào?",
+          options: ["$11$", "$31$", "$16$", "$21$"],
+          correctIndex: 1,
+          explanation: "$31 = 2 \\times 15 + 1 = 3 \\times 10 + 1 = 5 \\times 6 + 1$.",
+          explanationVi: "$31 = 2 \\times 15 + 1 = 3 \\times 10 + 1 = 5 \\times 6 + 1$.",
+        },
+        {
+          id: "w4-fri-mc-3",
+          prompt: "How many factors does $36$ have?",
+          promptVi: "Số $36$ có bao nhiêu ước?",
+          options: ["$6$", "$8$", "$9$", "$12$"],
+          correctIndex: 2,
+          explanation: "Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36 — nine factors.",
+          explanationVi: "Ước của 36: 1, 2, 3, 4, 6, 9, 12, 18, 36 — chín ước.",
+        },
+      ],
+      flashcards: [
+        { id: "w4-fri-fc-1", front: "Factors of 36", frontVi: "Ước của 36", back: "1, 2, 3, 4, 6, 9, 12, 18, 36", backVi: "1, 2, 3, 4, 6, 9, 12, 18, 36" },
+        { id: "w4-fri-fc-2", front: "$a = b \\cdot q + r$", frontVi: "$a = b \\cdot q + r$", back: "Division with remainder", backVi: "Phép chia có dư" },
+        { id: "w4-fri-fc-3", front: "Smallest number ≡ 1 (mod 2, 3, 5)", frontVi: "Số nhỏ nhất ≡ 1 (mod 2, 3, 5)", back: "$31$", backVi: "$31$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(4, 4, "Mixed divisibility review and challenge problems.", "Ôn tập chia hết tổng hợp và bài toán nâng cao."),
+  },
+];
+
+const WEEK5_LESSONS: Lesson[] = [
+  {
+    id: "w5-mon-div-rule-2-5",
+    week: 5,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 5 · Term 4",
+    date: "2026-11-02",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Divisibility Rules for 2 and 5",
+    titleVi: "Dấu hiệu chia hết cho 2 và 5",
+    learningIntentions: [
+      "Apply the rule: a number is divisible by 2 if its last digit is even.",
+      "Apply the rule: a number is divisible by 5 if its last digit is 0 or 5.",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng: số chia hết cho 2 nếu chữ số tận cùng là số chẵn.",
+      "Áp dụng: số chia hết cho 5 nếu chữ số tận cùng là 0 hoặc 5.",
+    ],
+    video: weekVideo(5, "Divisibility Rules for 2 and 5", "Dấu hiệu chia hết cho 2 và 5", 9),
+    visualModel: {
+      description:
+        "Divisible by 2: last digit $\\in \\{0, 2, 4, 6, 8\\}$. Divisible by 5: last digit $\\in \\{0, 5\\}$. Divisible by both 2 and 5: last digit is $0$.",
+      descriptionVi:
+        "Chia hết cho 2: chữ số tận cùng $\\in \\{0, 2, 4, 6, 8\\}$. Chia hết cho 5: chữ số tận cùng $\\in \\{0, 5\\}$. Chia hết cho cả 2 và 5: chữ số tận cùng là $0$.",
+      glossary: [
+        { en: "last digit", vi: "chữ số tận cùng", note: "the ones digit of a number" },
+        { en: "even", vi: "chẵn", note: "a number divisible by 2" },
+        { en: "divisibility rule", vi: "dấu hiệu chia hết", note: "a shortcut to test divisibility without dividing" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w5-mon-mc-1",
+          prompt: "Which number is divisible by 2?",
+          promptVi: "Số nào chia hết cho 2?",
+          options: ["$123$", "$456$", "$789$", "$321$"],
+          correctIndex: 1,
+          explanation: "456 ends in 6 (even), so it is divisible by 2.",
+          explanationVi: "456 tận cùng là 6 (chẵn), nên chia hết cho 2.",
+        },
+        {
+          id: "w5-mon-mc-2",
+          prompt: "Which number is divisible by 5?",
+          promptVi: "Số nào chia hết cho 5?",
+          options: ["$123$", "$456$", "$780$", "$321$"],
+          correctIndex: 2,
+          explanation: "780 ends in 0, so it is divisible by 5.",
+          explanationVi: "780 tận cùng là 0, nên chia hết cho 5.",
+        },
+        {
+          id: "w5-mon-mc-3",
+          prompt: "Which number is divisible by both 2 and 5?",
+          promptVi: "Số nào chia hết cho cả 2 và 5?",
+          options: ["$25$", "$40$", "$55$", "$72$"],
+          correctIndex: 1,
+          explanation: "40 ends in 0, so it is divisible by both 2 and 5.",
+          explanationVi: "40 tận cùng là 0, nên chia hết cho cả 2 và 5.",
+        },
+      ],
+      flashcards: [
+        { id: "w5-mon-fc-1", front: "Divisible by 2", frontVi: "Chia hết cho 2", back: "Last digit is even (0,2,4,6,8)", backVi: "Chữ số tận cùng chẵn (0,2,4,6,8)" },
+        { id: "w5-mon-fc-2", front: "Divisible by 5", frontVi: "Chia hết cho 5", back: "Last digit is 0 or 5", backVi: "Chữ số tận cùng là 0 hoặc 5" },
+        { id: "w5-mon-fc-3", front: "Divisible by 10", frontVi: "Chia hết cho 10", back: "Last digit is 0", backVi: "Chữ số tận cùng là 0" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(5, 0, "Use the last-digit rules to test divisibility by 2 and 5.", "Dùng quy tắc chữ số tận cùng để xét chia hết cho 2 và 5."),
+  },
+  {
+    id: "w5-tue-div-rule-3-9",
+    week: 5,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 5 · Term 4",
+    date: "2026-11-03",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Divisibility Rules for 3 and 9",
+    titleVi: "Dấu hiệu chia hết cho 3 và 9",
+    learningIntentions: [
+      "Apply the rule: a number is divisible by 3 if the sum of its digits is divisible by 3.",
+      "Apply the rule: a number is divisible by 9 if the sum of its digits is divisible by 9.",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng: số chia hết cho 3 nếu tổng các chữ số chia hết cho 3.",
+      "Áp dụng: số chia hết cho 9 nếu tổng các chữ số chia hết cho 9.",
+    ],
+    video: weekVideo(5, "Divisibility Rules for 3 and 9", "Dấu hiệu chia hết cho 3 và 9", 10),
+    visualModel: {
+      description:
+        "Divisible by 3: digit sum $\\vdots 3$. Divisible by 9: digit sum $\\vdots 9$. Example: $729$ has digit sum $7+2+9=18$, so it is divisible by both 3 and 9.",
+      descriptionVi:
+        "Chia hết cho 3: tổng các chữ số $\\vdots 3$. Chia hết cho 9: tổng các chữ số $\\vdots 9$. Ví dụ: $729$ có tổng chữ số $7+2+9=18$, nên chia hết cho cả 3 và 9.",
+      glossary: [
+        { en: "digit sum", vi: "tổng các chữ số", note: "the sum of all digits in a number" },
+        { en: "divisible by 3", vi: "chia hết cho 3", note: "digit sum is a multiple of 3" },
+        { en: "divisible by 9", vi: "chia hết cho 9", note: "digit sum is a multiple of 9" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w5-tue-mc-1",
+          prompt: "Is $123$ divisible by 3?",
+          promptVi: "$123$ có chia hết cho 3 không?",
+          options: ["Yes, digit sum 6", "No, digit sum 6", "Yes, digit sum 3", "No, digit sum 9"],
+          correctIndex: 0,
+          explanation: "$1+2+3=6$, and $6 \\vdots 3$, so yes.",
+          explanationVi: "$1+2+3=6$, và $6 \\vdots 3$, nên có.",
+        },
+        {
+          id: "w5-tue-mc-2",
+          prompt: "Is $729$ divisible by 9?",
+          promptVi: "$729$ có chia hết cho 9 không?",
+          options: ["Yes, digit sum 18", "No, digit sum 18", "Yes, digit sum 9", "No, digit sum 27"],
+          correctIndex: 0,
+          explanation: "$7+2+9=18$, and $18 \\vdots 9$, so yes.",
+          explanationVi: "$7+2+9=18$, và $18 \\vdots 9$, nên có.",
+        },
+        {
+          id: "w5-tue-mc-3",
+          prompt: "Which number is divisible by 3 but NOT by 9?",
+          promptVi: "Số nào chia hết cho 3 nhưng KHÔNG chia hết cho 9?",
+          options: ["$18$", "$27$", "$12$", "$36$"],
+          correctIndex: 2,
+          explanation: "$1+2=3$ (divisible by 3, not by 9). The others have digit sums 9, 9, 9.",
+          explanationVi: "$1+2=3$ (chia hết cho 3, không chia hết cho 9). Các số còn lại có tổng chữ số 9, 9, 9.",
+        },
+      ],
+      flashcards: [
+        { id: "w5-tue-fc-1", front: "Divisible by 3", frontVi: "Chia hết cho 3", back: "Digit sum is a multiple of 3", backVi: "Tổng chữ số là bội của 3" },
+        { id: "w5-tue-fc-2", front: "Divisible by 9", frontVi: "Chia hết cho 9", back: "Digit sum is a multiple of 9", backVi: "Tổng chữ số là bội của 9" },
+        { id: "w5-tue-fc-3", front: "Digit sum of 4,527", frontVi: "Tổng chữ số của 4.527", back: "$4+5+2+7=18$", backVi: "$4+5+2+7=18$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(5, 1, "Use digit sums to test divisibility by 3 and 9.", "Dùng tổng chữ số để xét chia hết cho 3 và 9."),
+  },
+  {
+    id: "w5-wed-fill-digits",
+    week: 5,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 5 · Term 4",
+    date: "2026-11-04",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Fill-in-the-Digit Problems",
+    titleVi: "Bài toán điền chữ số",
+    learningIntentions: [
+      "Find missing digits so a number satisfies a divisibility rule.",
+      "Combine multiple divisibility rules to narrow the possibilities.",
+    ],
+    learningIntentionsVi: [
+      "Tìm chữ số còn thiếu để số thỏa mãn dấu hiệu chia hết.",
+      "Kết hợp nhiều dấu hiệu chia hết để thu hẹp khả năng.",
+    ],
+    video: weekVideo(5, "Fill-in-the-Digit Divisibility Problems", "Bài toán điền chữ số chia hết", 11),
+    visualModel: {
+      description:
+        "To find a missing digit, apply the rule as an equation. Example: $\\overline{3x}$ divisible by 3 means $3 + x \\vdots 3$, so $x \\in \\{0, 3, 6, 9\\}$.",
+      descriptionVi:
+        "Để tìm chữ số còn thiếu, áp dụng quy tắc như một phương trình. Ví dụ: $\\overline{3x}$ chia hết cho 3 nghĩa là $3 + x \\vdots 3$, nên $x \\in \\{0, 3, 6, 9\\}$.",
+      glossary: [
+        { en: "missing digit", vi: "chữ số còn thiếu", note: "the unknown digit to be found" },
+        { en: "overline notation", vi: "ký hiệu gạch ngang", note: "$\\overline{3x}$ means the two-digit number with tens digit 3 and ones digit x" },
+        { en: "narrow down", vi: "thu hẹp", note: "reduce the list of possible answers" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w5-wed-mc-1",
+          prompt: "Find $x$ so that $\\overline{4x}$ is divisible by 3.",
+          promptVi: "Tìm $x$ để $\\overline{4x}$ chia hết cho 3.",
+          options: ["$x = 2$", "$x = 3$", "$x = 5$", "$x = 7$"],
+          correctIndex: 0,
+          explanation: "$4 + x \\vdots 3$ gives $x \\in \\{2, 5, 8\\}$; only $x = 2$ is listed.",
+          explanationVi: "$4 + x \\vdots 3$ cho $x \\in \\{2, 5, 8\\}$; chỉ có $x = 2$ trong đáp án.",
+        },
+        {
+          id: "w5-wed-mc-2",
+          prompt: "Find $x$ so that $\\overline{5x2}$ is divisible by 9.",
+          promptVi: "Tìm $x$ để $\\overline{5x2}$ chia hết cho 9.",
+          options: ["$x = 1$", "$x = 2$", "$x = 3$", "$x = 4$"],
+          correctIndex: 1,
+          explanation: "$5 + x + 2 = 7 + x \\vdots 9$ gives $x = 2$.",
+          explanationVi: "$5 + x + 2 = 7 + x \\vdots 9$ cho $x = 2$.",
+        },
+        {
+          id: "w5-wed-mc-3",
+          prompt: "Find $x$ so that $\\overline{7x}$ is divisible by both 2 and 5.",
+          promptVi: "Tìm $x$ để $\\overline{7x}$ chia hết cho cả 2 và 5.",
+          options: ["$x = 0$", "$x = 2$", "$x = 5$", "$x = 8$"], 
+          correctIndex: 0,
+          explanation: "Divisible by both 2 and 5 means the last digit is 0, so $x = 0$.",
+          explanationVi: "Chia hết cho cả 2 và 5 nghĩa là chữ số tận cùng là 0, nên $x = 0$.",
+        },
+      ],
+      flashcards: [
+        { id: "w5-wed-fc-1", front: "$\\overline{3x} \\vdots 3$", frontVi: "$\\overline{3x} \\vdots 3$", back: "$x \\in \\{0, 3, 6, 9\\}$", backVi: "$x \\in \\{0, 3, 6, 9\\}$" },
+        { id: "w5-wed-fc-2", front: "$\\overline{4x} \\vdots 5$", frontVi: "$\\overline{4x} \\vdots 5$", back: "$x \\in \\{0, 5\\}$", backVi: "$x \\in \\{0, 5\\}$" },
+        { id: "w5-wed-fc-3", front: "$\\overline{2x4} \\vdots 9$", frontVi: "$\\overline{2x4} \\vdots 9$", back: "$x = 3$", backVi: "$x = 3$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(5, 2, "Find the missing digit(s) so each number satisfies the given divisibility rule.", "Tìm chữ số còn thiếu để mỗi số thỏa mãn dấu hiệu chia hết cho trước."),
+  },
+  {
+    id: "w5-thu-div-rule-application",
+    week: 5,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 5 · Term 4",
+    date: "2026-11-05",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Applying Divisibility Rules to Real Problems",
+    titleVi: "Ứng dụng dấu hiệu chia hết vào bài toán thực tế",
+    learningIntentions: [
+      "Choose the right divisibility rule for a given problem.",
+      "Combine rules to solve multi-step real-world problems.",
+    ],
+    learningIntentionsVi: [
+      "Chọn dấu hiệu chia hết phù hợp cho mỗi bài toán.",
+      "Kết hợp các dấu hiệu để giải bài toán thực tế nhiều bước.",
+    ],
+    video: weekVideo(5, "Applying Divisibility Rules", "Ứng dụng dấu hiệu chia hết", 11),
+    visualModel: {
+      description:
+        "Quick reference: 2 → last digit even; 5 → last digit 0 or 5; 3 → digit sum $\\vdots 3$; 9 → digit sum $\\vdots 9$.",
+      descriptionVi:
+        "Tra cứu nhanh: 2 → chữ số tận cùng chẵn; 5 → chữ số tận cùng 0 hoặc 5; 3 → tổng chữ số $\\vdots 3$; 9 → tổng chữ số $\\vdots 9$.",
+      glossary: [
+        { en: "apply", vi: "áp dụng", note: "use a rule to solve a problem" },
+        { en: "combine", vi: "kết hợp", note: "use more than one rule together" },
+        { en: "real-world", vi: "thực tế", note: "based on a real situation" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w5-thu-mc-1",
+          prompt: "A number is divisible by 2 and 3. Is it necessarily divisible by 6?",
+          promptVi: "Một số chia hết cho 2 và 3. Nó có chắc chia hết cho 6 không?",
+          options: ["Yes", "No", "Only if it is even", "Only if it is odd"],
+          correctIndex: 0,
+          explanation: "2 and 3 are coprime, so divisibility by both implies divisibility by 6.",
+          explanationVi: "2 và 3 nguyên tố cùng nhau, nên chia hết cho cả hai thì chia hết cho 6.",
+        },
+        {
+          id: "w5-thu-mc-2",
+          prompt: "Which number is divisible by 3, 5, and 9?",
+          promptVi: "Số nào chia hết cho 3, 5 và 9?",
+          options: ["$45$", "$50$", "$63$", "$75$"],
+          correctIndex: 0,
+          explanation: "45 ends in 5 (÷5) and has digit sum 9 (÷3 and ÷9).",
+          explanationVi: "45 tận cùng là 5 (÷5) và tổng chữ số 9 (÷3 và ÷9).",
+        },
+        {
+          id: "w5-thu-mc-3",
+          prompt: "A number ends in 0. Which rules does it satisfy?",
+          promptVi: "Một số tận cùng là 0. Nó thỏa mãn những dấu hiệu nào?",
+          options: ["Only 2", "Only 5", "Both 2 and 5", "Neither"],
+          correctIndex: 2,
+          explanation: "Ending in 0 satisfies both the rule for 2 and the rule for 5.",
+          explanationVi: "Tận cùng là 0 thỏa mãn cả dấu hiệu chia hết cho 2 và cho 5.",
+        },
+      ],
+      flashcards: [
+        { id: "w5-thu-fc-1", front: "Divisible by 6", frontVi: "Chia hết cho 6", back: "Divisible by both 2 and 3", backVi: "Chia hết cho cả 2 và 3" },
+        { id: "w5-thu-fc-2", front: "Divisible by 15", frontVi: "Chia hết cho 15", back: "Divisible by both 3 and 5", backVi: "Chia hết cho cả 3 và 5" },
+        { id: "w5-thu-fc-3", front: "Divisible by 45", frontVi: "Chia hết cho 45", back: "Divisible by both 5 and 9", backVi: "Chia hết cho cả 5 và 9" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(5, 3, "Apply and combine divisibility rules to solve real-world problems.", "Áp dụng và kết hợp dấu hiệu chia hết để giải bài toán thực tế."),
+  },
+  {
+    id: "w5-fri-div-rules-review",
+    week: 5,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 5 · Term 4",
+    date: "2026-11-06",
+    subject: "maths",
+    moduleId: "divisibility",
+    title: "Divisibility Rules Review & Challenge",
+    titleVi: "Ôn tập & bài toán nâng cao về dấu hiệu chia hết",
+    learningIntentions: [
+      "Consolidate all divisibility rules for 2, 3, 5, and 9.",
+      "Solve challenge problems that combine several rules.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố tất cả dấu hiệu chia hết cho 2, 3, 5 và 9.",
+      "Giải bài toán nâng cao kết hợp nhiều dấu hiệu.",
+    ],
+    video: weekVideo(5, "Divisibility Rules Review", "Ôn tập dấu hiệu chia hết", 12),
+    visualModel: {
+      description:
+        "Week 5 summary: 2 → last digit even; 5 → last digit 0 or 5; 3 → digit sum $\\vdots 3$; 9 → digit sum $\\vdots 9$; combine rules for 6, 15, 45.",
+      descriptionVi:
+        "Tóm tắt Tuần 5: 2 → chữ số tận cùng chẵn; 5 → chữ số tận cùng 0 hoặc 5; 3 → tổng chữ số $\\vdots 3$; 9 → tổng chữ số $\\vdots 9$; kết hợp cho 6, 15, 45.",
+      glossary: [
+        { en: "review", vi: "ôn tập", note: "revisiting the week's rules" },
+        { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining rules" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w5-fri-mc-1",
+          prompt: "Which number is divisible by 9?",
+          promptVi: "Số nào chia hết cho 9?",
+          options: ["$123$", "$234$", "$345$", "$456$"],
+          correctIndex: 1,
+          explanation: "$2+3+4=9$, so 234 is divisible by 9.",
+          explanationVi: "$2+3+4=9$, nên 234 chia hết cho 9.",
+        },
+        {
+          id: "w5-fri-mc-2",
+          prompt: "Find $x$ so that $\\overline{1x5}$ is divisible by 3.",
+          promptVi: "Tìm $x$ để $\\overline{1x5}$ chia hết cho 3.",
+          options: ["$x = 0$", "$x = 1$", "$x = 2$", "$x = 4$"],
+          correctIndex: 0,
+          explanation: "$1 + x + 5 = 6 + x \\vdots 3$ gives $x \\in \\{0, 3, 6, 9\\}$; only $x = 0$ is listed.",
+          explanationVi: "$1 + x + 5 = 6 + x \\vdots 3$ cho $x \\in \\{0, 3, 6, 9\\}$; chỉ có $x = 0$ trong đáp án.",
+        },
+        {
+          id: "w5-fri-mc-3",
+          prompt: "Which number is divisible by 2, 3, and 5?",
+          promptVi: "Số nào chia hết cho 2, 3 và 5?",
+          options: ["$30$", "$45$", "$50$", "$63$"],
+          correctIndex: 0,
+          explanation: "30 ends in 0 (÷2, ÷5) and has digit sum 3 (÷3).",
+          explanationVi: "30 tận cùng là 0 (÷2, ÷5) và tổng chữ số 3 (÷3).",
+        },
+      ],
+      flashcards: [
+        { id: "w5-fri-fc-1", front: "Divisible by 2", frontVi: "Chia hết cho 2", back: "Last digit even", backVi: "Chữ số tận cùng chẵn" },
+        { id: "w5-fri-fc-2", front: "Divisible by 5", frontVi: "Chia hết cho 5", back: "Last digit 0 or 5", backVi: "Chữ số tận cùng 0 hoặc 5" },
+        { id: "w5-fri-fc-3", front: "Divisible by 9", frontVi: "Chia hết cho 9", back: "Digit sum is a multiple of 9", backVi: "Tổng chữ số là bội của 9" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(5, 4, "Mixed divisibility review and challenge problems.", "Ôn tập dấu hiệu chia hết tổng hợp và bài toán nâng cao."),
+  },
+];
+
+const WEEK6_LESSONS: Lesson[] = [
+  {
+    id: "w6-mon-equilateral-triangle",
+    week: 6,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 6 · Term 4",
+    date: "2026-11-09",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Equilateral Triangles",
+    titleVi: "Tam giác đều",
+    learningIntentions: [
+      "Identify an equilateral triangle: three equal sides and three equal 60° angles.",
+      "Draw an equilateral triangle using a ruler and compass.",
+    ],
+    learningIntentionsVi: [
+      "Nhận biết tam giác đều: ba cạnh bằng nhau và ba góc bằng 60°.",
+      "Vẽ tam giác đều bằng thước và compa.",
+    ],
+    video: weekVideo(6, "Equilateral Triangles", "Tam giác đều", 9),
+    visualModel: {
+      description:
+        "An equilateral triangle has three equal sides and three equal angles of $60°$ each. Its perimeter is $3s$ where $s$ is the side length.",
+      descriptionVi:
+        "Tam giác đều có ba cạnh bằng nhau và ba góc bằng nhau, mỗi góc $60°$. Chu vi là $3s$ với $s$ là độ dài cạnh.",
+      glossary: [
+        { en: "equilateral", vi: "đều", note: "all sides equal" },
+        { en: "triangle", vi: "tam giác", note: "a three-sided polygon" },
+        { en: "perimeter", vi: "chu vi", note: "the total distance around a shape" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w6-mon-mc-1",
+          prompt: "How many equal sides does an equilateral triangle have?",
+          promptVi: "Tam giác đều có bao nhiêu cạnh bằng nhau?",
+          options: ["$1$", "$2$", "$3$", "$0$"],
+          correctIndex: 2,
+          explanation: "All three sides are equal.",
+          explanationVi: "Cả ba cạnh đều bằng nhau.",
+        },
+        {
+          id: "w6-mon-mc-2",
+          prompt: "What is each angle in an equilateral triangle?",
+          promptVi: "Mỗi góc trong tam giác đều bằng bao nhiêu?",
+          options: ["$30°$", "$45°$", "$60°$", "$90°$"],
+          correctIndex: 2,
+          explanation: "Each angle is $60°$ because $180° \\div 3 = 60°$.",
+          explanationVi: "Mỗi góc là $60°$ vì $180° \\div 3 = 60°$.",
+        },
+        {
+          id: "w6-mon-mc-3",
+          prompt: "An equilateral triangle has side $5\\text{ cm}$. What is its perimeter?",
+          promptVi: "Tam giác đều có cạnh $5\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$10\\text{ cm}$", "$15\\text{ cm}$", "$20\\text{ cm}$", "$25\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 3 \\times 5 = 15\\text{ cm}$.",
+          explanationVi: "Chu vi $= 3 \\times 5 = 15\\text{ cm}$.",
+        },
+      ],
+      flashcards: [
+        { id: "w6-mon-fc-1", front: "Equilateral triangle", frontVi: "Tam giác đều", back: "3 equal sides, 3 equal 60° angles", backVi: "3 cạnh bằng nhau, 3 góc bằng 60°" },
+        { id: "w6-mon-fc-2", front: "Perimeter of equilateral triangle", frontVi: "Chu vi tam giác đều", back: "$3s$", backVi: "$3s$" },
+        { id: "w6-mon-fc-3", front: "Sum of angles in a triangle", frontVi: "Tổng các góc trong tam giác", back: "$180°$", backVi: "$180°$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(6, 0, "Identify and draw equilateral triangles, and calculate their perimeters.", "Nhận biết và vẽ tam giác đều, tính chu vi."),
+  },
+  {
+    id: "w6-tue-square",
+    week: 6,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 6 · Term 4",
+    date: "2026-11-10",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Squares",
+    titleVi: "Hình vuông",
+    learningIntentions: [
+      "Identify a square: four equal sides and four right angles.",
+      "Calculate the perimeter and area of a square.",
+    ],
+    learningIntentionsVi: [
+      "Nhận biết hình vuông: bốn cạnh bằng nhau và bốn góc vuông.",
+      "Tính chu vi và diện tích hình vuông.",
+    ],
+    video: weekVideo(6, "Squares", "Hình vuông", 9),
+    visualModel: {
+      description:
+        "A square has four equal sides and four $90°$ angles. Perimeter $= 4s$; area $= s^2$.",
+      descriptionVi:
+        "Hình vuông có bốn cạnh bằng nhau và bốn góc $90°$. Chu vi $= 4s$; diện tích $= s^2$.",
+      glossary: [
+        { en: "square", vi: "hình vuông", note: "a quadrilateral with four equal sides and four right angles" },
+        { en: "right angle", vi: "góc vuông", note: "an angle of 90°" },
+        { en: "area", vi: "diện tích", note: "the amount of surface a shape covers" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w6-tue-mc-1",
+          prompt: "How many right angles does a square have?",
+          promptVi: "Hình vuông có bao nhiêu góc vuông?",
+          options: ["$1$", "$2$", "$3$", "$4$"],
+          correctIndex: 3,
+          explanation: "All four angles are right angles.",
+          explanationVi: "Cả bốn góc đều là góc vuông.",
+        },
+        {
+          id: "w6-tue-mc-2",
+          prompt: "A square has side $6\\text{ cm}$. What is its perimeter?",
+          promptVi: "Hình vuông có cạnh $6\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$12\\text{ cm}$", "$18\\text{ cm}$", "$24\\text{ cm}$", "$36\\text{ cm}$"],
+          correctIndex: 2,
+          explanation: "Perimeter $= 4 \\times 6 = 24\\text{ cm}$.",
+          explanationVi: "Chu vi $= 4 \\times 6 = 24\\text{ cm}$.",
+        },
+        {
+          id: "w6-tue-mc-3",
+          prompt: "A square has side $6\\text{ cm}$. What is its area?",
+          promptVi: "Hình vuông có cạnh $6\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$12\\text{ cm}^2$", "$24\\text{ cm}^2$", "$36\\text{ cm}^2$", "$48\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 6^2 = 36\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 6^2 = 36\\text{ cm}^2$.",
+        },
+      ],
+      flashcards: [
+        { id: "w6-tue-fc-1", front: "Square properties", frontVi: "Tính chất hình vuông", back: "4 equal sides, 4 right angles", backVi: "4 cạnh bằng nhau, 4 góc vuông" },
+        { id: "w6-tue-fc-2", front: "Perimeter of square", frontVi: "Chu vi hình vuông", back: "$4s$", backVi: "$4s$" },
+        { id: "w6-tue-fc-3", front: "Area of square", frontVi: "Diện tích hình vuông", back: "$s^2$", backVi: "$s^2$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(6, 1, "Identify squares and calculate their perimeter and area.", "Nhận biết hình vuông và tính chu vi, diện tích."),
+  },
+  {
+    id: "w6-wed-regular-hexagon",
+    week: 6,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 6 · Term 4",
+    date: "2026-11-11",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Regular Hexagons",
+    titleVi: "Lục giác đều",
+    learningIntentions: [
+      "Identify a regular hexagon: six equal sides and six equal angles.",
+      "Calculate the perimeter of a regular hexagon.",
+    ],
+    learningIntentionsVi: [
+      "Nhận biết lục giác đều: sáu cạnh bằng nhau và sáu góc bằng nhau.",
+      "Tính chu vi lục giác đều.",
+    ],
+    video: weekVideo(6, "Regular Hexagons", "Lục giác đều", 9),
+    visualModel: {
+      description:
+        "A regular hexagon has six equal sides and six equal angles of $120°$ each. Perimeter $= 6s$.",
+      descriptionVi:
+        "Lục giác đều có sáu cạnh bằng nhau và sáu góc bằng nhau, mỗi góc $120°$. Chu vi $= 6s$.",
+      glossary: [
+        { en: "hexagon", vi: "lục giác", note: "a six-sided polygon" },
+        { en: "regular", vi: "đều", note: "all sides and all angles equal" },
+        { en: "perimeter", vi: "chu vi", note: "the total distance around a shape" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w6-wed-mc-1",
+          prompt: "How many sides does a hexagon have?",
+          promptVi: "Lục giác có bao nhiêu cạnh?",
+          options: ["$4$", "$5$", "$6$", "$8$"],
+          correctIndex: 2,
+          explanation: "A hexagon has six sides.",
+          explanationVi: "Lục giác có sáu cạnh.",
+        },
+        {
+          id: "w6-wed-mc-2",
+          prompt: "What is each interior angle of a regular hexagon?",
+          promptVi: "Mỗi góc trong của lục giác đều bằng bao nhiêu?",
+          options: ["$60°$", "$90°$", "$120°$", "$150°$"],
+          correctIndex: 2,
+          explanation: "Each interior angle is $120°$.",
+          explanationVi: "Mỗi góc trong là $120°$.",
+        },
+        {
+          id: "w6-wed-mc-3",
+          prompt: "A regular hexagon has side $4\\text{ cm}$. What is its perimeter?",
+          promptVi: "Lục giác đều có cạnh $4\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$16\\text{ cm}$", "$20\\text{ cm}$", "$24\\text{ cm}$", "$28\\text{ cm}$"],
+          correctIndex: 2,
+          explanation: "Perimeter $= 6 \\times 4 = 24\\text{ cm}$.",
+          explanationVi: "Chu vi $= 6 \\times 4 = 24\\text{ cm}$.",
+        },
+      ],
+      flashcards: [
+        { id: "w6-wed-fc-1", front: "Regular hexagon", frontVi: "Lục giác đều", back: "6 equal sides, 6 equal 120° angles", backVi: "6 cạnh bằng nhau, 6 góc bằng 120°" },
+        { id: "w6-wed-fc-2", front: "Perimeter of regular hexagon", frontVi: "Chu vi lục giác đều", back: "$6s$", backVi: "$6s$" },
+        { id: "w6-wed-fc-3", front: "Hexagon sides", frontVi: "Số cạnh lục giác", back: "$6$", backVi: "$6$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(6, 2, "Identify regular hexagons and calculate their perimeters.", "Nhận biết lục giác đều và tính chu vi."),
+  },
+  {
+    id: "w6-thu-shape-properties",
+    week: 6,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 6 · Term 4",
+    date: "2026-11-12",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Comparing Shape Properties",
+    titleVi: "So sánh tính chất các hình",
+    learningIntentions: [
+      "Compare sides, angles, and symmetry of triangles, squares, and hexagons.",
+      "Classify shapes by their properties.",
+    ],
+    learningIntentionsVi: [
+      "So sánh cạnh, góc và tính đối xứng của tam giác, hình vuông và lục giác.",
+      "Phân loại hình theo tính chất.",
+    ],
+    video: weekVideo(6, "Comparing Shape Properties", "So sánh tính chất các hình", 10),
+    visualModel: {
+      description:
+        "Comparison table: triangle (3 sides, 3 angles), square (4 sides, 4 right angles), hexagon (6 sides, 6 angles). Regular shapes have all sides and angles equal.",
+      descriptionVi:
+        "Bảng so sánh: tam giác (3 cạnh, 3 góc), hình vuông (4 cạnh, 4 góc vuông), lục giác (6 cạnh, 6 góc). Hình đều có tất cả cạnh và góc bằng nhau.",
+      glossary: [
+        { en: "property", vi: "tính chất", note: "a feature of a shape, such as side length or angle" },
+        { en: "classify", vi: "phân loại", note: "group shapes by shared properties" },
+        { en: "symmetry", vi: "đối xứng", note: "a shape looks the same when folded or rotated" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w6-thu-mc-1",
+          prompt: "Which shape has the most sides?",
+          promptVi: "Hình nào có nhiều cạnh nhất?",
+          options: ["Triangle", "Square", "Hexagon", "All equal"],
+          correctIndex: 2,
+          explanation: "A hexagon has 6 sides, more than a triangle (3) or square (4).",
+          explanationVi: "Lục giác có 6 cạnh, nhiều hơn tam giác (3) và hình vuông (4).",
+        },
+        {
+          id: "w6-thu-mc-2",
+          prompt: "Which shape has four right angles?",
+          promptVi: "Hình nào có bốn góc vuông?",
+          options: ["Triangle", "Square", "Hexagon", "None"],
+          correctIndex: 1,
+          explanation: "A square has four right angles.",
+          explanationVi: "Hình vuông có bốn góc vuông.",
+        },
+        {
+          id: "w6-thu-mc-3",
+          prompt: "Which of these is a regular polygon?",
+          promptVi: "Hình nào sau đây là đa giác đều?",
+          options: ["A scalene triangle", "A rectangle", "An equilateral triangle", "A parallelogram"],
+          correctIndex: 2,
+          explanation: "An equilateral triangle has all sides and angles equal, so it is regular.",
+          explanationVi: "Tam giác đều có tất cả cạnh và góc bằng nhau, nên là đa giác đều.",
+        },
+      ],
+      flashcards: [
+        { id: "w6-thu-fc-1", front: "Triangle sides", frontVi: "Số cạnh tam giác", back: "$3$", backVi: "$3$" },
+        { id: "w6-thu-fc-2", front: "Square sides", frontVi: "Số cạnh hình vuông", back: "$4$", backVi: "$4$" },
+        { id: "w6-thu-fc-3", front: "Hexagon sides", frontVi: "Số cạnh lục giác", back: "$6$", backVi: "$6$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(6, 3, "Compare and classify shapes by their properties.", "So sánh và phân loại hình theo tính chất."),
+  },
+  {
+    id: "w6-fri-geometry-review",
+    week: 6,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 6 · Term 4",
+    date: "2026-11-13",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Geometry Review & Challenge",
+    titleVi: "Ôn tập hình học & bài toán nâng cao",
+    learningIntentions: [
+      "Consolidate properties of triangles, squares, and hexagons.",
+      "Solve challenge problems combining shape properties.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố tính chất của tam giác, hình vuông và lục giác.",
+      "Giải bài toán nâng cao kết hợp tính chất các hình.",
+    ],
+    video: weekVideo(6, "Geometry Review", "Ôn tập hình học", 12),
+    visualModel: {
+      description:
+        "Week 6 summary: equilateral triangle (3 equal sides, 60° angles), square (4 equal sides, 90° angles), regular hexagon (6 equal sides, 120° angles).",
+      descriptionVi:
+        "Tóm tắt Tuần 6: tam giác đều (3 cạnh bằng nhau, góc 60°), hình vuông (4 cạnh bằng nhau, góc 90°), lục giác đều (6 cạnh bằng nhau, góc 120°).",
+      glossary: [
+        { en: "review", vi: "ôn tập", note: "revisiting the week's shapes" },
+        { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining shapes" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w6-fri-mc-1",
+          prompt: "Which shape has all angles equal to 60°?",
+          promptVi: "Hình nào có tất cả các góc bằng 60°?",
+          options: ["Square", "Equilateral triangle", "Regular hexagon", "Rectangle"],
+          correctIndex: 1,
+          explanation: "An equilateral triangle has three 60° angles.",
+          explanationVi: "Tam giác đều có ba góc 60°.",
+        },
+        {
+          id: "w6-fri-mc-2",
+          prompt: "A regular hexagon has side $7\\text{ cm}$. What is its perimeter?",
+          promptVi: "Lục giác đều có cạnh $7\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$28\\text{ cm}$", "$35\\text{ cm}$", "$42\\text{ cm}$", "$49\\text{ cm}$"],
+          correctIndex: 2,
+          explanation: "Perimeter $= 6 \\times 7 = 42\\text{ cm}$.",
+          explanationVi: "Chu vi $= 6 \\times 7 = 42\\text{ cm}$.",
+        },
+        {
+          id: "w6-fri-mc-3",
+          prompt: "A square has perimeter $20\\text{ cm}$. What is its side length?",
+          promptVi: "Hình vuông có chu vi $20\\text{ cm}$. Cạnh của nó là bao nhiêu?",
+          options: ["$4\\text{ cm}$", "$5\\text{ cm}$", "$6\\text{ cm}$", "$10\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "$4s = 20$, so $s = 5\\text{ cm}$.",
+          explanationVi: "$4s = 20$, nên $s = 5\\text{ cm}$.",
+        },
+      ],
+      flashcards: [
+        { id: "w6-fri-fc-1", front: "Equilateral triangle angles", frontVi: "Góc tam giác đều", back: "$60°$ each", backVi: "$60°$ mỗi góc" },
+        { id: "w6-fri-fc-2", front: "Square angles", frontVi: "Góc hình vuông", back: "$90°$ each", backVi: "$90°$ mỗi góc" },
+        { id: "w6-fri-fc-3", front: "Regular hexagon angles", frontVi: "Góc lục giác đều", back: "$120°$ each", backVi: "$120°$ mỗi góc" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(6, 4, "Mixed geometry review and challenge problems.", "Ôn tập hình học tổng hợp và bài toán nâng cao."),
+  },
+];
+
+const WEEK7_LESSONS: Lesson[] = [
+  {
+    id: "w7-mon-rectangle",
+    week: 7,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 7 · Term 4",
+    date: "2026-11-16",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Rectangles",
+    titleVi: "Hình chữ nhật",
+    learningIntentions: [
+      "Identify a rectangle: four right angles and opposite sides equal.",
+      "Calculate the perimeter and area of a rectangle.",
+    ],
+    learningIntentionsVi: [
+      "Nhận biết hình chữ nhật: bốn góc vuông và các cạnh đối bằng nhau.",
+      "Tính chu vi và diện tích hình chữ nhật.",
+    ],
+    video: weekVideo(7, "Rectangles", "Hình chữ nhật", 9),
+    visualModel: {
+      description:
+        "A rectangle has four right angles and opposite sides equal. Perimeter $= 2(l + w)$; area $= l \\times w$.",
+      descriptionVi:
+        "Hình chữ nhật có bốn góc vuông và các cạnh đối bằng nhau. Chu vi $= 2(l + w)$; diện tích $= l \\times w$.",
+      glossary: [
+        { en: "rectangle", vi: "hình chữ nhật", note: "a quadrilateral with four right angles" },
+        { en: "length", vi: "chiều dài", note: "the longer side of a rectangle" },
+        { en: "width", vi: "chiều rộng", note: "the shorter side of a rectangle" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w7-mon-mc-1",
+          prompt: "How many right angles does a rectangle have?", 
+          promptVi: "Hình chữ nhật có bao nhiêu góc vuông?",
+          options: ["$1$", "$2$", "$3$", "$4$"],
+          correctIndex: 3,
+          explanation: "All four angles are right angles.",
+          explanationVi: "Cả bốn góc đều là góc vuông.",
+        },
+        {
+          id: "w7-mon-mc-2",
+          prompt: "A rectangle is $8\\text{ cm}$ by $3\\text{ cm}$. What is its perimeter?",
+          promptVi: "Hình chữ nhật có kích thước $8\\text{ cm}$ và $3\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$11\\text{ cm}$", "$22\\text{ cm}$", "$24\\text{ cm}$", "$16\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 2(8 + 3) = 22\\text{ cm}$.",
+          explanationVi: "Chu vi $= 2(8 + 3) = 22\\text{ cm}$.",
+        },
+        {
+          id: "w7-mon-mc-3",
+          prompt: "A rectangle is $8\\text{ cm}$ by $3\\text{ cm}$. What is its area?",
+          promptVi: "Hình chữ nhật có kích thước $8\\text{ cm}$ và $3\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$11\\text{ cm}^2$", "$22\\text{ cm}^2$", "$24\\text{ cm}^2$", "$48\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 8 \\times 3 = 24\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 8 \\times 3 = 24\\text{ cm}^2$.",
+        },
+      ],
+      flashcards: [
+        { id: "w7-mon-fc-1", front: "Rectangle properties", frontVi: "Tính chất hình chữ nhật", back: "4 right angles, opposite sides equal", backVi: "4 góc vuông, cạnh đối bằng nhau" },
+        { id: "w7-mon-fc-2", front: "Perimeter of rectangle", frontVi: "Chu vi hình chữ nhật", back: "$2(l + w)$", backVi: "$2(l + w)$" },
+        { id: "w7-mon-fc-3", front: "Area of rectangle", frontVi: "Diện tích hình chữ nhật", back: "$l \\times w$", backVi: "$l \\times w$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(7, 0, "Identify rectangles and calculate their perimeter and area.", "Nhận biết hình chữ nhật và tính chu vi, diện tích."),
+  },
+  {
+    id: "w7-tue-rhombus",
+    week: 7,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 7 · Term 4",
+    date: "2026-11-17",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Rhombuses",
+    titleVi: "Hình thoi",
+    learningIntentions: [
+      "Identify a rhombus: four equal sides with opposite angles equal.",
+      "Calculate the perimeter of a rhombus.",
+    ],
+    learningIntentionsVi: [
+      "Nhận biết hình thoi: bốn cạnh bằng nhau, các góc đối bằng nhau.",
+      "Tính chu vi hình thoi.",
+    ],
+    video: weekVideo(7, "Rhombuses", "Hình thoi", 9),
+    visualModel: {
+      description:
+        "A rhombus has four equal sides; opposite angles are equal and diagonals bisect at right angles. Perimeter $= 4s$.",
+      descriptionVi:
+        "Hình thoi có bốn cạnh bằng nhau; các góc đối bằng nhau và hai đường chéo vuông góc tại trung điểm. Chu vi $= 4s$.",
+      glossary: [
+        { en: "rhombus", vi: "hình thoi", note: "a quadrilateral with four equal sides" },
+        { en: "diagonal", vi: "đường chéo", note: "a line joining two non-adjacent vertices" },
+        { en: "bisect", vi: "chia đôi", note: "to cut into two equal parts" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w7-tue-mc-1",
+          prompt: "How many equal sides does a rhombus have?",
+          promptVi: "Hình thoi có bao nhiêu cạnh bằng nhau?",
+          options: ["$1$", "$2$", "$3$", "$4$"],
+          correctIndex: 3,
+          explanation: "All four sides of a rhombus are equal.",
+          explanationVi: "Cả bốn cạnh của hình thoi đều bằng nhau.",
+        },
+        {
+          id: "w7-tue-mc-2",
+          prompt: "A rhombus has side $6\\text{ cm}$. What is its perimeter?",
+          promptVi: "Hình thoi có cạnh $6\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$12\\text{ cm}$", "$18\\text{ cm}$", "$24\\text{ cm}$", "$36\\text{ cm}$"],
+          correctIndex: 2,
+          explanation: "Perimeter $= 4 \\times 6 = 24\\text{ cm}$.",
+          explanationVi: "Chu vi $= 4 \\times 6 = 24\\text{ cm}$.",
+        },
+        {
+          id: "w7-tue-mc-3",
+          prompt: "Which statement about a rhombus is TRUE?",
+          promptVi: "Phát biểu nào về hình thoi là ĐÚNG?",
+          options: [
+            "All angles are 90°",
+            "Opposite angles are equal",
+            "Only two sides are equal",
+            "It has five sides",
+          ],
+          correctIndex: 1,
+          explanation: "In a rhombus, opposite angles are equal.",
+          explanationVi: "Trong hình thoi, các góc đối bằng nhau.",
+        },
+      ],
+      flashcards: [
+        { id: "w7-tue-fc-1", front: "Rhombus properties", frontVi: "Tính chất hình thoi", back: "4 equal sides, opposite angles equal", backVi: "4 cạnh bằng nhau, góc đối bằng nhau" },
+        { id: "w7-tue-fc-2", front: "Perimeter of rhombus", frontVi: "Chu vi hình thoi", back: "$4s$", backVi: "$4s$" },
+        { id: "w7-tue-fc-3", front: "Rhombus diagonals", frontVi: "Đường chéo hình thoi", back: "Bisect at right angles", backVi: "Vuông góc tại trung điểm" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(7, 1, "Identify rhombuses and calculate their perimeters.", "Nhận biết hình thoi và tính chu vi."),
+  },
+  {
+    id: "w7-wed-parallelogram",
+    week: 7,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 7 · Term 4",
+    date: "2026-11-18",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Parallelograms",
+    titleVi: "Hình bình hành",
+    learningIntentions: [
+      "Identify a parallelogram: opposite sides parallel and equal.",
+      "Calculate the perimeter of a parallelogram.",
+    ],
+    learningIntentionsVi: [
+      "Nhận biết hình bình hành: các cạnh đối song song và bằng nhau.",
+      "Tính chu vi hình bình hành.",
+    ],
+    video: weekVideo(7, "Parallelograms", "Hình bình hành", 9),
+    visualModel: {
+      description:
+        "A parallelogram has opposite sides parallel and equal, and opposite angles equal. Perimeter $= 2(a + b)$.",
+      descriptionVi:
+        "Hình bình hành có các cạnh đối song song và bằng nhau, các góc đối bằng nhau. Chu vi $= 2(a + b)$.",
+      glossary: [
+        { en: "parallelogram", vi: "hình bình hành", note: "a quadrilateral with both pairs of opposite sides parallel" },
+        { en: "parallel", vi: "song song", note: "lines that never meet" },
+        { en: "opposite sides", vi: "cạnh đối", note: "sides that do not share a vertex" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w7-wed-mc-1",
+          prompt: "In a parallelogram, opposite sides are...",
+          promptVi: "Trong hình bình hành, các cạnh đối...",
+          options: ["perpendicular", "parallel and equal", "always unequal", "curved"],
+          correctIndex: 1,
+          explanation: "Opposite sides of a parallelogram are parallel and equal.",
+          explanationVi: "Các cạnh đối của hình bình hành song song và bằng nhau.",
+        },
+        {
+          id: "w7-wed-mc-2",
+          prompt: "A parallelogram has sides $7\\text{ cm}$ and $4\\text{ cm}$. What is its perimeter?",
+          promptVi: "Hình bình hành có hai cạnh $7\\text{ cm}$ và $4\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$11\\text{ cm}$", "$22\\text{ cm}$", "$28\\text{ cm}$", "$14\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 2(7 + 4) = 22\\text{ cm}$.",
+          explanationVi: "Chu vi $= 2(7 + 4) = 22\\text{ cm}$.",
+        },
+        {
+          id: "w7-wed-mc-3",
+          prompt: "Which shape is NOT necessarily a parallelogram?",
+          promptVi: "Hình nào KHÔNG nhất thiết là hình bình hành?",
+          options: ["Rectangle", "Rhombus", "Square", "Trapezoid"],
+          correctIndex: 3,
+          explanation: "A trapezoid has only one pair of parallel sides, so it is not necessarily a parallelogram.",
+          explanationVi: "Hình thang chỉ có một cặp cạnh song song, nên không nhất thiết là hình bình hành.",
+        },
+      ],
+      flashcards: [
+        { id: "w7-wed-fc-1", front: "Parallelogram properties", frontVi: "Tính chất hình bình hành", back: "Opposite sides parallel and equal", backVi: "Cạnh đối song song và bằng nhau" },
+        { id: "w7-wed-fc-2", front: "Perimeter of parallelogram", frontVi: "Chu vi hình bình hành", back: "$2(a + b)$", backVi: "$2(a + b)$" },
+        { id: "w7-wed-fc-3", front: "Is a rectangle a parallelogram?", frontVi: "Hình chữ nhật có phải hình bình hành không?", back: "Yes", backVi: "Có" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(7, 2, "Identify parallelograms and calculate their perimeters.", "Nhận biết hình bình hành và tính chu vi."),
+  },
+  {
+    id: "w7-thu-quadrilateral-compare",
+    week: 7,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 7 · Term 4",
+    date: "2026-11-19",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Comparing Quadrilaterals",
+    titleVi: "So sánh các tứ giác",
+    learningIntentions: [
+      "Compare rectangles, rhombuses, and parallelograms by their properties.",
+      "Classify quadrilaterals using a hierarchy.",
+    ],
+    learningIntentionsVi: [
+      "So sánh hình chữ nhật, hình thoi và hình bình hành theo tính chất.",
+      "Phân loại tứ giác theo sơ đồ phân cấp.",
+    ],
+    video: weekVideo(7, "Comparing Quadrilaterals", "So sánh các tứ giác", 10),
+    visualModel: {
+      description:
+        "Hierarchy: all squares are rhombuses and rectangles; all rectangles and rhombuses are parallelograms; all parallelograms are quadrilaterals.",
+      descriptionVi:
+        "Phân cấp: mọi hình vuông đều là hình thoi và hình chữ nhật; mọi hình chữ nhật và hình thoi đều là hình bình hành; mọi hình bình hành đều là tứ giác.",
+      glossary: [
+        { en: "quadrilateral", vi: "tứ giác", note: "a four-sided polygon" },
+        { en: "hierarchy", vi: "phân cấp", note: "a ranking where each level includes the one below" },
+        { en: "classify", vi: "phân loại", note: "group shapes by shared properties" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w7-thu-mc-1",
+          prompt: "Is every square a rectangle?",
+          promptVi: "Mọi hình vuông có phải là hình chữ nhật không?",
+          options: ["Yes", "No", "Only if it is large", "Only if it is small"],
+          correctIndex: 0,
+          explanation: "A square has four right angles, so it satisfies the definition of a rectangle.",
+          explanationVi: "Hình vuông có bốn góc vuông, nên thỏa mãn định nghĩa hình chữ nhật.",
+        },
+        {
+          id: "w7-thu-mc-2",
+          prompt: "Is every rhombus a parallelogram?",
+          promptVi: "Mọi hình thoi có phải là hình bình hành không?",
+          options: ["Yes", "No", "Only if it has right angles", "Only if it is a square"],
+          correctIndex: 0,
+          explanation: "A rhombus has both pairs of opposite sides parallel, so it is a parallelogram.",
+          explanationVi: "Hình thoi có hai cặp cạnh đối song song, nên là hình bình hành.",
+        },
+        {
+          id: "w7-thu-mc-3",
+          prompt: "Which quadrilateral has four right angles AND four equal sides?",
+          promptVi: "Tứ giác nào có bốn góc vuông VÀ bốn cạnh bằng nhau?",
+          options: ["Rectangle", "Rhombus", "Square", "Parallelogram"],
+          correctIndex: 2,
+          explanation: "A square has both four right angles and four equal sides.",
+          explanationVi: "Hình vuông có cả bốn góc vuông và bốn cạnh bằng nhau.",
+        },
+      ],
+      flashcards: [
+        { id: "w7-thu-fc-1", front: "Square is a...", frontVi: "Hình vuông là...", back: "Rectangle and rhombus", backVi: "Hình chữ nhật và hình thoi" },
+        { id: "w7-thu-fc-2", front: "Rhombus is a...", frontVi: "Hình thoi là...", back: "Parallelogram", backVi: "Hình bình hành" },
+        { id: "w7-thu-fc-3", front: "Rectangle is a...", frontVi: "Hình chữ nhật là...", back: "Parallelogram", backVi: "Hình bình hành" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(7, 3, "Compare and classify quadrilaterals by their properties.", "So sánh và phân loại tứ giác theo tính chất."),
+  },
+  {
+    id: "w7-fri-quadrilateral-review",
+    week: 7,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 7 · Term 4",
+    date: "2026-11-20",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Quadrilateral Review & Challenge",
+    titleVi: "Ôn tập tứ giác & bài toán nâng cao",
+    learningIntentions: [
+      "Consolidate properties of rectangles, rhombuses, and parallelograms.",
+      "Solve challenge problems combining quadrilateral properties.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố tính chất của hình chữ nhật, hình thoi và hình bình hành.",
+      "Giải bài toán nâng cao kết hợp tính chất tứ giác.",
+    ],
+    video: weekVideo(7, "Quadrilateral Review", "Ôn tập tứ giác", 12),
+    visualModel: {
+      description:
+        "Week 7 summary: rectangle (4 right angles), rhombus (4 equal sides), parallelogram (opposite sides parallel and equal).",
+      descriptionVi:
+        "Tóm tắt Tuần 7: hình chữ nhật (4 góc vuông), hình thoi (4 cạnh bằng nhau), hình bình hành (cạnh đối song song và bằng nhau).",
+      glossary: [
+        { en: "review", vi: "ôn tập", note: "revisiting the week's quadrilaterals" },
+        { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining quadrilaterals" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w7-fri-mc-1",
+          prompt: "A rhombus has side $9\\text{ cm}$. What is its perimeter?",
+          promptVi: "Hình thoi có cạnh $9\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$18\\text{ cm}$", "$27\\text{ cm}$", "$36\\text{ cm}$", "$45\\text{ cm}$"],
+          correctIndex: 2,
+          explanation: "Perimeter $= 4 \\times 9 = 36\\text{ cm}$.",
+          explanationVi: "Chu vi $= 4 \\times 9 = 36\\text{ cm}$.",
+        },
+        {
+          id: "w7-fri-mc-2",
+          prompt: "A rectangle has perimeter $30\\text{ cm}$ and length $10\\text{ cm}$. What is its width?",
+          promptVi: "Hình chữ nhật có chu vi $30\\text{ cm}$ và chiều dài $10\\text{ cm}$. Chiều rộng là bao nhiêu?",
+          options: ["$3\\text{ cm}$", "$5\\text{ cm}$", "$10\\text{ cm}$", "$15\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "$2(10 + w) = 30 \\Rightarrow 10 + w = 15 \\Rightarrow w = 5\\text{ cm}$.",
+          explanationVi: "$2(10 + w) = 30 \\Rightarrow 10 + w = 15 \\Rightarrow w = 5\\text{ cm}$.",
+        },
+        {
+          id: "w7-fri-mc-3",
+          prompt: "Which quadrilateral has opposite sides parallel but no right angles?",
+          promptVi: "Tứ giác nào có cạnh đối song song nhưng không có góc vuông?",
+          options: ["Rectangle", "Square", "Rhombus (non-square)", "Trapezoid"],
+          correctIndex: 2,
+          explanation: "A non-square rhombus has parallel opposite sides but no right angles.",
+          explanationVi: "Hình thoi không phải hình vuông có cạnh đối song song nhưng không có góc vuông.",
+        },
+      ],
+      flashcards: [
+        { id: "w7-fri-fc-1", front: "Rectangle perimeter", frontVi: "Chu vi hình chữ nhật", back: "$2(l + w)$", backVi: "$2(l + w)$" },
+        { id: "w7-fri-fc-2", front: "Rhombus perimeter", frontVi: "Chu vi hình thoi", back: "$4s$", backVi: "$4s$" },
+        { id: "w7-fri-fc-3", front: "Parallelogram perimeter", frontVi: "Chu vi hình bình hành", back: "$2(a + b)$", backVi: "$2(a + b)$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(7, 4, "Mixed quadrilateral review and challenge problems.", "Ôn tập tứ giác tổng hợp và bài toán nâng cao."),
+  },
+];
+
+const WEEK8_LESSONS: Lesson[] = [
+  {
+    id: "w8-mon-perimeter",
+    week: 8,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 8 · Term 4",
+    date: "2026-11-23",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Perimeter of Plane Shapes",
+    titleVi: "Chu vi các hình phẳng",
+    learningIntentions: [
+      "Calculate the perimeter of rectangles, squares, and triangles.",
+      "Solve real-world perimeter problems.",
+    ],
+    learningIntentionsVi: [
+      "Tính chu vi hình chữ nhật, hình vuông và tam giác.",
+      "Giải bài toán thực tế về chu vi.",
+    ],
+    video: weekVideo(8, "Perimeter of Plane Shapes", "Chu vi các hình phẳng", 10),
+    visualModel: {
+      description:
+        "Perimeter is the total distance around a shape. Rectangle: $2(l + w)$; square: $4s$; triangle: $a + b + c$.",
+      descriptionVi:
+        "Chu vi là tổng độ dài đường bao quanh hình. Hình chữ nhật: $2(l + w)$; hình vuông: $4s$; tam giác: $a + b + c$.",
+      glossary: [
+        { en: "perimeter", vi: "chu vi", note: "the total distance around a shape" },
+        { en: "plane shape", vi: "hình phẳng", note: "a flat 2D shape" },
+        { en: "boundary", vi: "đường bao", note: "the outline of a shape" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w8-mon-mc-1",
+          prompt: "A rectangle is $12\\text{ m}$ by $5\\text{ m}$. What is its perimeter?",
+          promptVi: "Hình chữ nhật có kích thước $12\\text{ m}$ và $5\\text{ m}$. Chu vi là bao nhiêu?",
+          options: ["$17\\text{ m}$", "$34\\text{ m}$", "$60\\text{ m}$", "$24\\text{ m}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 2(12 + 5) = 34\\text{ m}$.",
+          explanationVi: "Chu vi $= 2(12 + 5) = 34\\text{ m}$.",
+        },
+        {
+          id: "w8-mon-mc-2",
+          prompt: "A square has side $9\\text{ cm}$. What is its perimeter?",
+          promptVi: "Hình vuông có cạnh $9\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$18\\text{ cm}$", "$27\\text{ cm}$", "$36\\text{ cm}$", "$81\\text{ cm}$"],
+          correctIndex: 2,
+          explanation: "Perimeter $= 4 \\times 9 = 36\\text{ cm}$.",
+          explanationVi: "Chu vi $= 4 \\times 9 = 36\\text{ cm}$.",
+        },
+        {
+          id: "w8-mon-mc-3",
+          prompt: "A triangle has sides $3\\text{ cm}$, $4\\text{ cm}$, $5\\text{ cm}$. What is its perimeter?",
+          promptVi: "Tam giác có các cạnh $3\\text{ cm}$, $4\\text{ cm}$, $5\\text{ cm}$. Chu vi là bao nhiêu?",
+          options: ["$10\\text{ cm}$", "$12\\text{ cm}$", "$15\\text{ cm}$", "$20\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 3 + 4 + 5 = 12\\text{ cm}$.",
+          explanationVi: "Chu vi $= 3 + 4 + 5 = 12\\text{ cm}$.",
+        },
+      ],
+      flashcards: [
+        { id: "w8-mon-fc-1", front: "Perimeter of rectangle", frontVi: "Chu vi hình chữ nhật", back: "$2(l + w)$", backVi: "$2(l + w)$" },
+        { id: "w8-mon-fc-2", front: "Perimeter of square", frontVi: "Chu vi hình vuông", back: "$4s$", backVi: "$4s$" },
+        { id: "w8-mon-fc-3", front: "Perimeter of triangle", frontVi: "Chu vi tam giác", back: "$a + b + c$", backVi: "$a + b + c$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(8, 0, "Calculate perimeters of plane shapes and solve real-world problems.", "Tính chu vi các hình phẳng và giải bài toán thực tế."),
+  },
+  {
+    id: "w8-tue-area-rect-square",
+    week: 8,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 8 · Term 4",
+    date: "2026-11-24",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Area of Rectangles and Squares",
+    titleVi: "Diện tích hình chữ nhật và hình vuông",
+    learningIntentions: [
+      "Calculate the area of rectangles and squares.",
+      "Solve real-world area problems.",
+    ],
+    learningIntentionsVi: [
+      "Tính diện tích hình chữ nhật và hình vuông.",
+      "Giải bài toán thực tế về diện tích.",
+    ],
+    video: weekVideo(8, "Area of Rectangles and Squares", "Diện tích hình chữ nhật và hình vuông", 10),
+    visualModel: {
+      description:
+        "Area is the amount of surface a shape covers. Rectangle: $l \\times w$; square: $s^2$. Units are squared (e.g. $\\text{cm}^2$).",
+      descriptionVi:
+        "Diện tích là phần mặt phẳng hình chiếm. Hình chữ nhật: $l \\times w$; hình vuông: $s^2$. Đơn vị là bình phương (ví dụ $\\text{cm}^2$).",
+      glossary: [
+        { en: "area", vi: "diện tích", note: "the amount of surface a shape covers" },
+        { en: "square unit", vi: "đơn vị diện tích", note: "a unit of area, e.g. cm²" },
+        { en: "dimensions", vi: "kích thước", note: "the length and width of a shape" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w8-tue-mc-1",
+          prompt: "A rectangle is $12\\text{ m}$ by $5\\text{ m}$. What is its area?",
+          promptVi: "Hình chữ nhật có kích thước $12\\text{ m}$ và $5\\text{ m}$. Diện tích là bao nhiêu?",
+          options: ["$17\\text{ m}^2$", "$34\\text{ m}^2$", "$60\\text{ m}^2$", "$120\\text{ m}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 12 \\times 5 = 60\\text{ m}^2$.",
+          explanationVi: "Diện tích $= 12 \\times 5 = 60\\text{ m}^2$.",
+        },
+        {
+          id: "w8-tue-mc-2",
+          prompt: "A square has side $9\\text{ cm}$. What is its area?",
+          promptVi: "Hình vuông có cạnh $9\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$18\\text{ cm}^2$", "$36\\text{ cm}^2$", "$81\\text{ cm}^2$", "$90\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 9^2 = 81\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 9^2 = 81\\text{ cm}^2$.",
+        },
+        {
+          id: "w8-tue-mc-3",
+          prompt: "A rectangle has area $48\\text{ cm}^2$ and width $6\\text{ cm}$. What is its length?",
+          promptVi: "Hình chữ nhật có diện tích $48\\text{ cm}^2$ và chiều rộng $6\\text{ cm}$. Chiều dài là bao nhiêu?",
+          options: ["$6\\text{ cm}$", "$8\\text{ cm}$", "$12\\text{ cm}$", "$42\\text{ cm}$"],
+          correctIndex: 1,
+          explanation: "$l \\times 6 = 48 \\Rightarrow l = 8\\text{ cm}$.",
+          explanationVi: "$l \\times 6 = 48 \\Rightarrow l = 8\\text{ cm}$.",
+        },
+      ],
+      flashcards: [
+        { id: "w8-tue-fc-1", front: "Area of rectangle", frontVi: "Diện tích hình chữ nhật", back: "$l \\times w$", backVi: "$l \\times w$" },
+        { id: "w8-tue-fc-2", front: "Area of square", frontVi: "Diện tích hình vuông", back: "$s^2$", backVi: "$s^2$" },
+        { id: "w8-tue-fc-3", front: "Unit of area", frontVi: "Đơn vị diện tích", back: "Squared units (cm², m²)", backVi: "Đơn vị bình phương (cm², m²)" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(8, 1, "Calculate areas of rectangles and squares, and solve real-world problems.", "Tính diện tích hình chữ nhật và hình vuông, giải bài toán thực tế."),
+  },
+  {
+    id: "w8-wed-area-parallelogram-rhombus",
+    week: 8,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 8 · Term 4",
+    date: "2026-11-25",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Area of Parallelograms and Rhombuses",
+    titleVi: "Diện tích hình bình hành và hình thoi",
+    learningIntentions: [
+      "Calculate the area of a parallelogram: base × height.",
+      "Calculate the area of a rhombus using its diagonals.",
+    ],
+    learningIntentionsVi: [
+      "Tính diện tích hình bình hành: đáy × chiều cao.",
+      "Tính diện tích hình thoi bằng hai đường chéo.",
+    ],
+    video: weekVideo(8, "Area of Parallelograms and Rhombuses", "Diện tích hình bình hành và hình thoi", 11),
+    visualModel: {
+      description:
+        "Parallelogram area $= b \\times h$ (base × perpendicular height). Rhombus area $= \\frac{1}{2} d_1 d_2$ (half the product of the diagonals).",
+      descriptionVi:
+        "Diện tích hình bình hành $= b \\times h$ (đáy × chiều cao). Diện tích hình thoi $= \\frac{1}{2} d_1 d_2$ (nửa tích hai đường chéo).",
+      glossary: [
+        { en: "base", vi: "đáy", note: "the side a shape stands on" },
+        { en: "height", vi: "chiều cao", note: "the perpendicular distance from base to top" },
+        { en: "diagonal", vi: "đường chéo", note: "a line joining two non-adjacent vertices" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w8-wed-mc-1",
+          prompt: "A parallelogram has base $8\\text{ cm}$ and height $5\\text{ cm}$. What is its area?",
+          promptVi: "Hình bình hành có đáy $8\\text{ cm}$ và chiều cao $5\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$13\\text{ cm}^2$", "$26\\text{ cm}^2$", "$40\\text{ cm}^2$", "$80\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 8 \\times 5 = 40\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 8 \\times 5 = 40\\text{ cm}^2$.",
+        },
+        {
+          id: "w8-wed-mc-2",
+          prompt: "A rhombus has diagonals $6\\text{ cm}$ and $8\\text{ cm}$. What is its area?",
+          promptVi: "Hình thoi có hai đường chéo $6\\text{ cm}$ và $8\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$14\\text{ cm}^2$", "$24\\text{ cm}^2$", "$48\\text{ cm}^2$", "$28\\text{ cm}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2} \\times 6 \\times 8 = 24\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2} \\times 6 \\times 8 = 24\\text{ cm}^2$.",
+        },
+        {
+          id: "w8-wed-mc-3",
+          prompt: "Which formula gives the area of a parallelogram?",
+          promptVi: "Công thức nào cho diện tích hình bình hành?",
+          options: ["$b \\times h$", "$\\frac{1}{2} b h$", "$2(b + h)$", "$b + h$"],
+          correctIndex: 0,
+          explanation: "Area of a parallelogram is base × height.",
+          explanationVi: "Diện tích hình bình hành là đáy × chiều cao.",
+        },
+      ],
+      flashcards: [
+        { id: "w8-wed-fc-1", front: "Area of parallelogram", frontVi: "Diện tích hình bình hành", back: "$b \\times h$", backVi: "$b \\times h$" },
+        { id: "w8-wed-fc-2", front: "Area of rhombus", frontVi: "Diện tích hình thoi", back: "$\\frac{1}{2} d_1 d_2$", backVi: "$\\frac{1}{2} d_1 d_2$" },
+        { id: "w8-wed-fc-3", front: "Height of a parallelogram", frontVi: "Chiều cao hình bình hành", back: "Perpendicular distance from base to top", backVi: "Khoảng cách vuông góc từ đáy lên đỉnh" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(8, 2, "Calculate areas of parallelograms and rhombuses.", "Tính diện tích hình bình hành và hình thoi."),
+  },
+  {
+    id: "w8-thu-area-trapezoid",
+    week: 8,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 8 · Term 4",
+    date: "2026-11-26",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Area of Trapezoids",
+    titleVi: "Diện tích hình thang",
+    learningIntentions: [
+      "Calculate the area of a trapezoid using the formula $\\frac{1}{2}(a + b)h$.",
+      "Solve real-world trapezoid area problems.",
+    ],
+    learningIntentionsVi: [
+      "Tính diện tích hình thang bằng công thức $\\frac{1}{2}(a + b)h$.",
+      "Giải bài toán thực tế về diện tích hình thang.",
+    ],
+    video: weekVideo(8, "Area of Trapezoids", "Diện tích hình thang", 11),
+    visualModel: {
+      description:
+        "Trapezoid area $= \\frac{1}{2}(a + b)h$, where $a$ and $b$ are the parallel sides and $h$ is the perpendicular height.",
+      descriptionVi:
+        "Diện tích hình thang $= \\frac{1}{2}(a + b)h$, với $a$ và $b$ là hai đáy song song và $h$ là chiều cao.",
+      glossary: [
+        { en: "trapezoid", vi: "hình thang", note: "a quadrilateral with one pair of parallel sides" },
+        { en: "parallel sides", vi: "hai đáy song song", note: "the two sides of a trapezoid that are parallel" },
+        { en: "height", vi: "chiều cao", note: "the perpendicular distance between the parallel sides" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w8-thu-mc-1",
+          prompt: "A trapezoid has parallel sides $6\\text{ cm}$ and $10\\text{ cm}$, height $4\\text{ cm}$. What is its area?",
+          promptVi: "Hình thang có hai đáy $6\\text{ cm}$ và $10\\text{ cm}$, chiều cao $4\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$20\\text{ cm}^2$", "$32\\text{ cm}^2$", "$40\\text{ cm}^2$", "$64\\text{ cm}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2}(6 + 10) \\times 4 = 32\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2}(6 + 10) \\times 4 = 32\\text{ cm}^2$.",
+        },
+        {
+          id: "w8-thu-mc-2",
+          prompt: "Which formula gives the area of a trapezoid?",
+          promptVi: "Công thức nào cho diện tích hình thang?",
+          options: ["$a \\times b$", "$\\frac{1}{2}(a + b)h$", "$2(a + b)$", "$a + b + h$"],
+          correctIndex: 1,
+          explanation: "Area of a trapezoid is $\\frac{1}{2}(a + b)h$.",
+          explanationVi: "Diện tích hình thang là $\\frac{1}{2}(a + b)h$.",
+        },
+        {
+          id: "w8-thu-mc-3",
+          prompt: "A trapezoid has parallel sides $5\\text{ m}$ and $7\\text{ m}$, height $3\\text{ m}$. What is its area?",
+          promptVi: "Hình thang có hai đáy $5\\text{ m}$ và $7\\text{ m}$, chiều cao $3\\text{ m}$. Diện tích là bao nhiêu?",
+          options: ["$15\\text{ m}^2$", "$18\\text{ m}^2$", "$21\\text{ m}^2$", "$36\\text{ m}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2}(5 + 7) \\times 3 = 18\\text{ m}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2}(5 + 7) \\times 3 = 18\\text{ m}^2$.",
+        },
+      ],
+      flashcards: [
+        { id: "w8-thu-fc-1", front: "Area of trapezoid", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
+        { id: "w8-thu-fc-2", front: "Trapezoid parallel sides", frontVi: "Hai đáy hình thang", back: "The two sides that are parallel", backVi: "Hai cạnh song song" },
+        { id: "w8-thu-fc-3", front: "Height of trapezoid", frontVi: "Chiều cao hình thang", back: "Perpendicular distance between the parallel sides", backVi: "Khoảng cách vuông góc giữa hai đáy" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(8, 3, "Calculate areas of trapezoids and solve real-world problems.", "Tính diện tích hình thang và giải bài toán thực tế."),
+  },
+  {
+    id: "w8-fri-area-perimeter-review",
+    week: 8,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 8 · Term 4",
+    date: "2026-11-27",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Perimeter & Area Review & Challenge",
+    titleVi: "Ôn tập chu vi & diện tích",
+    learningIntentions: [
+      "Consolidate perimeter and area formulas for all plane shapes.",
+      "Solve multi-step real-world problems combining perimeter and area.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố công thức chu vi và diện tích của các hình phẳng.",
+      "Giải bài toán thực tế nhiều bước kết hợp chu vi và diện tích.",
+    ],
+    video: weekVideo(8, "Perimeter and Area Review", "Ôn tập chu vi và diện tích", 13),
+    visualModel: {
+      description:
+        "Week 8 summary: rectangle $P = 2(l+w)$, $A = lw$; square $P = 4s$, $A = s^2$; parallelogram $A = bh$; rhombus $A = \\frac{1}{2}d_1 d_2$; trapezoid $A = \\frac{1}{2}(a+b)h$.",
+      descriptionVi:
+        "Tóm tắt Tuần 8: hình chữ nhật $P = 2(l+w)$, $A = lw$; hình vuông $P = 4s$, $A = s^2$; hình bình hành $A = bh$; hình thoi $A = \\frac{1}{2}d_1 d_2$; hình thang $A = \\frac{1}{2}(a+b)h$.",
+      glossary: [
+        { en: "review", vi: "ôn tập", note: "revisiting the week's formulas" },
+        { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining formulas" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w8-fri-mc-1",
+          prompt: "A rectangle is $15\\text{ m}$ by $4\\text{ m}$. What is its perimeter?",
+          promptVi: "Hình chữ nhật có kích thước $15\\text{ m}$ và $4\\text{ m}$. Chu vi là bao nhiêu?",
+          options: ["$19\\text{ m}$", "$38\\text{ m}$", "$60\\text{ m}$", "$30\\text{ m}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 2(15 + 4) = 38\\text{ m}$.",
+          explanationVi: "Chu vi $= 2(15 + 4) = 38\\text{ m}$.",
+        },
+        {
+          id: "w8-fri-mc-2",
+          prompt: "A parallelogram has base $10\\text{ cm}$ and height $6\\text{ cm}$. What is its area?",
+          promptVi: "Hình bình hành có đáy $10\\text{ cm}$ và chiều cao $6\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$16\\text{ cm}^2$", "$30\\text{ cm}^2$", "$60\\text{ cm}^2$", "$120\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 10 \\times 6 = 60\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 10 \\times 6 = 60\\text{ cm}^2$.",
+        },
+        {
+          id: "w8-fri-mc-3",
+          prompt: "A trapezoid has parallel sides $8\\text{ m}$ and $12\\text{ m}$, height $5\\text{ m}$. What is its area?",
+          promptVi: "Hình thang có hai đáy $8\\text{ m}$ và $12\\text{ m}$, chiều cao $5\\text{ m}$. Diện tích là bao nhiêu?",
+          options: ["$25\\text{ m}^2$", "$50\\text{ m}^2$", "$100\\text{ m}^2$", "$20\\text{ m}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2}(8 + 12) \\times 5 = 50\\text{ m}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2}(8 + 12) \\times 5 = 50\\text{ m}^2$.",
+        },
+      ],
+      flashcards: [
+        { id: "w8-fri-fc-1", front: "Rectangle area", frontVi: "Diện tích hình chữ nhật", back: "$l \\times w$", backVi: "$l \\times w$" },
+        { id: "w8-fri-fc-2", front: "Parallelogram area", frontVi: "Diện tích hình bình hành", back: "$b \\times h$", backVi: "$b \\times h$" },
+        { id: "w8-fri-fc-3", front: "Trapezoid area", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(8, 4, "Mixed perimeter and area review and challenge problems.", "Ôn tập chu vi và diện tích tổng hợp và bài toán nâng cao."),
+  },
+];
+
+const WEEK9_LESSONS: Lesson[] = [
+  {
+    id: "w9-mon-number-synthesis",
+    week: 9,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 9 · Term 4",
+    date: "2026-11-30",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "Number & Operations Synthesis",
+    titleVi: "Tổng kết số học & phép tính",
+    learningIntentions: [
+      "Consolidate sets, natural numbers, powers, and order of operations.",
+      "Solve mixed number problems from the whole term.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố tập hợp, số tự nhiên, lũy thừa và thứ tự phép tính.",
+      "Giải bài toán số học tổng hợp của cả học kỳ.",
+    ],
+    video: weekVideo(9, "Number & Operations Synthesis", "Tổng kết số học & phép tính", 12),
+    visualModel: {
+      description:
+        "Term 4 number summary: sets and natural numbers, powers and exponents, order of operations (BEDMAS), divisibility and remainders.",
+      descriptionVi:
+        "Tóm tắt số học Học kỳ: tập hợp và số tự nhiên, lũy thừa và số mũ, thứ tự phép tính (BEDMAS), chia hết và số dư.",
+      glossary: [
+        { en: "synthesis", vi: "tổng hợp", note: "combining everything learned across the term" },
+        { en: "operations", vi: "phép tính", note: "addition, subtraction, multiplication, division" },
+        { en: "review", vi: "ôn tập", note: "revisiting key ideas" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w9-mon-mc-1",
+          prompt: "Evaluate $2^3 + 4 \\times 2$.",
+          promptVi: "Tính $2^3 + 4 \\times 2$.",
+          options: ["$16$", "$24$", "$14$", "$12$"],
+          correctIndex: 0,
+          explanation: "$2^3 = 8$; $4 \\times 2 = 8$; $8 + 8 = 16$.",
+          explanationVi: "$2^3 = 8$; $4 \\times 2 = 8$; $8 + 8 = 16$.",
+        },
+        {
+          id: "w9-mon-mc-2",
+          prompt: "Which number is divisible by 3 and 5?",
+          promptVi: "Số nào chia hết cho 3 và 5?",
+          options: ["$15$", "$20$", "$25$", "$35$"],
+          correctIndex: 0,
+          explanation: "15 has digit sum 6 (÷3) and ends in 5 (÷5).",
+          explanationVi: "15 có tổng chữ số 6 (÷3) và tận cùng là 5 (÷5).",
+        },
+        {
+          id: "w9-mon-mc-3",
+          prompt: "Simplify $3^4 \\cdot 3^2 : 3^3$.",
+          promptVi: "Rút gọn $3^4 \\cdot 3^2 : 3^3$.",
+          options: ["$3^3$", "$3^5$", "$3^9$", "$3^1$"],
+          correctIndex: 0,
+          explanation: "$3^{4+2-3} = 3^3$.",
+          explanationVi: "$3^{4+2-3} = 3^3$.",
+        },
+      ],
+      flashcards: [
+        { id: "w9-mon-fc-1", front: "BEDMAS", frontVi: "BEDMAS", back: "Brackets, Exponents, ×÷, +−", backVi: "Ngoặc, Lũy thừa, ×÷, +−" },
+        { id: "w9-mon-fc-2", front: "$a^m \\cdot a^n$", frontVi: "$a^m \\cdot a^n$", back: "$a^{m+n}$", backVi: "$a^{m+n}$" },
+        { id: "w9-mon-fc-3", front: "Divisible by 3", frontVi: "Chia hết cho 3", back: "Digit sum is a multiple of 3", backVi: "Tổng chữ số là bội của 3" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(9, 0, "Mixed number and operations review from the whole term.", "Ôn tập số học và phép tính tổng hợp cả học kỳ."),
+  },
+  {
+    id: "w9-tue-geometry-synthesis",
+    week: 9,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 9 · Term 4",
+    date: "2026-12-01",
+    subject: "maths",
+    moduleId: "geometry",
+    title: "Geometry Synthesis",
+    titleVi: "Tổng kết hình học",
+    learningIntentions: [
+      "Consolidate properties of triangles, quadrilaterals, and regular polygons.",
+      "Solve mixed geometry problems from the whole term.",
+    ],
+    learningIntentionsVi: [
+      "Củng cố tính chất của tam giác, tứ giác và đa giác đều.",
+      "Giải bài toán hình học tổng hợp của cả học kỳ.",
+    ],
+    video: weekVideo(9, "Geometry Synthesis", "Tổng kết hình học", 12),
+    visualModel: {
+      description:
+        "Term 4 geometry summary: equilateral triangle, square, regular hexagon, rectangle, rhombus, parallelogram, trapezoid — with their perimeter and area formulas.",
+      descriptionVi:
+        "Tóm tắt hình học Học kỳ: tam giác đều, hình vuông, lục giác đều, hình chữ nhật, hình thoi, hình bình hành, hình thang — cùng công thức chu vi và diện tích.",
+      glossary: [
+        { en: "synthesis", vi: "tổng hợp", note: "combining everything learned across the term" },
+        { en: "polygon", vi: "đa giác", note: "a closed shape with straight sides" },
+        { en: "formula", vi: "công thức", note: "a rule expressed with symbols" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w9-tue-mc-1",
+          prompt: "A square has side $7\\text{ cm}$. What is its area?",
+          promptVi: "Hình vuông có cạnh $7\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$14\\text{ cm}^2$", "$28\\text{ cm}^2$", "$49\\text{ cm}^2$", "$56\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 7^2 = 49\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 7^2 = 49\\text{ cm}^2$.",
+        },
+        {
+          id: "w9-tue-mc-2",
+          prompt: "A rhombus has diagonals $10\\text{ cm}$ and $6\\text{ cm}$. What is its area?",
+          promptVi: "Hình thoi có hai đường chéo $10\\text{ cm}$ và $6\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$16\\text{ cm}^2$", "$30\\text{ cm}^2$", "$60\\text{ cm}^2$", "$32\\text{ cm}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2} \\times 10 \\times 6 = 30\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2} \\times 10 \\times 6 = 30\\text{ cm}^2$.",
+        },
+        {
+          id: "w9-tue-mc-3",
+          prompt: "A trapezoid has parallel sides $9\\text{ m}$ and $5\\text{ m}$, height $4\\text{ m}$. What is its area?",
+          promptVi: "Hình thang có hai đáy $9\\text{ m}$ và $5\\text{ m}$, chiều cao $4\\text{ m}$. Diện tích là bao nhiêu?",
+          options: ["$18\\text{ m}^2$", "$28\\text{ m}^2$", "$36\\text{ m}^2$", "$56\\text{ m}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2}(9 + 5) \\times 4 = 28\\text{ m}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2}(9 + 5) \\times 4 = 28\\text{ m}^2$.",
+        },
+      ],
+      flashcards: [
+        { id: "w9-tue-fc-1", front: "Square area", frontVi: "Diện tích hình vuông", back: "$s^2$", backVi: "$s^2$" },
+        { id: "w9-tue-fc-2", front: "Rhombus area", frontVi: "Diện tích hình thoi", back: "$\\frac{1}{2} d_1 d_2$", backVi: "$\\frac{1}{2} d_1 d_2$" },
+        { id: "w9-tue-fc-3", front: "Trapezoid area", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(9, 1, "Mixed geometry review from the whole term.", "Ôn tập hình học tổng hợp cả học kỳ."),
+  },
+  {
+    id: "w9-wed-real-world",
+    week: 9,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 9 · Term 4",
+    date: "2026-12-02",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "Real-world Problem Solving",
+    titleVi: "Giải toán thực tế",
+    learningIntentions: [
+      "Apply number and geometry skills to real-world problems.",
+      "Choose the right strategy for each problem.",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng kỹ năng số học và hình học vào bài toán thực tế.",
+      "Chọn chiến lược phù hợp cho mỗi bài toán.",
+    ],
+    video: weekVideo(9, "Real-world Problem Solving", "Giải toán thực tế", 12),
+    visualModel: {
+      description:
+        "Strategy: read the problem, identify what is asked, choose a formula or operation, solve, then check the answer makes sense in context.",
+      descriptionVi:
+        "Chiến lược: đọc đề, xác định yêu cầu, chọn công thức hoặc phép tính, giải, rồi kiểm tra đáp số có hợp lý với ngữ cảnh không.",
+      glossary: [
+        { en: "strategy", vi: "chiến lược", note: "a plan for solving a problem" },
+        { en: "context", vi: "ngữ cảnh", note: "the real-world situation" },
+        { en: "check", vi: "kiểm tra", note: "verify the answer makes sense" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w9-wed-mc-1",
+          prompt: "A garden is $12\\text{ m}$ by $8\\text{ m}$. How much fencing is needed to go around it?",
+          promptVi: "Khu vườn có kích thước $12\\text{ m}$ và $8\\text{ m}$. Cần bao nhiêu mét hàng rào để rào quanh vườn?",
+          options: ["$20\\text{ m}$", "$40\\text{ m}$", "$96\\text{ m}$", "$48\\text{ m}$"],
+          correctIndex: 1,
+          explanation: "Perimeter $= 2(12 + 8) = 40\\text{ m}$.",
+          explanationVi: "Chu vi $= 2(12 + 8) = 40\\text{ m}$.",
+        },
+        {
+          id: "w9-wed-mc-2",
+          prompt: "A room is $5\\text{ m}$ by $4\\text{ m}$. How many $1\\text{ m}^2$ tiles are needed to cover the floor?",
+          promptVi: "Căn phòng có kích thước $5\\text{ m}$ và $4\\text{ m}$. Cần bao nhiêu viên gạch $1\\text{ m}^2$ để lát kín sàn?",
+          options: ["$9$", "$18$", "$20$", "$40$"],
+          correctIndex: 2,
+          explanation: "Area $= 5 \\times 4 = 20\\text{ m}^2$, so 20 tiles.",
+          explanationVi: "Diện tích $= 5 \\times 4 = 20\\text{ m}^2$, nên cần 20 viên gạch.",
+        },
+        {
+          id: "w9-wed-mc-3",
+          prompt: "A shop sells 3 pens for $6. How much do 12 pens cost?",
+          promptVi: "Cửa hàng bán 3 bút giá $6. 12 bút giá bao nhiêu?",
+          options: ["$12$", "$18$", "$24$", "$36$"],
+          correctIndex: 2,
+          explanation: "Each pen is $2, so 12 pens cost $24.",
+          explanationVi: "Mỗi bút giá $2, nên 12 bút giá $24.",
+        },
+      ],
+      flashcards: [
+        { id: "w9-wed-fc-1", front: "Fencing a garden uses...", frontVi: "Rào vườn dùng...", back: "Perimeter", backVi: "Chu vi" },
+        { id: "w9-wed-fc-2", front: "Tiling a floor uses...", frontVi: "Lát sàn dùng...", back: "Area", backVi: "Diện tích" },
+        { id: "w9-wed-fc-3", front: "First step in a word problem", frontVi: "Bước đầu tiên của bài toán có lời văn", back: "Identify what is asked", backVi: "Xác định yêu cầu đề bài" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(9, 2, "Solve real-world problems using number and geometry skills.", "Giải bài toán thực tế bằng kỹ năng số học và hình học."),
+  },
+  {
+    id: "w9-thu-nz-practice",
+    week: 9,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 9 · Term 4",
+    date: "2026-12-03",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "NZ Curriculum Practice Paper",
+    titleVi: "Đề luyện tập theo chương trình NZ",
+    learningIntentions: [
+      "Practise NZ-style multi-step problems across the term's topics.",
+      "Build confidence with exam-style questions.",
+    ],
+    learningIntentionsVi: [
+      "Luyện bài toán nhiều bước kiểu NZ qua các chủ đề của học kỳ.",
+      "Tự tin với các câu hỏi kiểu kiểm tra.",
+    ],
+    video: weekVideo(9, "NZ Curriculum Practice Paper", "Đề luyện tập theo chương trình NZ", 14),
+    visualModel: {
+      description:
+        "Exam strategy: read each question twice, underline key numbers, show all working, and check units in your final answer.",
+      descriptionVi:
+        "Chiến lược làm bài: đọc mỗi câu hai lần, gạch chân số liệu quan trọng, trình bày đầy đủ các bước, và kiểm tra đơn vị ở đáp số cuối.",
+      glossary: [
+        { en: "practice paper", vi: "đề luyện tập", note: "a set of exam-style questions" },
+        { en: "working", vi: "các bước làm", note: "the steps shown to reach an answer" },
+        { en: "units", vi: "đơn vị", note: "the measurement label, e.g. cm, m²" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w9-thu-mc-1",
+          prompt: "Evaluate $5 + 3 \\times (8 - 2)$.",
+          promptVi: "Tính $5 + 3 \\times (8 - 2)$.",
+          options: ["$23$", "$48$", "$18$", "$30$"],
+          correctIndex: 0,
+          explanation: "Brackets: $8 - 2 = 6$. Multiply: $3 \\times 6 = 18$. Add: $5 + 18 = 23$.",
+          explanationVi: "Ngoặc: $8 - 2 = 6$. Nhân: $3 \\times 6 = 18$. Cộng: $5 + 18 = 23$.",
+        },
+        {
+          id: "w9-thu-mc-2",
+          prompt: "Which number is divisible by 9?",
+          promptVi: "Số nào chia hết cho 9?",
+          options: ["$123$", "$234$", "$345$", "$456$"],
+          correctIndex: 1,
+          explanation: "$2+3+4=9$, so 234 is divisible by 9.",
+          explanationVi: "$2+3+4=9$, nên 234 chia hết cho 9.",
+        },
+        {
+          id: "w9-thu-mc-3",
+          prompt: "A rectangle is $10\\text{ cm}$ by $6\\text{ cm}$. What is its area?",
+          promptVi: "Hình chữ nhật có kích thước $10\\text{ cm}$ và $6\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$16\\text{ cm}^2$", "$32\\text{ cm}^2$", "$60\\text{ cm}^2$", "$120\\text{ cm}^2$"],
+          correctIndex: 2,
+          explanation: "Area $= 10 \\times 6 = 60\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= 10 \\times 6 = 60\\text{ cm}^2$.",
+        },
+      ],
+      flashcards: [
+        { id: "w9-thu-fc-1", front: "Exam tip: read twice", frontVi: "Mẹo làm bài: đọc hai lần", back: "Underline key numbers", backVi: "Gạch chân số liệu quan trọng" },
+        { id: "w9-thu-fc-2", front: "Exam tip: show working", frontVi: "Mẹo làm bài: trình bày các bước", back: "Earn method marks", backVi: "Được điểm phương pháp" },
+        { id: "w9-thu-fc-3", front: "Exam tip: check units", frontVi: "Mẹo làm bài: kiểm tra đơn vị", back: "cm, m, cm², m²", backVi: "cm, m, cm², m²" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(9, 3, "NZ-style practice paper covering the whole term.", "Đề luyện tập kiểu NZ bao quát cả học kỳ."),
+  },
+  {
+    id: "w9-fri-vn-practice",
+    week: 9,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 9 · Term 4",
+    date: "2026-12-04",
+    subject: "maths",
+    moduleId: "sets-natural-numbers",
+    title: "SGK Vietnam Practice Paper & Term Wrap-up",
+    titleVi: "Đề luyện tập SGK Toán 6 & tổng kết học kỳ",
+    learningIntentions: [
+      "Practise SGK Toán 6-style problems across the term's topics.",
+      "Reflect on progress and set goals for the next term.",
+    ],
+    learningIntentionsVi: [
+      "Luyện bài toán kiểu SGK Toán 6 qua các chủ đề của học kỳ.",
+      "Nhìn lại tiến bộ và đặt mục tiêu cho học kỳ sau.",
+    ],
+    video: weekVideo(9, "SGK Vietnam Practice & Term Wrap-up", "Đề luyện tập SGK Toán 6 & tổng kết", 14),
+    visualModel: {
+      description:
+        "Term wrap-up: review the key formulas and rules from Weeks 1-9, then set one specific goal for next term.",
+      descriptionVi:
+        "Tổng kết học kỳ: xem lại các công thức và quy tắc chính từ Tuần 1-9, rồi đặt một mục tiêu cụ thể cho học kỳ sau.",
+      glossary: [
+        { en: "wrap-up", vi: "tổng kết", note: "a final review of the term" },
+        { en: "goal", vi: "mục tiêu", note: "something you want to achieve next" },
+        { en: "reflect", vi: "nhìn lại", note: "think about what you have learned" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w9-fri-mc-1",
+          prompt: "Evaluate $2^4 + 3^2$.",
+          promptVi: "Tính $2^4 + 3^2$.",
+          options: ["$25$", "$17$", "$13$", "$49$"],
+          correctIndex: 0,
+          explanation: "$2^4 = 16$; $3^2 = 9$; $16 + 9 = 25$.",
+          explanationVi: "$2^4 = 16$; $3^2 = 9$; $16 + 9 = 25$.",
+        },
+        {
+          id: "w9-fri-mc-2",
+          prompt: "A rhombus has diagonals $12\\text{ cm}$ and $8\\text{ cm}$. What is its area?",
+          promptVi: "Hình thoi có hai đường chéo $12\\text{ cm}$ và $8\\text{ cm}$. Diện tích là bao nhiêu?",
+          options: ["$20\\text{ cm}^2$", "$48\\text{ cm}^2$", "$96\\text{ cm}^2$", "$40\\text{ cm}^2$"],
+          correctIndex: 1,
+          explanation: "Area $= \\frac{1}{2} \\times 12 \\times 8 = 48\\text{ cm}^2$.",
+          explanationVi: "Diện tích $= \\frac{1}{2} \\times 12 \\times 8 = 48\\text{ cm}^2$.",
+        },
+        {
+          id: "w9-fri-mc-3",
+          prompt: "Which number is divisible by 2, 3, and 5?",
+          promptVi: "Số nào chia hết cho 2, 3 và 5?",
+          options: ["$30$", "$45$", "$50$", "$63$"],
+          correctIndex: 0,
+          explanation: "30 ends in 0 (÷2, ÷5) and has digit sum 3 (÷3).",
+          explanationVi: "30 tận cùng là 0 (÷2, ÷5) và tổng chữ số 3 (÷3).",
+        },
+      ],
+      flashcards: [
+        { id: "w9-fri-fc-1", front: "Term 4 key formula", frontVi: "Công thức chính Học kỳ", back: "Rectangle area = l × w", backVi: "Diện tích hình chữ nhật = l × w" },
+        { id: "w9-fri-fc-2", front: "Term 4 key rule", frontVi: "Quy tắc chính Học kỳ", back: "BEDMAS order", backVi: "Thứ tự BEDMAS" },
+        { id: "w9-fri-fc-3", front: "Next term goal", frontVi: "Mục tiêu học kỳ sau", back: "Write one specific goal", backVi: "Viết một mục tiêu cụ thể" },
+      ],
+    },
+    breakMinutes: 5,
+    practice: weekPractice(9, 4, "SGK Toán 6-style practice paper and term reflection.", "Đề luyện tập kiểu SGK Toán 6 và nhìn lại học kỳ."),
+  },
+];
+
+LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESSONS, ...WEEK7_LESSONS, ...WEEK8_LESSONS, ...WEEK9_LESSONS);
+
 export function getLessonById(id: string): Lesson | undefined {
   return LESSONS.find((lesson) => lesson.id === id);
 }

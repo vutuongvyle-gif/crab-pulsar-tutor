@@ -128,28 +128,62 @@ export default function Sidebar() {
 
         {weekLessons.length === 0 ? (
           <div className="flex flex-col gap-1">
-            {FALLBACK_DAYS.map((day) => (
-              <div
-                key={day.en}
-                className="flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm"
-              >
-                <Calculator className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" />
-                <span className="flex-1">
-                  <span className="block text-xs font-semibold text-slate-400">
-                    {locale === "vi" ? day.vi : day.en}
+            {FALLBACK_DAYS.map((day) => {
+              const isActive = isParentMode && selectedDay === day.en.toLowerCase();
+              const label = weekMeta
+                ? locale === "vi"
+                  ? weekMeta.titleVi ?? weekMeta.title
+                  : weekMeta.title
+                : locale === "vi"
+                  ? `Tuần ${selectedWeek}`
+                  : `Week ${selectedWeek}`;
+
+              const inner = (
+                <>
+                  <Calculator
+                    className={`mt-0.5 h-4 w-4 shrink-0 ${
+                      isActive ? accent.activeIcon : "text-slate-300"
+                    }`}
+                  />
+                  <span className="flex-1">
+                    <span className="block text-xs font-semibold text-slate-400">
+                      {locale === "vi" ? day.vi : day.en}
+                    </span>
+                    <span
+                      className={`block leading-snug ${
+                        isActive ? `font-semibold ${accent.activeText}` : "font-medium text-slate-500"
+                      }`}
+                    >
+                      {label}
+                    </span>
                   </span>
-                  <span className="block font-medium leading-snug text-slate-500">
-                    {weekMeta
-                      ? locale === "vi"
-                        ? weekMeta.titleVi ?? weekMeta.title
-                        : weekMeta.title
-                      : locale === "vi"
-                        ? `Tuần ${selectedWeek}`
-                        : `Week ${selectedWeek}`}
-                  </span>
-                </span>
-              </div>
-            ))}
+                </>
+              );
+
+              if (isParentMode) {
+                return (
+                  <button
+                    key={day.en}
+                    type="button"
+                    onClick={() => selectDay(day.en)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
+                      isActive
+                        ? `${accent.activeBg}/80 ${accent.activeBorder}`
+                        : `${accent.hoverBg} ${accent.hoverText}`
+                    }`}
+                  >
+                    {inner}
+                  </button>
+                );
+              }
+
+              return (
+                <div key={day.en} className="flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm">
+                  {inner}
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className="flex flex-col gap-1">
@@ -193,8 +227,10 @@ export default function Sidebar() {
                     type="button"
                     onClick={() => selectDay(lesson.day)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`group flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm ${
-                      isActive ? `${accent.activeBg} ${accent.activeBorder}` : accent.hoverBg
+                    className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
+                      isActive
+                        ? `${accent.activeBg}/80 ${accent.activeBorder}`
+                        : `${accent.hoverBg} ${accent.hoverText}`
                     }`}
                   >
                     {inner}
