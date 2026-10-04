@@ -264,13 +264,19 @@ function WeekBankPanel({ week }: { week: number }) {
 }
 
 function VideoPreview({ lesson }: { lesson: Lesson }) {
+  const locale = useLocaleStore((s) => s.locale);
+  const isVi = locale === "vi";
   const [lang, setLang] = useState<"en" | "vi">("en");
   const idEn = extractYouTubeId(lesson.video.videoUrlEn);
   const idVi = extractYouTubeId(lesson.video.videoUrlVi);
   const activeId = lang === "en" ? idEn : idVi;
 
   if (!idEn && !idVi) {
-    return <p className="text-sm text-slate-500">No video configured for this lesson yet.</p>;
+    return (
+      <p className="text-sm text-slate-500">
+        {isVi ? "Chưa có video cho bài học này." : "No video configured for this lesson yet."}
+      </p>
+    );
   }
 
   return (
@@ -312,35 +318,50 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
         </div>
       )}
       <p className="mt-1 text-xs text-slate-400">
-        Preview only — no watch-time gating here (that applies in a student&apos;s own session view).
+        {isVi
+          ? "Chỉ xem trước — không áp dụng giới hạn thời gian xem (phần đó chỉ có trong phiên học của học sinh)."
+          : "Preview only — no watch-time gating here (that applies in a student's own session view)."}
       </p>
     </div>
   );
 }
 
 function LessonDetail({ lesson }: { lesson: Lesson }) {
+  const locale = useLocaleStore((s) => s.locale);
+  const isVi = locale === "vi";
+
+  const title = isVi ? lesson.titleVi ?? lesson.title : lesson.title;
+  const learningIntentions = isVi
+    ? lesson.learningIntentionsVi ?? lesson.learningIntentions
+    : lesson.learningIntentions;
+  const visualDescription = isVi
+    ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
+    : lesson.visualModel.description;
+
   return (
     <div className="space-y-6">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
           {lesson.day} · {lesson.weekLabel} · {lesson.subject.toUpperCase()}
         </p>
-        <h2 className="mt-1 text-xl font-bold text-slate-900">{lesson.title}</h2>
+        <h2 className="mt-1 text-xl font-bold text-slate-900">{title}</h2>
         <ul className="mt-2 list-inside list-disc text-sm text-slate-600">
-          {lesson.learningIntentions.map((li) => (
+          {learningIntentions.map((li) => (
             <li key={li}>{li}</li>
           ))}
         </ul>
       </div>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
-        <p className="mb-2 font-semibold text-slate-800">Video</p>
+        <p className="mb-2 font-semibold text-slate-800">{isVi ? "Video" : "Video"}</p>
         <VideoPreview lesson={lesson} />
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
-        <p className="mb-2 font-semibold text-slate-800">Visual Model</p>
-        <p className="text-sm text-slate-600">{lesson.visualModel.description}</p>
+        <p className="mb-2 font-semibold text-slate-800">{isVi ? "Mô Hình Trực Quan" : "Visual Model"}</p>
+        <p className="text-sm text-slate-600">
+          <MathText text={visualDescription} />
+        </p>
         {lesson.visualModel.interactive?.kind === "number-line" && (
           <div className="mt-3">
             <NaturalNumberLine
@@ -363,7 +384,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.glossary.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-3">
             <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-              <Languages className="h-3.5 w-3.5" /> Bilingual Glossary
+              <Languages className="h-3.5 w-3.5" /> {isVi ? "Thuật Ngữ Song Ngữ" : "Bilingual Glossary"}
             </p>
             <div className="grid gap-1.5 sm:grid-cols-2">
               {lesson.visualModel.glossary.map((term) => (
@@ -379,15 +400,17 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
 
       {lesson.conceptCheck.flashcards.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
-          <p className="mb-3 font-semibold text-slate-800">Flashcards ({lesson.conceptCheck.flashcards.length})</p>
+          <p className="mb-3 font-semibold text-slate-800">
+            {isVi ? "Thẻ Ghi Nhớ" : "Flashcards"} ({lesson.conceptCheck.flashcards.length})
+          </p>
           <div className="grid gap-2 sm:grid-cols-2">
             {lesson.conceptCheck.flashcards.map((card) => (
               <div key={card.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-sm">
                 <div className="font-semibold text-slate-800">
-                  <MathText text={card.front} />
+                  <MathText text={isVi ? card.frontVi ?? card.front : card.front} />
                 </div>
                 <div className="mt-1 text-slate-600">
-                  → <MathText text={card.back} />
+                  → <MathText text={isVi ? card.backVi ?? card.back : card.back} />
                 </div>
               </div>
             ))}
@@ -398,13 +421,13 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
       {lesson.conceptCheck.multipleChoice.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
-            <ListChecks className="h-4 w-4 text-sky-600" /> Quiz — Answer Key
+            <ListChecks className="h-4 w-4 text-sky-600" /> {isVi ? "Trắc Nghiệm — Đáp Án" : "Quiz — Answer Key"}
           </p>
           <div className="space-y-4">
             {lesson.conceptCheck.multipleChoice.map((item, i) => (
               <div key={item.id} className="rounded-xl border border-slate-100 p-3">
                 <p className="text-sm font-medium text-slate-800">
-                  {i + 1}. <MathText text={item.prompt} />
+                  {i + 1}. <MathText text={isVi ? item.promptVi ?? item.prompt : item.prompt} />
                 </p>
                 <div className="mt-2 space-y-1">
                   {item.options.map((opt, oi) => (
@@ -424,7 +447,8 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                   ))}
                 </div>
                 <p className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
-                  <span className="font-semibold">Explanation:</span> {item.explanation}
+                  <span className="font-semibold">{isVi ? "Giải thích:" : "Explanation:"}</span>{" "}
+                  {isVi ? item.explanationVi ?? item.explanation : item.explanation}
                 </p>
               </div>
             ))}
@@ -434,7 +458,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
-          <FileText className="h-4 w-4 text-sky-600" /> Practice
+          <FileText className="h-4 w-4 text-sky-600" /> {isVi ? "Luyện Tập" : "Practice"}
         </p>
         {lesson.practice.kind === "worksheet" ? (
           <div>
@@ -444,7 +468,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                 onClick={() => window.print()}
                 className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
               >
-                <Printer className="h-3.5 w-3.5" /> Print A4 Worksheet
+                <Printer className="h-3.5 w-3.5" /> {isVi ? "In Phiếu A4" : "Print A4 Worksheet"}
               </button>
             </div>
             <WorksheetA4 worksheet={lesson.practice.worksheet} />
@@ -452,18 +476,26 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         ) : (
           <div>
             <p className="text-sm text-slate-600">
-              {lesson.practice.textbookName} — Page {lesson.practice.pageNumber} · {lesson.practice.exerciseNumber}
+              {lesson.practice.textbookName} — {isVi ? "Trang" : "Page"} {lesson.practice.pageNumber} ·{" "}
+              {lesson.practice.exerciseNumber}
             </p>
             <p className="mt-1 text-sm text-slate-500">
-              <MathText text={lesson.practice.description} />
+              <MathText
+                text={
+                  isVi
+                    ? lesson.practice.descriptionVi ?? lesson.practice.description
+                    : lesson.practice.description
+                }
+              />
             </p>
             <ol className="mt-3 space-y-2">
               {lesson.practice.items.map((item, i) => (
                 <li key={item.id} className="text-sm text-slate-700">
-                  <span className="font-semibold">{i + 1}.</span> <MathText text={item.prompt} />
+                  <span className="font-semibold">{i + 1}.</span>{" "}
+                  <MathText text={isVi ? item.promptVi ?? item.prompt : item.prompt} />
                   {item.sampleAnswer && (
                     <span className="ml-2 rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
-                      Sample: {item.sampleAnswer}
+                      {isVi ? "Mẫu:" : "Sample:"} {item.sampleAnswer}
                     </span>
                   )}
                 </li>
@@ -547,6 +579,8 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
     ? weekLessons.find((l) => l.day.toLowerCase() === selectedDay)
     : undefined;
 
+  const locale = useLocaleStore((s) => s.locale);
+
   return (
     <div className="space-y-4">
       <WeekSelector
@@ -564,7 +598,7 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
             onClick={() => setSelectedDay(null)}
             className="text-xs font-semibold text-sky-600 hover:underline"
           >
-            ← {useLocaleStore.getState().locale === "vi" ? "Quay lại tổng quan tuần" : "Back to week overview"}
+            ← {locale === "vi" ? "Quay lại tổng quan tuần" : "Back to week overview"}
           </button>
           <LessonDetail lesson={dayLesson} />
         </div>
