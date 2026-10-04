@@ -361,21 +361,184 @@ export const LESSONS: Lesson[] = [
   {
     id: "w1-tue-peel-paragraphs",
     week: 1,
-    status: "coming-soon",
+    status: "ready",
     day: "Tuesday",
     weekLabel: "Week 1 · Term 4",
     date: "2026-10-06",
     subject: "english",
     title: "Paragraph Structure (PEEL) & Argumentation",
+    titleVi: "Cấu Trúc Đoạn Văn (PEEL) & Lập Luận",
     learningIntentions: [
-      "Structure a paragraph using Point, Evidence, Explain, Link (PEEL).",
-      "Support an opinion with relevant evidence.",
+      "Understand Point, Evidence, Explain, Link (PEEL) and how each part builds an argument.",
+      "Draft clear analytical topic sentences that state a single, arguable point.",
+      "Support an opinion with relevant evidence and explain how it proves the point.",
     ],
-    video: comingSoonVideo,
-    visualModel: { description: "Coming soon.", glossary: [] },
-    conceptCheck: { multipleChoice: [], flashcards: [] },
+    learningIntentionsVi: [
+      "Hiểu mô hình đoạn văn PEEL (Luận điểm, Bằng chứng, Giải thích, Liên kết) và cách mỗi phần xây dựng lập luận.",
+      "Viết câu chủ đề rõ ràng, nêu một luận điểm duy nhất có thể tranh luận.",
+      "Dùng bằng chứng phù hợp để hỗ trợ ý kiến và giải thích bằng chứng đó chứng minh luận điểm như thế nào.",
+    ],
+    video: {
+      title: "Khan Academy — Paragraph Structure",
+      titleVi: "Viết đoạn văn nghị luận xã hội / đoạn văn PEEL chuẩn",
+      videoUrlEn: "https://www.youtube.com/watch?v=nl-I4016Qe8",
+      videoUrlVi: "https://www.youtube.com/watch?v=y94Jj2hO9dI",
+      durationMinutes: 6,
+    },
+    visualModel: {
+      description:
+        "A four-step PEEL ladder: Point (the topic sentence), Evidence (a quote or fact), Explain (how the evidence proves the point), Link (a closing sentence that ties back to the argument).",
+      descriptionVi:
+        "Sơ đồ 'thang PEEL' bốn bước: Point (câu chủ đề), Evidence (dẫn chứng hoặc số liệu), Explain (giải thích dẫn chứng chứng minh luận điểm), Link (câu kết nối trở lại lập luận).",
+      glossary: [
+        { en: "point", vi: "luận điểm", note: "the topic sentence that states your main claim" },
+        { en: "evidence", vi: "bằng chứng", note: "a quote, fact, or example that supports the point" },
+        { en: "explain", vi: "giải thích", note: "how the evidence proves the point" },
+        { en: "link", vi: "liên kết", note: "a closing sentence that ties the paragraph back to the argument" },
+        { en: "topic sentence", vi: "câu chủ đề", note: "the first sentence of a paragraph, stating its main idea" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "tue-mc-1",
+          prompt: "In the PEEL model, what does the first 'E' stand for?",
+          promptVi: "Trong mô hình PEEL, chữ 'E' đầu tiên là viết tắt của từ gì?",
+          options: ["Explain", "Evidence", "Example", "Evaluate"],
+          correctIndex: 1,
+          explanation: "The first E is Evidence — the quote, fact, or example that supports your point.",
+          explanationVi: "Chữ E đầu tiên là Evidence (Bằng chứng) — dẫn chứng, số liệu hoặc ví dụ hỗ trợ luận điểm của bạn.",
+        },
+        {
+          id: "tue-mc-2",
+          prompt: "Which sentence is the best topic sentence for a PEEL paragraph about school uniforms?",
+          promptVi: "Câu nào là câu chủ đề tốt nhất cho đoạn văn PEEL về đồng phục học sinh?",
+          options: [
+            "School uniforms are a topic.",
+            "School uniforms should be required because they reduce bullying and build school pride.",
+            "I like blue.",
+            "Many students wear clothes.",
+          ],
+          correctIndex: 1,
+          explanation:
+            "A strong topic sentence states a single, arguable point — this one gives two clear reasons.",
+          explanationVi:
+            "Câu chủ đề mạnh nêu một luận điểm duy nhất có thể tranh luận — câu này đưa ra hai lý do rõ ràng.",
+        },
+        {
+          id: "tue-mc-3",
+          prompt: "Which part of PEEL explains how the evidence proves the point?",
+          promptVi: "Phần nào của PEEL giải thích bằng chứng chứng minh luận điểm như thế nào?",
+          options: ["Point", "Evidence", "Explain", "Link"],
+          correctIndex: 2,
+          explanation: "The Explain step connects the evidence back to the point.",
+          explanationVi: "Bước Explain (Giải thích) kết nối bằng chứng trở lại luận điểm.",
+        },
+        {
+          id: "tue-mc-4",
+          prompt: "What is the job of the Link sentence?",
+          promptVi: "Nhiệm vụ của câu Link (Liên kết) là gì?",
+          options: [
+            "To introduce a new topic",
+            "To tie the paragraph back to the main argument",
+            "To list more evidence",
+            "To end the essay",
+          ],
+          correctIndex: 1,
+          explanation: "The Link sentence closes the paragraph by tying it back to the overall argument.",
+          explanationVi: "Câu Link kết thúc đoạn văn bằng cách kết nối trở lại lập luận chung.",
+        },
+        {
+          id: "tue-mc-5",
+          prompt: "Which of these is the strongest evidence for the point 'Reading improves vocabulary'?",
+          promptVi: "Đâu là bằng chứng mạnh nhất cho luận điểm 'Đọc sách giúp mở rộng vốn từ'?",
+          options: [
+            "I think reading is good.",
+            "A 2019 study found students who read 20 minutes a day learned 1,800 new words a year.",
+            "Books are made of paper.",
+            "Some people read.",
+          ],
+          correctIndex: 1,
+          explanation: "A specific study with numbers is strong, verifiable evidence.",
+          explanationVi: "Một nghiên cứu cụ thể có số liệu là bằng chứng mạnh, có thể kiểm chứng.",
+        },
+      ],
+      flashcards: [
+        {
+          id: "tue-fc-1",
+          front: "PEEL stands for...",
+          frontVi: "PEEL là viết tắt của...",
+          back: "Point, Evidence, Explain, Link",
+          backVi: "Luận điểm, Bằng chứng, Giải thích, Liên kết",
+        },
+        {
+          id: "tue-fc-2",
+          front: "What is a topic sentence?",
+          frontVi: "Câu chủ đề là gì?",
+          back: "The first sentence of a paragraph, stating its main idea.",
+          backVi: "Câu đầu tiên của đoạn văn, nêu ý chính của đoạn.",
+        },
+        {
+          id: "tue-fc-3",
+          front: "Weak connector: 'and then'",
+          frontVi: "Từ nối yếu: 'and then'",
+          back: "Strong connector: 'furthermore' or 'consequently'",
+          backVi: "Từ nối mạnh: 'furthermore' (hơn nữa) hoặc 'consequently' (do đó)",
+        },
+        {
+          id: "tue-fc-4",
+          front: "What makes evidence strong?",
+          frontVi: "Điều gì làm bằng chứng trở nên mạnh?",
+          back: "It is specific, verifiable, and directly supports the point.",
+          backVi: "Bằng chứng cụ thể, có thể kiểm chứng, và trực tiếp hỗ trợ luận điểm.",
+        },
+        {
+          id: "tue-fc-5",
+          front: "Weak connector: 'also'",
+          frontVi: "Từ nối yếu: 'also'",
+          back: "Strong connector: 'moreover' or 'in addition'",
+          backVi: "Từ nối mạnh: 'moreover' (hơn nữa) hoặc 'in addition' (thêm vào đó)",
+        },
+      ],
+    },
     breakMinutes: 5,
-    practice: comingSoonPractice,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Writing 7",
+      pageNumber: 18,
+      exerciseNumber: "Exercise 2B",
+      description:
+        "Identify the parts of a PEEL paragraph, reconstruct a scrambled paragraph, and replace weak connectors with stronger ones.",
+      descriptionVi:
+        "Xác định các phần của đoạn văn PEEL, sắp xếp lại đoạn văn bị xáo trộn, và thay các từ nối yếu bằng từ nối mạnh hơn.",
+      items: [
+        {
+          id: "tue-ta-1",
+          prompt:
+            "Read this sentence and label it as Point, Evidence, Explain, or Link: 'For example, a 2019 study found that students who read daily learned 1,800 new words a year.'",
+          promptVi:
+            "Đọc câu sau và ghi nhãn Point, Evidence, Explain, hoặc Link: 'For example, a 2019 study found that students who read daily learned 1,800 new words a year.'",
+          placeholder: "Point / Evidence / Explain / Link",
+        },
+        {
+          id: "tue-ta-2",
+          prompt:
+            "Reconstruct this scrambled PEEL paragraph into the correct order (write the letters in order):\nA. This shows that daily reading directly builds vocabulary.\nB. Reading every day improves vocabulary.\nC. A 2019 study found students who read 20 minutes a day learned 1,800 new words a year.\nD. Therefore, schools should set aside daily reading time.",
+          promptVi:
+            "Sắp xếp lại đoạn văn PEEL bị xáo trộn sau theo đúng thứ tự (viết các chữ cái theo thứ tự):\nA. This shows that daily reading directly builds vocabulary.\nB. Reading every day improves vocabulary.\nC. A 2019 study found students who read 20 minutes a day learned 1,800 new words a year.\nD. Therefore, schools should set aside daily reading time.",
+          multiline: true,
+          placeholder: "Order: ...",
+        },
+        {
+          id: "tue-ta-3",
+          prompt:
+            "Replace the weak connector in this sentence with a stronger one: 'I like reading, and also I like writing.'",
+          promptVi:
+            "Thay từ nối yếu trong câu sau bằng một từ nối mạnh hơn: 'I like reading, and also I like writing.'",
+          placeholder: "Your improved sentence...",
+        },
+      ],
+    },
   },
 
   // ---------------------------------------------------------------------
