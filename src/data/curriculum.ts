@@ -28,7 +28,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Thứ tự thực hiện phép tính",
     theme: "Applying BEDMAS to multi-step expressions and real-world word problems.",
     themeVi: "Áp dụng BEDMAS vào biểu thức nhiều bước và bài toán thực tế.",
-    videos: { en: "ClYdw4d4OmA", vi: "9g3_1b0G1k8" },
+    videos: { en: "ClYdw4d4OmA", vi: "2dD3C3soRGg" },
   },
   {
     week: 4,
