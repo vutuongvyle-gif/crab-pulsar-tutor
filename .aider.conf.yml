@@ -1,0 +1,5 @@
+model: deepseek/deepseek-chat
+read:
+  - CONVENTIONS.md
+auto-commits: true
+map-tokens: 2048

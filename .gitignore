@@ -19,8 +19,13 @@ yarn-error.log*
 
 # env files (never commit secrets)
 .env
+.env.local
 .env*.local
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Aider runtime & history
+.aider*
+!.aider.conf.yml
