@@ -47,8 +47,31 @@ function WeekBankPanel({ week }: { week: number }) {
   const videos = weekMeta?.videos;
   const [videoLang, setVideoLang] = useState<"en" | "vi">("en");
   const [videoError, setVideoError] = useState(false);
+  // Best-effort oEmbed availability probe (see /api/curate-video). `null` = still checking.
+  const [videoAvailable, setVideoAvailable] = useState<boolean | null>(null);
   const activeVideoId = videos ? (videoLang === "en" ? videos.en : videos.vi) : null;
-  const showConceptFallback = !activeVideoId || videoError;
+  const showConceptFallback = !activeVideoId || videoError || videoAvailable === false;
+
+  // Probe the active week video's embeddability whenever the language (and thus the id) changes.
+  useEffect(() => {
+    if (!activeVideoId) {
+      setVideoAvailable(null);
+      return;
+    }
+    let cancelled = false;
+    setVideoAvailable(null);
+    fetch(`/api/curate-video?videoId=${encodeURIComponent(activeVideoId)}`)
+      .then((res) => (res.ok ? (res.json() as Promise<{ available?: boolean }>) : null))
+      .then((data) => {
+        if (!cancelled) setVideoAvailable(data?.available ?? true);
+      })
+      .catch(() => {
+        if (!cancelled) setVideoAvailable(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeVideoId]);
 
   // Auto-translated Vietnamese text, keyed by exercise id (or the English question text when an
   // exercise has no id). Populated lazily from /api/translate-exercise for exercises that have no
@@ -158,7 +181,7 @@ function WeekBankPanel({ week }: { week: number }) {
                 🇻🇳 Video Tiếng Việt
               </button>
             </div>
-            {activeVideoId && !videoError && (
+            {activeVideoId && videoAvailable !== false && !videoError && (
               <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
                 <iframe
                   key={activeVideoId}
@@ -171,24 +194,32 @@ function WeekBankPanel({ week }: { week: number }) {
                 />
               </div>
             )}
-            {activeVideoId && videoError && (
-              <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center">
-                <p className="max-w-md text-sm text-slate-600">
+            {activeVideoId && (videoAvailable === false || videoError) && (
+              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+                <p className="mb-2 text-sm font-semibold text-slate-700">
+                  {isVi ? "Tóm Tắt Kiến Thức Cốt Lõi" : "Core Concept Summary"}
+                </p>
+                <p className="mb-2 text-sm text-slate-600">
                   {isVi
                     ? "Video đang được cập nhật. Bạn có thể mở xem trực tiếp tại YouTube hoặc tham khảo tóm tắt kiến thức bên dưới."
                     : "The video is being updated. You can open it directly on YouTube or review the concept summary below."}
                 </p>
+                {weekMeta && (
+                  <p className="mb-3 text-sm font-medium text-slate-700">
+                    {isVi ? weekMeta.titleVi : weekMeta.title} — {isVi ? weekMeta.themeVi : weekMeta.theme}
+                  </p>
+                )}
                 <a
                   href={`https://www.youtube.com/watch?v=${activeVideoId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="inline-block rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
                 >
-                  {isVi ? "Xem trên YouTube ↗" : "Watch on YouTube ↗"}
+                  {isVi ? "Xem bài giảng trên YouTube ↗" : "Watch the lesson on YouTube ↗"}
                 </a>
               </div>
             )}
-            {activeVideoId && !videoError && (
+            {activeVideoId && videoAvailable !== false && !videoError && (
               <a
                 href={`https://www.youtube.com/watch?v=${activeVideoId}`}
                 target="_blank"
@@ -285,9 +316,32 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
   const isVi = locale === "vi";
   const [lang, setLang] = useState<"en" | "vi">("en");
   const [videoError, setVideoError] = useState(false);
+  // Best-effort oEmbed availability probe (see /api/curate-video). `null` = still checking.
+  const [available, setAvailable] = useState<boolean | null>(null);
   const idEn = extractYouTubeId(lesson.video.videoUrlEn);
   const idVi = extractYouTubeId(lesson.video.videoUrlVi);
   const activeId = lang === "en" ? idEn : idVi;
+
+  // Probe the active video's embeddability whenever the language (and thus the id) changes.
+  useEffect(() => {
+    if (!activeId) {
+      setAvailable(null);
+      return;
+    }
+    let cancelled = false;
+    setAvailable(null);
+    fetch(`/api/curate-video?videoId=${encodeURIComponent(activeId)}`)
+      .then((res) => (res.ok ? (res.json() as Promise<{ available?: boolean }>) : null))
+      .then((data) => {
+        if (!cancelled) setAvailable(data?.available ?? true);
+      })
+      .catch(() => {
+        if (!cancelled) setAvailable(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeId]);
 
   if (!idEn && !idVi) {
     return (
@@ -329,7 +383,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
           </button>
         )}
       </div>
-      {activeId && !videoError && (
+      {activeId && available !== false && !videoError && (
         <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
           <iframe
             key={activeId}
@@ -342,20 +396,37 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
           />
         </div>
       )}
-      {activeId && videoError && (
-        <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center">
-          <p className="max-w-md text-sm text-slate-600">
+      {activeId && (available === false || videoError) && (
+        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+          <p className="mb-2 text-sm font-semibold text-slate-700">
+            {isVi ? "Tóm Tắt Kiến Thức Cốt Lõi" : "Core Concept Summary"}
+          </p>
+          <p className="mb-2 text-sm text-slate-600">
             {isVi
               ? "Video đang được cập nhật. Bạn có thể mở xem trực tiếp tại YouTube hoặc tham khảo tóm tắt kiến thức bên dưới."
               : "The video is being updated. You can open it directly on YouTube or review the concept summary below."}
           </p>
+          <ul className="mb-3 list-inside list-disc space-y-1 text-sm text-slate-600">
+            {(isVi ? lesson.learningIntentionsVi ?? lesson.learningIntentions : lesson.learningIntentions).map((li) => (
+              <li key={li}>{li}</li>
+            ))}
+          </ul>
+          <div className="mb-3 rounded-lg bg-white p-2.5 text-sm text-slate-700">
+            <MathText
+              text={
+                isVi
+                  ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
+                  : lesson.visualModel.description
+              }
+            />
+          </div>
           <a
             href={`https://www.youtube.com/watch?v=${activeId}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+            className="inline-block rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
           >
-            {isVi ? "Xem trên YouTube ↗" : "Watch on YouTube ↗"}
+            {isVi ? "Xem bài giảng trên YouTube ↗" : "Watch the lesson on YouTube ↗"}
           </a>
         </div>
       )}

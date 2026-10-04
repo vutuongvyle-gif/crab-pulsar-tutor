@@ -4,7 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 // Gemini API — `gemini-flash-latest` is the maintained alias for "the current flash model"
 // (resolves to gemini-3.8-flash at time of writing) and avoids needing to bump this by hand.
 // Overridable via GEMINI_MODEL so a deployment can pin a specific model id without a code change.
-export const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-pro";
+export const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 export const TUTOR_REFUSAL_LINE =
   "I can help guide your thinking, but I cannot give you the answer! If you really need the full answer key, please let me know and I will ask Mom and Dad to review and provide it to you.";

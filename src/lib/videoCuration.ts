@@ -32,6 +32,13 @@ export interface VideoCurationResult {
   meetsDuration: boolean;
   /** True only when channel, view count, and duration all pass. */
   verified: boolean;
+  /**
+   * Best-effort embeddability probe via YouTube's oEmbed endpoint. `false` means the video is
+   * deleted/private/embed-blocked (oEmbed returned 404), so the UI should skip the iframe and
+   * show the concept-summary fallback instead. Defaults to `true` when the probe itself fails
+   * (network blip, rate limit) so a transient error never hides a working video.
+   */
+  available: boolean;
   /** Where this metadata came from — useful for debugging/transparency, not shown to the student. */
   source: "youtube-api" | "curated-fallback" | "unavailable";
   reasons: string[];
@@ -106,6 +113,24 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
   },
 };
 
+/**
+ * Best-effort embeddability probe. YouTube's oEmbed endpoint returns 200 for embeddable videos
+ * and 404 for deleted/private/embed-disabled ones. Returns `true` on any non-404 outcome
+ * (including network errors) so a transient failure never hides a working video — the iframe's
+ * own `onError` handler remains the second line of defense for the cases oEmbed can't catch.
+ */
+async function checkOEmbedAvailable(videoId: string): Promise<boolean> {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`,
+      { method: "GET" }
+    );
+    return res.status !== 404;
+  } catch {
+    return true;
+  }
+}
+
 function parseIsoDuration(iso?: string): number | null {
   if (!iso) return null;
   const match = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso);
@@ -152,7 +177,7 @@ async function fetchFromYouTubeApi(videoId: string): Promise<RawVideoMetadata | 
  * reports `source: "unavailable"` (never throws) for anything else.
  */
 export async function curateVideo(videoId: string): Promise<VideoCurationResult> {
-  const live = await fetchFromYouTubeApi(videoId);
+  const [live, available] = await Promise.all([fetchFromYouTubeApi(videoId), checkOEmbedAvailable(videoId)]);
   const curated = CURATED_METADATA[videoId];
   const data: RawVideoMetadata | undefined = live ?? curated;
   const source: VideoCurationResult["source"] = live ? "youtube-api" : curated ? "curated-fallback" : "unavailable";
@@ -168,6 +193,7 @@ export async function curateVideo(videoId: string): Promise<VideoCurationResult>
       meetsViewThreshold: false,
       meetsDuration: false,
       verified: false,
+      available,
       source,
       reasons: ["No YOUTUBE_API_KEY configured and no cached metadata for this video."],
     };
@@ -193,6 +219,7 @@ export async function curateVideo(videoId: string): Promise<VideoCurationResult>
     meetsViewThreshold,
     meetsDuration,
     verified: verifiedChannel && meetsViewThreshold && meetsDuration,
+    available,
     source,
     reasons,
     fallbackVideoId: curated?.fallbackVideoId,
