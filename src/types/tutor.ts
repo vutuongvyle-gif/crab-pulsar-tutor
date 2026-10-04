@@ -44,6 +44,13 @@ export interface TutorChatRequestBody {
   customGuidanceFallback?: string;
   /** Today's practice questions, for grounded Socratic hints — see LessonSession's exercisesForChat. */
   exercises?: TutorChatExerciseDTO[];
+  /**
+   * The lesson's week/day, used by /api/tutor-chat to look up today's exercises directly from
+   * the auto-generated dual-curriculum bank (src/data/curriculum_exercises.ts) rather than
+   * trusting a client-sent list. Optional — older clients that only send `exercises` still work.
+   */
+  week?: number | null;
+  day?: number | null;
 }
 
 export interface TutorChatResponseBody {
