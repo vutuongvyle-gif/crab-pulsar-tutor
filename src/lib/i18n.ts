@@ -58,6 +58,7 @@ const DICTIONARY = {
     vi: "nội dung chưa được soạn — hãy quay lại sau nhé!",
   },
   studentMathsModules: { en: "Maths Modules (Vietnam Grade 6 + NZ pacing)", vi: "Các Chuyên Đề Toán (SGK Lớp 6 + Chương Trình NZ)" },
+  modulesOpenLesson: { en: "Open Lesson", vi: "Mở Bài Học" },
 
   // Weekly Progress Hub
   hubTitle: { en: "Weekly Progress Hub", vi: "Trung Tâm Tiến Độ Tuần" },

@@ -7,6 +7,7 @@ import CurriculumExplorer from "@/components/parent/CurriculumExplorer";
 import AnalyticsDashboard from "@/components/parent/AnalyticsDashboard";
 import AdminControls from "@/components/parent/AdminControls";
 import StudentManager from "@/components/parent/StudentManager";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import type { GetStudentsResponseBody, StudentProfile } from "@/types/student";
 
 const PIN_SESSION_KEY = "cpt_parent_pin";
@@ -161,27 +162,39 @@ export default function ParentDashboardPage() {
         </button>
       </div>
 
-      {tab === "explorer" && <CurriculumExplorer />}
-      {tab === "analytics" &&
-        (selectedStudent ? (
-          <AnalyticsDashboard pin={pin} studentId={selectedStudent.id} studentName={selectedStudent.name} />
-        ) : (
-          <p className="text-sm text-slate-500">Loading students...</p>
-        ))}
-      {tab === "admin" &&
-        (selectedStudent ? (
-          <AdminControls pin={pin} studentId={selectedStudent.id} studentName={selectedStudent.name} />
-        ) : (
-          <p className="text-sm text-slate-500">Loading students...</p>
-        ))}
+      {tab === "explorer" && (
+        <ErrorBoundary label="Curriculum Explorer" resetKey="explorer">
+          <CurriculumExplorer />
+        </ErrorBoundary>
+      )}
+      {tab === "analytics" && (
+        <ErrorBoundary label="Analytics & Telemetry" resetKey={`analytics-${selectedStudent?.id ?? "none"}`}>
+          {selectedStudent ? (
+            <AnalyticsDashboard pin={pin} studentId={selectedStudent.id} studentName={selectedStudent.name} />
+          ) : (
+            <p className="text-sm text-slate-500">Loading students...</p>
+          )}
+        </ErrorBoundary>
+      )}
+      {tab === "admin" && (
+        <ErrorBoundary label="Admin & Reset" resetKey={`admin-${selectedStudent?.id ?? "none"}`}>
+          {selectedStudent ? (
+            <AdminControls pin={pin} studentId={selectedStudent.id} studentName={selectedStudent.name} />
+          ) : (
+            <p className="text-sm text-slate-500">Loading students...</p>
+          )}
+        </ErrorBoundary>
+      )}
       {tab === "students" && (
-        <StudentManager
-          pin={pin}
-          students={students}
-          supabaseConfigured={supabaseConfigured}
-          onStudentCreated={handleStudentCreated}
-          onStudentArchived={handleStudentArchived}
-        />
+        <ErrorBoundary label="Manage Students" resetKey="students">
+          <StudentManager
+            pin={pin}
+            students={students}
+            supabaseConfigured={supabaseConfigured}
+            onStudentCreated={handleStudentCreated}
+            onStudentArchived={handleStudentArchived}
+          />
+        </ErrorBoundary>
       )}
     </div>
   );

@@ -24,6 +24,9 @@ import type {
 
 type ResetModalState = { scope: "today" | "week" | "full"; week?: number } | null;
 
+/** Stable empty-array reference, matching AnalyticsDashboard's Array.isArray guard. */
+const EMPTY_ATTEMPTS: LessonAttempt[] = [];
+
 function downloadFile(filename: string, content: string, mime: string) {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -80,7 +83,10 @@ function exportCSV(studentId: string, attempts: LessonAttempt[]) {
 }
 
 export default function AdminControls({ pin, studentId, studentName }: { pin: string; studentId: string; studentName: string }) {
-  const attempts = useProgressStore((s) => s.attemptsByStudent[studentId] ?? []);
+  const rawAttempts = useProgressStore((s) => s.attemptsByStudent[studentId]);
+  // Array.isArray, not just `?? []` — guards the CSV/JSON export below against a corrupted/legacy
+  // localStorage value that isn't actually an array.
+  const attempts = Array.isArray(rawAttempts) ? rawAttempts : EMPTY_ATTEMPTS;
   const clearAttemptsOnDate = useProgressStore((s) => s.clearAttemptsOnDate);
   const clearAttemptsInRange = useProgressStore((s) => s.clearAttemptsInRange);
   const clearWeeklyReportCard = useProgressStore((s) => s.clearWeeklyReportCard);
@@ -97,6 +103,7 @@ export default function AdminControls({ pin, studentId, studentName }: { pin: st
   const [savingSettings, setSavingSettings] = useState(false);
   const [settingsStatus, setSettingsStatus] = useState<"idle" | "saved" | "error">("idle");
   const [settingsError, setSettingsError] = useState<string | null>(null);
+  const [settingsLoadNotice, setSettingsLoadNotice] = useState<string | null>(null);
 
   const [resetWeek, setResetWeek] = useState(WEEK_META[WEEK_META.length - 1]?.week ?? 1);
   const [modal, setModal] = useState<ResetModalState>(null);
@@ -106,6 +113,7 @@ export default function AdminControls({ pin, studentId, studentName }: { pin: st
   useEffect(() => {
     let cancelled = false;
     setLoadingSettings(true); // eslint-disable-line react-hooks/set-state-in-effect -- resets the loading flag when the selected student changes, before the fetch below resolves
+    setSettingsLoadNotice(null);
     fetch("/api/parent/settings/full", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -113,12 +121,20 @@ export default function AdminControls({ pin, studentId, studentName }: { pin: st
     })
       .then((res) => res.json())
       .then((data: FullParentSettingsResponseBody) => {
-        if (cancelled || !data.success) return;
-        setLockOverride(data.lessonLockOverride);
-        setThreshold(data.videoWatchThreshold);
-        setGuidance(data.aiCustomGuidance);
+        if (cancelled) return;
+        if (!data.success) {
+          // Settings state already defaults cleanly (lockOverride=false, threshold=80,
+          // guidance="") via useState above — just let the parent know those are placeholders.
+          setSettingsLoadNotice(data.error ?? "Couldn't load current settings — showing defaults.");
+          return;
+        }
+        setLockOverride(data.lessonLockOverride ?? false);
+        setThreshold(data.videoWatchThreshold ?? 80);
+        setGuidance(data.aiCustomGuidance ?? "");
       })
-      .catch(() => {})
+      .catch(() => {
+        if (!cancelled) setSettingsLoadNotice("Couldn't reach the server — showing default settings.");
+      })
       .finally(() => {
         if (!cancelled) setLoadingSettings(false);
       });
@@ -208,6 +224,11 @@ export default function AdminControls({ pin, studentId, studentName }: { pin: st
         <p className="mb-4 flex items-center gap-2 font-semibold text-slate-800">
           <Settings className="h-4 w-4 text-sky-600" /> Curriculum & AI Settings
         </p>
+        {settingsLoadNotice && (
+          <div className="mb-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {settingsLoadNotice}
+          </div>
+        )}
 
         <div className="space-y-5">
           <label className="flex items-center justify-between gap-4 rounded-xl border border-slate-100 p-3">

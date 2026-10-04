@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Users } from "lucide-react";
-import { getLessonsForWeek, MODULES, WEEK_META } from "@/data/curriculum";
+import { ArrowRight, Lock, Users } from "lucide-react";
+import { getLessonsForWeek, LESSONS, MODULES, WEEK_META } from "@/data/curriculum";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useProgressStore } from "@/store/progressStore";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
@@ -40,6 +40,16 @@ export default function StudentDashboard() {
   function changeWeek(week: number) {
     setSelectedWeek(Math.min(currentWeek, Math.max(minWeek, week)));
   }
+
+  // One ready lesson per Maths module (see data/curriculum.ts's Lesson.moduleId) — modules without
+  // a written lesson yet render as a locked "Coming soon" card instead of a dead link.
+  const moduleLessonById = useMemo(() => {
+    const map = new Map<string, (typeof LESSONS)[number]>();
+    for (const lesson of LESSONS) {
+      if (lesson.moduleId) map.set(lesson.moduleId, lesson);
+    }
+    return map;
+  }, []);
 
   if (!activeStudent) return null;
 
@@ -106,15 +116,49 @@ export default function StudentDashboard() {
       <section>
         <h2 className="mb-3 text-lg font-bold text-slate-800">{t("studentMathsModules")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {MODULES.map((module) => (
-            <div key={module.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <span className="text-xs font-bold text-slate-400">Module {module.order}</span>
-              <p className="mt-1 font-semibold text-slate-800">{module.name}</p>
-              <p className="text-xs text-slate-400">{module.vietnameseName}</p>
-              <p className="mt-2 text-sm text-slate-600">{module.description}</p>
-              <p className="mt-2 text-[11px] font-medium text-sky-600">{module.nzLevel}</p>
-            </div>
-          ))}
+          {MODULES.map((module) => {
+            const lesson = moduleLessonById.get(module.id);
+            const clickable = Boolean(lesson && lesson.status === "ready");
+
+            const body = (
+              <>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-400">Module {module.order}</span>
+                  {!clickable && <Lock className="h-3.5 w-3.5 text-slate-300" />}
+                </div>
+                <p className="mt-1 font-semibold text-slate-800">{module.name}</p>
+                <p className="text-xs text-slate-400">{module.vietnameseName}</p>
+                <p className="mt-2 text-sm text-slate-600">{module.description}</p>
+                <p className="mt-2 text-[11px] font-medium text-sky-600">{module.nzLevel}</p>
+                {clickable ? (
+                  <span className="mt-3 flex items-center gap-1 text-sm font-semibold text-cyan-600 group-hover:text-cyan-700">
+                    {t("modulesOpenLesson")} <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                ) : (
+                  <span className="mt-3 inline-block text-[11px] font-medium text-slate-400">{t("hubComingSoon")}</span>
+                )}
+              </>
+            );
+
+            if (!clickable || !lesson) {
+              return (
+                <div key={module.id} className="rounded-2xl border border-slate-200 bg-white p-4 opacity-70 shadow-sm">
+                  {body}
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={module.id}
+                href={`/lesson/${lesson.id}`}
+                onClick={() => changeWeek(lesson.week)}
+                className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md"
+              >
+                {body}
+              </Link>
+            );
+          })}
         </div>
       </section>
 

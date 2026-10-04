@@ -25,6 +25,10 @@ import type {
 import type { NotifyResponseBody } from "@/types/session";
 import type { LessonAttempt } from "@/types/progress";
 
+/** Stable empty-array reference — keeps useMemo deps from churning every render when a student
+ *  has no (or corrupted) local attempts data; see the Array.isArray guard below. */
+const EMPTY_ATTEMPTS: LessonAttempt[] = [];
+
 function KpiCard({
   icon: Icon,
   label,
@@ -63,20 +67,24 @@ function buildLocalKpisAndDays(attempts: LessonAttempt[]): {
   kpis: AnalyticsKpis;
   days: DayActivity[];
 } {
-  const sorted = [...attempts].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+  // Defensive against legacy/corrupted localStorage records missing fields this relies on
+  // (e.g. a pre-migration attempt with no dateISO) — a bare `.localeCompare`/`new Date()` on an
+  // undefined field would throw during render and, without a boundary, take the whole tab down.
+  const safeAttempts = attempts.filter((a): a is LessonAttempt => a != null && typeof a.dateISO === "string");
+  const sorted = [...safeAttempts].sort((a, b) => b.dateISO.localeCompare(a.dateISO));
   const latest = sorted[0];
-  const watchPercents = attempts.map((a) => a.videoWatchPercent).filter((v): v is number => v != null);
-  const visualFlags = attempts.map((a) => a.visualModelOpened).filter((v): v is boolean => v != null);
+  const watchPercents = safeAttempts.map((a) => a.videoWatchPercent).filter((v): v is number => v != null);
+  const visualFlags = safeAttempts.map((a) => a.visualModelOpened).filter((v): v is boolean => v != null);
   const latestQuizAttempt = sorted.find((a) => a.quiz && a.quiz.total > 0);
 
   const cutoff = new Date();
   cutoff.setUTCDate(cutoff.getUTCDate() - 7);
-  const recent = attempts.filter((a) => new Date(a.dateISO) >= cutoff);
+  const recent = safeAttempts.filter((a) => new Date(a.dateISO) >= cutoff);
   const byDate = new Map<string, DayActivity>();
   for (const a of recent) {
     const key = a.dateISO.slice(0, 10);
     const entry = byDate.get(key) ?? { dateISO: key, durationMinutes: 0, completions: 0, quizCorrect: 0, quizTotal: 0 };
-    entry.durationMinutes += a.durationMinutes;
+    entry.durationMinutes += a.durationMinutes ?? 0;
     entry.completions += 1;
     entry.quizCorrect += a.quiz?.correct ?? 0;
     entry.quizTotal += a.quiz?.total ?? 0;
@@ -159,7 +167,10 @@ export default function AnalyticsDashboard({
   studentId: string;
   studentName: string;
 }) {
-  const attempts = useProgressStore((s) => s.attemptsByStudent[studentId] ?? []);
+  const rawAttempts = useProgressStore((s) => s.attemptsByStudent[studentId]);
+  // Array.isArray, not just `?? []` — guards against a corrupted/legacy localStorage value that
+  // isn't an array at all, which would otherwise throw on first `.filter`/`.sort`/spread below.
+  const attempts = Array.isArray(rawAttempts) ? rawAttempts : EMPTY_ATTEMPTS;
   const markSignedOff = useProgressStore((s) => s.markSignedOff);
 
   const [cloud, setCloud] = useState<ParentAnalyticsResponseBody | null>(null);
@@ -203,9 +214,12 @@ export default function AnalyticsDashboard({
   const local = useMemo(() => buildLocalKpisAndDays(attempts), [attempts]);
   const supabaseConfigured = cloud?.supabaseConfigured ?? false;
   const kpis = supabaseConfigured && cloud?.kpis ? cloud.kpis : local.kpis;
-  const days = supabaseConfigured && cloud?.last7Days ? cloud.last7Days : local.days;
+  const days = (supabaseConfigured && cloud?.last7Days ? cloud.last7Days : local.days) ?? [];
+  const hasAnyTelemetry = attempts.length > 0 || days.length > 0 || (cloud?.chatSessions?.length ?? 0) > 0;
 
-  const unsignedAttempts = [...attempts].filter((a) => !a.signedOff).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
+  const unsignedAttempts = [...attempts]
+    .filter((a) => a != null && typeof a.dateISO === "string" && !a.signedOff)
+    .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
 
   async function sendTelegramTest() {
     setTelegramStatus("sending");
@@ -285,6 +299,11 @@ export default function AnalyticsDashboard({
       {loadError && (
         <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
           <AlertTriangle className="h-4 w-4" /> {loadError}
+        </div>
+      )}
+      {!loading && !hasAnyTelemetry && (
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center text-sm text-slate-500">
+          No telemetry records yet for this student. Complete a lesson to view analytics.
         </div>
       )}
 
