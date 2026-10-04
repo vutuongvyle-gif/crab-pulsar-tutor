@@ -15,6 +15,15 @@ const SUBJECT_ICON: Record<Subject, ComponentType<{ className?: string }>> = {
   stem: FlaskConical,
 };
 
+/** Weekday placeholders shown when a week has no authored Lesson objects yet (Weeks 3-9). */
+const FALLBACK_DAYS: { en: string; vi: string }[] = [
+  { en: "Monday", vi: "Thứ Hai" },
+  { en: "Tuesday", vi: "Thứ Ba" },
+  { en: "Wednesday", vi: "Thứ Tư" },
+  { en: "Thursday", vi: "Thứ Năm" },
+  { en: "Friday", vi: "Thứ Sáu" },
+];
+
 export default function Sidebar() {
   const locale = useLocale();
   const t = useT();
@@ -79,9 +88,30 @@ export default function Sidebar() {
         </div>
 
         {weekLessons.length === 0 ? (
-          <p className="px-2 text-xs text-slate-400">
-            {locale === "vi" ? "Chưa có bài học cho tuần này." : "No lessons seeded for this week yet."}
-          </p>
+          <div className="flex flex-col gap-1">
+            {FALLBACK_DAYS.map((day) => (
+              <div
+                key={day.en}
+                className="flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm"
+              >
+                <Calculator className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" />
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold text-slate-400">
+                    {locale === "vi" ? day.vi : day.en}
+                  </span>
+                  <span className="block font-medium leading-snug text-slate-500">
+                    {weekMeta
+                      ? locale === "vi"
+                        ? weekMeta.titleVi ?? weekMeta.title
+                        : weekMeta.title
+                      : locale === "vi"
+                        ? `Tuần ${selectedWeek}`
+                        : `Week ${selectedWeek}`}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="flex flex-col gap-1">
             {weekLessons.map((lesson) => {

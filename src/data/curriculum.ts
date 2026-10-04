@@ -1055,6 +1055,639 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: comingSoonPractice,
   },
+
+  // =====================================================================
+  // WEEK 2 — Powers & Exponents (Lũy thừa & Số mũ)
+  // =====================================================================
+
+  // ---------------------------------------------------------------------
+  // MONDAY — Introduction to Powers & Base
+  // ---------------------------------------------------------------------
+  {
+    id: "w2-mon-intro-powers",
+    week: 2,
+    status: "ready",
+    day: "Monday",
+    weekLabel: "Week 2 · Term 4",
+    date: "2026-10-12",
+    subject: "maths",
+    moduleId: "exponents",
+    title: "Introduction to Powers & Base",
+    titleVi: "Khái niệm lũy thừa & Cơ số",
+    learningIntentions: [
+      "Understand base and exponent notation",
+      "Calculate basic powers of natural numbers",
+    ],
+    learningIntentionsVi: [
+      "Hiểu khái niệm cơ số và số mũ",
+      "Tính giá trị các lũy thừa cơ bản",
+    ],
+    video: {
+      title: "Introduction to Exponents",
+      titleVi: "Giới thiệu về lũy thừa",
+      videoUrlEn: "-zUmvpkhvW8",
+      videoUrlVi: "tXU8e_EkmhY",
+      durationMinutes: 10,
+    },
+    visualModel: {
+      description:
+        "A power $a^n$ is shorthand for repeated multiplication: $a^n = a \\times a \\times \\dots \\times a$ ($n$ factors). The base $a$ is the number being multiplied; the exponent $n$ counts how many times it appears.",
+      descriptionVi:
+        "Lũy thừa $a^n$ là cách viết gọn của phép nhân lặp lại: $a^n = a \\times a \\times \\dots \\times a$ ($n$ thừa số). Cơ số $a$ là số được nhân; số mũ $n$ cho biết số lần xuất hiện của $a$.",
+      glossary: [
+        { en: "base", vi: "cơ số", note: "the number being multiplied repeatedly" },
+        { en: "exponent", vi: "số mũ", note: "how many times the base is used as a factor" },
+        { en: "power", vi: "lũy thừa", note: "the result of raising a base to an exponent" },
+        { en: "squared", vi: "bình phương", note: "raised to the power of 2" },
+        { en: "cubed", vi: "lập phương", note: "raised to the power of 3" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w2-mon-mc-1",
+          prompt: "In the expression $5^3$, which number is the base?",
+          promptVi: "Trong biểu thức $5^3$, số nào là cơ số?",
+          options: ["$3$", "$5$", "$15$", "$125$"],
+          correctIndex: 1,
+          explanation: "The base is the number being multiplied — here that is $5$.",
+          explanationVi: "Cơ số là số được nhân lặp lại — ở đây là $5$.",
+        },
+        {
+          id: "w2-mon-mc-2",
+          prompt: "What is $2^4$?",
+          promptVi: "$2^4$ bằng bao nhiêu?",
+          options: ["$8$", "$16$", "$24$", "$32$"],
+          correctIndex: 1,
+          explanation: "$2^4 = 2 \\times 2 \\times 2 \\times 2 = 16$.",
+          explanationVi: "$2^4 = 2 \\times 2 \\times 2 \\times 2 = 16$.",
+        },
+        {
+          id: "w2-mon-mc-3",
+          prompt: "Write $7 \\times 7 \\times 7$ as a power.",
+          promptVi: "Viết $7 \\times 7 \\times 7$ dưới dạng lũy thừa.",
+          options: ["$3^7$", "$7^3$", "$7 \\times 3$", "$21$"],
+          correctIndex: 1,
+          explanation: "The base $7$ appears $3$ times, so the power is $7^3$.",
+          explanationVi: "Cơ số $7$ xuất hiện $3$ lần, nên lũy thừa là $7^3$.",
+        },
+      ],
+      flashcards: [
+        {
+          id: "w2-mon-fc-1",
+          front: "$a^n$ means...",
+          frontVi: "$a^n$ nghĩa là...",
+          back: "$a$ multiplied by itself $n$ times.",
+          backVi: "$a$ nhân với chính nó $n$ lần.",
+        },
+        {
+          id: "w2-mon-fc-2",
+          front: "$10^2$",
+          frontVi: "$10^2$",
+          back: "$100$",
+          backVi: "$100$",
+        },
+        {
+          id: "w2-mon-fc-3",
+          front: "$3^3$",
+          frontVi: "$3^3$",
+          back: "$27$",
+          backVi: "$27$",
+        },
+      ],
+    },
+    breakMinutes: 5,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Maths 7",
+      pageNumber: 42,
+      exerciseNumber: "Exercise 4A",
+      description:
+        "Write each repeated product as a power, then evaluate it. See the Week 2 practice set in the parent dashboard for the full SGK-aligned worksheet.",
+      descriptionVi:
+        "Viết mỗi tích lặp lại dưới dạng lũy thừa, rồi tính giá trị. Xem bộ bài tập Tuần 2 trong bảng điều khiển phụ huynh để có phiếu bài tập đầy đủ theo SGK.",
+      items: [
+        {
+          id: "w2-mon-ta-1",
+          prompt: "Write $4 \\times 4 \\times 4 \\times 4$ as a power and evaluate it.",
+          promptVi: "Viết $4 \\times 4 \\times 4 \\times 4$ dưới dạng lũy thừa và tính giá trị.",
+          placeholder: "Power: ... Value: ...",
+        },
+        {
+          id: "w2-mon-ta-2",
+          prompt: "Evaluate $6^2$ and $2^6$. Are they equal? Explain.",
+          promptVi: "Tính $6^2$ và $2^6$. Chúng có bằng nhau không? Giải thích.",
+          multiline: true,
+          placeholder: "Your answer...",
+        },
+      ],
+    },
+  },
+
+  // ---------------------------------------------------------------------
+  // TUESDAY — Multiplying & Dividing Powers with Same Base
+  // ---------------------------------------------------------------------
+  {
+    id: "w2-tue-mult-div-powers",
+    week: 2,
+    status: "ready",
+    day: "Tuesday",
+    weekLabel: "Week 2 · Term 4",
+    date: "2026-10-13",
+    subject: "maths",
+    moduleId: "exponents",
+    title: "Multiplying & Dividing Powers with Same Base",
+    titleVi: "Nhân và chia hai lũy thừa cùng cơ số",
+    learningIntentions: [
+      "Apply the rule $a^m \\cdot a^n = a^{m+n}$",
+      "Apply the rule $a^m : a^n = a^{m-n}$ (with $m \\ge n$)",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng công thức $a^m \\cdot a^n = a^{m+n}$",
+      "Áp dụng công thức $a^m : a^n = a^{m-n}$ (với $m \\ge n$)",
+    ],
+    video: {
+      title: "Exponent Rules",
+      titleVi: "Quy tắc lũy thừa",
+      videoUrlEn: "v4C4jK2L9sA",
+      videoUrlVi: "Qd2hF3n1mKk",
+      durationMinutes: 12,
+    },
+    visualModel: {
+      description:
+        "When multiplying powers with the same base, add the exponents: $a^m \\cdot a^n = a^{m+n}$. When dividing, subtract: $a^m : a^n = a^{m-n}$ (for $m \\ge n$, $a \\neq 0$).",
+      descriptionVi:
+        "Khi nhân hai lũy thừa cùng cơ số, ta cộng các số mũ: $a^m \\cdot a^n = a^{m+n}$. Khi chia, ta trừ các số mũ: $a^m : a^n = a^{m-n}$ (với $m \\ge n$, $a \\neq 0$).",
+      glossary: [
+        { en: "same base", vi: "cùng cơ số", note: "both powers share the identical base number" },
+        { en: "add exponents", vi: "cộng số mũ", note: "the rule for multiplying powers with the same base" },
+        { en: "subtract exponents", vi: "trừ số mũ", note: "the rule for dividing powers with the same base" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w2-tue-mc-1",
+          prompt: "Simplify $2^3 \\cdot 2^4$.",
+          promptVi: "Rút gọn $2^3 \\cdot 2^4$.",
+          options: ["$2^7$", "$2^{12}$", "$4^7$", "$2^1$"],
+          correctIndex: 0,
+          explanation: "Same base, so add the exponents: $2^{3+4} = 2^7$.",
+          explanationVi: "Cùng cơ số, nên cộng số mũ: $2^{3+4} = 2^7$.",
+        },
+        {
+          id: "w2-tue-mc-2",
+          prompt: "Simplify $5^6 : 5^2$.",
+          promptVi: "Rút gọn $5^6 : 5^2$.",
+          options: ["$5^3$", "$5^4$", "$5^8$", "$1^4$"],
+          correctIndex: 1,
+          explanation: "Same base, so subtract the exponents: $5^{6-2} = 5^4$.",
+          explanationVi: "Cùng cơ số, nên trừ số mũ: $5^{6-2} = 5^4$.",
+        },
+        {
+          id: "w2-tue-mc-3",
+          prompt: "Which expression is NOT equal to $3^5$?",
+          promptVi: "Biểu thức nào KHÔNG bằng $3^5$?",
+          options: ["$3^2 \\cdot 3^3$", "$3^7 : 3^2$", "$3^1 \\cdot 3^4$", "$3^2 \\cdot 3^2$"],
+          correctIndex: 3,
+          explanation: "$3^2 \\cdot 3^2 = 3^4$, not $3^5$.",
+          explanationVi: "$3^2 \\cdot 3^2 = 3^4$, không phải $3^5$.",
+        },
+      ],
+      flashcards: [
+        {
+          id: "w2-tue-fc-1",
+          front: "$a^m \\cdot a^n$",
+          frontVi: "$a^m \\cdot a^n$",
+          back: "$a^{m+n}$",
+          backVi: "$a^{m+n}$",
+        },
+        {
+          id: "w2-tue-fc-2",
+          front: "$a^m : a^n$ ($m \\ge n$)",
+          frontVi: "$a^m : a^n$ ($m \\ge n$)",
+          back: "$a^{m-n}$",
+          backVi: "$a^{m-n}$",
+        },
+        {
+          id: "w2-tue-fc-3",
+          front: "$x^4 \\cdot x^4$",
+          frontVi: "$x^4 \\cdot x^4$",
+          back: "$x^8$",
+          backVi: "$x^8$",
+        },
+      ],
+    },
+    breakMinutes: 5,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Maths 7",
+      pageNumber: 46,
+      exerciseNumber: "Exercise 4B",
+      description:
+        "Simplify each expression using the same-base rules, then evaluate where possible.",
+      descriptionVi:
+        "Rút gọn mỗi biểu thức bằng quy tắc cùng cơ số, rồi tính giá trị nếu có thể.",
+      items: [
+        {
+          id: "w2-tue-ta-1",
+          prompt: "Simplify: $7^3 \\cdot 7^5$",
+          promptVi: "Rút gọn: $7^3 \\cdot 7^5$",
+          placeholder: "Your answer...",
+        },
+        {
+          id: "w2-tue-ta-2",
+          prompt: "Simplify: $10^9 : 10^4$",
+          promptVi: "Rút gọn: $10^9 : 10^4$",
+          placeholder: "Your answer...",
+        },
+        {
+          id: "w2-tue-ta-3",
+          prompt: "Simplify and evaluate: $2^3 \\cdot 2^2$",
+          promptVi: "Rút gọn và tính: $2^3 \\cdot 2^2$",
+          placeholder: "Simplified: ... Value: ...",
+        },
+      ],
+    },
+  },
+
+  // ---------------------------------------------------------------------
+  // WEDNESDAY — Powers of 10 & Scientific Representation
+  // ---------------------------------------------------------------------
+  {
+    id: "w2-wed-powers-of-ten",
+    week: 2,
+    status: "ready",
+    day: "Wednesday",
+    weekLabel: "Week 2 · Term 4",
+    date: "2026-10-14",
+    subject: "maths",
+    moduleId: "exponents",
+    title: "Powers of 10 & Scientific Representation",
+    titleVi: "Lũy thừa của 10 & Biểu diễn số lớn",
+    learningIntentions: [
+      "Express numbers in expanded form using powers of 10",
+    ],
+    learningIntentionsVi: [
+      "Biểu diễn số tự nhiên dưới dạng tổng các lũy thừa của 10",
+    ],
+    video: {
+      title: "Powers of 10",
+      titleVi: "Lũy thừa của 10",
+      videoUrlEn: "7b4u9v_78t4",
+      videoUrlVi: "H0fUq6_gL9I",
+      durationMinutes: 8,
+    },
+    visualModel: {
+      description:
+        "Every place value is a power of 10: $10^0 = 1$, $10^1 = 10$, $10^2 = 100$, $10^3 = 1000$, and so on. Any natural number can be written as a sum of digit $\\times$ power of 10, e.g. $4{,}325 = 4 \\cdot 10^3 + 3 \\cdot 10^2 + 2 \\cdot 10^1 + 5 \\cdot 10^0$.",
+      descriptionVi:
+        "Mỗi hàng là một lũy thừa của 10: $10^0 = 1$, $10^1 = 10$, $10^2 = 100$, $10^3 = 1000$, ... Mọi số tự nhiên đều viết được thành tổng của chữ số $\\times$ lũy thừa của 10, ví dụ $4{,}325 = 4 \\cdot 10^3 + 3 \\cdot 10^2 + 2 \\cdot 10^1 + 5 \\cdot 10^0$.",
+      glossary: [
+        { en: "power of 10", vi: "lũy thừa của 10", note: "10 raised to a whole-number exponent" },
+        { en: "expanded form", vi: "dạng khai triển", note: "writing a number as a sum of place-value terms" },
+        { en: "place value", vi: "giá trị theo hàng", note: "the value of a digit based on its position" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w2-wed-mc-1",
+          prompt: "What is $10^4$?",
+          promptVi: "$10^4$ bằng bao nhiêu?",
+          options: ["$40$", "$400$", "$1{,}000$", "$10{,}000$"],
+          correctIndex: 3,
+          explanation: "$10^4 = 10 \\times 10 \\times 10 \\times 10 = 10{,}000$.",
+          explanationVi: "$10^4 = 10 \\times 10 \\times 10 \\times 10 = 10{,}000$.",
+        },
+        {
+          id: "w2-wed-mc-2",
+          prompt: "Write $3{,}000$ as a power of 10 times a digit.",
+          promptVi: "Viết $3{,}000$ dưới dạng chữ số nhân với lũy thừa của 10.",
+          options: ["$3 \\cdot 10^2$", "$3 \\cdot 10^3$", "$3 \\cdot 10^4$", "$30 \\cdot 10^2$"],
+          correctIndex: 1,
+          explanation: "$3{,}000 = 3 \\times 1000 = 3 \\cdot 10^3$.",
+          explanationVi: "$3{,}000 = 3 \\times 1000 = 3 \\cdot 10^3$.",
+        },
+        {
+          id: "w2-wed-mc-3",
+          prompt: "Which is the expanded form of $2{,}507$?",
+          promptVi: "Dạng khai triển của $2{,}507$ là gì?",
+          options: [
+            "$2 \\cdot 10^3 + 5 \\cdot 10^2 + 7 \\cdot 10^0$",
+            "$2 \\cdot 10^3 + 5 \\cdot 10^1 + 7 \\cdot 10^0$",
+            "$2 \\cdot 10^2 + 5 \\cdot 10^1 + 7$",
+            "$2 \\cdot 10^4 + 5 \\cdot 10^2 + 7$",
+          ],
+          correctIndex: 0,
+          explanation: "$2{,}507 = 2000 + 500 + 7 = 2 \\cdot 10^3 + 5 \\cdot 10^2 + 7 \\cdot 10^0$.",
+          explanationVi: "$2{,}507 = 2000 + 500 + 7 = 2 \\cdot 10^3 + 5 \\cdot 10^2 + 7 \\cdot 10^0$.",
+        },
+      ],
+      flashcards: [
+        {
+          id: "w2-wed-fc-1",
+          front: "$10^0$",
+          frontVi: "$10^0$",
+          back: "$1$",
+          backVi: "$1$",
+        },
+        {
+          id: "w2-wed-fc-2",
+          front: "$10^5$",
+          frontVi: "$10^5$",
+          back: "$100{,}000$",
+          backVi: "$100{,}000$",
+        },
+        {
+          id: "w2-wed-fc-3",
+          front: "Expanded form of $6{,}040$",
+          frontVi: "Dạng khai triển của $6{,}040$",
+          back: "$6 \\cdot 10^3 + 4 \\cdot 10^1$",
+          backVi: "$6 \\cdot 10^3 + 4 \\cdot 10^1$",
+        },
+      ],
+    },
+    breakMinutes: 5,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Maths 7",
+      pageNumber: 50,
+      exerciseNumber: "Exercise 4C",
+      description:
+        "Write each number in expanded form using powers of 10, then write each expanded form back as a numeral.",
+      descriptionVi:
+        "Viết mỗi số dưới dạng khai triển bằng lũy thừa của 10, rồi viết mỗi dạng khai triển trở lại thành số.",
+      items: [
+        {
+          id: "w2-wed-ta-1",
+          prompt: "Write $8{,}204$ in expanded form using powers of 10.",
+          promptVi: "Viết $8{,}204$ dưới dạng khai triển bằng lũy thừa của 10.",
+          placeholder: "Your answer...",
+        },
+        {
+          id: "w2-wed-ta-2",
+          prompt: "Write $5 \\cdot 10^4 + 2 \\cdot 10^2 + 9 \\cdot 10^0$ as a numeral.",
+          promptVi: "Viết $5 \\cdot 10^4 + 2 \\cdot 10^2 + 9 \\cdot 10^0$ thành số.",
+          placeholder: "Your answer...",
+        },
+      ],
+    },
+  },
+
+  // ---------------------------------------------------------------------
+  // THURSDAY — Applied Problems with Exponents
+  // ---------------------------------------------------------------------
+  {
+    id: "w2-thu-word-problems",
+    week: 2,
+    status: "ready",
+    day: "Thursday",
+    weekLabel: "Week 2 · Term 4",
+    date: "2026-10-15",
+    subject: "maths",
+    moduleId: "exponents",
+    title: "Applied Problems with Exponents",
+    titleVi: "Bài toán thực tế về số mũ",
+    learningIntentions: [
+      "Solve real-world doubling and growth word problems",
+    ],
+    learningIntentionsVi: [
+      "Giải bài toán thực tế về quy luật nhân đôi và lũy thừa",
+    ],
+    video: {
+      title: "Exponent Word Problems",
+      titleVi: "Bài toán thực tế về lũy thừa",
+      videoUrlEn: "ClYdw4d4OmA",
+      videoUrlVi: "9g3_1b0G1k8",
+      durationMinutes: 11,
+    },
+    visualModel: {
+      description:
+        "Doubling problems follow the pattern $2^n$: after $n$ doublings there are $2^n$ items. For example, a rumour told to 2 people who each tell 2 more grows as $2, 4, 8, 16, \\dots = 2^n$.",
+      descriptionVi:
+        "Bài toán nhân đôi tuân theo quy luật $2^n$: sau $n$ lần nhân đôi có $2^n$ đối tượng. Ví dụ, một tin đồn kể cho 2 người, mỗi người lại kể cho 2 người khác sẽ tăng theo $2, 4, 8, 16, \\dots = 2^n$.",
+      glossary: [
+        { en: "doubling", vi: "nhân đôi", note: "multiplying by 2 each step" },
+        { en: "growth pattern", vi: "quy luật tăng trưởng", note: "a rule describing how a quantity changes" },
+        { en: "exponential", vi: "theo cấp số nhân", note: "growing by a constant factor each step" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w2-thu-mc-1",
+          prompt:
+            "A bacteria culture doubles every hour. If it starts with $1$ bacterium, how many are there after $5$ hours?",
+          promptVi:
+            "Một mẻ vi khuẩn nhân đôi mỗi giờ. Nếu ban đầu có $1$ vi khuẩn, sau $5$ giờ có bao nhiêu vi khuẩn?",
+          options: ["$10$", "$25$", "$32$", "$64$"],
+          correctIndex: 2,
+          explanation: "After $5$ doublings: $2^5 = 32$.",
+          explanationVi: "Sau $5$ lần nhân đôi: $2^5 = 32$.",
+        },
+        {
+          id: "w2-thu-mc-2",
+          prompt:
+            "A sheet of paper is folded in half $4$ times. How many layers thick is it?",
+          promptVi:
+            "Một tờ giấy được gấp đôi $4$ lần. Nó dày bao nhiêu lớp?",
+          options: ["$8$", "$12$", "$16$", "$24$"],
+          correctIndex: 2,
+          explanation: "Each fold doubles the layers: $2^4 = 16$.",
+          explanationVi: "Mỗi lần gấp nhân đôi số lớp: $2^4 = 16$.",
+        },
+        {
+          id: "w2-thu-mc-3",
+          prompt:
+            "A square garden has side length $9\\text{ m}$. What is its area, written as a power?",
+          promptVi:
+            "Một khu vườn hình vuông có cạnh $9\\text{ m}$. Diện tích của nó, viết dưới dạng lũy thừa, là gì?",
+          options: ["$9^2\\text{ m}^2$", "$9 \\cdot 2\\text{ m}^2$", "$18\\text{ m}^2$", "$81^2\\text{ m}^2$"],
+          correctIndex: 0,
+          explanation: "Area of a square is side$^2$, so $9^2 = 81\\text{ m}^2$.",
+          explanationVi: "Diện tích hình vuông là cạnh$^2$, nên $9^2 = 81\\text{ m}^2$.",
+        },
+      ],
+      flashcards: [
+        {
+          id: "w2-thu-fc-1",
+          front: "After $n$ doublings, the count is...",
+          frontVi: "Sau $n$ lần nhân đôi, số lượng là...",
+          back: "$2^n$",
+          backVi: "$2^n$",
+        },
+        {
+          id: "w2-thu-fc-2",
+          front: "Area of a square with side $s$",
+          frontVi: "Diện tích hình vuông cạnh $s$",
+          back: "$s^2$",
+          backVi: "$s^2$",
+        },
+        {
+          id: "w2-thu-fc-3",
+          front: "$2^{10}$",
+          frontVi: "$2^{10}$",
+          back: "$1{,}024$",
+          backVi: "$1{,}024$",
+        },
+      ],
+    },
+    breakMinutes: 5,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Maths 7",
+      pageNumber: 54,
+      exerciseNumber: "Exercise 4D",
+      description:
+        "Model each real-world situation with a power, then evaluate it to answer the question.",
+      descriptionVi:
+        "Mô hình hóa mỗi tình huống thực tế bằng một lũy thừa, rồi tính giá trị để trả lời câu hỏi.",
+      items: [
+        {
+          id: "w2-thu-ta-1",
+          prompt:
+            "A rumour is told to $2$ people. Each of them tells $2$ more people, and so on. How many people hear the rumour after $6$ rounds?",
+          promptVi:
+            "Một tin đồn được kể cho $2$ người. Mỗi người lại kể cho $2$ người khác, và cứ tiếp tục như vậy. Sau $6$ vòng, có bao nhiêu người nghe được tin đồn?",
+          multiline: true,
+          placeholder: "Expression: ... Answer: ...",
+        },
+        {
+          id: "w2-thu-ta-2",
+          prompt:
+            "A cube has edge length $5\\text{ cm}$. Write its volume as a power and evaluate it.",
+          promptVi:
+            "Một hình lập phương có cạnh $5\\text{ cm}$. Viết thể tích của nó dưới dạng lũy thừa và tính giá trị.",
+          placeholder: "Power: ... Volume: ...",
+        },
+      ],
+    },
+  },
+
+  // ---------------------------------------------------------------------
+  // FRIDAY — Exponent Review & Challenge Drills
+  // ---------------------------------------------------------------------
+  {
+    id: "w2-fri-synthesis-review",
+    week: 2,
+    status: "ready",
+    day: "Friday",
+    weekLabel: "Week 2 · Term 4",
+    date: "2026-10-16",
+    subject: "maths",
+    moduleId: "exponents",
+    title: "Exponent Review & Challenge Drills",
+    titleVi: "Ôn tập & Luyện giải nâng cao lũy thừa",
+    learningIntentions: [
+      "Synthesize exponent arithmetic and solve multi-step challenges",
+    ],
+    learningIntentionsVi: [
+      "Hệ thống hóa phép tính lũy thừa và giải bài tập nâng cao",
+    ],
+    video: {
+      title: "Week 2 Review",
+      titleVi: "Ôn tập Tuần 2",
+      videoUrlEn: "kL7wM9nQ3xZ",
+      videoUrlVi: "bN7vC3xK9pQ",
+      durationMinutes: 15,
+    },
+    visualModel: {
+      description:
+        "Week 2 summary: $a^n$ is repeated multiplication; $a^m \\cdot a^n = a^{m+n}$; $a^m : a^n = a^{m-n}$; and every place value is a power of 10.",
+      descriptionVi:
+        "Tóm tắt Tuần 2: $a^n$ là phép nhân lặp lại; $a^m \\cdot a^n = a^{m+n}$; $a^m : a^n = a^{m-n}$; và mỗi hàng là một lũy thừa của 10.",
+      glossary: [
+        { en: "review", vi: "ôn tập", note: "revisiting and consolidating the week's ideas" },
+        { en: "challenge", vi: "bài nâng cao", note: "a harder problem that combines several rules" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w2-fri-mc-1",
+          prompt: "Simplify: $3^4 \\cdot 3^2 : 3^3$",
+          promptVi: "Rút gọn: $3^4 \\cdot 3^2 : 3^3$",
+          options: ["$3^3$", "$3^5$", "$3^9$", "$3^1$"],
+          correctIndex: 0,
+          explanation: "$3^{4+2-3} = 3^3$.",
+          explanationVi: "$3^{4+2-3} = 3^3$.",
+        },
+        {
+          id: "w2-fri-mc-2",
+          prompt: "Which is larger: $2^5$ or $5^2$?",
+          promptVi: "Số nào lớn hơn: $2^5$ hay $5^2$?",
+          options: ["$2^5$", "$5^2$", "They are equal", "Cannot be compared"],
+          correctIndex: 0,
+          explanation: "$2^5 = 32$ and $5^2 = 25$, so $2^5$ is larger.",
+          explanationVi: "$2^5 = 32$ và $5^2 = 25$, nên $2^5$ lớn hơn.",
+        },
+        {
+          id: "w2-fri-mc-3",
+          prompt: "Find $x$: $2^x = 64$",
+          promptVi: "Tìm $x$: $2^x = 64$",
+          options: ["$x = 5$", "$x = 6$", "$x = 7$", "$x = 8$"],
+          correctIndex: 1,
+          explanation: "$64 = 2^6$, so $x = 6$.",
+          explanationVi: "$64 = 2^6$, nên $x = 6$.",
+        },
+      ],
+      flashcards: [
+        {
+          id: "w2-fri-fc-1",
+          front: "$a^m \\cdot a^n : a^p$",
+          frontVi: "$a^m \\cdot a^n : a^p$",
+          back: "$a^{m+n-p}$",
+          backVi: "$a^{m+n-p}$",
+        },
+        {
+          id: "w2-fri-fc-2",
+          front: "$2^6$",
+          frontVi: "$2^6$",
+          back: "$64$",
+          backVi: "$64$",
+        },
+        {
+          id: "w2-fri-fc-3",
+          front: "$5^3$",
+          frontVi: "$5^3$",
+          back: "$125$",
+          backVi: "$125$",
+        },
+      ],
+    },
+    breakMinutes: 5,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Maths 7",
+      pageNumber: 58,
+      exerciseNumber: "Exercise 4E — Review",
+      description:
+        "Mixed review: simplify, evaluate, and solve for the unknown exponent. Show all working.",
+      descriptionVi:
+        "Ôn tập tổng hợp: rút gọn, tính giá trị, và tìm số mũ chưa biết. Trình bày đầy đủ các bước.",
+      items: [
+        {
+          id: "w2-fri-ta-1",
+          prompt: "Simplify: $x^5 \\cdot x^3 : x^2$",
+          promptVi: "Rút gọn: $x^5 \\cdot x^3 : x^2$",
+          placeholder: "Your answer...",
+        },
+        {
+          id: "w2-fri-ta-2",
+          prompt: "Find $n$: $3^n = 243$",
+          promptVi: "Tìm $n$: $3^n = 243$",
+          placeholder: "n = ...",
+        },
+        {
+          id: "w2-fri-ta-3",
+          prompt: "Evaluate: $2^3 + 3^2$",
+          promptVi: "Tính: $2^3 + 3^2$",
+          placeholder: "Your answer...",
+        },
+      ],
+    },
+  },
 ];
 
 export function getLessonById(id: string): Lesson | undefined {
