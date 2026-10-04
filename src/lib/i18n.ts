@@ -78,6 +78,7 @@ const DICTIONARY = {
   weekCompleted: { en: "Completed", vi: "Đã Hoàn Thành" },
   weekCurrent: { en: "Current", vi: "Hiện Tại" },
   weekLocked: { en: "Locked", vi: "Đã Khóa" },
+  weekPreview: { en: "Preview", vi: "Xem Trước" },
 
   // Lesson session
   stageIntro: { en: "Introduction", vi: "Giới Thiệu" },
