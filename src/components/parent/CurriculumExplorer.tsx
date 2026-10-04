@@ -92,6 +92,16 @@ function WeekBankPanel({ week }: { week: number }) {
                 />
               </div>
             )}
+            {activeVideoId && (
+              <a
+                href={`https://www.youtube.com/watch?v=${activeVideoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-xs font-semibold text-sky-600 hover:underline"
+              >
+                {isVi ? "Xem trực tiếp trên YouTube ↗" : "Watch directly on YouTube ↗"}
+              </a>
+            )}
           </>
         ) : (
           <p className="text-sm text-slate-500">
