@@ -229,6 +229,8 @@ export default function CurriculumExplorer() {
   );
   const currentWeek = useMemo(() => resolveCurrentWeek(weekRanges), [weekRanges]);
   const minWeek = WEEK_META[0]?.week ?? 1;
+  // Parents/teachers can inspect every seeded week (1-9), not just the student's current week.
+  const maxWeek = Math.max(9, ...WEEK_META.map((w) => w.week));
 
   const [selectedWeek, setSelectedWeek] = useState(currentWeek);
   const weekLessons = useMemo(() => getLessonsForWeek(selectedWeek), [selectedWeek]);
@@ -237,7 +239,7 @@ export default function CurriculumExplorer() {
   const selected = weekLessons.find((l) => l.id === selectedId) ?? weekLessons[0];
 
   function changeWeek(week: number) {
-    const next = Math.min(currentWeek, Math.max(minWeek, week));
+    const next = Math.min(maxWeek, Math.max(minWeek, week));
     setSelectedWeek(next);
     setSelectedId(getLessonsForWeek(next)[0]?.id ?? "");
   }
