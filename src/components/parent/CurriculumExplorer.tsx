@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer, Video } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { useLocaleStore } from "@/store/localeStore";
 import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
+import { useWeekStore } from "@/store/weekStore";
 import WeekSelector from "@/components/WeekSelector";
 import { extractYouTubeId } from "@/lib/youtube";
 import MathText from "@/components/MathText";
@@ -475,6 +477,9 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
 }
 
 export default function CurriculumExplorer({ adminView = false }: { adminView?: boolean }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const weekRanges = useMemo(
     () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
     []
@@ -484,16 +489,46 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
   // Parents/teachers can inspect every seeded week (1-9), not just the student's current week.
   const maxWeek = Math.max(9, ...WEEK_META.map((w) => w.week));
 
-  const [selectedWeek, setSelectedWeek] = useState(currentWeek);
+  // Shared with the left Sidebar so both panes stay in lockstep.
+  const selectedWeek = useWeekStore((s) => s.selectedWeek);
+  const setSelectedWeek = useWeekStore((s) => s.setSelectedWeek);
+  const setMaxWeek = useWeekStore((s) => s.setMaxWeek);
+
+  // Seed the store from `?week=N` on first mount, then keep the URL in sync as the user navigates.
+  useEffect(() => {
+    const raw = searchParams.get("week");
+    const parsed = raw ? Number.parseInt(raw, 10) : NaN;
+    if (Number.isFinite(parsed)) {
+      setSelectedWeek(Math.min(maxWeek, Math.max(minWeek, parsed)));
+    } else {
+      setSelectedWeek(currentWeek);
+    }
+    setMaxWeek(maxWeek);
+    // Only run on mount / when the URL's week param changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (params.get("week") === String(selectedWeek)) return;
+    params.set("week", String(selectedWeek));
+    router.replace(`?${params.toString()}`, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedWeek]);
+
   const weekLessons = useMemo(() => getLessonsForWeek(selectedWeek), [selectedWeek]);
 
   const [selectedId, setSelectedId] = useState(weekLessons[0]?.id ?? "");
   const selected = weekLessons.find((l) => l.id === selectedId) ?? weekLessons[0];
 
+  // Keep the highlighted lesson in sync when the week changes from the sidebar.
+  useEffect(() => {
+    setSelectedId(getLessonsForWeek(selectedWeek)[0]?.id ?? "");
+  }, [selectedWeek]);
+
   function changeWeek(week: number) {
     const next = Math.min(maxWeek, Math.max(minWeek, week));
     setSelectedWeek(next);
-    setSelectedId(getLessonsForWeek(next)[0]?.id ?? "");
   }
 
   return (

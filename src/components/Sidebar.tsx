@@ -2,10 +2,11 @@
 
 import type { ComponentType } from "react";
 import Link from "next/link";
-import { BookOpenText, Calculator, FlaskConical, GraduationCap, LayoutDashboard, ShieldCheck, Trophy } from "lucide-react";
+import { BookOpenText, Calculator, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, ShieldCheck, Trophy } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
+import { useWeekStore } from "@/store/weekStore";
 import type { Subject } from "@/types/curriculum";
 
 const SUBJECT_ICON: Record<Subject, ComponentType<{ className?: string }>> = {
@@ -17,6 +18,17 @@ const SUBJECT_ICON: Record<Subject, ComponentType<{ className?: string }>> = {
 export default function Sidebar() {
   const locale = useLocale();
   const t = useT();
+  const selectedWeek = useWeekStore((s) => s.selectedWeek);
+  const maxWeek = useWeekStore((s) => s.maxWeek);
+  const setSelectedWeek = useWeekStore((s) => s.setSelectedWeek);
+
+  const minWeek = WEEK_META[0]?.week ?? 1;
+  const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
+  const weekLessons = getLessonsForWeek(selectedWeek);
+
+  function changeWeek(week: number) {
+    setSelectedWeek(Math.min(maxWeek, Math.max(minWeek, week)));
+  }
 
   return (
     <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 sm:flex">
@@ -41,42 +53,61 @@ export default function Sidebar() {
         <span className="font-semibold text-slate-700 group-hover:text-amber-700">{t("sidebarMyProgress")}</span>
       </Link>
 
-      <nav className="flex flex-col gap-4">
-        {WEEK_META.map((week) => {
-          const lessons = getLessonsForWeek(week.week);
-          if (lessons.length === 0) return null;
-          return (
-            <div key={week.week}>
-              <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                {localizeWeekMeta(week, locale).title}
-              </p>
-              <div className="flex flex-col gap-1">
-                {lessons.map((lesson) => {
-                  const Icon = SUBJECT_ICON[lesson.subject];
-                  const title = localizeLesson(lesson, locale).title;
-                  return (
-                    <Link
-                      key={lesson.id}
-                      href={`/lesson/${lesson.id}`}
-                      className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
-                    >
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-600" />
-                      <span className="flex-1">
-                        <span className="block text-xs font-semibold text-slate-400">{lesson.day}</span>
-                        <span className="block font-medium leading-snug text-slate-700 group-hover:text-sky-700">{title}</span>
-                      </span>
-                      {lesson.status === "coming-soon" && (
-                        <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                          {t("sidebarSoon")}
-                        </span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+      <nav className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-1 px-2">
+          <button
+            type="button"
+            onClick={() => changeWeek(selectedWeek - 1)}
+            disabled={selectedWeek <= minWeek}
+            aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <p className="flex-1 text-center text-xs font-semibold uppercase tracking-wide text-slate-400">
+            {weekMeta ? localizeWeekMeta(weekMeta, locale).title : `${locale === "vi" ? "Tuần" : "Week"} ${selectedWeek}`}
+          </p>
+          <button
+            type="button"
+            onClick={() => changeWeek(selectedWeek + 1)}
+            disabled={selectedWeek >= maxWeek}
+            aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+
+        {weekLessons.length === 0 ? (
+          <p className="px-2 text-xs text-slate-400">
+            {locale === "vi" ? "Chưa có bài học cho tuần này." : "No lessons seeded for this week yet."}
+          </p>
+        ) : (
+          <div className="flex flex-col gap-1">
+            {weekLessons.map((lesson) => {
+              const Icon = SUBJECT_ICON[lesson.subject];
+              const title = localizeLesson(lesson, locale).title;
+              return (
+                <Link
+                  key={lesson.id}
+                  href={`/lesson/${lesson.id}`}
+                  className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
+                >
+                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 group-hover:text-sky-600" />
+                  <span className="flex-1">
+                    <span className="block text-xs font-semibold text-slate-400">{lesson.day}</span>
+                    <span className="block font-medium leading-snug text-slate-700 group-hover:text-sky-700">{title}</span>
+                  </span>
+                  {lesson.status === "coming-soon" && (
+                    <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                      {t("sidebarSoon")}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </nav>
 
       <Link
