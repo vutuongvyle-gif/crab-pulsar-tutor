@@ -33,10 +33,10 @@ const DAY_LABELS_VI: Record<number, string> = {
 };
 
 /**
- * Parent-facing unified week view. Renders a left day-sidebar (Monday-Friday) and a right detail
- * pane for the selected day. Works for every week (1-9): weeks with hand-written Lesson objects
- * show the full lesson view, while weeks that only have DUAL_CURRICULUM_BANK entries show the
- * seeded NZ Start Up Maths references and SGK Vietnam exercises for that day.
+ * Parent-facing unified week view. Renders a full-width detail pane for the selected week.
+ * Works for every week (1-9): weeks with hand-written Lesson objects show the full lesson view,
+ * while weeks that only have DUAL_CURRICULUM_BANK entries show the seeded NZ Start Up Maths
+ * references and SGK Vietnam exercises for that day.
  */
 function WeekBankPanel({ week }: { week: number }) {
   const locale = useLocaleStore((s) => s.locale);
@@ -47,7 +47,6 @@ function WeekBankPanel({ week }: { week: number }) {
   const [videoError, setVideoError] = useState(false);
   const activeVideoId = videos ? (videoLang === "en" ? videos.en : videos.vi) : null;
   const showConceptFallback = !activeVideoId || videoError;
-  const [selectedDay, setSelectedDay] = useState<number>(1);
 
   // Auto-translated Vietnamese text, keyed by exercise id (or the English question text when an
   // exercise has no id). Populated lazily from /api/translate-exercise for exercises that have no
@@ -104,178 +103,159 @@ function WeekBankPanel({ week }: { week: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isVi, week]);
 
-  const dayItems = DUAL_CURRICULUM_BANK[`week-${week}-day-${selectedDay}`] ?? [];
-
   return (
-    <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
-      {/* LEFT COLUMN — day sidebar (Monday-Friday) */}
-      <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
-        {BANK_DAYS.map((day) => (
-          <button
-            key={day}
-            type="button"
-            onClick={() => setSelectedDay(day)}
-            className={`shrink-0 rounded-xl border px-3 py-2 text-left text-xs lg:w-full ${
-              day === selectedDay
-                ? "border-sky-300 bg-sky-50 text-sky-800"
-                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-            }`}
-          >
-            <span className="block font-semibold uppercase tracking-wide text-[10px] text-slate-400">
-              {isVi ? DAY_LABELS_VI[day] : DAY_LABELS[day]}
-            </span>
-            <span className="block font-medium leading-snug">
-              {isVi ? "Bài Tập Luyện Tập" : "Practice"}
-            </span>
-          </button>
-        ))}
-      </nav>
-
-      {/* RIGHT COLUMN — selected day's full lesson view */}
-      <div className="space-y-6">
-        {/* 1) Breadcrumb & Title */}
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-            {isVi ? `Tuần ${week}` : `Week ${week}`} · {isVi ? DAY_LABELS_VI[selectedDay] : DAY_LABELS[selectedDay]}
-          </p>
-          <h2 className="mt-1 text-xl font-bold text-slate-900">
-            {weekMeta ? (isVi ? weekMeta.titleVi : weekMeta.title) : isVi ? `Tuần ${week}` : `Week ${week}`}
-          </h2>
-          {weekMeta && (
-            <p className="mt-1 text-sm text-slate-500">{isVi ? weekMeta.themeVi : weekMeta.theme}</p>
-          )}
-        </div>
-
-        {/* 2) Key Objectives */}
+    <div className="flex flex-col w-full gap-8">
+      {/* 1) Breadcrumb & Title */}
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          {isVi ? `Tuần ${week}` : `Week ${week}`}
+        </p>
+        <h2 className="mt-1 text-xl font-bold text-slate-900">
+          {weekMeta ? (isVi ? weekMeta.titleVi : weekMeta.title) : isVi ? `Tuần ${week}` : `Week ${week}`}
+        </h2>
         {weekMeta && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="mb-2 font-semibold text-slate-800">
-              {isVi ? "Mục Tiêu Chính" : "Key Objectives"}
-            </p>
-            <p className="text-sm text-slate-600">{isVi ? weekMeta.themeVi : weekMeta.theme}</p>
-          </section>
+          <p className="mt-1 text-sm text-slate-500">{isVi ? weekMeta.themeVi : weekMeta.theme}</p>
         )}
+      </div>
 
-        {/* 3) Video Section */}
+      {/* 2) Key Objectives */}
+      {weekMeta && (
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
-          <p className="mb-1 flex items-center gap-1.5 font-semibold text-slate-800">
-            <Video className="h-4 w-4 text-sky-600" />
-            {isVi ? "Video Bài Giảng" : "Lesson Video"}
+          <p className="mb-2 font-semibold text-slate-800">
+            {isVi ? "Mục Tiêu Chính" : "Key Objectives"}
           </p>
-          {videos ? (
-            <>
-              <div className="mb-2 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setVideoLang("en")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                    videoLang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  🇬🇧 English Video
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setVideoLang("vi")}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                    videoLang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  🇻🇳 Video Tiếng Việt
-                </button>
+          <p className="text-sm text-slate-600">{isVi ? weekMeta.themeVi : weekMeta.theme}</p>
+        </section>
+      )}
+
+      {/* 3) Video Section */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="mb-1 flex items-center gap-1.5 font-semibold text-slate-800">
+          <Video className="h-4 w-4 text-sky-600" />
+          {isVi ? "Video Bài Giảng" : "Lesson Video"}
+        </p>
+        {videos ? (
+          <>
+            <div className="mb-2 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setVideoLang("en")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                  videoLang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                🇬🇧 English Video
+              </button>
+              <button
+                type="button"
+                onClick={() => setVideoLang("vi")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                  videoLang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                🇻🇳 Video Tiếng Việt
+              </button>
+            </div>
+            {activeVideoId && !videoError && (
+              <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
+                <iframe
+                  key={activeVideoId}
+                  className="h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?rel=0`}
+                  title="Weekly concept video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  onError={() => setVideoError(true)}
+                />
               </div>
-              {activeVideoId && !videoError && (
-                <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
-                  <iframe
-                    key={activeVideoId}
-                    className="h-full w-full"
-                    src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?rel=0`}
-                    title="Weekly concept video"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    onError={() => setVideoError(true)}
-                  />
-                </div>
-              )}
-              {activeVideoId && (
-                <a
-                  href={`https://www.youtube.com/watch?v=${activeVideoId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-block text-xs font-semibold text-sky-600 hover:underline"
-                >
-                  {isVi ? "Xem trực tiếp trên YouTube ↗" : "Watch directly on YouTube ↗"}
-                </a>
-              )}
-            </>
-          ) : (
-            <p className="text-sm text-slate-500">
-              {isVi ? "Chưa có video cho tuần này." : "No video configured for this week yet."}
-            </p>
-          )}
-        </section>
-
-        {/* 4) Concept fallback (shown when video is missing or errored) */}
-        {showConceptFallback && weekMeta && (
-          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-            <p className="mb-1 font-semibold text-amber-900">
-              {isVi ? "Tóm Tắt Kiến Thức Cốt Lõi" : "Core Concept Summary"}
-            </p>
-            <p className="mb-2 text-sm text-amber-800">
-              {isVi
-                ? "Video bài giảng đang được đồng bộ. Xem tóm tắt kiến thức cốt lõi dưới đây hoặc mở hướng dẫn trong Sách Bài Tập."
-                : "The lesson video is being synced. Review the core concept summary below, or open the guidance in the Workbook."}
-            </p>
-            <p className="text-sm font-medium text-amber-900">
-              {isVi ? weekMeta.titleVi : weekMeta.title} — {isVi ? weekMeta.themeVi : weekMeta.theme}
-            </p>
-          </section>
-        )}
-
-        {/* 5) Practice Section */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4">
-          <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
-            <FileText className="h-4 w-4 text-sky-600" />
-            {isVi ? "Bài Tập Luyện Tập" : "Practice"}
+            )}
+            {activeVideoId && (
+              <a
+                href={`https://www.youtube.com/watch?v=${activeVideoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-xs font-semibold text-sky-600 hover:underline"
+              >
+                {isVi ? "Xem trực tiếp trên YouTube ↗" : "Watch directly on YouTube ↗"}
+              </a>
+            )}
+          </>
+        ) : (
+          <p className="text-sm text-slate-500">
+            {isVi ? "Chưa có video cho tuần này." : "No video configured for this week yet."}
           </p>
-          {dayItems.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
-              {isVi ? "Điểm Kiểm Tra Ôn Tập & Luyện Tập Độc Lập" : "Independent Review & Practice Checkpoint"}
-            </p>
-          ) : (
-            <ol className="space-y-3">
-              {dayItems.map((item, i) => (
-                <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                    {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
-                  </p>
-                  {item.worksheetData && (
-                    <div className="mt-1 space-y-1">
-                      {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math,
-                          which is invalid inside a <p> and causes a hydration error. */}
-                      <div className="space-y-2 leading-relaxed text-slate-800">
-                        <span className="font-semibold">{i + 1}.</span>{" "}
-                        <MathText
-                          text={
-                            isVi
-                              ? item.worksheetData.questionVi ||
-                                autoTranslations[item.id || item.worksheetData.questionEn] ||
-                                item.worksheetData.questionEn
-                              : item.worksheetData.questionEn
-                          }
-                        />
-                      </div>
-                      <div className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
-                        <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span>{" "}
-                        {item.worksheetData.answerKey}
-                      </div>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
+        )}
+      </section>
+
+      {/* 4) Concept fallback (shown when video is missing or errored) */}
+      {showConceptFallback && weekMeta && (
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <p className="mb-1 font-semibold text-amber-900">
+            {isVi ? "Tóm Tắt Kiến Thức Cốt Lõi" : "Core Concept Summary"}
+          </p>
+          <p className="mb-2 text-sm text-amber-800">
+            {isVi
+              ? "Video bài giảng đang được đồng bộ. Xem tóm tắt kiến thức cốt lõi dưới đây hoặc mở hướng dẫn trong Sách Bài Tập."
+              : "The lesson video is being synced. Review the core concept summary below, or open the guidance in the Workbook."}
+          </p>
+          <p className="text-sm font-medium text-amber-900">
+            {isVi ? weekMeta.titleVi : weekMeta.title} — {isVi ? weekMeta.themeVi : weekMeta.theme}
+          </p>
         </section>
+      )}
+
+      {/* 5) Daily Practice Sections */}
+      <div className="space-y-6">
+        {BANK_DAYS.map((day) => {
+          const dayItems = DUAL_CURRICULUM_BANK[`week-${week}-day-${day}`] ?? [];
+          return (
+            <section key={day} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <p className="flex items-center gap-1.5 font-semibold text-slate-800">
+                  <FileText className="h-4 w-4 text-sky-600" />
+                  {isVi ? DAY_LABELS_VI[day] : DAY_LABELS[day]}
+                </p>
+              </div>
+              {dayItems.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
+                  {isVi ? "Tự học & ôn tập củng cố" : "Independent Review & Practice Checkpoint"}
+                </p>
+              ) : (
+                <ol className="space-y-3">
+                  {dayItems.map((item, i) => (
+                    <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                        {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
+                      </p>
+                      {item.worksheetData && (
+                        <div className="mt-1 space-y-1">
+                          {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math,
+                              which is invalid inside a <p> and causes a hydration error. */}
+                          <div className="space-y-2 leading-relaxed text-slate-800">
+                            <span className="font-semibold">{i + 1}.</span>{" "}
+                            <MathText
+                              text={
+                                isVi
+                                  ? item.worksheetData.questionVi ||
+                                    autoTranslations[item.id || item.worksheetData.questionEn] ||
+                                    item.worksheetData.questionEn
+                                  : item.worksheetData.questionEn
+                              }
+                            />
+                          </div>
+                          <div className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+                            <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span>{" "}
+                            {item.worksheetData.answerKey}
+                          </div>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          );
+        })}
       </div>
     </div>
   );
