@@ -67,15 +67,16 @@ export default function WeeklyReportCard({
         }),
       });
       const data: WeeklySummaryResponseBody = await res.json();
-      if (!res.ok || !data.success || !data.badge || !data.strengths || !data.focusArea) {
+      if (!res.ok || !data.success || !data.pulsarBadge || !data.summaryEn || !data.summaryVi) {
         setError(data.error ?? "Couldn't generate the report card right now.");
         return;
       }
       setCard(studentId, {
         week,
-        badge: data.badge,
-        strengths: data.strengths,
-        focusArea: data.focusArea,
+        pulsarBadge: data.pulsarBadge,
+        summaryEn: data.summaryEn,
+        summaryVi: data.summaryVi,
+        masteryScore: data.masteryScore ?? 0,
         generatedAtISO: new Date().toISOString(),
       });
     } catch {
@@ -97,17 +98,18 @@ export default function WeeklyReportCard({
         <div className="mt-2 space-y-3">
           <div className="flex items-center gap-2">
             <Medal className="h-5 w-5 text-amber-500" />
-            <p className="text-lg font-bold text-slate-900">{cached.badge}</p>
-          </div>
-          <p className="text-sm text-slate-700">
-            <span className="font-semibold">Strengths:</span> {cached.strengths}
-          </p>
-          <p className="flex items-start gap-1.5 text-sm text-slate-700">
-            <Target className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" />
-            <span>
-              <span className="font-semibold">Focus for next week:</span> {cached.focusArea}
+            <p className="text-lg font-bold text-slate-900">{cached.pulsarBadge}</p>
+            <span className="ml-auto rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-semibold text-violet-700">
+              Mastery {cached.masteryScore}%
             </span>
-          </p>
+          </div>
+          <p className="text-sm text-slate-700">{cached.summaryEn}</p>
+          <details className="rounded-xl border border-violet-100 bg-white/60 p-3">
+            <summary className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-violet-600">
+              <Target className="h-3.5 w-3.5" /> Đánh giá chi tiết (Tiếng Việt)
+            </summary>
+            <p className="mt-2 text-sm italic text-slate-700">{cached.summaryVi}</p>
+          </details>
           <button
             type="button"
             onClick={generate}
