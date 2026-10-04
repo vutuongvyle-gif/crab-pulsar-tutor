@@ -252,6 +252,7 @@ export default function CurriculumExplorer() {
         currentWeek={currentWeek}
         onChange={changeWeek}
         maxWeek={maxWeek}
+        previewMode={adminView}
       />
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
       <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
