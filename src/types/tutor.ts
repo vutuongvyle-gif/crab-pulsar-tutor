@@ -20,6 +20,12 @@ export interface TutorChatTurnDTO {
   text: string;
 }
 
+/** One of today's practice questions — prompt/options only, never answer-bearing fields. */
+export interface TutorChatExerciseDTO {
+  prompt: string;
+  options?: string[];
+}
+
 export interface TutorChatRequestBody {
   studentId: string;
   studentName: string;
@@ -36,6 +42,8 @@ export interface TutorChatRequestBody {
   message: string;
   /** Used only when Supabase isn't configured — see /api/tutor-chat for the trust rationale. */
   customGuidanceFallback?: string;
+  /** Today's practice questions, for grounded Socratic hints — see LessonSession's exercisesForChat. */
+  exercises?: TutorChatExerciseDTO[];
 }
 
 export interface TutorChatResponseBody {

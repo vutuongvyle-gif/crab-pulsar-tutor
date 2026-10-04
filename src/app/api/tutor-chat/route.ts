@@ -7,6 +7,7 @@ import type { TutorChatRequestBody } from "@/types/tutor";
 
 const MAX_HISTORY_TURNS = 12;
 const MAX_MESSAGE_LENGTH = 1000;
+const MAX_EXERCISES = 20;
 
 export async function POST(req: NextRequest) {
   let body: TutorChatRequestBody;
@@ -76,6 +77,7 @@ export async function POST(req: NextRequest) {
       memoryNotes,
       searchSnippets,
       customGuidance,
+      exercises: (body.exercises ?? []).slice(0, MAX_EXERCISES),
       message,
     });
   } catch (err) {

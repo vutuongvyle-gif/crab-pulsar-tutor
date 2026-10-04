@@ -113,6 +113,9 @@ export async function createStudent(input: CreateStudentInput): Promise<CreateSt
       xp: 0,
       streak: 0,
       badges: [],
+      // Explicit rather than relying on the column default — this app has repeatedly found live
+      // Supabase schemas drifted from supabase/schema.sql, so being explicit here is cheap insurance.
+      archived: false,
     });
     if (insertError) throw new Error(insertError.message);
 

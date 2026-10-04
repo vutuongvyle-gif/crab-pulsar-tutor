@@ -97,6 +97,10 @@ const DICTIONARY = {
     en: "This lesson's practice hasn't been written yet.",
     vi: "Phần luyện tập của bài này chưa được soạn.",
   },
+  printA4Worksheet: { en: "🖨️ Print A4 Worksheet", vi: "🖨️ In Phiếu Bài Tập A4" },
+  workbookBannerOpen: { en: "📖 Workbook Practice: Open", vi: "📖 Luyện Tập Sách Bài Tập: Mở" },
+  workbookBannerToPage: { en: "to Page", vi: "đến trang" },
+  workbookBannerComplete: { en: "and complete", vi: "và hoàn thành" },
   lessonFinishSession: { en: "Finish Session", vi: "Hoàn Thành Buổi Học" },
   lessonGreatWork: { en: "Great work,", vi: "Làm tốt lắm," },
   lessonSignedOffNotified: {

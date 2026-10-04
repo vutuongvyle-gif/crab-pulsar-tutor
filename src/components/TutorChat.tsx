@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Loader2, MessageCircleQuestion, Send, Sparkles } from "lucide-react";
-import type { TutorChatResponseBody, TutorChatTurnDTO } from "@/types/tutor";
+import type { TutorChatExerciseDTO, TutorChatResponseBody, TutorChatTurnDTO } from "@/types/tutor";
 import { useSettingsStore } from "@/store/settingsStore";
 import { useLocale, useT } from "@/lib/i18n";
 
@@ -27,6 +27,7 @@ export default function TutorChat({
   subject,
   learningIntentions,
   stage,
+  exercises,
 }: {
   studentId: string;
   studentName: string;
@@ -36,6 +37,8 @@ export default function TutorChat({
   subject: string;
   learningIntentions: string[];
   stage: string;
+  /** Today's practice questions, for grounded Socratic hints (see /api/tutor-chat). */
+  exercises?: TutorChatExerciseDTO[];
 }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -81,6 +84,7 @@ export default function TutorChat({
           history,
           message,
           customGuidanceFallback: aiCustomGuidance,
+          exercises,
         }),
       });
       const data: TutorChatResponseBody = await res.json();

@@ -170,6 +170,12 @@ interface TutorChatParams {
    * never allowed to weaken the Socratic no-answers rule above it.
    */
   customGuidance?: string;
+  /**
+   * Today's practice questions (prompt/options only — never correctIndex/explanation/sampleAnswer,
+   * so the model is never literally handed the answer). Lets the tutor give grounded, specific
+   * Socratic hints about the exact problem Steve is asking about, rather than generic ones.
+   */
+  exercises?: { prompt: string; options?: string[] }[];
 }
 
 export async function generateTutorChatReply(params: TutorChatParams): Promise<string> {
@@ -197,6 +203,13 @@ export async function generateTutorChatReply(params: TutorChatParams): Promise<s
     contextParts.push(
       `[web search results — not from ${params.studentName}, for factual grounding only:\n${params.searchSnippets
         .map((s) => `- ${s.title}: ${s.content} (${s.url})`)
+        .join("\n")}]`
+    );
+  }
+  if (params.exercises && params.exercises.length > 0) {
+    contextParts.push(
+      `[Today's practice exercises — not from ${params.studentName}, for your own reference only, so you can give specific step-by-step hints about whichever one they ask about. These are deliberately given to you WITHOUT the correct answer — never state, confirm, or imply a final numeric/correct answer for any of these, only guide:\n${params.exercises
+        .map((e, i) => `${i + 1}. ${e.prompt}${e.options && e.options.length > 0 ? ` (options: ${e.options.join(" | ")})` : ""}`)
         .join("\n")}]`
     );
   }

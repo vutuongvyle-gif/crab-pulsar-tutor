@@ -14,7 +14,7 @@ export default function LandingPage() {
       <div className="pointer-events-none absolute bottom-0 right-0 h-80 w-80 translate-x-1/3 translate-y-1/3 rounded-full bg-violet-600/20 blur-3xl" />
       <div className="pointer-events-none absolute left-0 top-1/3 h-72 w-72 -translate-x-1/3 rounded-full bg-amber-400/10 blur-3xl" />
 
-      <main className="relative mx-auto flex min-h-screen max-w-3xl flex-col items-center px-6 py-16 text-center">
+      <main className="relative mx-auto flex min-h-screen max-w-4xl flex-col items-center px-6 py-16 text-center">
         <div className="relative mb-6 flex h-10 w-10 items-center justify-center">
           <span className="absolute h-3 w-3 rounded-full bg-sky-400" />
           <span className="absolute h-3 w-3 animate-ping rounded-full bg-sky-400/70" />
@@ -28,34 +28,38 @@ export default function LandingPage() {
         </h1>
         <p className="mt-2 text-base italic text-slate-400">{t("studentSlogan")}</p>
 
-        <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left backdrop-blur">
+        <div className="mx-auto mt-10 w-full max-w-3xl rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left backdrop-blur">
           <p className="flex items-center gap-2 text-sm font-semibold text-sky-300">
             <Sparkles className="h-4 w-4" /> {t("landingOriginStory")}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">{t("landingOriginStoryBody")}</p>
         </div>
 
-        <div className="mt-10 w-full">
-          <p className="mb-3 text-sm font-semibold text-slate-300">{t("landingWhoIsLearning")}</p>
-          <ProfileSwitcher />
-        </div>
+        <div className="mx-auto mt-10 grid w-full max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+          <div className="flex h-full flex-col">
+            <p className="mb-3 text-left text-sm font-semibold text-slate-300">{t("landingWhoIsLearning")}</p>
+            <div className="flex-1">
+              <ProfileSwitcher />
+            </div>
+          </div>
 
-        <Link
-          href="/parent-dashboard"
-          className="group mt-4 flex w-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-violet-500/50 hover:bg-slate-900"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-500/10 text-violet-400">
-            <ShieldCheck className="h-5 w-5" />
-          </span>
-          <span className="mt-4 font-semibold text-slate-100">{t("landingParentPortalTitle")}</span>
-          <span className="mt-1 text-xs text-slate-400">{t("landingParentPortalSubtitle")}</span>
-          <span className="mt-3 inline-block rounded-full border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-400">
-            {t("landingPinRequired")}
-          </span>
-          <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-violet-400 group-hover:text-violet-300">
-            {t("landingEnterDashboard")} <ArrowRight className="h-4 w-4" />
-          </span>
-        </Link>
+          <Link
+            href="/parent-dashboard"
+            className="group flex h-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-violet-500/50 hover:bg-slate-900"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-500/10 text-violet-400">
+              <ShieldCheck className="h-5 w-5" />
+            </span>
+            <span className="mt-4 font-semibold text-slate-100">{t("landingParentPortalTitle")}</span>
+            <span className="mt-1 text-xs text-slate-400">{t("landingParentPortalSubtitle")}</span>
+            <span className="mt-3 inline-block rounded-full border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-400">
+              {t("landingPinRequired")}
+            </span>
+            <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-violet-400 group-hover:text-violet-300">
+              {t("landingEnterDashboard")} <ArrowRight className="h-4 w-4" />
+            </span>
+          </Link>
+        </div>
 
         <p className="mt-12 text-xs text-slate-500">Built with passion by Serena Le — LocVy Project (Auckland, 2026)</p>
       </main>

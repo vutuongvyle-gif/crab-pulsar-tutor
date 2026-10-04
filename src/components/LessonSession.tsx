@@ -20,6 +20,7 @@ import FlashcardDeck from "./FlashcardDeck";
 import CountdownTimer from "./CountdownTimer";
 import TextAnswerField from "./TextAnswerField";
 import WorksheetA4 from "./WorksheetA4";
+import PrintableWorksheet from "./PrintableWorksheet";
 import PrintWorksheetButton from "./PrintWorksheetButton";
 import ParentSignoffModal from "./ParentSignoffModal";
 import MathText from "./MathText";
@@ -63,6 +64,14 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const locale = useLocale();
   const t = useT();
   const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
+  // Today's practice questions, for the Socratic AI chat's context — prompts/options only, never
+  // the data that would hand over an answer (correctIndex, explanation, sampleAnswer).
+  const exercisesForChat = useMemo(() => {
+    const practice = displayLesson.practice;
+    return practice.kind === "textbook"
+      ? practice.items.map((item) => ({ prompt: item.prompt }))
+      : practice.worksheet.problems.map((p) => ({ prompt: p.prompt }));
+  }, [displayLesson]);
   const [stage, setStage] = useState<Stage>("intro");
   const [modalOpen, setModalOpen] = useState(false);
   const [signedOff, setSignedOff] = useState(false);
@@ -417,24 +426,28 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
         <section className="space-y-6">
           {displayLesson.practice.kind === "worksheet" ? (
             <>
-              <div className="print:hidden flex items-center justify-between">
-                <p className="flex items-center gap-2 font-semibold text-slate-800">
-                  <NotebookPen className="h-4 w-4 text-sky-600" /> {t("lessonPrintableWorksheet")}
-                </p>
-                <PrintWorksheetButton />
+              {/* On-screen preview only — print:hidden so it never shows up alongside PrintableWorksheet below. */}
+              <div className="print:hidden space-y-4">
+                <div className="flex items-center justify-between">
+                  <p className="flex items-center gap-2 font-semibold text-slate-800">
+                    <NotebookPen className="h-4 w-4 text-sky-600" /> {t("lessonPrintableWorksheet")}
+                  </p>
+                  <PrintWorksheetButton />
+                </div>
+                <WorksheetA4 worksheet={displayLesson.practice.worksheet} studentName={activeStudent.name} />
               </div>
-              <WorksheetA4 worksheet={displayLesson.practice.worksheet} />
+              {/* The actual print target — invisible on screen, only rendered by the browser's print engine. */}
+              <PrintableWorksheet worksheet={displayLesson.practice.worksheet} studentName={activeStudent.name} />
             </>
           ) : (
             <div className="print:hidden space-y-4">
-              <div className="rounded-2xl border border-slate-200 bg-white p-4">
-                <p className="flex items-center gap-2 font-semibold text-slate-800">
-                  <NotebookPen className="h-4 w-4 text-sky-600" /> {displayLesson.practice.textbookName}
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+                <p className="font-semibold leading-relaxed">
+                  {t("workbookBannerOpen")} <strong>{displayLesson.practice.textbookName}</strong>{" "}
+                  {t("workbookBannerToPage")} <strong>{displayLesson.practice.pageNumber}</strong>{" "}
+                  {t("workbookBannerComplete")} <strong>{displayLesson.practice.exerciseNumber}</strong>.
                 </p>
-                <p className="text-sm text-slate-500">
-                  Page {displayLesson.practice.pageNumber} · {displayLesson.practice.exerciseNumber}
-                </p>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-amber-800">
                   <MathText text={displayLesson.practice.description} />
                 </p>
               </div>
@@ -467,6 +480,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             subject={lesson.subject}
             learningIntentions={lesson.learningIntentions}
             stage={STAGE_LABEL_EN.practice}
+            exercises={exercisesForChat}
           />
 
           <button

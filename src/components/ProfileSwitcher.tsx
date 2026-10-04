@@ -61,14 +61,19 @@ export default function ProfileSwitcher() {
     return <p className="text-sm text-slate-400">{t("landingNoProfiles")}</p>;
   }
 
+  // A single student fills the whole left column as one full-height panel matching the Parent
+  // Portal card beside it; multiple students fall back to a compact inner grid so the column
+  // stays readable instead of stretching one card to an awkward height.
+  const multiple = students.length > 1;
+
   return (
-    <div className="grid w-full gap-3 sm:grid-cols-2">
+    <div className={multiple ? "grid h-full w-full auto-rows-fr gap-3 sm:grid-cols-2" : "h-full w-full"}>
       {students.map((student) => (
         <button
           key={student.id}
           type="button"
           onClick={() => choose(student)}
-          className="group flex flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-5 text-left transition hover:border-sky-500/50 hover:bg-slate-900"
+          className="group flex h-full min-h-[11rem] flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-sky-500/50 hover:bg-slate-900"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sky-500/10 text-2xl">
             {student.avatar}
@@ -84,7 +89,7 @@ export default function ProfileSwitcher() {
               <Zap className="h-4 w-4 text-amber-300" /> {student.xp.toLocaleString("en-NZ")} XP
             </span>
           </div>
-          <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-sky-400 group-hover:text-sky-300">
+          <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-sky-400 group-hover:text-sky-300">
             {t("landingStartLearning")} <ArrowRight className="h-4 w-4" />
           </span>
         </button>
