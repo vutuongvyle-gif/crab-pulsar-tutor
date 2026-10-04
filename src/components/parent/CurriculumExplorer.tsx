@@ -60,7 +60,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
         </div>
       )}
       <p className="mt-1 text-xs text-slate-400">
-        Preview only — no watch-time gating here (that applies in Steve&apos;s own session view).
+        Preview only — no watch-time gating here (that applies in a student&apos;s own session view).
       </p>
     </div>
   );

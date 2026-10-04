@@ -191,7 +191,7 @@ export default function WeeklyProgressHub({
   lessons: Lesson[];
   attempts: LessonAttempt[];
   isCurrentWeek: boolean;
-  /** Parent-enabled Lesson Lock Override (see Admin Controls) — lets Steve open future days early. */
+  /** Parent-enabled Lesson Lock Override (see Admin Controls) — lets the student open future days early. */
   lockOverride?: boolean;
   onReview: (lessonId: string) => void;
 }) {

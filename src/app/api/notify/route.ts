@@ -70,8 +70,9 @@ export async function POST(req: NextRequest) {
   // Best-effort cloud mirror (see src/lib/supabaseSync.ts) — Telegram delivery above is what
   // actually gates "success" here, so a missing/failed Supabase sync never blocks sign-off.
   let cloudSynced = false;
-  if (body.lessonId && body.progress) {
+  if (body.lessonId && body.progress && body.studentId) {
     const result = await syncProgressToSupabase({
+      studentId: body.studentId,
       lessonId: body.lessonId,
       dateISO: summary.dateISO,
       subject: summary.subject,

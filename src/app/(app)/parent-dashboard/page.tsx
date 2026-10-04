@@ -1,19 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpenText, LineChart, LogOut, ShieldAlert } from "lucide-react";
+import { BookOpenText, LineChart, LogOut, ShieldAlert, Users } from "lucide-react";
 import ParentPinGate from "@/components/parent/ParentPinGate";
 import CurriculumExplorer from "@/components/parent/CurriculumExplorer";
 import AnalyticsDashboard from "@/components/parent/AnalyticsDashboard";
 import AdminControls from "@/components/parent/AdminControls";
+import StudentManager from "@/components/parent/StudentManager";
+import type { GetStudentsResponseBody, StudentProfile } from "@/types/student";
 
 const PIN_SESSION_KEY = "cpt_parent_pin";
-type Tab = "explorer" | "analytics" | "admin";
+type Tab = "explorer" | "analytics" | "admin" | "students";
 
 export default function ParentDashboardPage() {
   const [pin, setPin] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [tab, setTab] = useState<Tab>("explorer");
+
+  const [students, setStudents] = useState<StudentProfile[]>([]);
+  const [supabaseConfigured, setSupabaseConfigured] = useState(false);
+  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
 
   useEffect(() => {
     // One-time hydration-safe read of sessionStorage; rendering null until this runs avoids a
@@ -26,6 +32,23 @@ export default function ParentDashboardPage() {
       setHydrated(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (!pin) return;
+    let cancelled = false;
+    fetch("/api/students")
+      .then((res) => res.json())
+      .then((data: GetStudentsResponseBody) => {
+        if (cancelled || !data.success) return;
+        setStudents(data.students);
+        setSupabaseConfigured(data.supabaseConfigured);
+        setSelectedStudentId((prev) => prev ?? data.students[0]?.id ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [pin]);
 
   function handleAuthenticated(enteredPin: string) {
     try {
@@ -45,6 +68,11 @@ export default function ParentDashboardPage() {
     setPin(null);
   }
 
+  function handleStudentCreated(student: StudentProfile) {
+    setStudents((prev) => [...prev, student]);
+    setSelectedStudentId(student.id);
+  }
+
   if (!hydrated) return null;
 
   if (!pin) {
@@ -55,6 +83,8 @@ export default function ParentDashboardPage() {
     );
   }
 
+  const selectedStudent = students.find((s) => s.id === selectedStudentId);
+
   return (
     <div className="mx-auto max-w-5xl">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -62,16 +92,31 @@ export default function ParentDashboardPage() {
           <p className="text-sm font-semibold uppercase tracking-wide text-violet-600">Parent / Teacher Portal</p>
           <h1 className="mt-1 text-2xl font-bold text-slate-900">Serena & Loc&apos;s Dashboard</h1>
         </div>
-        <button
-          type="button"
-          onClick={logOut}
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50"
-        >
-          <LogOut className="h-3.5 w-3.5" /> Log out
-        </button>
+        <div className="flex items-center gap-3">
+          {students.length > 1 && (
+            <select
+              value={selectedStudentId ?? ""}
+              onChange={(e) => setSelectedStudentId(e.target.value)}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700"
+            >
+              {students.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.avatar} {s.name}
+                </option>
+              ))}
+            </select>
+          )}
+          <button
+            type="button"
+            onClick={logOut}
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Log out
+          </button>
+        </div>
       </div>
 
-      <div className="mb-6 flex gap-2 border-b border-slate-200">
+      <div className="mb-6 flex flex-wrap gap-2 border-b border-slate-200">
         <button
           type="button"
           onClick={() => setTab("explorer")}
@@ -99,11 +144,38 @@ export default function ParentDashboardPage() {
         >
           <ShieldAlert className="h-4 w-4" /> Admin & Reset
         </button>
+        <button
+          type="button"
+          onClick={() => setTab("students")}
+          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
+            tab === "students" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+          }`}
+        >
+          <Users className="h-4 w-4" /> Manage Students
+        </button>
       </div>
 
       {tab === "explorer" && <CurriculumExplorer />}
-      {tab === "analytics" && <AnalyticsDashboard pin={pin} />}
-      {tab === "admin" && <AdminControls pin={pin} />}
+      {tab === "analytics" &&
+        (selectedStudent ? (
+          <AnalyticsDashboard pin={pin} studentId={selectedStudent.id} studentName={selectedStudent.name} />
+        ) : (
+          <p className="text-sm text-slate-500">Loading students...</p>
+        ))}
+      {tab === "admin" &&
+        (selectedStudent ? (
+          <AdminControls pin={pin} studentId={selectedStudent.id} studentName={selectedStudent.name} />
+        ) : (
+          <p className="text-sm text-slate-500">Loading students...</p>
+        ))}
+      {tab === "students" && (
+        <StudentManager
+          pin={pin}
+          students={students}
+          supabaseConfigured={supabaseConfigured}
+          onStudentCreated={handleStudentCreated}
+        />
+      )}
     </div>
   );
 }

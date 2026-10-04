@@ -9,19 +9,25 @@ import type { LessonAttempt } from "@/types/progress";
 import type { WeeklySummaryResponseBody } from "@/types/weekly";
 
 export default function WeeklyReportCard({
+  studentId,
+  studentName,
+  gradeLevel,
   week,
   weekTitle,
   weekTheme,
   lessons,
   attempts,
 }: {
+  studentId: string;
+  studentName: string;
+  gradeLevel: string;
   week: number;
   weekTitle: string;
   weekTheme: string;
   lessons: Lesson[];
   attempts: LessonAttempt[];
 }) {
-  const cached = useProgressStore((s) => s.weeklyReportCards[week]);
+  const cached = useProgressStore((s) => s.weeklyReportCardsByStudent[studentId]?.[week]);
   const setCard = useProgressStore((s) => s.setWeeklyReportCard);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +46,9 @@ export default function WeeklyReportCard({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          studentId,
+          studentName,
+          gradeLevel,
           week,
           weekTitle,
           weekTheme,
@@ -62,7 +71,7 @@ export default function WeeklyReportCard({
         setError(data.error ?? "Couldn't generate the report card right now.");
         return;
       }
-      setCard({
+      setCard(studentId, {
         week,
         badge: data.badge,
         strengths: data.strengths,

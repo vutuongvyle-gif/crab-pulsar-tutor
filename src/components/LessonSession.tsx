@@ -35,6 +35,7 @@ import type { TutorIntroResponseBody } from "@/types/tutor";
 import { useProgressStore } from "@/store/progressStore";
 import { buildPerformanceNotes, computeWeakTopics } from "@/lib/progress";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
+import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 
 const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
 type Stage = (typeof STAGES)[number];
@@ -59,13 +60,15 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const [tutorLoading, setTutorLoading] = useState(false);
   const startedAt = useRef<number | null>(null);
   const greetingFetchedForLesson = useRef<string | null>(null);
+  const activeStudent = useRequireActiveStudent();
   const recordCompletion = useProgressStore((s) => s.recordCompletion);
   const markSignedOff = useProgressStore((s) => s.markSignedOff);
-  const attempts = useProgressStore((s) => s.attempts);
+  const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
+  const attempts = activeStudent ? (attemptsByStudent[activeStudent.id] ?? []) : [];
   const videoWatchPercentRef = useRef(0);
   const visualModelOpenedRef = useRef(!lesson.visualModel.interactive);
   const scratchpadRef = useRef<ScratchpadHandle>(null);
-  const { videoWatchThreshold } = useEffectiveParentSettings();
+  const { videoWatchThreshold } = useEffectiveParentSettings(activeStudent?.id ?? null);
 
   // Lessons with no real video (coming-soon placeholders) never gate progress on watch time.
   const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
@@ -101,6 +104,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            studentName: activeStudent?.name,
+            gradeLevel: activeStudent?.gradeLevel,
             lessonTitle: lesson.title,
             subject: lesson.subject,
             learningIntentions: lesson.learningIntentions,
@@ -142,6 +147,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   }, [mcCorrect, lesson.conceptCheck.multipleChoice.length]);
 
   function handleFinishSession() {
+    if (!activeStudent) return;
     const elapsedMs = Date.now() - (startedAt.current ?? Date.now());
     const now = new Date();
     const onSchedule = now.toLocaleDateString("en-NZ", { weekday: "long" }) === lesson.day;
@@ -160,7 +166,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       scratchpadDataUrl,
     };
     setSummary(newSummary);
-    recordCompletion({
+    recordCompletion(activeStudent.id, {
       lessonId: lesson.id,
       dateISO: newSummary.dateISO,
       subject: lesson.subject,
@@ -177,6 +183,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
     });
     setModalOpen(true);
   }
+
+  if (!activeStudent) return null;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -217,7 +225,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
               <Sparkles className="h-4 w-4" /> Your Tutor says:
             </p>
             <p className="mt-2 text-sm leading-relaxed">
-              Are you ready to start learning today, Steve? Today is about{" "}
+              Are you ready to start learning today, {activeStudent.name}? Today is about{" "}
               <strong>{lesson.title}</strong>. We are going to walk through:
             </p>
             <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
@@ -295,6 +303,9 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           )}
 
           <TutorChat
+            studentId={activeStudent.id}
+            studentName={activeStudent.name}
+            gradeLevel={activeStudent.gradeLevel}
             lessonId={lesson.id}
             lessonTitle={lesson.title}
             subject={lesson.subject}
@@ -424,6 +435,9 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           <Scratchpad ref={scratchpadRef} />
 
           <TutorChat
+            studentId={activeStudent.id}
+            studentName={activeStudent.name}
+            gradeLevel={activeStudent.gradeLevel}
             lessonId={lesson.id}
             lessonTitle={lesson.title}
             subject={lesson.subject}
@@ -444,7 +458,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       {signedOff && (
         <section className="print:hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-          <p className="mt-2 text-lg font-bold text-emerald-900">Great work, Steve!</p>
+          <p className="mt-2 text-lg font-bold text-emerald-900">Great work, {activeStudent.name}!</p>
           <p className="text-sm text-emerald-700">
             This session is signed off and Mum &amp; Dad have been notified on Telegram.
           </p>
@@ -463,8 +477,10 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           onClose={() => setModalOpen(false)}
           summary={summary}
           lessonId={lesson.id}
+          studentId={activeStudent.id}
+          studentName={activeStudent.name}
           onSuccess={() => {
-            markSignedOff(lesson.id, summary.dateISO);
+            markSignedOff(activeStudent.id, lesson.id, summary.dateISO);
             setSignedOff(true);
             setModalOpen(false);
           }}

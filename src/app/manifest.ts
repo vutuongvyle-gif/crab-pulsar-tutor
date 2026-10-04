@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Crab Pulsar Tutor",
     short_name: "Crab Pulsar",
-    description: "Auckland Mind, Global Edge — Year 7 Dual-Curriculum Quest for Steve.",
+    description: "Auckland Mind, Global Edge — Year 7-10 Dual-Curriculum Quest.",
     start_url: "/",
     scope: "/",
     display: "standalone",

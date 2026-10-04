@@ -32,7 +32,7 @@ export interface VideoCurationResult {
   meetsDuration: boolean;
   /** True only when channel, view count, and duration all pass. */
   verified: boolean;
-  /** Where this metadata came from — useful for debugging/transparency, not shown to Steve. */
+  /** Where this metadata came from — useful for debugging/transparency, not shown to the student. */
   source: "youtube-api" | "curated-fallback" | "unavailable";
   reasons: string[];
   /** A pre-vetted backup video id to switch to if this one fails to embed. */

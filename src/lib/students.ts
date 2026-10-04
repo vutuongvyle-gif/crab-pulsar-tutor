@@ -1,0 +1,121 @@
+import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+import type { StudentProfile } from "@/types/student";
+
+/**
+ * The single-student fallback this app has always had, used whenever Supabase isn't configured
+ * (no cloud student directory exists in that mode — see getAllStudents). `xp`/`streak` here are
+ * placeholders; the caller (ProfileSwitcher) overwrites them with this device's real local numbers
+ * for the id "steve" before rendering.
+ */
+export const DEFAULT_STUDENT: StudentProfile = {
+  id: STUDENT_ID,
+  name: "Steve",
+  gradeLevel: "Year 7",
+  avatar: "🧑‍🚀",
+  xp: 0,
+  streak: 0,
+};
+
+interface ProfileRow {
+  id: string;
+  name: string | null;
+  grade_level: string | null;
+  avatar: string | null;
+  xp: number;
+  streak: number;
+}
+
+function toStudentProfile(row: ProfileRow): StudentProfile {
+  return {
+    id: row.id,
+    name: row.name ?? row.id,
+    gradeLevel: row.grade_level ?? "Year 7",
+    avatar: row.avatar ?? "🧑‍🎓",
+    xp: row.xp ?? 0,
+    streak: row.streak ?? 0,
+  };
+}
+
+export interface GetAllStudentsResult {
+  supabaseConfigured: boolean;
+  students: StudentProfile[];
+}
+
+/**
+ * All active student profiles (`profiles` where `role = 'student'`) for the Profile Switcher and
+ * Parent Dashboard. Best-effort: never throws. Without Supabase configured — or on any query
+ * error — there's no cloud directory, so this falls back to the single built-in default student.
+ */
+export async function getAllStudents(): Promise<GetAllStudentsResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return { supabaseConfigured: false, students: [DEFAULT_STUDENT] };
+
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, name, grade_level, avatar, xp, streak")
+      .eq("role", "student")
+      .order("name", { ascending: true });
+    if (error) throw new Error(error.message);
+    if (!data || data.length === 0) return { supabaseConfigured: true, students: [] };
+    return { supabaseConfigured: true, students: (data as ProfileRow[]).map(toStudentProfile) };
+  } catch {
+    return { supabaseConfigured: false, students: [DEFAULT_STUDENT] };
+  }
+}
+
+function slugify(name: string): string {
+  const base = name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return base || "student";
+}
+
+export interface CreateStudentInput {
+  name: string;
+  gradeLevel: string;
+  avatar: string;
+}
+
+export interface CreateStudentResult {
+  success: boolean;
+  error?: string;
+  student?: StudentProfile;
+}
+
+/** Creates a new student profile with a human-readable, collision-safe slug id (e.g. "mia", "mia-2"). */
+export async function createStudent(input: CreateStudentInput): Promise<CreateStudentResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { success: false, error: "Supabase isn't configured — student profiles need a cloud directory to persist." };
+  }
+
+  const base = slugify(input.name);
+  let id = base;
+  try {
+    for (let suffix = 2; suffix <= 50; suffix++) {
+      const { data, error } = await supabase.from("profiles").select("id").eq("id", id).maybeSingle();
+      if (error) throw new Error(error.message);
+      if (!data) break;
+      id = `${base}-${suffix}`;
+    }
+
+    const { error: insertError } = await supabase.from("profiles").insert({
+      id,
+      name: input.name.trim(),
+      grade_level: input.gradeLevel.trim() || "Year 7",
+      avatar: input.avatar || "🧑‍🎓",
+      role: "student",
+      xp: 0,
+      streak: 0,
+      badges: [],
+    });
+    if (insertError) throw new Error(insertError.message);
+
+    return { success: true, student: { id, name: input.name.trim(), gradeLevel: input.gradeLevel.trim() || "Year 7", avatar: input.avatar || "🧑‍🎓", xp: 0, streak: 0 } };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : "Unknown error creating student." };
+  }
+}

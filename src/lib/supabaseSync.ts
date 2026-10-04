@@ -1,6 +1,7 @@
-import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+import { getSupabaseClient } from "./supabaseClient";
 
 export interface ProgressSyncPayload {
+  studentId: string;
   lessonId: string;
   dateISO: string;
   subject: string;
@@ -39,7 +40,7 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
 
   try {
     const { error: profileError } = await supabase.from("profiles").upsert({
-      id: STUDENT_ID,
+      id: payload.studentId,
       xp: payload.xp,
       streak: payload.streak,
       badges: payload.badges,
@@ -48,7 +49,7 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
     if (profileError) throw new Error(profileError.message);
 
     const { error: historyError } = await supabase.from("lesson_history").insert({
-      student_id: STUDENT_ID,
+      student_id: payload.studentId,
       lesson_id: payload.lessonId,
       lesson_date: payload.dateISO.slice(0, 10),
       subject: payload.subject,
@@ -69,7 +70,7 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
 
     if (payload.performanceNotes.length > 0 || payload.weakTopics.length > 0) {
       const { error: memoryError } = await supabase.from("student_memory").insert({
-        student_id: STUDENT_ID,
+        student_id: payload.studentId,
         summary: payload.performanceNotes.join(" "),
         weak_topics: payload.weakTopics,
       });

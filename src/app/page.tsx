@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Sparkles, UserRound } from "lucide-react";
-import StudentPortalBadge from "@/components/StudentPortalBadge";
+import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import ProfileSwitcher from "@/components/ProfileSwitcher";
 
 export default function LandingPage() {
   return (
@@ -33,39 +33,27 @@ export default function LandingPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid w-full gap-4 sm:grid-cols-2">
-          <Link
-            href="/student"
-            className="group flex flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-sky-500/50 hover:bg-slate-900"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500/10 text-sky-400">
-              <UserRound className="h-5 w-5" />
-            </span>
-            <span className="mt-4 font-semibold text-slate-100">Steve&apos;s Portal (Student)</span>
-            <span className="mt-1 text-xs text-slate-400">One-click entry to today&apos;s scheduled lesson.</span>
-            <StudentPortalBadge />
-            <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-sky-400 group-hover:text-sky-300">
-              Start learning <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-
-          <Link
-            href="/parent-dashboard"
-            className="group flex flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-violet-500/50 hover:bg-slate-900"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-500/10 text-violet-400">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
-            <span className="mt-4 font-semibold text-slate-100">Parent / Teacher Portal</span>
-            <span className="mt-1 text-xs text-slate-400">Serena & Loc — protected by a 4-digit PIN.</span>
-            <span className="mt-3 inline-block rounded-full border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-400">
-              🔒 PIN required
-            </span>
-            <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-violet-400 group-hover:text-violet-300">
-              Enter dashboard <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
+        <div className="mt-10 w-full">
+          <p className="mb-3 text-sm font-semibold text-slate-300">Who is learning today?</p>
+          <ProfileSwitcher />
         </div>
+
+        <Link
+          href="/parent-dashboard"
+          className="group mt-4 flex w-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-violet-500/50 hover:bg-slate-900"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-500/10 text-violet-400">
+            <ShieldCheck className="h-5 w-5" />
+          </span>
+          <span className="mt-4 font-semibold text-slate-100">Parent / Teacher Portal</span>
+          <span className="mt-1 text-xs text-slate-400">Serena & Loc — protected by a 4-digit PIN.</span>
+          <span className="mt-3 inline-block rounded-full border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-400">
+            🔒 PIN required
+          </span>
+          <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-violet-400 group-hover:text-violet-300">
+            Enter dashboard <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
 
         <p className="mt-12 text-xs text-slate-500">Built with passion by Serena Le — LocVy Project (Auckland, 2026)</p>
       </main>

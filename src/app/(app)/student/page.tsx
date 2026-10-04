@@ -1,18 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { Users } from "lucide-react";
 import { getLessonsForWeek, MODULES, WEEK_META } from "@/data/curriculum";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useProgressStore } from "@/store/progressStore";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
+import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 import WeekSelector from "@/components/WeekSelector";
 import WeeklyProgressHub from "@/components/WeeklyProgressHub";
 import WeeklyReportCard from "@/components/WeeklyReportCard";
 import LessonReviewModal from "@/components/LessonReviewModal";
 
 export default function StudentDashboard() {
-  const attempts = useProgressStore((s) => s.attempts);
-  const { lessonLockOverride } = useEffectiveParentSettings();
+  const activeStudent = useRequireActiveStudent();
+  const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
+  const { lessonLockOverride } = useEffectiveParentSettings(activeStudent?.id ?? null);
 
   const weekRanges = useMemo(
     () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
@@ -31,16 +35,29 @@ export default function StudentDashboard() {
     setSelectedWeek(Math.min(currentWeek, Math.max(minWeek, week)));
   }
 
+  if (!activeStudent) return null;
+
+  const attempts = attemptsByStudent[activeStudent.id] ?? [];
   const reviewAttempt = reviewLessonId ? attempts.find((a) => a.lessonId === reviewLessonId) : undefined;
 
   return (
     <div className="mx-auto max-w-5xl">
-      <section className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Crab Pulsar Tutor</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">Kia ora, Steve! 👋</h1>
-        <p className="mt-1 text-sm font-medium italic text-slate-500">
-          Auckland Mind, Global Edge — Year 7 Dual-Curriculum Quest
-        </p>
+      <section className="mb-6 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Crab Pulsar Tutor</p>
+          <h1 className="mt-1 text-3xl font-bold text-slate-900">
+            Kia ora, {activeStudent.name}! {activeStudent.avatar}
+          </h1>
+          <p className="mt-1 text-sm font-medium italic text-slate-500">
+            Auckland Mind, Global Edge — {activeStudent.gradeLevel} Dual-Curriculum Quest
+          </p>
+        </div>
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50"
+        >
+          <Users className="h-3.5 w-3.5" /> Switch Student
+        </Link>
       </section>
 
       <section className="mb-6">
@@ -67,6 +84,9 @@ export default function StudentDashboard() {
 
           <section className="mb-10">
             <WeeklyReportCard
+              studentId={activeStudent.id}
+              studentName={activeStudent.name}
+              gradeLevel={activeStudent.gradeLevel}
               week={selectedWeek}
               weekTitle={weekMeta.title}
               weekTheme={weekMeta.theme}
@@ -93,7 +113,12 @@ export default function StudentDashboard() {
       </section>
 
       {reviewLessonId && (
-        <LessonReviewModal lessonId={reviewLessonId} attempt={reviewAttempt} onClose={() => setReviewLessonId(null)} />
+        <LessonReviewModal
+          studentId={activeStudent.id}
+          lessonId={reviewLessonId}
+          attempt={reviewAttempt}
+          onClose={() => setReviewLessonId(null)}
+        />
       )}
     </div>
   );

@@ -5,7 +5,7 @@ import "mafs/core.css";
 
 export const metadata: Metadata = {
   title: "Crab Pulsar Tutor",
-  description: "Auckland Mind, Global Edge — Year 7 Dual-Curriculum Quest for Steve, Year 7, Auckland NZ.",
+  description: "Auckland Mind, Global Edge — Year 7-10 Dual-Curriculum Quest for Auckland, NZ families.",
   icons: {
     icon: [{ url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],

@@ -8,10 +8,12 @@ import type { LessonAttempt } from "@/types/progress";
 import type { LessonChatHistoryResponseBody } from "@/types/weekly";
 
 export default function LessonReviewModal({
+  studentId,
   lessonId,
   attempt,
   onClose,
 }: {
+  studentId: string;
   lessonId: string;
   attempt: LessonAttempt | undefined;
   onClose: () => void;
@@ -25,7 +27,9 @@ export default function LessonReviewModal({
     async function load() {
       setLoadingChat(true);
       try {
-        const res = await fetch(`/api/lesson-chat-history?lessonId=${encodeURIComponent(lessonId)}`);
+        const res = await fetch(
+          `/api/lesson-chat-history?lessonId=${encodeURIComponent(lessonId)}&studentId=${encodeURIComponent(studentId)}`
+        );
         const data: LessonChatHistoryResponseBody = await res.json();
         if (!cancelled) setChat(data);
       } catch {
@@ -38,7 +42,7 @@ export default function LessonReviewModal({
     return () => {
       cancelled = true;
     };
-  }, [lessonId]);
+  }, [studentId, lessonId]);
 
   if (!lesson) return null;
 
@@ -95,7 +99,7 @@ export default function LessonReviewModal({
             )
           ) : (
             <p className="text-sm text-slate-500">
-              This lesson used a printable A4 worksheet — Steve&apos;s answers were written by hand and signed off by a
+              This lesson used a printable A4 worksheet — your answers were written by hand and signed off by a
               parent.
             </p>
           )}
@@ -140,7 +144,7 @@ export default function LessonReviewModal({
                         turn.role === "user" ? "bg-sky-50 text-sky-900" : "bg-slate-50 text-slate-700"
                       }`}
                     >
-                      <span className="mr-1.5 font-semibold">{turn.role === "user" ? "Steve:" : "Tutor:"}</span>
+                      <span className="mr-1.5 font-semibold">{turn.role === "user" ? "You:" : "Tutor:"}</span>
                       {turn.content}
                     </div>
                   ))}

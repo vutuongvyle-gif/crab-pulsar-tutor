@@ -5,67 +5,115 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import type { LessonAttempt, WeeklyReportCard } from "@/types/progress";
 
 interface ProgressState {
-  attempts: LessonAttempt[];
-  recordCompletion: (attempt: LessonAttempt) => void;
-  markSignedOff: (lessonId: string, dateISO: string) => void;
-  /** Cached AI weekly report cards (see /api/weekly-summary), keyed by week number. */
-  weeklyReportCards: Record<number, WeeklyReportCard>;
-  setWeeklyReportCard: (card: WeeklyReportCard) => void;
+  attemptsByStudent: Record<string, LessonAttempt[]>;
+  weeklyReportCardsByStudent: Record<string, Record<number, WeeklyReportCard>>;
+  recordCompletion: (studentId: string, attempt: LessonAttempt) => void;
+  markSignedOff: (studentId: string, lessonId: string, dateISO: string) => void;
+  setWeeklyReportCard: (studentId: string, card: WeeklyReportCard) => void;
   /** Local-fallback counterparts to the Admin Controls' reset actions (see /api/parent/reset). */
-  clearAttemptsOnDate: (dateISO: string) => void;
-  clearAttemptsInRange: (startISO: string, endISO: string) => void;
-  clearWeeklyReportCard: (week: number) => void;
-  resetAll: () => void;
+  clearAttemptsOnDate: (studentId: string, dateISO: string) => void;
+  clearAttemptsInRange: (studentId: string, startISO: string, endISO: string) => void;
+  clearWeeklyReportCard: (studentId: string, week: number) => void;
+  /** Resets only this one student's slice — siblings sharing this device are untouched. */
+  resetStudent: (studentId: string) => void;
 }
 
 function sameCalendarDay(aISO: string, bISO: string): boolean {
   return aISO.slice(0, 10) === bISO.slice(0, 10);
 }
 
+/** Pre-multi-student localStorage shape, for the version-0 → version-1 migration below. */
+interface LegacyProgressState {
+  attempts?: LessonAttempt[];
+  weeklyReportCards?: Record<number, WeeklyReportCard>;
+}
+
 export const useProgressStore = create<ProgressState>()(
   persist(
     (set) => ({
-      attempts: [],
-      weeklyReportCards: {},
-      setWeeklyReportCard: (card) =>
-        set((state) => ({ weeklyReportCards: { ...state.weeklyReportCards, [card.week]: card } })),
-      recordCompletion: (attempt) =>
+      attemptsByStudent: {},
+      weeklyReportCardsByStudent: {},
+      setWeeklyReportCard: (studentId, card) =>
         set((state) => ({
-          // Re-finishing the same lesson on the same day updates the entry instead of
-          // duplicating it (the "Finish Session" button stays visible if sign-off is skipped).
-          attempts: [
-            ...state.attempts.filter(
-              (a) => !(a.lessonId === attempt.lessonId && sameCalendarDay(a.dateISO, attempt.dateISO))
-            ),
-            attempt,
-          ],
+          weeklyReportCardsByStudent: {
+            ...state.weeklyReportCardsByStudent,
+            [studentId]: { ...(state.weeklyReportCardsByStudent[studentId] ?? {}), [card.week]: card },
+          },
         })),
-      markSignedOff: (lessonId, dateISO) =>
-        set((state) => ({
-          attempts: state.attempts.map((a) =>
-            a.lessonId === lessonId && sameCalendarDay(a.dateISO, dateISO) ? { ...a, signedOff: true } : a
-          ),
-        })),
-      clearAttemptsOnDate: (dateISO) =>
-        set((state) => ({ attempts: state.attempts.filter((a) => !sameCalendarDay(a.dateISO, dateISO)) })),
-      clearAttemptsInRange: (startISO, endISO) =>
-        set((state) => ({
-          attempts: state.attempts.filter((a) => {
-            const day = a.dateISO.slice(0, 10);
-            return day < startISO || day > endISO;
-          }),
-        })),
-      clearWeeklyReportCard: (week) =>
+      recordCompletion: (studentId, attempt) =>
         set((state) => {
-          const next = { ...state.weeklyReportCards };
-          delete next[week];
-          return { weeklyReportCards: next };
+          const existing = state.attemptsByStudent[studentId] ?? [];
+          return {
+            attemptsByStudent: {
+              ...state.attemptsByStudent,
+              // Re-finishing the same lesson on the same day updates the entry instead of
+              // duplicating it (the "Finish Session" button stays visible if sign-off is skipped).
+              [studentId]: [
+                ...existing.filter(
+                  (a) => !(a.lessonId === attempt.lessonId && sameCalendarDay(a.dateISO, attempt.dateISO))
+                ),
+                attempt,
+              ],
+            },
+          };
         }),
-      resetAll: () => set({ attempts: [], weeklyReportCards: {} }),
+      markSignedOff: (studentId, lessonId, dateISO) =>
+        set((state) => ({
+          attemptsByStudent: {
+            ...state.attemptsByStudent,
+            [studentId]: (state.attemptsByStudent[studentId] ?? []).map((a) =>
+              a.lessonId === lessonId && sameCalendarDay(a.dateISO, dateISO) ? { ...a, signedOff: true } : a
+            ),
+          },
+        })),
+      clearAttemptsOnDate: (studentId, dateISO) =>
+        set((state) => ({
+          attemptsByStudent: {
+            ...state.attemptsByStudent,
+            [studentId]: (state.attemptsByStudent[studentId] ?? []).filter((a) => !sameCalendarDay(a.dateISO, dateISO)),
+          },
+        })),
+      clearAttemptsInRange: (studentId, startISO, endISO) =>
+        set((state) => ({
+          attemptsByStudent: {
+            ...state.attemptsByStudent,
+            [studentId]: (state.attemptsByStudent[studentId] ?? []).filter((a) => {
+              const day = a.dateISO.slice(0, 10);
+              return day < startISO || day > endISO;
+            }),
+          },
+        })),
+      clearWeeklyReportCard: (studentId, week) =>
+        set((state) => {
+          const next = { ...(state.weeklyReportCardsByStudent[studentId] ?? {}) };
+          delete next[week];
+          return { weeklyReportCardsByStudent: { ...state.weeklyReportCardsByStudent, [studentId]: next } };
+        }),
+      resetStudent: (studentId) =>
+        set((state) => {
+          const attemptsByStudent = { ...state.attemptsByStudent };
+          const weeklyReportCardsByStudent = { ...state.weeklyReportCardsByStudent };
+          delete attemptsByStudent[studentId];
+          delete weeklyReportCardsByStudent[studentId];
+          return { attemptsByStudent, weeklyReportCardsByStudent };
+        }),
     }),
     {
       name: "crab-pulsar-tutor-progress",
       storage: createJSONStorage(() => localStorage),
+      version: 1,
+      migrate: (persisted, version) => {
+        if (version === 0) {
+          // Bucket the pre-multi-student single blob under "steve" — this app's original (and
+          // still default) student id — so existing local history isn't silently lost.
+          const legacy = persisted as LegacyProgressState;
+          return {
+            attemptsByStudent: legacy.attempts ? { steve: legacy.attempts } : {},
+            weeklyReportCardsByStudent: legacy.weeklyReportCards ? { steve: legacy.weeklyReportCards } : {},
+          };
+        }
+        return persisted as ProgressState;
+      },
     }
   )
 );

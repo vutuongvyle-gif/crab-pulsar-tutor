@@ -1,7 +1,8 @@
-import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+import { getSupabaseClient } from "./supabaseClient";
 import type { ChatAuditSession } from "@/types/parent";
 
 export interface ChatTurnToPersist {
+  studentId: string;
   sessionId: string;
   lessonId?: string;
   stage?: string;
@@ -29,7 +30,7 @@ const EMPTY_CONTEXT: RecentChatContext = { priorTurns: [], memoryNotes: [] };
  * pick up where things left off. Never throws: an unconfigured or unreachable Supabase just
  * means the tutor starts with no extra memory, same as before this feature existed.
  */
-export async function fetchRecentChatContext(limit = 10): Promise<RecentChatContext> {
+export async function fetchRecentChatContext(studentId: string, limit = 10): Promise<RecentChatContext> {
   const supabase = getSupabaseClient();
   if (!supabase) return EMPTY_CONTEXT;
 
@@ -38,13 +39,13 @@ export async function fetchRecentChatContext(limit = 10): Promise<RecentChatCont
       supabase
         .from("chat_messages")
         .select("role, content, created_at")
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", studentId)
         .order("created_at", { ascending: false })
         .limit(limit),
       supabase
         .from("student_memory")
         .select("summary, weak_topics, created_at")
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", studentId)
         .order("created_at", { ascending: false })
         .limit(3),
     ]);
@@ -82,7 +83,7 @@ export async function persistChatMessages(turns: ChatTurnToPersist[]): Promise<C
   try {
     const { error } = await supabase.from("chat_messages").insert(
       turns.map((turn) => ({
-        student_id: STUDENT_ID,
+        student_id: turn.studentId,
         session_id: turn.sessionId,
         lesson_id: turn.lessonId ?? null,
         stage: turn.stage ?? null,
@@ -108,7 +109,7 @@ interface ChatMessageRow {
 /**
  * Groups newest-first `chat_messages` rows into per-session transcripts, each read oldest-first.
  * Shared by `/api/parent/analytics` (the Parent Dashboard's Chat Audit) and
- * `fetchChatHistoryForLesson` below (Steve's own Weekly Archive review).
+ * `fetchChatHistoryForLesson` below (a student's own Weekly Archive review).
  */
 export function groupChatRowsBySession(rowsNewestFirst: ChatMessageRow[], maxSessions = Infinity): ChatAuditSession[] {
   const sessionOrder: string[] = [];
@@ -136,13 +137,13 @@ export interface LessonChatHistoryResult {
 const EMPTY_LESSON_CHAT_HISTORY: LessonChatHistoryResult = { supabaseConfigured: false, sessions: [] };
 
 /**
- * Steve's own full chat transcript for one past lesson, for the Weekly Archive's "re-read my chat
- * history" review (src/components/LessonReviewModal.tsx). No PIN gate — this is Steve's own data,
- * same trust level as the rest of his portal. Best-effort: an unconfigured/unreachable Supabase
- * just means no chat history is available for review (the rest of the archive — his answers and
+ * A student's own full chat transcript for one past lesson, for the Weekly Archive's "re-read my chat
+ * history" review (src/components/LessonReviewModal.tsx). No PIN gate — this is the student's own data,
+ * same trust level as the rest of their portal. Best-effort: an unconfigured/unreachable Supabase
+ * just means no chat history is available for review (the rest of the archive — their answers and
  * Scratchpad snapshot — still works from local/cloud lesson_history either way).
  */
-export async function fetchChatHistoryForLesson(lessonId: string): Promise<LessonChatHistoryResult> {
+export async function fetchChatHistoryForLesson(studentId: string, lessonId: string): Promise<LessonChatHistoryResult> {
   const supabase = getSupabaseClient();
   if (!supabase) return EMPTY_LESSON_CHAT_HISTORY;
 
@@ -150,7 +151,7 @@ export async function fetchChatHistoryForLesson(lessonId: string): Promise<Lesso
     const { data, error } = await supabase
       .from("chat_messages")
       .select("session_id, lesson_id, role, content, created_at")
-      .eq("student_id", STUDENT_ID)
+      .eq("student_id", studentId)
       .eq("lesson_id", lessonId)
       .order("created_at", { ascending: false })
       .limit(200);

@@ -1,4 +1,4 @@
-import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+import { getSupabaseClient } from "./supabaseClient";
 
 export interface ParentSettingsRow {
   lessonLockOverride: boolean;
@@ -18,13 +18,13 @@ export interface GetParentSettingsResult {
 }
 
 /**
- * Reads the single `parent_settings` row for this student (see supabase/schema.sql). This is the
- * only place `ai_custom_guidance` is ever read server-side for use in a Gemini system prompt —
- * never trust a client-sent value for it when Supabase IS configured, since that would let Steve
- * (who controls his own browser) inject arbitrary instructions into his own tutor's system
+ * Reads the `parent_settings` row for one student (see supabase/schema.sql). This is the only
+ * place `ai_custom_guidance` is ever read server-side for use in a Gemini system prompt — never
+ * trust a client-sent value for it when Supabase IS configured, since that would let a student
+ * (who controls their own browser) inject arbitrary instructions into their own tutor's system
  * prompt. Best-effort: never throws, falls back to defaults on any error.
  */
-export async function getParentSettings(): Promise<GetParentSettingsResult> {
+export async function getParentSettings(studentId: string): Promise<GetParentSettingsResult> {
   const supabase = getSupabaseClient();
   if (!supabase) return { supabaseConfigured: false, settings: DEFAULT_PARENT_SETTINGS };
 
@@ -32,7 +32,7 @@ export async function getParentSettings(): Promise<GetParentSettingsResult> {
     const { data, error } = await supabase
       .from("parent_settings")
       .select("lesson_lock_override, video_watch_threshold, ai_custom_guidance")
-      .eq("student_id", STUDENT_ID)
+      .eq("student_id", studentId)
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!data) return { supabaseConfigured: true, settings: DEFAULT_PARENT_SETTINGS };
@@ -55,8 +55,8 @@ export interface SaveParentSettingsResult {
   error?: string;
 }
 
-/** Upserts the single `parent_settings` row for this student. PIN validation is the caller's job. */
-export async function saveParentSettings(settings: ParentSettingsRow): Promise<SaveParentSettingsResult> {
+/** Upserts the `parent_settings` row for one student. PIN validation is the caller's job. */
+export async function saveParentSettings(studentId: string, settings: ParentSettingsRow): Promise<SaveParentSettingsResult> {
   const supabase = getSupabaseClient();
   if (!supabase) {
     return { synced: false, error: "Supabase is not configured — settings are kept in local state only." };
@@ -65,7 +65,7 @@ export async function saveParentSettings(settings: ParentSettingsRow): Promise<S
   try {
     const { error } = await supabase.from("parent_settings").upsert(
       {
-        student_id: STUDENT_ID,
+        student_id: studentId,
         lesson_lock_override: settings.lessonLockOverride,
         video_watch_threshold: settings.videoWatchThreshold,
         ai_custom_guidance: settings.aiCustomGuidance,

@@ -37,6 +37,8 @@ export interface AnalyticsKpis {
 
 export interface ParentAnalyticsRequestBody {
   pin: string;
+  studentId: string;
+  studentName: string;
 }
 
 export interface ParentAnalyticsResponseBody {

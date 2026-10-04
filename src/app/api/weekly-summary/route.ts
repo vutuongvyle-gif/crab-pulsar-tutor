@@ -14,10 +14,15 @@ export async function POST(req: NextRequest) {
   if (!body?.weekTitle || typeof body.week !== "number") {
     return NextResponse.json({ success: false, error: "Missing week data." }, { status: 400 });
   }
+  if (!body?.studentId) {
+    return NextResponse.json({ success: false, error: "Missing studentId." }, { status: 400 });
+  }
 
   let card;
   try {
     card = await generateWeeklyReportCard({
+      studentName: body.studentName?.trim() || "the student",
+      gradeLevel: body.gradeLevel?.trim() || "Year 7",
       weekTitle: body.weekTitle,
       weekTheme: body.weekTheme ?? "",
       completedCount: body.completedCount ?? 0,
@@ -33,6 +38,7 @@ export async function POST(req: NextRequest) {
   // Best-effort cloud mirror (see src/lib/weeklySync.ts) — the AI-generated card above is what
   // actually gates "success" here, so a missing/failed Supabase sync never blocks the feature.
   const syncResult = await saveWeeklyEvaluation({
+    studentId: body.studentId,
     week: body.week,
     weekStartISO: body.weekStartISO,
     badge: card.badge,

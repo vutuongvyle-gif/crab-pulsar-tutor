@@ -10,6 +10,9 @@ export interface WeeklySummaryDayInput {
 }
 
 export interface WeeklySummaryRequestBody {
+  studentId: string;
+  studentName: string;
+  gradeLevel: string;
   week: number;
   weekTitle: string;
   weekTheme: string;

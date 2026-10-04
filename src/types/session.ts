@@ -22,6 +22,7 @@ export interface ProgressSnapshot {
 
 export interface NotifyRequestBody {
   pin: string;
+  studentId: string;
   summary: SessionSummary;
   lessonId?: string;
   progress?: ProgressSnapshot;

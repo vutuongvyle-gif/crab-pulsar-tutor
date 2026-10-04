@@ -43,7 +43,7 @@ export default function ParentPinGate({ onSuccess }: { onSuccess: (pin: string) 
       </div>
       <div>
         <h1 className="text-lg font-bold text-slate-900">Parent / Teacher Portal</h1>
-        <p className="mt-1 text-sm text-slate-500">Enter the 4-digit PIN to view Steve&apos;s curriculum and analytics.</p>
+        <p className="mt-1 text-sm text-slate-500">Enter the 4-digit PIN to view your students&apos; curriculum and analytics.</p>
       </div>
       <form onSubmit={handleSubmit} className="w-full">
         <div className="relative">

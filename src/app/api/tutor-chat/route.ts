@@ -26,7 +26,12 @@ export async function POST(req: NextRequest) {
   if (!body?.sessionId) {
     return NextResponse.json({ success: false, error: "Missing sessionId." }, { status: 400 });
   }
+  if (!body?.studentId) {
+    return NextResponse.json({ success: false, error: "Missing studentId." }, { status: 400 });
+  }
 
+  const studentName = body.studentName?.trim() || "the student";
+  const gradeLevel = body.gradeLevel?.trim() || "Year 7";
   const clientHistory = (body.history ?? []).slice(-MAX_HISTORY_TURNS);
 
   // A fresh conversation (empty client-side history — the panel was just opened) gets primed
@@ -36,29 +41,31 @@ export async function POST(req: NextRequest) {
   let priorTurns: { role: "user" | "model"; text: string }[] = [];
   let memoryNotes: string[] = [];
   if (clientHistory.length === 0) {
-    const context = await fetchRecentChatContext();
+    const context = await fetchRecentChatContext(body.studentId);
     priorTurns = context.priorTurns.map((t) => ({ role: t.role, text: t.content }));
     memoryNotes = context.memoryNotes;
   }
 
   // Best-effort grounding for general conceptual/factual questions only (see
   // looksLikeFactualQuestion) — skipped for practice-problem-shaped messages so a search can never
-  // end up handing Steve his answer, and a no-op (empty snippets) whenever TAVILY_API_KEY isn't
+  // end up handing over the answer, and a no-op (empty snippets) whenever TAVILY_API_KEY isn't
   // configured or the search fails.
   const searchSnippets = looksLikeFactualQuestion(message) ? (await searchWeb(message)).snippets : [];
 
   // AI Custom Guidance (see Admin Controls): when Supabase is configured it's the sole source of
-  // truth, read fresh on every request — never a client-sent value, since Steve's own browser
-  // could otherwise spoof it to weaken his own tutor's guardrail. Without Supabase there's no
-  // trusted server-side store at all, so this falls back to whatever this same browser's
-  // Admin Controls tab last saved to localStorage (see src/store/settingsStore.ts) — consistent
-  // with the rest of the app's "no Supabase = single trusted device" model.
-  const { supabaseConfigured, settings } = await getParentSettings();
+  // truth for this student, read fresh on every request — never a client-sent value, since the
+  // student's own browser could otherwise spoof it to weaken their own tutor's guardrail. Without
+  // Supabase there's no trusted server-side store at all, so this falls back to whatever this same
+  // browser's Admin Controls tab last saved to localStorage (see src/store/settingsStore.ts) —
+  // consistent with the rest of the app's "no Supabase = single trusted device" model.
+  const { supabaseConfigured, settings } = await getParentSettings(body.studentId);
   const customGuidance = supabaseConfigured ? settings.aiCustomGuidance : (body.customGuidanceFallback ?? "");
 
   let reply: string;
   try {
     reply = await generateTutorChatReply({
+      studentName,
+      gradeLevel,
       lessonTitle: body.lessonTitle ?? "",
       subject: body.subject ?? "",
       learningIntentions: body.learningIntentions ?? [],
@@ -75,11 +82,11 @@ export async function POST(req: NextRequest) {
   }
 
   // Best-effort cloud mirror (see src/lib/chatSync.ts), scheduled to run after the response
-  // below is sent so a slow or unconfigured Supabase never adds latency to Steve's reply.
+  // below is sent so a slow or unconfigured Supabase never adds latency to the student's reply.
   after(() =>
     persistChatMessages([
-      { sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "user", content: message },
-      { sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "model", content: reply },
+      { studentId: body.studentId, sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "user", content: message },
+      { studentId: body.studentId, sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "model", content: reply },
     ])
   );
 

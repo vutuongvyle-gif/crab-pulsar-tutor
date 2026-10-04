@@ -1,5 +1,12 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+/**
+ * The original, built-in default student id — still used as the offline-fallback student when
+ * Supabase isn't configured (see src/lib/students.ts's DEFAULT_STUDENT), and as the localStorage
+ * migration bucket for pre-multi-student data (see src/store/progressStore.ts). Everywhere else,
+ * "which student" is an explicit `studentId` parameter now, not this constant — this app supports
+ * multiple students sharing one device.
+ */
 export const STUDENT_ID = "steve";
 
 let cached: SupabaseClient | null | undefined;

@@ -5,6 +5,7 @@ import { AlertCircle, CalendarCheck, Flame, Trophy, Zap } from "lucide-react";
 import { useProgressStore } from "@/store/progressStore";
 import { completedLessonIds, computeBadges, computeStreak, computeWeakTopics, computeXP } from "@/lib/progress";
 import { LESSONS } from "@/data/curriculum";
+import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 
 function StatCard({
   icon: Icon,
@@ -25,7 +26,11 @@ function StatCard({
 }
 
 export default function ProgressDashboard() {
-  const attempts = useProgressStore((s) => s.attempts);
+  const activeStudent = useRequireActiveStudent();
+  const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
+  const attempts = activeStudent ? (attemptsByStudent[activeStudent.id] ?? []) : [];
+
+  if (!activeStudent) return null;
 
   const streak = computeStreak(attempts);
   const weakTopics = computeWeakTopics(attempts);
@@ -40,7 +45,7 @@ export default function ProgressDashboard() {
     <div className="mx-auto max-w-4xl space-y-8">
       <section>
         <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Your Progress</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">Keep it up, Steve! 🚀</h1>
+        <h1 className="mt-1 text-3xl font-bold text-slate-900">Keep it up, {activeStudent.name}! 🚀</h1>
         <p className="mt-2 text-sm text-slate-600">
           Everything here is saved on this device, so it&apos;ll be waiting for you next time.
         </p>

@@ -18,12 +18,18 @@ function generateSessionId(): string {
 }
 
 export default function TutorChat({
+  studentId,
+  studentName,
+  gradeLevel,
   lessonId,
   lessonTitle,
   subject,
   learningIntentions,
   stage,
 }: {
+  studentId: string;
+  studentName: string;
+  gradeLevel: string;
   lessonId: string;
   lessonTitle: string;
   subject: string;
@@ -41,7 +47,7 @@ export default function TutorChat({
   if (sessionIdRef.current === null) {
     sessionIdRef.current = generateSessionId();
   }
-  const aiCustomGuidance = useSettingsStore((s) => s.aiCustomGuidance);
+  const aiCustomGuidance = useSettingsStore((s) => s.getSettings(studentId).aiCustomGuidance);
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -59,6 +65,9 @@ export default function TutorChat({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          studentId,
+          studentName,
+          gradeLevel,
           sessionId: sessionIdRef.current,
           lessonId,
           lessonTitle,

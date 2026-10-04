@@ -99,7 +99,15 @@ function buildLocalKpisAndDays(attempts: LessonAttempt[]): {
   };
 }
 
-function ChatAuditPanel({ sessions, summary }: { sessions: ChatAuditSession[]; summary: string }) {
+function ChatAuditPanel({
+  sessions,
+  summary,
+  studentName,
+}: {
+  sessions: ChatAuditSession[];
+  summary: string;
+  studentName: string;
+}) {
   const lessonTitleById = useMemo(() => new Map(LESSONS.map((l) => [l.id, l.title])), []);
 
   return (
@@ -129,7 +137,7 @@ function ChatAuditPanel({ sessions, summary }: { sessions: ChatAuditSession[]; s
                       turn.role === "user" ? "bg-sky-50 text-sky-900" : "bg-slate-50 text-slate-700"
                     }`}
                   >
-                    <span className="mr-1.5 font-semibold">{turn.role === "user" ? "Steve:" : "Tutor:"}</span>
+                    <span className="mr-1.5 font-semibold">{turn.role === "user" ? `${studentName}:` : "Tutor:"}</span>
                     {turn.content}
                   </div>
                 ))}
@@ -142,8 +150,16 @@ function ChatAuditPanel({ sessions, summary }: { sessions: ChatAuditSession[]; s
   );
 }
 
-export default function AnalyticsDashboard({ pin }: { pin: string }) {
-  const attempts = useProgressStore((s) => s.attempts);
+export default function AnalyticsDashboard({
+  pin,
+  studentId,
+  studentName,
+}: {
+  pin: string;
+  studentId: string;
+  studentName: string;
+}) {
+  const attempts = useProgressStore((s) => s.attemptsByStudent[studentId] ?? []);
   const markSignedOff = useProgressStore((s) => s.markSignedOff);
 
   const [cloud, setCloud] = useState<ParentAnalyticsResponseBody | null>(null);
@@ -162,7 +178,7 @@ export default function AnalyticsDashboard({ pin }: { pin: string }) {
         const res = await fetch("/api/parent/analytics", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pin }),
+          body: JSON.stringify({ pin, studentId, studentName }),
         });
         const data: ParentAnalyticsResponseBody = await res.json();
         if (!cancelled) {
@@ -182,7 +198,7 @@ export default function AnalyticsDashboard({ pin }: { pin: string }) {
     return () => {
       cancelled = true;
     };
-  }, [pin]);
+  }, [pin, studentId, studentName]);
 
   const local = useMemo(() => buildLocalKpisAndDays(attempts), [attempts]);
   const supabaseConfigured = cloud?.supabaseConfigured ?? false;
@@ -218,6 +234,7 @@ export default function AnalyticsDashboard({ pin }: { pin: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           pin,
+          studentId,
           lessonId: attempt.lessonId,
           summary: {
             dateISO: attempt.dateISO,
@@ -241,7 +258,7 @@ export default function AnalyticsDashboard({ pin }: { pin: string }) {
       });
       const data: NotifyResponseBody = await res.json();
       if (data.success) {
-        markSignedOff(attempt.lessonId, attempt.dateISO);
+        markSignedOff(studentId, attempt.lessonId, attempt.dateISO);
         setSignoffStatus("done");
         setSignoffTarget("");
       } else {
@@ -348,7 +365,7 @@ export default function AnalyticsDashboard({ pin }: { pin: string }) {
             <Loader2 className="h-4 w-4 animate-spin" /> Loading...
           </p>
         ) : supabaseConfigured ? (
-          <ChatAuditPanel sessions={cloud?.chatSessions ?? []} summary={cloud?.roadblockSummary ?? ""} />
+          <ChatAuditPanel sessions={cloud?.chatSessions ?? []} summary={cloud?.roadblockSummary ?? ""} studentName={studentName} />
         ) : (
           <p className="text-sm text-slate-500">Connect Supabase to audit tutor chat transcripts here.</p>
         )}

@@ -18,7 +18,7 @@ export interface LessonAttempt {
   onSchedule?: boolean;
   /** Set once a parent has confirmed this attempt via PIN (session or dashboard sign-off). */
   signedOff?: boolean;
-  /** Steve's submitted free-text practice answers, keyed by TextAnswerItem id — for the Weekly Archive review. */
+  /** The student's submitted free-text practice answers, keyed by TextAnswerItem id — for the Weekly Archive review. */
   answers?: Record<string, string>;
   /** A PNG snapshot (data URL) of the Scratchpad canvas at Finish Session, if anything was drawn. */
   scratchpadDataUrl?: string;

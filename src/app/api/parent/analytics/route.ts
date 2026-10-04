@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabaseClient, STUDENT_ID } from "@/lib/supabaseClient";
+import { getSupabaseClient } from "@/lib/supabaseClient";
 import { isValidParentPin } from "@/lib/parentAuth";
 import { generateRoadblockSummary } from "@/lib/gemini";
 import { groupChatRowsBySession } from "@/lib/chatSync";
@@ -48,6 +48,9 @@ export async function POST(req: NextRequest) {
       { status: 401 }
     );
   }
+  if (!body?.studentId) {
+    return NextResponse.json({ success: false, supabaseConfigured: false, error: "Missing studentId." }, { status: 400 });
+  }
 
   const supabase = getSupabaseClient();
   if (!supabase) {
@@ -61,13 +64,13 @@ export async function POST(req: NextRequest) {
         .select(
           "lesson_date, quiz_correct, quiz_total, duration_minutes, video_watch_pct, visual_model_opened, is_on_schedule, signed_off_at"
         )
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", body.studentId)
         .gte("lesson_date", startOfDaysAgo(LOOKBACK_DAYS))
         .order("signed_off_at", { ascending: false }),
       supabase
         .from("chat_messages")
         .select("session_id, lesson_id, role, content, created_at")
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", body.studentId)
         .order("created_at", { ascending: false })
         .limit(MAX_CHAT_ROWS),
     ]);
@@ -138,7 +141,7 @@ export async function POST(req: NextRequest) {
         .slice()
         .reverse()
         .map((r) => ({ role: r.role, text: r.content }));
-      roadblockSummary = await generateRoadblockSummary(flattenedTurns);
+      roadblockSummary = await generateRoadblockSummary(body.studentName?.trim() || "the student", flattenedTurns);
     } catch (err) {
       roadblockSummary = `Couldn't generate an AI summary right now (${
         err instanceof Error ? err.message : "unknown error"

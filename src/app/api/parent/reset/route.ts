@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabaseClient, STUDENT_ID } from "@/lib/supabaseClient";
+import { getSupabaseClient } from "@/lib/supabaseClient";
 import { isValidParentPin } from "@/lib/parentAuth";
 import type { ResetRequestBody } from "@/types/settings";
 
@@ -18,6 +18,9 @@ export async function POST(req: NextRequest) {
   if (!isValidParentPin(body?.pin)) {
     return NextResponse.json({ success: false, error: "Incorrect PIN. Please try again." }, { status: 401 });
   }
+  if (!body?.studentId) {
+    return NextResponse.json({ success: false, error: "Missing studentId." }, { status: 400 });
+  }
   if (!["today", "week", "full"].includes(body?.scope)) {
     return NextResponse.json({ success: false, error: "Invalid reset scope." }, { status: 400 });
   }
@@ -32,14 +35,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true, cloudSynced: false });
   }
 
+  const studentId = body.studentId;
+
   try {
     if (body.scope === "full") {
       const results = await Promise.all([
-        supabase.from("lesson_history").delete().eq("student_id", STUDENT_ID),
-        supabase.from("chat_messages").delete().eq("student_id", STUDENT_ID),
-        supabase.from("student_memory").delete().eq("student_id", STUDENT_ID),
-        supabase.from("weekly_evaluations").delete().eq("student_id", STUDENT_ID),
-        supabase.from("profiles").update({ xp: 0, streak: 0, badges: [] }).eq("id", STUDENT_ID),
+        supabase.from("lesson_history").delete().eq("student_id", studentId),
+        supabase.from("chat_messages").delete().eq("student_id", studentId),
+        supabase.from("student_memory").delete().eq("student_id", studentId),
+        supabase.from("weekly_evaluations").delete().eq("student_id", studentId),
+        supabase.from("profiles").update({ xp: 0, streak: 0, badges: [] }).eq("id", studentId),
       ]);
       const failed = results.find((r) => r.error);
       if (failed?.error) throw new Error(failed.error.message);
@@ -48,7 +53,7 @@ export async function POST(req: NextRequest) {
       const { error: historyError } = await supabase
         .from("lesson_history")
         .delete()
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", studentId)
         .eq("lesson_date", today);
       if (historyError) throw new Error(historyError.message);
 
@@ -58,7 +63,7 @@ export async function POST(req: NextRequest) {
       const { error: chatError } = await supabase
         .from("chat_messages")
         .delete()
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", studentId)
         .gte("created_at", `${today}T00:00:00.000Z`)
         .lte("created_at", `${today}T23:59:59.999Z`);
       if (chatError) throw new Error(chatError.message);
@@ -66,7 +71,7 @@ export async function POST(req: NextRequest) {
       const { error: historyError } = await supabase
         .from("lesson_history")
         .delete()
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", studentId)
         .gte("lesson_date", body.weekStartISO!)
         .lte("lesson_date", body.weekEndISO!);
       if (historyError) throw new Error(historyError.message);
@@ -74,7 +79,7 @@ export async function POST(req: NextRequest) {
       const { error: evalError } = await supabase
         .from("weekly_evaluations")
         .delete()
-        .eq("student_id", STUDENT_ID)
+        .eq("student_id", studentId)
         .eq("week_number", body.week!);
       if (evalError) throw new Error(evalError.message);
     }

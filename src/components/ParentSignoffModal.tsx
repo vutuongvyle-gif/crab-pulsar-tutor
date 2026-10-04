@@ -11,12 +11,16 @@ export default function ParentSignoffModal({
   onClose,
   summary,
   lessonId,
+  studentId,
+  studentName,
   onSuccess,
 }: {
   open: boolean;
   onClose: () => void;
   summary: SessionSummary;
   lessonId: string;
+  studentId: string;
+  studentName: string;
   onSuccess: () => void;
 }) {
   const [pin, setPin] = useState("");
@@ -24,7 +28,7 @@ export default function ParentSignoffModal({
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [cloudSynced, setCloudSynced] = useState(false);
-  const attempts = useProgressStore((s) => s.attempts);
+  const attempts = useProgressStore((s) => s.attemptsByStudent[studentId] ?? []);
 
   if (!open) return null;
 
@@ -42,6 +46,7 @@ export default function ParentSignoffModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           pin,
+          studentId,
           summary,
           lessonId,
           progress: {
@@ -92,14 +97,14 @@ export default function ParentSignoffModal({
             <PartyPopper className="h-10 w-10 text-amber-500" />
             <p className="font-semibold text-slate-800">Session signed off!</p>
             <p className="text-sm text-slate-500">
-              A summary has been sent to Mum &amp; Dad on Telegram. Great work, Steve!
+              A summary has been sent to Mum &amp; Dad on Telegram. Great work, {studentName}!
             </p>
             {cloudSynced && <p className="text-xs text-slate-400">☁️ Also backed up to the cloud.</p>}
           </div>
         ) : (
           <form onSubmit={handleSubmit}>
             <p className="mb-4 text-sm text-slate-500">
-              Mum or Dad: enter the 4-digit PIN to confirm Steve has completed this session.
+              Mum or Dad: enter the 4-digit PIN to confirm {studentName} has completed this session.
             </p>
             <input
               type="password"

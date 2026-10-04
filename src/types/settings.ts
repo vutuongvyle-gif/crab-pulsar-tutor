@@ -8,6 +8,17 @@ export interface GetParentSettingsResponseBody {
 
 export interface SaveParentSettingsRequestBody {
   pin: string;
+  studentId: string;
+  lessonLockOverride: boolean;
+  videoWatchThreshold: number;
+  aiCustomGuidance: string;
+}
+
+/** Response for POST /api/parent/settings/full — the only place ai_custom_guidance is readable by a client. */
+export interface FullParentSettingsResponseBody {
+  success: boolean;
+  error?: string;
+  supabaseConfigured: boolean;
   lessonLockOverride: boolean;
   videoWatchThreshold: number;
   aiCustomGuidance: string;
@@ -24,6 +35,7 @@ export type ResetScope = "today" | "week" | "full";
 
 export interface ResetRequestBody {
   pin: string;
+  studentId: string;
   scope: ResetScope;
   /** Required when scope === "week". */
   week?: number;

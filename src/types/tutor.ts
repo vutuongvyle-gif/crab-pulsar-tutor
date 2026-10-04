@@ -1,4 +1,6 @@
 export interface TutorIntroRequestBody {
+  studentName: string;
+  gradeLevel: string;
   lessonTitle: string;
   subject: string;
   learningIntentions: string[];
@@ -18,6 +20,9 @@ export interface TutorChatTurnDTO {
 }
 
 export interface TutorChatRequestBody {
+  studentId: string;
+  studentName: string;
+  gradeLevel: string;
   sessionId: string;
   lessonId?: string;
   lessonTitle: string;

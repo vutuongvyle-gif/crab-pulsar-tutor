@@ -1,6 +1,7 @@
-import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+import { getSupabaseClient } from "./supabaseClient";
 
 export interface WeeklyEvaluationPayload {
+  studentId: string;
   week: number;
   weekStartISO: string;
   badge: string;
@@ -32,7 +33,7 @@ export async function saveWeeklyEvaluation(payload: WeeklyEvaluationPayload): Pr
   try {
     const { error } = await supabase.from("weekly_evaluations").upsert(
       {
-        student_id: STUDENT_ID,
+        student_id: payload.studentId,
         week_number: payload.week,
         week_start_date: payload.weekStartISO,
         badge: payload.badge,
