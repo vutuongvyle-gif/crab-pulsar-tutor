@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer } from "lucide-react";
-import { LESSONS } from "@/data/curriculum";
+import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
+import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
+import WeekSelector from "@/components/WeekSelector";
 import { extractYouTubeId } from "@/lib/youtube";
 import MathText from "@/components/MathText";
 import WorksheetA4 from "@/components/WorksheetA4";
@@ -221,13 +223,31 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
 }
 
 export default function CurriculumExplorer() {
-  const [selectedId, setSelectedId] = useState(LESSONS[0]?.id ?? "");
-  const selected = LESSONS.find((l) => l.id === selectedId) ?? LESSONS[0];
+  const weekRanges = useMemo(
+    () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
+    []
+  );
+  const currentWeek = useMemo(() => resolveCurrentWeek(weekRanges), [weekRanges]);
+  const minWeek = WEEK_META[0]?.week ?? 1;
+
+  const [selectedWeek, setSelectedWeek] = useState(currentWeek);
+  const weekLessons = useMemo(() => getLessonsForWeek(selectedWeek), [selectedWeek]);
+
+  const [selectedId, setSelectedId] = useState(weekLessons[0]?.id ?? "");
+  const selected = weekLessons.find((l) => l.id === selectedId) ?? weekLessons[0];
+
+  function changeWeek(week: number) {
+    const next = Math.min(currentWeek, Math.max(minWeek, week));
+    setSelectedWeek(next);
+    setSelectedId(getLessonsForWeek(next)[0]?.id ?? "");
+  }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+    <div className="space-y-4">
+      <WeekSelector weeks={WEEK_META} selectedWeek={selectedWeek} currentWeek={currentWeek} onChange={changeWeek} />
+      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
       <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
-        {LESSONS.map((lesson) => (
+        {weekLessons.map((lesson) => (
           <button
             key={lesson.id}
             type="button"
@@ -252,6 +272,7 @@ export default function CurriculumExplorer() {
       </nav>
 
       <div>{selected && <LessonDetail lesson={selected} />}</div>
+      </div>
     </div>
   );
 }
