@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer, Video } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { useLocaleStore } from "@/store/localeStore";
@@ -47,6 +47,61 @@ function WeekBankPanel({ week }: { week: number }) {
   const [videoError, setVideoError] = useState(false);
   const activeVideoId = videos ? (videoLang === "en" ? videos.en : videos.vi) : null;
   const showConceptFallback = !activeVideoId || videoError;
+
+  // Auto-translated Vietnamese text, keyed by exercise id (or the English question text when an
+  // exercise has no id). Populated lazily from /api/translate-exercise for exercises that have no
+  // hand-authored `questionVi`, and cached in localStorage so we only pay for each translation once.
+  const [autoTranslations, setAutoTranslations] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (!isVi) return;
+
+    const missing = BANK_DAYS.flatMap((day) => DUAL_CURRICULUM_BANK[`week-${week}-day-${day}`] ?? []).filter(
+      (item) => item.worksheetData && !item.worksheetData.questionVi
+    );
+    if (missing.length === 0) return;
+
+    let cancelled = false;
+
+    (async () => {
+      for (const item of missing) {
+        const questionEn = item.worksheetData?.questionEn;
+        if (!questionEn) continue;
+        const key = item.id || questionEn;
+
+        // Already translated in this session, or cached from a previous visit.
+        if (autoTranslations[key]) continue;
+        const cached = typeof window !== "undefined" ? window.localStorage.getItem(`trans_${key}`) : null;
+        if (cached) {
+          if (!cancelled) setAutoTranslations((prev) => (prev[key] ? prev : { ...prev, [key]: cached }));
+          continue;
+        }
+
+        try {
+          const res = await fetch("/api/translate-exercise", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: questionEn }),
+          });
+          if (!res.ok) continue;
+          const data: { translated?: string } = await res.json();
+          const translated = data.translated?.trim();
+          if (!translated || cancelled) continue;
+          setAutoTranslations((prev) => ({ ...prev, [key]: translated }));
+          window.localStorage.setItem(`trans_${key}`, translated);
+        } catch {
+          // Best-effort: on failure we simply fall back to the English text at render time.
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+    // `autoTranslations` is intentionally omitted: it's read as a "already done?" guard, and
+    // including it would re-run the effect after every single translation lands.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVi, week]);
 
   return (
     <div className="space-y-6">
@@ -157,7 +212,9 @@ function WeekBankPanel({ week }: { week: number }) {
                             <MathText
                               text={
                                 isVi
-                                  ? item.worksheetData.questionVi || item.worksheetData.questionEn
+                                  ? item.worksheetData.questionVi ||
+                                    autoTranslations[item.id || item.worksheetData.questionEn] ||
+                                    item.worksheetData.questionEn
                                   : item.worksheetData.questionEn
                               }
                             />
