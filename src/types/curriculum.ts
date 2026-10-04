@@ -50,9 +50,12 @@ export interface MultipleChoiceItem {
   id: string;
   /** Prompt text. May contain inline KaTeX delimited with $...$. */
   prompt: string;
+  promptVi?: string;
   options: string[];
+  optionsVi?: string[];
   correctIndex: number;
   explanation: string;
+  explanationVi?: string;
 }
 
 /** An interactive Mafs-rendered number line, highlighting a subset of 0..max. */
@@ -61,6 +64,7 @@ export interface NumberLineVisual {
   max: number;
   highlighted: number[];
   caption?: string;
+  captionVi?: string;
 }
 
 /** A colour-coded sentence diagram (subject / verb / object chunks). */
@@ -80,10 +84,12 @@ export interface BedmasStaircaseVisual {
   expression: string;
   steps: {
     label: string;
+    labelVi?: string;
     symbol: string;
     /** What the expression looks like immediately after this step is applied. */
     expressionAfter: string;
     note: string;
+    noteVi?: string;
   }[];
 }
 
@@ -92,7 +98,9 @@ export type InteractiveVisual = NumberLineVisual | SentenceDiagramVisual | Bedma
 export interface FlashcardItem {
   id: string;
   front: string;
+  frontVi?: string;
   back: string;
+  backVi?: string;
 }
 
 export interface ConceptCheck {
@@ -105,6 +113,7 @@ export interface TextAnswerItem {
   id: string;
   /** Prompt text. May contain inline KaTeX delimited with $...$. */
   prompt: string;
+  promptVi?: string;
   placeholder?: string;
   multiline?: boolean;
   /** Used only for client-side self-check feedback, not graded against a server. */
@@ -118,6 +127,7 @@ export interface TextbookPractice {
   pageNumber: number;
   exerciseNumber: string;
   description: string;
+  descriptionVi?: string;
   items: TextAnswerItem[];
 }
 
@@ -126,6 +136,7 @@ export interface WorksheetProblem {
   id: string;
   /** Problem text. May contain inline KaTeX ($...$) or block KaTeX ($$...$$). */
   prompt: string;
+  promptVi?: string;
   /** Number of dotted working lines to render beneath the problem. */
   workingLines: number;
   /** Render an empty square grid box for diagrams/graphs instead of (or in addition to) lines. */
@@ -137,6 +148,7 @@ export interface Worksheet {
   title: string;
   topicLabel: string;
   instructions: string;
+  instructionsVi?: string;
   problems: WorksheetProblem[];
 }
 
@@ -152,7 +164,9 @@ export type PracticeExercise = TextbookPractice | WorksheetPractice;
 export interface WeekMeta {
   week: number;
   title: string;
+  titleVi?: string;
   theme: string;
+  themeVi?: string;
 }
 
 export interface Lesson {
@@ -166,10 +180,13 @@ export interface Lesson {
   subject: Subject;
   moduleId?: string;
   title: string;
+  titleVi?: string;
   learningIntentions: string[];
+  learningIntentionsVi?: string[];
   video: VideoResource;
   visualModel: {
     description: string;
+    descriptionVi?: string;
     glossary: GlossaryTerm[];
     interactive?: InteractiveVisual;
   };

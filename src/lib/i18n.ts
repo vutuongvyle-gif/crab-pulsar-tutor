@@ -1,0 +1,185 @@
+"use client";
+
+import { useLocaleStore, type Locale } from "@/store/localeStore";
+
+/**
+ * UI chrome strings (not lesson content — see src/lib/localizeLesson.ts for that) that change
+ * with the global Language Switcher. Flat, semantic keys rather than nested paths — simpler to
+ * type-check via `keyof typeof DICTIONARY` and to grep for a given string's call sites.
+ */
+const DICTIONARY = {
+  // Sidebar
+  sidebarMyDashboard: { en: "My Dashboard", vi: "Bảng Điều Khiển" },
+  sidebarMyProgress: { en: "My Progress", vi: "Tiến Độ Của Tôi" },
+  sidebarParentDashboard: { en: "Parent Dashboard", vi: "Bảng Phụ Huynh" },
+  sidebarSoon: { en: "soon", vi: "sắp có" },
+
+  // Landing page
+  landingOriginStory: { en: "Origin Story", vi: "Câu Chuyện Khởi Nguồn" },
+  landingOriginStoryBody: {
+    en: "Inspired by the Crab Pulsar — one of the most energetic, rhythmic, and persistent neutron stars in deep space. A beacon of curiosity, precision, and relentless exploration for young scientific minds.",
+    vi: "Lấy cảm hứng từ Tinh Vân Con Cua (Crab Pulsar) — một trong những sao neutron năng động, nhịp nhàng và bền bỉ nhất trong vũ trụ sâu thẳm. Một ngọn hải đăng của sự tò mò, chính xác và khám phá không ngừng cho những tâm hồn khoa học trẻ.",
+  },
+  landingWhoIsLearning: { en: "Who is learning today?", vi: "Hôm nay ai sẽ học?" },
+  landingParentPortalTitle: { en: "Parent / Teacher Portal", vi: "Cổng Phụ Huynh / Giáo Viên" },
+  landingParentPortalSubtitle: {
+    en: "Serena & Loc — protected by a 4-digit PIN.",
+    vi: "Serena & Lộc — được bảo vệ bằng mã PIN 4 số.",
+  },
+  landingPinRequired: { en: "🔒 PIN required", vi: "🔒 Cần mã PIN" },
+  landingEnterDashboard: { en: "Enter dashboard", vi: "Vào bảng điều khiển" },
+  landingStartLearning: { en: "Start learning", vi: "Bắt đầu học" },
+  landingLoadingProfiles: { en: "Loading profiles...", vi: "Đang tải hồ sơ..." },
+  landingNoProfiles: { en: "No student profiles found yet.", vi: "Chưa tìm thấy hồ sơ học sinh nào." },
+  landingDaysStreak: { en: "day streak", vi: "ngày liên tiếp" },
+
+  // Student dashboard
+  weekWord: { en: "Week", vi: "Tuần" },
+  studentSwitchStudent: { en: "Switch Student", vi: "Đổi Học Sinh" },
+  studentSlogan: { en: "Dual-Curriculum Quest", vi: "Hành Trình Song Ngữ Kép" },
+  studentWeekContentMissing: {
+    en: "content hasn't been written yet — check back soon!",
+    vi: "nội dung chưa được soạn — hãy quay lại sau nhé!",
+  },
+  studentMathsModules: { en: "Maths Modules (Vietnam Grade 6 + NZ pacing)", vi: "Các Chuyên Đề Toán (SGK Lớp 6 + Chương Trình NZ)" },
+
+  // Weekly Progress Hub
+  hubTitle: { en: "Weekly Progress Hub", vi: "Trung Tâm Tiến Độ Tuần" },
+  hubLessonsCompleted: { en: "Lessons Completed", vi: "Bài Học Đã Hoàn Thành" },
+  hubXpThisWeek: { en: "XP this week", vi: "điểm KN tuần này" },
+  hubContinueQuest: { en: "Continue Today's Quest", vi: "Tiếp Tục Hành Trình Hôm Nay" },
+  hubComingSoon: { en: "Coming soon", vi: "Sắp có" },
+  hubScore: { en: "Score", vi: "Điểm" },
+  hubCatchUp: { en: "Catch-up", vi: "Học Bù" },
+  hubNotDoneYet: { en: "Not done yet — tap to start", vi: "Chưa làm — nhấn để bắt đầu" },
+  hubUnlockedEarly: { en: "Unlocked Early", vi: "Mở Khóa Sớm" },
+  hubUnlockedEarlyNote: { en: "A parent unlocked this early — tap to start", vi: "Phụ huynh đã mở khóa sớm — nhấn để bắt đầu" },
+  hubUnlocks: { en: "Unlocks", vi: "Mở khóa vào" },
+  hubNotCompleted: { en: "Not completed", vi: "Chưa hoàn thành" },
+
+  // Week selector
+  weekCompleted: { en: "Completed", vi: "Đã Hoàn Thành" },
+  weekCurrent: { en: "Current", vi: "Hiện Tại" },
+  weekLocked: { en: "Locked", vi: "Đã Khóa" },
+
+  // Lesson session
+  stageIntro: { en: "Introduction", vi: "Giới Thiệu" },
+  stageConceptCheck: { en: "Concept Check", vi: "Kiểm Tra Khái Niệm" },
+  stageBreak: { en: "Break", vi: "Giải Lao" },
+  stagePractice: { en: "Practice", vi: "Luyện Tập" },
+  stageSignoff: { en: "Sign-off", vi: "Xác Nhận" },
+  lessonBackToTimetable: { en: "Back to timetable", vi: "Về thời khóa biểu" },
+  lessonTutorSays: { en: "Your Tutor says:", vi: "Gia sư của bạn nói:" },
+  lessonVideoIntroPrefix: { en: "This video is about", vi: "Video này dài khoảng" },
+  lessonVideoIntroSuffix: { en: "minutes long —", vi: "phút —" },
+  lessonVideoHint: {
+    en: "watch it to understand the key idea. Let me know (in English or Vietnamese) if you have any questions before we start the practice exercises.",
+    vi: "hãy xem để hiểu ý chính nhé. Cho mình biết (bằng tiếng Anh hoặc tiếng Việt) nếu bạn có câu hỏi trước khi bắt đầu luyện tập.",
+  },
+  lessonTutorThinking: {
+    en: "Your tutor is thinking of a personal note for you...",
+    vi: "Gia sư đang nghĩ một lời nhắn riêng cho bạn...",
+  },
+  lessonVisualModel: { en: "Visual Model", vi: "Mô Hình Trực Quan" },
+  lessonGlossary: { en: "Bilingual Glossary", vi: "Từ Vựng Song Ngữ" },
+  lessonReadyForQuiz: { en: "I'm ready for the Concept Check", vi: "Mình sẵn sàng kiểm tra khái niệm" },
+  lessonWatchVideoFirst: { en: "Watch the video to continue", vi: "Xem video để tiếp tục" },
+  lessonQuickQuiz: { en: "Quick Quiz", vi: "Kiểm Tra Nhanh" },
+  lessonFlashcards: { en: "Flashcards", vi: "Thẻ Ghi Nhớ" },
+  lessonConceptCheckMissing: {
+    en: "This lesson's concept check hasn't been written yet.",
+    vi: "Phần kiểm tra khái niệm của bài này chưa được soạn.",
+  },
+  lessonTakeBreak: { en: "Take a Break", vi: "Nghỉ Giải Lao" },
+  lessonContinuePractice: { en: "Continue to Practice", vi: "Tiếp Tục Luyện Tập" },
+  lessonPrintableWorksheet: { en: "Printable Worksheet", vi: "Phiếu Bài Tập In" },
+  lessonPracticeMissing: {
+    en: "This lesson's practice hasn't been written yet.",
+    vi: "Phần luyện tập của bài này chưa được soạn.",
+  },
+  lessonFinishSession: { en: "Finish Session", vi: "Hoàn Thành Buổi Học" },
+  lessonGreatWork: { en: "Great work,", vi: "Làm tốt lắm," },
+  lessonSignedOffNotified: {
+    en: "This session is signed off and Mum & Dad have been notified on Telegram.",
+    vi: "Buổi học này đã được xác nhận và Ba Mẹ đã nhận được thông báo qua Telegram.",
+  },
+
+  // Progress dashboard
+  progressHeading: { en: "Your Progress", vi: "Tiến Độ Của Bạn" },
+  progressKeepItUp: { en: "Keep it up,", vi: "Cố lên nhé," },
+  progressSavedNote: {
+    en: "Everything here is saved on this device, so it'll be waiting for you next time.",
+    vi: "Mọi thứ ở đây được lưu trên thiết bị này, nên sẽ sẵn sàng cho lần sau.",
+  },
+  progressLessonsCompleted: { en: "Lessons Completed", vi: "Bài Học Đã Hoàn Thành" },
+  progressCurrentStreak: { en: "Current Streak", vi: "Chuỗi Ngày Liên Tiếp" },
+  progressBadgesEarned: { en: "Badges Earned", vi: "Huy Hiệu Đạt Được" },
+  progressBadges: { en: "Badges", vi: "Huy Hiệu" },
+  progressNoBadgesYet: { en: "Complete a lesson to earn your first badge!", vi: "Hoàn thành một bài học để nhận huy hiệu đầu tiên!" },
+  progressTopicsToRevisit: { en: "Topics to Revisit", vi: "Chủ Đề Cần Ôn Lại" },
+  progressNoWeakSpots: { en: "No weak spots yet — great job!", vi: "Chưa có điểm yếu nào — làm tốt lắm!" },
+  progressRecentActivity: { en: "Recent Activity", vi: "Hoạt Động Gần Đây" },
+  progressNoSessions: {
+    en: "No sessions completed yet. Start your first lesson from the timetable!",
+    vi: "Chưa hoàn thành buổi học nào. Hãy bắt đầu bài học đầu tiên từ thời khóa biểu!",
+  },
+
+  // Quiz / flashcards (shared, locale-aware chrome)
+  quizQuestionOf: { en: "Question", vi: "Câu hỏi" },
+  quizOf: { en: "of", vi: "trên" },
+  quizCorrect: { en: "Correct! 🎉", vi: "Chính xác! 🎉" },
+  quizIncorrect: { en: "Not quite — here's why:", vi: "Chưa đúng — đây là lý do:" },
+  flashcardFront: { en: "Front", vi: "Mặt Trước" },
+  flashcardBack: { en: "Back", vi: "Mặt Sau" },
+  flashcardFlipHint: { en: "Click or press space to flip", vi: "Nhấn hoặc bấm phím cách để lật" },
+  flashcardPrevious: { en: "Previous", vi: "Trước" },
+  flashcardNext: { en: "Next", vi: "Tiếp" },
+  flashcardCardOf: { en: "Card", vi: "Thẻ" },
+  flashcardNoneForLesson: { en: "No flashcards for this lesson.", vi: "Bài học này không có thẻ ghi nhớ." },
+
+  // Tutor chat
+  tutorAskQuestion: { en: "Ask your tutor a question", vi: "Hỏi gia sư của bạn" },
+  tutorAskYourTutor: { en: "Ask your tutor", vi: "Hỏi gia sư" },
+  tutorClose: { en: "Close", vi: "Đóng" },
+  tutorEmptyPrompt: {
+    en: "Ask me anything about today's lesson, in English or Vietnamese — I'll help you think it through, but I won't do the practice questions for you!",
+    vi: "Hỏi mình bất cứ điều gì về bài học hôm nay, bằng tiếng Anh hoặc tiếng Việt — mình sẽ giúp bạn suy nghĩ, nhưng sẽ không làm bài tập thay bạn!",
+  },
+  tutorThinking: { en: "Thinking of a helpful hint...", vi: "Đang nghĩ gợi ý hữu ích..." },
+  tutorInputPlaceholder: { en: "Type your question (English or Vietnamese)...", vi: "Nhập câu hỏi (tiếng Anh hoặc tiếng Việt)..." },
+  tutorUnreachable: { en: "Couldn't reach the tutor. Check your connection and try again.", vi: "Không thể kết nối gia sư. Hãy kiểm tra kết nối và thử lại." },
+  tutorNoReply: { en: "The tutor couldn't reply right now. Please try again.", vi: "Gia sư chưa thể trả lời lúc này. Vui lòng thử lại." },
+
+  // Sentence diagram chrome (the example sentence itself stays English — see src/lib/localizeLesson.ts)
+  sentenceSubject: { en: "Subject", vi: "Chủ Ngữ" },
+  sentenceVerb: { en: "Verb", vi: "Động Từ" },
+  sentenceObject: { en: "Object", vi: "Tân Ngữ" },
+  sentenceClickHint: {
+    en: "Click a box above to see what that part of the sentence is called.",
+    vi: "Nhấn vào một ô ở trên để xem tên gọi của phần câu đó.",
+  },
+
+  // BEDMAS operations staircase chrome
+  bedmasWorkedExample: { en: "Worked example:", vi: "Ví dụ minh họa:" },
+  bedmasStep: { en: "Step", vi: "Bước" },
+  bedmasClickHint: {
+    en: "Click a step above to see how the expression changes at that stage.",
+    vi: "Nhấn vào một bước ở trên để xem biểu thức thay đổi thế nào ở giai đoạn đó.",
+  },
+} as const;
+
+export type DictionaryKey = keyof typeof DICTIONARY;
+
+export function translate(key: DictionaryKey, locale: Locale): string {
+  return DICTIONARY[key][locale];
+}
+
+export function useLocale(): Locale {
+  return useLocaleStore((s) => s.locale);
+}
+
+/** `const t = useT(); t("hubTitle")` — resolves to the current locale's string for that key. */
+export function useT(): (key: DictionaryKey) => string {
+  const locale = useLocale();
+  return (key: DictionaryKey) => translate(key, locale);
+}

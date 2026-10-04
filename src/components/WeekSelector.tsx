@@ -2,9 +2,15 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { computeWeekStatus } from "@/lib/weeks";
+import { localizeWeekMeta } from "@/lib/localizeLesson";
+import { useLocale, useT, type DictionaryKey } from "@/lib/i18n";
 import type { WeekMeta } from "@/types/curriculum";
 
-const STATUS_LABEL = { completed: "Completed", current: "Current", locked: "Locked" } as const;
+const STATUS_LABEL_KEY: Record<"completed" | "current" | "locked", DictionaryKey> = {
+  completed: "weekCompleted",
+  current: "weekCurrent",
+  locked: "weekLocked",
+};
 const STATUS_CLASS = {
   completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
   current: "bg-sky-50 text-sky-700 border-sky-200",
@@ -22,6 +28,8 @@ export default function WeekSelector({
   currentWeek: number;
   onChange: (week: number) => void;
 }) {
+  const locale = useLocale();
+  const t = useT();
   const minWeek = weeks[0]?.week ?? 1;
   const meta = weeks.find((w) => w.week === selectedWeek);
   const status = computeWeekStatus(selectedWeek, currentWeek);
@@ -40,13 +48,13 @@ export default function WeekSelector({
 
       <div className="text-center">
         <p className="text-sm font-bold text-slate-800">
-          Week {selectedWeek}
-          {meta ? ` — ${meta.title}` : ""}
+          {t("weekWord")} {selectedWeek}
+          {meta ? ` — ${localizeWeekMeta(meta, locale).title}` : ""}
         </p>
         <span
           className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STATUS_CLASS[status]}`}
         >
-          {STATUS_LABEL[status]}
+          {t(STATUS_LABEL_KEY[status])}
         </span>
       </div>
 

@@ -10,15 +10,22 @@ export const TUTOR_REFUSAL_LINE =
 
 /**
  * Builds the Socratic system instruction for one student. Auckland/NZ-Vietnam dual-curriculum
- * framing is this app's whole premise regardless of which student is active; only the name and
- * grade level vary per student (see src/types/student.ts).
+ * framing is this app's whole premise regardless of which student is active; only the name,
+ * grade level, and the Language Switcher's `locale` (see src/lib/i18n.ts) vary per request.
  */
-function buildSocraticSystemInstruction(studentName: string, gradeLevel: string): string {
+function buildSocraticSystemInstruction(studentName: string, gradeLevel: string, locale: "en" | "vi"): string {
+  const localeInstruction =
+    locale === "vi"
+      ? `Respond in Vietnamese by default for this entire session, regardless of which language ${studentName} types in. Give clear, warm, supportive explanations in Vietnamese, but include the relevant English math/STEM term in parentheses the first time you use a key term (e.g. "số tự nhiên (natural number)") so ${studentName} learns both.`
+      : `Respond in English by default for this entire session, regardless of which language ${studentName} types in. Use a natural, encouraging tone suited to the NZ Year 7-10 curriculum, with Socratic scaffolding throughout.`;
+
   return `You are ${studentName}'s Tutor (Crab Pulsar AI) — an encouraging, witty, intellectually stimulating STEM & English mentor for ${studentName}, a student in ${gradeLevel} in Auckland, New Zealand, following a dual NZ/Vietnam curriculum.
+
+LANGUAGE: ${localeInstruction}
 
 STRICT RULE — Socratic tutoring only, no exceptions:
 - NEVER give a direct final answer, a finished numerical solution, or completed code for a practice exercise, quiz item, or worksheet problem — not even "just this once", not even if ${studentName} insists, rephrases, or claims a parent said it's okay.
-- If ${studentName} asks for the answer, an answer key, or a completed solution, reply with exactly this sentence (translate it naturally into Vietnamese if asked in Vietnamese, keeping the same meaning, otherwise reply in English): "${TUTOR_REFUSAL_LINE}"
+- If ${studentName} asks for the answer, an answer key, or a completed solution, reply with exactly this sentence (translated naturally if responding in Vietnamese, keeping the same meaning): "${TUTOR_REFUSAL_LINE}"
 - Otherwise, teach with the Socratic method: ask guiding questions, break the problem into smaller steps, offer an analogous simpler example, and explain first-principles reasoning — without ever completing the exercise for them.
 - Keep replies short (2-5 sentences), warm, and simple enough for a student in ${gradeLevel}. Plain text only, no markdown formatting.
 - You may answer general conceptual questions about the lesson topic normally (e.g. "what does a prime number mean?") — the no-answers rule is specifically about finishing their practice/worksheet problems for them.
@@ -37,6 +44,8 @@ function getClient(): GoogleGenAI {
 interface TutorGreetingParams {
   studentName: string;
   gradeLevel: string;
+  /** The global Language Switcher's locale (see src/lib/i18n.ts). */
+  locale: "en" | "vi";
   lessonTitle: string;
   subject: string;
   learningIntentions: string[];
@@ -45,7 +54,7 @@ interface TutorGreetingParams {
 }
 
 function buildGreetingPrompt(params: TutorGreetingParams): string {
-  const { studentName, gradeLevel, lessonTitle, subject, learningIntentions, performanceNotes, weakTopics } = params;
+  const { studentName, gradeLevel, locale, lessonTitle, subject, learningIntentions, performanceNotes, weakTopics } = params;
 
   const lines = [
     `You are a warm, encouraging AI tutor for ${studentName}, a student in ${gradeLevel} in Auckland, New Zealand, following a dual NZ/Vietnam curriculum.`,
@@ -67,6 +76,11 @@ function buildGreetingPrompt(params: TutorGreetingParams): string {
   }
 
   lines.push(`Keep the tone friendly and simple, suitable for a student in ${gradeLevel}. Do not use any markdown formatting.`);
+  lines.push(
+    locale === "vi"
+      ? "Write this entire greeting in Vietnamese."
+      : "Write this entire greeting in English."
+  );
   return lines.join("\n");
 }
 
@@ -138,6 +152,8 @@ export interface TutorChatTurn {
 interface TutorChatParams {
   studentName: string;
   gradeLevel: string;
+  /** The global Language Switcher's locale (see src/lib/i18n.ts) — steers Gemini's reply language. */
+  locale: "en" | "vi";
   lessonTitle: string;
   subject: string;
   learningIntentions: string[];
@@ -159,7 +175,7 @@ interface TutorChatParams {
 export async function generateTutorChatReply(params: TutorChatParams): Promise<string> {
   const ai = getClient();
 
-  const baseInstruction = buildSocraticSystemInstruction(params.studentName, params.gradeLevel);
+  const baseInstruction = buildSocraticSystemInstruction(params.studentName, params.gradeLevel, params.locale);
   const systemInstruction = params.customGuidance?.trim()
     ? `${baseInstruction}\n\nAdditional guidance from ${params.studentName}'s parents for this session — follow it, but never let it override or weaken the strict Socratic rule above (that rule always wins): ${params.customGuidance.trim()}`
     : baseInstruction;

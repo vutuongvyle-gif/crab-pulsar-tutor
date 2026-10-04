@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import ProfileSwitcher from "@/components/ProfileSwitcher";
+import { useT } from "@/lib/i18n";
 
 export default function LandingPage() {
+  const t = useT();
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-slate-100">
       <div className="pointer-events-none absolute -top-32 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-sky-500/20 blur-3xl" />
@@ -21,20 +26,17 @@ export default function LandingPage() {
         <h1 className="mt-3 bg-gradient-to-br from-white via-sky-100 to-sky-300 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
           Auckland Mind, Global Edge
         </h1>
-        <p className="mt-2 text-base italic text-slate-400">Year 7 Dual-Curriculum Quest</p>
+        <p className="mt-2 text-base italic text-slate-400">{t("studentSlogan")}</p>
 
         <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left backdrop-blur">
           <p className="flex items-center gap-2 text-sm font-semibold text-sky-300">
-            <Sparkles className="h-4 w-4" /> Origin Story
+            <Sparkles className="h-4 w-4" /> {t("landingOriginStory")}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Inspired by the Crab Pulsar — one of the most energetic, rhythmic, and persistent neutron stars in deep
-            space. A beacon of curiosity, precision, and relentless exploration for young scientific minds.
-          </p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">{t("landingOriginStoryBody")}</p>
         </div>
 
         <div className="mt-10 w-full">
-          <p className="mb-3 text-sm font-semibold text-slate-300">Who is learning today?</p>
+          <p className="mb-3 text-sm font-semibold text-slate-300">{t("landingWhoIsLearning")}</p>
           <ProfileSwitcher />
         </div>
 
@@ -45,13 +47,13 @@ export default function LandingPage() {
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-500/10 text-violet-400">
             <ShieldCheck className="h-5 w-5" />
           </span>
-          <span className="mt-4 font-semibold text-slate-100">Parent / Teacher Portal</span>
-          <span className="mt-1 text-xs text-slate-400">Serena & Loc — protected by a 4-digit PIN.</span>
+          <span className="mt-4 font-semibold text-slate-100">{t("landingParentPortalTitle")}</span>
+          <span className="mt-1 text-xs text-slate-400">{t("landingParentPortalSubtitle")}</span>
           <span className="mt-3 inline-block rounded-full border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-400">
-            🔒 PIN required
+            {t("landingPinRequired")}
           </span>
           <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-violet-400 group-hover:text-violet-300">
-            Enter dashboard <ArrowRight className="h-4 w-4" />
+            {t("landingEnterDashboard")} <ArrowRight className="h-4 w-4" />
           </span>
         </Link>
 

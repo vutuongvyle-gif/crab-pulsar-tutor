@@ -42,9 +42,10 @@ export interface GetAllStudentsResult {
 }
 
 /**
- * All active student profiles (`profiles` where `role = 'student'`) for the Profile Switcher and
- * Parent Dashboard. Best-effort: never throws. Without Supabase configured — or on any query
- * error — there's no cloud directory, so this falls back to the single built-in default student.
+ * All active (non-archived) student profiles (`profiles` where `role = 'student'`) for the
+ * Profile Switcher and Parent Dashboard. Best-effort: never throws. Without Supabase configured —
+ * or on any query error — there's no cloud directory, so this falls back to the single built-in
+ * default student.
  */
 export async function getAllStudents(): Promise<GetAllStudentsResult> {
   const supabase = getSupabaseClient();
@@ -55,6 +56,7 @@ export async function getAllStudents(): Promise<GetAllStudentsResult> {
       .from("profiles")
       .select("id, name, grade_level, avatar, xp, streak")
       .eq("role", "student")
+      .eq("archived", false)
       .order("name", { ascending: true });
     if (error) throw new Error(error.message);
     if (!data || data.length === 0) return { supabaseConfigured: true, students: [] };
@@ -117,5 +119,39 @@ export async function createStudent(input: CreateStudentInput): Promise<CreateSt
     return { success: true, student: { id, name: input.name.trim(), gradeLevel: input.gradeLevel.trim() || "Year 7", avatar: input.avatar || "🧑‍🎓", xp: 0, streak: 0 } };
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : "Unknown error creating student." };
+  }
+}
+
+export interface ArchiveStudentResult {
+  success: boolean;
+  error?: string;
+  /** True when `error` is a rejected business rule (e.g. "last student"), not a Supabase failure. */
+  rejected?: boolean;
+}
+
+/**
+ * Soft-deletes a student profile (`profiles.archived = true`) rather than hard-deleting the row —
+ * lesson_history/chat_messages/weekly_evaluations/parent_settings all reference `profiles.id`, so a
+ * real delete would either cascade-destroy that student's whole history or fail on the foreign
+ * key. Archived profiles simply stop appearing in getAllStudents(). Refuses to archive the last
+ * remaining active student, so the app is never left with zero selectable profiles.
+ */
+export async function archiveStudent(studentId: string): Promise<ArchiveStudentResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { success: false, error: "Supabase isn't configured — student profiles need a cloud directory." };
+  }
+
+  try {
+    const { students } = await getAllStudents();
+    if (students.length <= 1) {
+      return { success: false, rejected: true, error: "Can't remove the last remaining student profile." };
+    }
+
+    const { error } = await supabase.from("profiles").update({ archived: true }).eq("id", studentId);
+    if (error) throw new Error(error.message);
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : "Unknown error removing student." };
   }
 }

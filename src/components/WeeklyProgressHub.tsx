@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { computeDayStatus, computeWeeklyXP, getWeekDateRange, type DayStatus } from "@/lib/weeks";
 import { computeStreak } from "@/lib/progress";
+import { useT } from "@/lib/i18n";
 import type { Lesson, Subject } from "@/types/curriculum";
 import type { LessonAttempt } from "@/types/progress";
 
@@ -37,6 +38,7 @@ function DayCard({
   onReview: (lessonId: string) => void;
 }) {
   const Icon = SUBJECT_ICON[lesson.subject];
+  const t = useT();
 
   if (status === "completed") {
     return (
@@ -56,7 +58,7 @@ function DayCard({
           <p>{new Date(attempt!.dateISO).toLocaleDateString("en-NZ", { month: "short", day: "numeric" })}</p>
           {attempt?.quiz && attempt.quiz.total > 0 && (
             <p className="font-semibold">
-              Score: {attempt.quiz.correct}/{attempt.quiz.total}
+              {t("hubScore")}: {attempt.quiz.correct}/{attempt.quiz.total}
             </p>
           )}
         </div>
@@ -85,10 +87,10 @@ function DayCard({
         <div className="mt-auto">
           {clickable ? (
             <span className="flex items-center gap-1 text-xs font-bold text-sky-600">
-              Continue Today&apos;s Quest <ArrowRight className="h-3.5 w-3.5" />
+              {t("hubContinueQuest")} <ArrowRight className="h-3.5 w-3.5" />
             </span>
           ) : (
-            <span className="text-xs font-medium text-slate-400">Coming soon</span>
+            <span className="text-xs font-medium text-slate-400">{t("hubComingSoon")}</span>
           )}
         </div>
       </div>
@@ -112,13 +114,13 @@ function DayCard({
       >
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wide text-amber-500">{lesson.day}</span>
-          <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">Catch-up</span>
+          <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">{t("hubCatchUp")}</span>
         </div>
         <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-900">
           <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
         </p>
         <div className="mt-auto text-xs font-medium text-amber-600">
-          {clickable ? "Not done yet — tap to start" : "Coming soon"}
+          {clickable ? t("hubNotDoneYet") : t("hubComingSoon")}
         </div>
       </div>
     );
@@ -142,14 +144,14 @@ function DayCard({
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wide text-violet-500">{lesson.day}</span>
           <span className="flex items-center gap-1 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">
-            <Unlock className="h-2.5 w-2.5" /> Unlocked Early
+            <Unlock className="h-2.5 w-2.5" /> {t("hubUnlockedEarly")}
           </span>
         </div>
         <p className="flex items-center gap-1.5 text-sm font-semibold text-violet-900">
           <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
         </p>
         <div className="mt-auto text-xs font-medium text-violet-600">
-          {clickable ? "A parent unlocked this early — tap to start" : "Coming soon"}
+          {clickable ? t("hubUnlockedEarlyNote") : t("hubComingSoon")}
         </div>
       </div>
     );
@@ -172,7 +174,9 @@ function DayCard({
       <p className="flex items-center gap-1.5 text-sm font-medium text-slate-500">
         <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
       </p>
-      <p className="mt-auto text-xs text-slate-400">{status === "upcoming" ? `Unlocks ${lesson.day}` : "Not completed"}</p>
+      <p className="mt-auto text-xs text-slate-400">
+        {status === "upcoming" ? `${t("hubUnlocks")} ${lesson.day}` : t("hubNotCompleted")}
+      </p>
     </div>
   );
 }
@@ -201,12 +205,13 @@ export default function WeeklyProgressHub({
   const percent = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
   const streak = computeStreak(attempts);
   const weeklyXP = computeWeeklyXP(attempts, range);
+  const t = useT();
 
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 to-white p-5">
         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-sky-600">
-          <Sparkles className="h-3.5 w-3.5" /> Weekly Progress Hub
+          <Sparkles className="h-3.5 w-3.5" /> {t("hubTitle")}
         </p>
         <h2 className="mt-1 text-xl font-bold text-slate-900">{weekTitle}</h2>
         <p className="text-sm text-slate-500">{weekTheme}</p>
@@ -214,7 +219,7 @@ export default function WeeklyProgressHub({
         <div className="mt-4">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
             <span>
-              {completedCount} / {lessons.length} Lessons Completed
+              {completedCount} / {lessons.length} {t("hubLessonsCompleted")}
             </span>
             <span>{percent}%</span>
           </div>
@@ -225,10 +230,10 @@ export default function WeeklyProgressHub({
 
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
           <span className="flex items-center gap-1.5 font-semibold text-orange-600">
-            <Flame className="h-4 w-4" /> {streak} day{streak === 1 ? "" : "s"} streak
+            <Flame className="h-4 w-4" /> {streak} {t("landingDaysStreak")}
           </span>
           <span className="flex items-center gap-1.5 font-semibold text-amber-600">
-            <Zap className="h-4 w-4" /> {weeklyXP.toLocaleString("en-NZ")} XP this week
+            <Zap className="h-4 w-4" /> {weeklyXP.toLocaleString("en-NZ")} {t("hubXpThisWeek")}
           </span>
         </div>
       </div>

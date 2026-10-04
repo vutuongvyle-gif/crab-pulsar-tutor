@@ -6,6 +6,7 @@ import { useProgressStore } from "@/store/progressStore";
 import { completedLessonIds, computeBadges, computeStreak, computeWeakTopics, computeXP } from "@/lib/progress";
 import { LESSONS } from "@/data/curriculum";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
+import { useT } from "@/lib/i18n";
 
 function StatCard({
   icon: Icon,
@@ -29,6 +30,7 @@ export default function ProgressDashboard() {
   const activeStudent = useRequireActiveStudent();
   const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
   const attempts = activeStudent ? (attemptsByStudent[activeStudent.id] ?? []) : [];
+  const t = useT();
 
   if (!activeStudent) return null;
 
@@ -44,28 +46,28 @@ export default function ProgressDashboard() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <section>
-        <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Your Progress</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">Keep it up, {activeStudent.name}! 🚀</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Everything here is saved on this device, so it&apos;ll be waiting for you next time.
-        </p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">{t("progressHeading")}</p>
+        <h1 className="mt-1 text-3xl font-bold text-slate-900">
+          {t("progressKeepItUp")} {activeStudent.name}! 🚀
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">{t("progressSavedNote")}</p>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={CalendarCheck}
-          label="Lessons Completed"
+          label={t("progressLessonsCompleted")}
           value={`${completedReadyCount} / ${readyLessons.length}`}
         />
-        <StatCard icon={Flame} label="Current Streak" value={`${streak} day${streak === 1 ? "" : "s"}`} />
-        <StatCard icon={Trophy} label="Badges Earned" value={`${badges.length}`} />
+        <StatCard icon={Flame} label={t("progressCurrentStreak")} value={`${streak} ${t("landingDaysStreak")}`} />
+        <StatCard icon={Trophy} label={t("progressBadgesEarned")} value={`${badges.length}`} />
         <StatCard icon={Zap} label="XP" value={xp.toLocaleString("en-NZ")} />
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-bold text-slate-800">Badges</h2>
+        <h2 className="mb-3 text-lg font-bold text-slate-800">{t("progressBadges")}</h2>
         {badges.length === 0 ? (
-          <p className="text-sm text-slate-500">Complete a lesson to earn your first badge!</p>
+          <p className="text-sm text-slate-500">{t("progressNoBadgesYet")}</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {badges.map((b) => (
@@ -82,9 +84,9 @@ export default function ProgressDashboard() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-bold text-slate-800">Topics to Revisit</h2>
+        <h2 className="mb-3 text-lg font-bold text-slate-800">{t("progressTopicsToRevisit")}</h2>
         {weakTopics.length === 0 ? (
-          <p className="text-sm text-slate-500">No weak spots yet — great job!</p>
+          <p className="text-sm text-slate-500">{t("progressNoWeakSpots")}</p>
         ) : (
           <div className="space-y-2">
             {weakTopics.map((w) => (
@@ -103,9 +105,9 @@ export default function ProgressDashboard() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-bold text-slate-800">Recent Activity</h2>
+        <h2 className="mb-3 text-lg font-bold text-slate-800">{t("progressRecentActivity")}</h2>
         {recent.length === 0 ? (
-          <p className="text-sm text-slate-500">No sessions completed yet. Start your first lesson from the timetable!</p>
+          <p className="text-sm text-slate-500">{t("progressNoSessions")}</p>
         ) : (
           <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
             {recent.map((a) => (

@@ -9,7 +9,9 @@ export const WEEK_META: WeekMeta[] = [
   {
     week: 1,
     title: "Liftoff Week",
+    titleVi: "Tuần Khởi Động",
     theme: "Building sentence and number foundations — sets, strong verbs, and order of operations.",
+    themeVi: "Xây dựng nền tảng câu và số — tập hợp, động từ mạnh, và thứ tự thực hiện phép tính.",
   },
 ];
 
@@ -95,10 +97,16 @@ export const LESSONS: Lesson[] = [
     date: "2026-10-05",
     subject: "english",
     title: "Sentence Architecture & Strong Verbs",
+    titleVi: "Cấu Trúc Câu & Động Từ Mạnh",
     learningIntentions: [
       "Identify the subject, verb, and object inside a sentence.",
       "Swap weak, overused verbs (is, get, go, said) for strong, precise verbs.",
       "Combine two short simple sentences into one well-built compound sentence.",
+    ],
+    learningIntentionsVi: [
+      "Xác định chủ ngữ, động từ và tân ngữ trong một câu.",
+      "Thay các động từ yếu, dùng quá nhiều (is, get, go, said) bằng động từ mạnh, chính xác hơn.",
+      "Kết hợp hai câu đơn ngắn thành một câu ghép hoàn chỉnh.",
     ],
     video: {
       title: "Subject-verb agreement | Syntax | Khan Academy",
@@ -110,6 +118,8 @@ export const LESSONS: Lesson[] = [
     visualModel: {
       description:
         "A colour-coded sentence diagram: the subject is boxed in blue, the verb in red, and the object in green, showing how 'The dog sprinted across the muddy park' breaks down into its working parts.",
+      descriptionVi:
+        "Sơ đồ câu theo màu sắc: chủ ngữ được khoanh màu xanh dương, động từ màu đỏ, tân ngữ màu xanh lá — cho thấy câu 'The dog sprinted across the muddy park' được chia thành các thành phần như thế nào (ví dụ vẫn giữ nguyên tiếng Anh vì đây là bài học về cấu trúc câu tiếng Anh).",
       interactive: {
         kind: "sentence-diagram",
         sentence: "The dog sprinted across the muddy park.",
@@ -140,6 +150,7 @@ export const LESSONS: Lesson[] = [
         {
           id: "mon-mc-1",
           prompt: "Which sentence uses the strongest, most precise verb?",
+          promptVi: "Câu nào dùng động từ mạnh và chính xác nhất?",
           options: [
             "The cat went across the room.",
             "The cat crept across the room.",
@@ -149,17 +160,22 @@ export const LESSONS: Lesson[] = [
           correctIndex: 1,
           explanation:
             "'Crept' is a precise, vivid verb that shows how the cat moved, while 'went', 'is', and 'does go' are weak or vague.",
+          explanationVi:
+            "'Crept' (bò/rón rén) là động từ sinh động, cho thấy rõ con mèo di chuyển thế nào, trong khi 'went', 'is', 'does go' đều yếu hoặc mơ hồ.",
         },
         {
           id: "mon-mc-2",
           prompt: "What is the verb in this sentence: 'Steve finished his homework before dinner.'?",
+          promptVi: "Động từ trong câu sau là gì: 'Steve finished his homework before dinner.'?",
           options: ["Steve", "finished", "homework", "dinner"],
           correctIndex: 1,
           explanation: "'Finished' is the action word — it tells us what Steve did.",
+          explanationVi: "'Finished' (đã hoàn thành) là từ chỉ hành động — cho biết Steve đã làm gì.",
         },
         {
           id: "mon-mc-3",
           prompt: "Which of these is a compound sentence?",
+          promptVi: "Câu nào dưới đây là câu ghép?",
           options: [
             "Steve likes maths.",
             "Steve likes maths, but he loves science.",
@@ -169,32 +185,63 @@ export const LESSONS: Lesson[] = [
           correctIndex: 1,
           explanation:
             "This sentence joins two independent clauses with the conjunction 'but', making it compound.",
+          explanationVi: "Câu này nối hai mệnh đề độc lập bằng liên từ 'but' (nhưng), nên đây là câu ghép.",
         },
         {
           id: "mon-mc-4",
           prompt: "Which word is the strongest replacement for the weak verb in 'She got the ball.'?",
+          promptVi: "Từ nào thay thế tốt nhất cho động từ yếu trong câu 'She got the ball.'?",
           options: ["had", "grabbed", "did", "was"],
           correctIndex: 1,
           explanation: "'Grabbed' is specific and vivid, showing exactly how she got the ball.",
+          explanationVi: "'Grabbed' (chộp lấy) cụ thể và sinh động, cho thấy chính xác cách cô ấy lấy quả bóng.",
         },
         {
           id: "mon-mc-5",
           prompt: "In 'The wind howled through the trees,' what is the subject?",
+          promptVi: "Trong câu 'The wind howled through the trees,' đâu là chủ ngữ?",
           options: ["howled", "through", "the wind", "the trees"],
           correctIndex: 2,
           explanation: "'The wind' is the noun performing the action (howling).",
+          explanationVi: "'The wind' (cơn gió) là danh từ thực hiện hành động (gào rú).",
         },
       ],
       flashcards: [
-        { id: "mon-fc-1", front: "Weak verb: 'said' (angrily)", back: "Strong verb: 'snapped' or 'shouted'" },
-        { id: "mon-fc-2", front: "Weak verb: 'walked' (slowly)", back: "Strong verb: 'shuffled' or 'trudged'" },
-        { id: "mon-fc-3", front: "What is a subject?", back: "The noun or pronoun doing the action in the sentence." },
+        {
+          id: "mon-fc-1",
+          front: "Weak verb: 'said' (angrily)",
+          frontVi: "Động từ yếu: 'said' (nói, một cách giận dữ)",
+          back: "Strong verb: 'snapped' or 'shouted'",
+          backVi: "Động từ mạnh: 'snapped' (quát) hoặc 'shouted' (hét lên)",
+        },
+        {
+          id: "mon-fc-2",
+          front: "Weak verb: 'walked' (slowly)",
+          frontVi: "Động từ yếu: 'walked' (đi, một cách chậm rãi)",
+          back: "Strong verb: 'shuffled' or 'trudged'",
+          backVi: "Động từ mạnh: 'shuffled' (lê bước) hoặc 'trudged' (lầm lũi bước đi)",
+        },
+        {
+          id: "mon-fc-3",
+          front: "What is a subject?",
+          frontVi: "Chủ ngữ là gì?",
+          back: "The noun or pronoun doing the action in the sentence.",
+          backVi: "Danh từ hoặc đại từ thực hiện hành động trong câu.",
+        },
         {
           id: "mon-fc-4",
           front: "What is a compound sentence?",
+          frontVi: "Câu ghép là gì?",
           back: "Two independent clauses joined with 'and', 'but', 'so', or 'or'.",
+          backVi: "Hai mệnh đề độc lập được nối bằng 'and', 'but', 'so', hoặc 'or'.",
         },
-        { id: "mon-fc-5", front: "Weak verb: 'looked' (quickly)", back: "Strong verb: 'glanced' or 'glimpsed'" },
+        {
+          id: "mon-fc-5",
+          front: "Weak verb: 'looked' (quickly)",
+          frontVi: "Động từ yếu: 'looked' (nhìn, một cách nhanh chóng)",
+          back: "Strong verb: 'glanced' or 'glimpsed'",
+          backVi: "Động từ mạnh: 'glanced' (liếc nhìn) hoặc 'glimpsed' (thoáng thấy)",
+        },
       ],
     },
     breakMinutes: 5,
@@ -205,31 +252,38 @@ export const LESSONS: Lesson[] = [
       exerciseNumber: "Exercise 2A",
       description:
         "Rewrite each sentence using a stronger, more precise verb, then combine the two simple sentences into one compound sentence.",
+      descriptionVi:
+        "Viết lại mỗi câu bằng một động từ mạnh, chính xác hơn, sau đó kết hợp hai câu đơn thành một câu ghép hoàn chỉnh.",
       items: [
         {
           id: "mon-ta-1",
           prompt: "Rewrite this sentence with a stronger verb: 'The boy went to school quickly.'",
+          promptVi: "Viết lại câu sau bằng động từ mạnh hơn: 'The boy went to school quickly.'",
           placeholder: "Type your improved sentence...",
         },
         {
           id: "mon-ta-2",
           prompt: "Rewrite this sentence with a stronger verb: 'The storm was very loud.'",
+          promptVi: "Viết lại câu sau bằng động từ mạnh hơn: 'The storm was very loud.'",
           placeholder: "Type your improved sentence...",
         },
         {
           id: "mon-ta-3",
           prompt: "Combine these two sentences into one compound sentence: 'Steve studied hard. He passed the test.'",
+          promptVi: "Kết hợp hai câu sau thành một câu ghép: 'Steve studied hard. He passed the test.'",
           placeholder: "Type your combined sentence...",
         },
         {
           id: "mon-ta-4",
           prompt: "Identify the subject, verb, and object in this sentence: 'The teacher explained the lesson.'",
+          promptVi: "Xác định chủ ngữ, động từ và tân ngữ trong câu: 'The teacher explained the lesson.'",
           multiline: true,
           placeholder: "Subject: ... Verb: ... Object: ...",
         },
         {
           id: "mon-ta-5",
           prompt: "Write your own sentence using a strong verb instead of the weak verb 'got'.",
+          promptVi: "Viết một câu của riêng bạn, dùng động từ mạnh thay cho động từ yếu 'got'.",
           placeholder: "Type your sentence...",
         },
       ],
@@ -272,10 +326,16 @@ export const LESSONS: Lesson[] = [
     subject: "maths",
     moduleId: "sets-natural-numbers",
     title: "Sets & Natural Numbers",
+    titleVi: "Tập Hợp & Số Tự Nhiên",
     learningIntentions: [
       "Describe a set using words, or by listing its elements inside curly brackets { }.",
       "Identify whether a number belongs to the set of natural numbers.",
       "Compare and order natural numbers using NZ place value (ones, tens, hundreds, thousands).",
+    ],
+    learningIntentionsVi: [
+      "Mô tả một tập hợp bằng lời, hoặc liệt kê các phần tử trong dấu ngoặc nhọn { }.",
+      "Xác định một số có thuộc tập hợp số tự nhiên hay không.",
+      "So sánh và sắp xếp các số tự nhiên theo giá trị hàng (đơn vị, chục, trăm, nghìn).",
     ],
     video: {
       title: "Number sets | Fractions | Pre-Algebra | Khan Academy",
@@ -287,6 +347,8 @@ export const LESSONS: Lesson[] = [
     visualModel: {
       description:
         "A nested circle diagram showing the set of natural numbers N = {0, 1, 2, 3, ...} sitting inside the larger set of whole numbers, with example elements placed inside each circle.",
+      descriptionVi:
+        "Sơ đồ vòng tròn lồng nhau thể hiện tập hợp số tự nhiên N = {0, 1, 2, 3, ...} nằm bên trong tập hợp số nguyên lớn hơn, với các phần tử ví dụ được đặt trong mỗi vòng tròn.",
       glossary: [
         { en: "set", vi: "tập hợp", note: "a well-defined collection of distinct objects, called elements" },
         { en: "element", vi: "phần tử", note: "an individual object that belongs to a set" },
@@ -307,6 +369,7 @@ export const LESSONS: Lesson[] = [
         max: 12,
         highlighted: [4, 5, 6, 7, 8, 9],
         caption: "Set A = {4, 5, 6, 7, 8, 9} — the natural numbers greater than 3 and less than 10.",
+        captionVi: "Tập hợp A = {4, 5, 6, 7, 8, 9} — các số tự nhiên lớn hơn 3 và nhỏ hơn 10.",
       },
     },
     conceptCheck: {
@@ -314,14 +377,18 @@ export const LESSONS: Lesson[] = [
         {
           id: "wed-mc-1",
           prompt: "Which of these correctly lists the set $A$ of natural numbers less than 5?",
+          promptVi: "Cách liệt kê nào sau đây đúng cho tập hợp $A$ các số tự nhiên nhỏ hơn 5?",
           options: ["$A = \\{1, 2, 3, 4, 5\\}$", "$A = \\{0, 1, 2, 3, 4\\}$", "$A = \\{5, 6, 7\\}$", "$A = \\{-1, 0, 1\\}$"],
           correctIndex: 1,
           explanation:
             "Natural numbers less than 5 start at 0 (the smallest natural number) and stop before 5, giving $\\{0,1,2,3,4\\}$.",
+          explanationVi:
+            "Các số tự nhiên nhỏ hơn 5 bắt đầu từ 0 (số tự nhiên nhỏ nhất) và dừng trước 5, cho ta $\\{0,1,2,3,4\\}$.",
         },
         {
           id: "wed-mc-2",
           prompt: "Is $7$ an element of the set $B = \\{2, 4, 6, 8\\}$?",
+          promptVi: "Số $7$ có phải là phần tử của tập hợp $B = \\{2, 4, 6, 8\\}$ không?",
           options: [
             "Yes, because $7$ is odd",
             "No, because $7$ is not in the list",
@@ -331,43 +398,73 @@ export const LESSONS: Lesson[] = [
           correctIndex: 1,
           explanation:
             "$B$ only contains the even numbers 2, 4, 6, 8 — $7$ is not listed, so it is not an element of $B$.",
+          explanationVi:
+            "$B$ chỉ chứa các số chẵn 2, 4, 6, 8 — số $7$ không có trong danh sách, nên không phải là phần tử của $B$.",
         },
         {
           id: "wed-mc-3",
           prompt: "What is the place value of the digit $7$ in $4{,}738$?",
+          promptVi: "Chữ số $7$ trong số $4{,}738$ có giá trị hàng nào?",
           options: ["7 ones", "7 tens", "7 hundreds", "7 thousands"],
           correctIndex: 1,
           explanation: "In 4,738 the digit 7 sits in the tens column, so its value is 7 tens (70).",
+          explanationVi: "Trong số 4.738, chữ số 7 nằm ở hàng chục, nên giá trị của nó là 7 chục (70).",
         },
         {
           id: "wed-mc-4",
           prompt: "Which symbol means 'is an element of'?",
+          promptVi: "Ký hiệu nào có nghĩa là 'là phần tử của'?",
           options: ["$\\subset$", "$\\in$", "$\\cup$", "$\\cap$"],
           correctIndex: 1,
           explanation: "The symbol $\\in$ means 'is an element of' a set.",
+          explanationVi: "Ký hiệu $\\in$ có nghĩa là 'là phần tử của' một tập hợp.",
         },
         {
           id: "wed-mc-5",
           prompt: "Order these natural numbers from smallest to largest: $305,\\ 350,\\ 53,\\ 530$",
+          promptVi: "Sắp xếp các số tự nhiên sau theo thứ tự tăng dần: $305,\\ 350,\\ 53,\\ 530$",
           options: ["$53, 305, 350, 530$", "$305, 350, 53, 530$", "$530, 350, 305, 53$", "$53, 530, 305, 350$"],
           correctIndex: 0,
           explanation: "Comparing place values: 53 (two digits) is smallest, then 305, then 350, then 530 (largest).",
+          explanationVi: "So sánh giá trị hàng: 53 (hai chữ số) nhỏ nhất, rồi đến 305, 350, và 530 (lớn nhất).",
         },
       ],
       flashcards: [
-        { id: "wed-fc-1", front: "$\\in$", back: "'is an element of' — e.g. $3 \\in \\{1,2,3\\}$" },
-        { id: "wed-fc-2", front: "Natural numbers ($\\mathbb{N}$)", back: "$0, 1, 2, 3, 4, 5, ...$ — the counting numbers" },
+        {
+          id: "wed-fc-1",
+          front: "$\\in$",
+          frontVi: "$\\in$",
+          back: "'is an element of' — e.g. $3 \\in \\{1,2,3\\}$",
+          backVi: "'là phần tử của' — ví dụ $3 \\in \\{1,2,3\\}$",
+        },
+        {
+          id: "wed-fc-2",
+          front: "Natural numbers ($\\mathbb{N}$)",
+          frontVi: "Số tự nhiên ($\\mathbb{N}$)",
+          back: "$0, 1, 2, 3, 4, 5, ...$ — the counting numbers",
+          backVi: "$0, 1, 2, 3, 4, 5, ...$ — các số dùng để đếm",
+        },
         {
           id: "wed-fc-3",
           front: "How do you write a set by listing its elements?",
+          frontVi: "Làm thế nào để viết một tập hợp bằng cách liệt kê phần tử?",
           back: "Inside curly brackets, separated by commas: $\\{a, b, c\\}$",
+          backVi: "Trong dấu ngoặc nhọn, các phần tử cách nhau bởi dấu phẩy: $\\{a, b, c\\}$",
         },
         {
           id: "wed-fc-4",
           front: "What is a subset?",
+          frontVi: "Tập hợp con là gì?",
           back: "A set where every element also belongs to another set, e.g. $\\{1,2\\} \\subset \\{1,2,3\\}$",
+          backVi: "Một tập hợp mà mọi phần tử đều thuộc một tập hợp khác, ví dụ $\\{1,2\\} \\subset \\{1,2,3\\}$",
         },
-        { id: "wed-fc-5", front: "Place value of 6 in 6,042", back: "6 thousands (6,000)" },
+        {
+          id: "wed-fc-5",
+          front: "Place value of 6 in 6,042",
+          frontVi: "Giá trị hàng của chữ số 6 trong số 6.042",
+          back: "6 thousands (6,000)",
+          backVi: "6 nghìn (6.000)",
+        },
       ],
     },
     breakMinutes: 5,
@@ -378,34 +475,43 @@ export const LESSONS: Lesson[] = [
         topicLabel: "Maths · Sets & Natural Numbers (SGK Toán 6 — Tập hợp, Số tự nhiên)",
         instructions:
           "Show all your working in the space provided. Write your final answer clearly. Ask a parent to check and sign off when you are finished.",
+        instructionsVi:
+          "Trình bày đầy đủ các bước làm bài vào phần để trống. Viết đáp số cuối cùng rõ ràng. Nhờ phụ huynh kiểm tra và ký xác nhận khi hoàn thành.",
         problems: [
           {
             id: "wed-wp-1",
             prompt: "Write the set $A$ of natural numbers greater than 3 and less than 10, by listing its elements.",
+            promptVi: "Viết tập hợp $A$ các số tự nhiên lớn hơn 3 và nhỏ hơn 10 bằng cách liệt kê các phần tử.",
             workingLines: 2,
             bilingualTag: { en: "natural number", vi: "số tự nhiên" },
           },
           {
             id: "wed-wp-2",
             prompt: "Let $B = \\{x \\in \\mathbb{N} \\mid x < 6\\}$. List all the elements of set $B$.",
+            promptVi: "Cho $B = \\{x \\in \\mathbb{N} \\mid x < 6\\}$. Liệt kê tất cả các phần tử của tập hợp $B$.",
             workingLines: 2,
             bilingualTag: { en: "element", vi: "phần tử" },
           },
           {
             id: "wed-wp-3",
             prompt: "Write the number $4{,}325$ in expanded (place value) form, e.g. $4{,}325 = 4000 + 300 + 20 + 5$.",
+            promptVi: "Viết số $4{,}325$ dưới dạng phân tích theo giá trị hàng, ví dụ $4{,}325 = 4000 + 300 + 20 + 5$.",
             workingLines: 3,
           },
           {
             id: "wed-wp-4",
             prompt:
               "Arrange these numbers in increasing order, and explain the place-value reasoning you used: $2{,}345;\\ 999;\\ 10{,}020;\\ 2{,}354$.",
+            promptVi:
+              "Sắp xếp các số sau theo thứ tự tăng dần, và giải thích cách lập luận theo giá trị hàng bạn đã dùng: $2{,}345;\\ 999;\\ 10{,}020;\\ 2{,}354$.",
             workingLines: 3,
           },
           {
             id: "wed-wp-5",
             prompt:
               "Draw a circle to represent the set $C = \\{\\text{Monday, Wednesday, Friday}\\}$ and label each element inside it.",
+            promptVi:
+              "Vẽ một vòng tròn biểu diễn tập hợp $C = \\{\\text{Monday, Wednesday, Friday}\\}$ và ghi tên từng phần tử bên trong.",
             workingLines: 0,
             graphBox: true,
           },
@@ -413,6 +519,8 @@ export const LESSONS: Lesson[] = [
             id: "wed-wp-6",
             prompt:
               "A fruit box contains apples, mangoes, and pears. Let $D$ be the set of fruit types in the box. Write set $D$, then write how many elements it has using the notation $n(D) = \\,?$",
+            promptVi:
+              "Một hộp trái cây có táo, xoài và lê. Gọi $D$ là tập hợp các loại trái cây trong hộp. Viết tập hợp $D$, sau đó viết số phần tử của nó bằng ký hiệu $n(D) = \\,?$",
             workingLines: 3,
             bilingualTag: { en: "set", vi: "tập hợp" },
           },
@@ -433,10 +541,16 @@ export const LESSONS: Lesson[] = [
     date: "2026-10-08",
     subject: "maths",
     title: "Real-world Number Problems & Order of Operations",
+    titleVi: "Bài Toán Thực Tế & Thứ Tự Thực Hiện Phép Tính",
     learningIntentions: [
       "Apply the order of operations (BEDMAS) to solve multi-step expressions.",
       "Translate a real-world word problem into a numeric expression before solving it.",
       "Check an answer by substituting it back into the original problem.",
+    ],
+    learningIntentionsVi: [
+      "Áp dụng thứ tự thực hiện phép tính (BEDMAS) để giải các biểu thức nhiều bước.",
+      "Chuyển một bài toán có lời văn thành biểu thức số trước khi giải.",
+      "Kiểm tra lại đáp số bằng cách thay vào bài toán ban đầu.",
     ],
     video: {
       title: "Math Antics - Order Of Operations",
@@ -448,33 +562,43 @@ export const LESSONS: Lesson[] = [
     visualModel: {
       description:
         "A step-by-step 'operations staircase' diagram showing the BEDMAS order — Brackets, then Exponents, then Division & Multiplication (left to right), then Addition & Subtraction (left to right) — worked through using a shopping receipt example.",
+      descriptionVi:
+        "Sơ đồ 'cầu thang phép tính' từng bước thể hiện thứ tự BEDMAS — Dấu ngoặc, rồi Lũy thừa, rồi Nhân & Chia (từ trái sang phải), rồi Cộng & Trừ (từ trái sang phải) — minh họa bằng ví dụ hóa đơn mua sắm.",
       interactive: {
         kind: "bedmas-staircase",
         expression: "6 × (2 + 1)²",
         steps: [
           {
             label: "Brackets",
+            labelVi: "Dấu ngoặc",
             symbol: "( )",
             expressionAfter: "6 × 3²",
             note: "(2 + 1) = 3",
+            noteVi: "(2 + 1) = 3",
           },
           {
             label: "Exponents",
+            labelVi: "Lũy thừa",
             symbol: "x²",
             expressionAfter: "6 × 9",
             note: "3² = 9",
+            noteVi: "3² = 9",
           },
           {
             label: "× ÷ (left to right)",
+            labelVi: "× ÷ (trái sang phải)",
             symbol: "× ÷",
             expressionAfter: "54",
             note: "6 × 9 = 54",
+            noteVi: "6 × 9 = 54",
           },
           {
             label: "+ − (left to right)",
+            labelVi: "+ − (trái sang phải)",
             symbol: "+ −",
             expressionAfter: "54",
             note: "Nothing left to add or subtract — done!",
+            noteVi: "Không còn gì để cộng hoặc trừ — xong rồi!",
           },
         ],
       },
@@ -494,54 +618,86 @@ export const LESSONS: Lesson[] = [
         {
           id: "thu-mc-1",
           prompt: "What is $3 + 4 \\times 2$?",
+          promptVi: "$3 + 4 \\times 2$ bằng bao nhiêu?",
           options: ["14", "11", "10", "9"],
           correctIndex: 1,
           explanation: "Multiply first: $4\\times2=8$, then add: $3+8=11$.",
+          explanationVi: "Nhân trước: $4\\times2=8$, rồi cộng: $3+8=11$.",
         },
         {
           id: "thu-mc-2",
           prompt: "What is $(5 + 3) \\times 2$?",
+          promptVi: "$(5 + 3) \\times 2$ bằng bao nhiêu?",
           options: ["16", "11", "13", "10"],
           correctIndex: 0,
           explanation: "Brackets first: $5+3=8$, then multiply: $8\\times2=16$.",
+          explanationVi: "Dấu ngoặc trước: $5+3=8$, rồi nhân: $8\\times2=16$.",
         },
         {
           id: "thu-mc-3",
           prompt:
             "Steve buys 3 packs of pens at $4 each, plus a $5 ruler. Which expression finds the total cost?",
+          promptVi: "Steve mua 3 hộp bút giá $4 mỗi hộp, cộng thêm một cây thước $5. Biểu thức nào tính tổng chi phí?",
           options: ["$3+4\\times5$", "$3\\times4+5$", "$(3+4)\\times5$", "$3\\times(4+5)$"],
           correctIndex: 1,
           explanation: "3 packs at $4 each is $3\\times4$, plus the $5 ruler: $3\\times4+5$.",
+          explanationVi: "3 hộp giá $4 mỗi hộp là $3\\times4$, cộng thêm cây thước $5: $3\\times4+5$.",
         },
         {
           id: "thu-mc-4",
           prompt: "What is $20 \\div 4 + 3^2$?",
+          promptVi: "$20 \\div 4 + 3^2$ bằng bao nhiêu?",
           options: ["11", "14", "13", "29"],
           correctIndex: 2,
           explanation: "Exponent first: $3^2=9$. Then divide: $20\\div4=5$. Then add: $5+9=13$.",
+          explanationVi: "Lũy thừa trước: $3^2=9$. Rồi chia: $20\\div4=5$. Rồi cộng: $5+9=13$.",
         },
         {
           id: "thu-mc-5",
           prompt: "Which part of $6 \\times (2+1)^2$ should be evaluated first?",
+          promptVi: "Phần nào của $6 \\times (2+1)^2$ cần được tính trước?",
           options: ["Multiplication", "The exponent", "The bracket $(2+1)$", "Nothing, work left to right"],
           correctIndex: 2,
           explanation:
             "Brackets are always evaluated before exponents, multiplication, or any other operation.",
+          explanationVi: "Dấu ngoặc luôn được tính trước lũy thừa, phép nhân, hoặc bất kỳ phép tính nào khác.",
         },
       ],
       flashcards: [
-        { id: "thu-fc-1", front: "BEDMAS stands for...", back: "Brackets, Exponents, Division/Multiplication, Addition/Subtraction" },
-        { id: "thu-fc-2", front: "$10 - 2 \\times 3$", back: "$= 4$ (multiply first: $2\\times3=6$, then $10-6=4$)" },
+        {
+          id: "thu-fc-1",
+          front: "BEDMAS stands for...",
+          frontVi: "BEDMAS là viết tắt của...",
+          back: "Brackets, Exponents, Division/Multiplication, Addition/Subtraction",
+          backVi: "Dấu ngoặc, Lũy thừa, Chia/Nhân, Cộng/Trừ",
+        },
+        {
+          id: "thu-fc-2",
+          front: "$10 - 2 \\times 3$",
+          frontVi: "$10 - 2 \\times 3$",
+          back: "$= 4$ (multiply first: $2\\times3=6$, then $10-6=4$)",
+          backVi: "$= 4$ (nhân trước: $2\\times3=6$, rồi $10-6=4$)",
+        },
         {
           id: "thu-fc-3",
           front: "Why do we need an order of operations?",
+          frontVi: "Tại sao chúng ta cần thứ tự thực hiện phép tính?",
           back: "So that everyone gets the same, single correct answer for the same expression.",
+          backVi: "Để mọi người đều ra cùng một đáp số đúng duy nhất cho cùng một biểu thức.",
         },
-        { id: "thu-fc-4", front: "$2^3 + 1$", back: "$= 9$ (exponent first: $2^3=8$, then $8+1=9$)" },
+        {
+          id: "thu-fc-4",
+          front: "$2^3 + 1$",
+          frontVi: "$2^3 + 1$",
+          back: "$= 9$ (exponent first: $2^3=8$, then $8+1=9$)",
+          backVi: "$= 9$ (lũy thừa trước: $2^3=8$, rồi $8+1=9$)",
+        },
         {
           id: "thu-fc-5",
           front: "Multiplication and division are done...",
+          frontVi: "Phép nhân và phép chia được thực hiện...",
           back: "...left to right, in the order they appear (same priority level).",
+          backVi: "...từ trái sang phải, theo thứ tự xuất hiện (cùng mức độ ưu tiên).",
         },
       ],
     },
@@ -553,39 +709,49 @@ export const LESSONS: Lesson[] = [
       exerciseNumber: "Exercise 3B",
       description:
         "Translate each situation into a numeric expression, apply the order of operations, and show your working before writing the final answer.",
+      descriptionVi:
+        "Chuyển mỗi tình huống thành biểu thức số, áp dụng thứ tự thực hiện phép tính, và trình bày các bước làm trước khi viết đáp số cuối cùng.",
       items: [
         {
           id: "thu-ta-1",
           prompt:
             "Mum buys 4 boxes of eggs at $6 each and a carton of milk for $3. Write an expression for the total cost, then solve it.",
+          promptVi:
+            "Mẹ mua 4 hộp trứng giá $6 mỗi hộp và một hộp sữa giá $3. Viết biểu thức tính tổng chi phí, rồi giải.",
           multiline: true,
           placeholder: "Expression: ... Answer: ...",
         },
         {
           id: "thu-ta-2",
           prompt: "Evaluate: $15 - 3 \\times 2 + 4$",
+          promptVi: "Tính: $15 - 3 \\times 2 + 4$",
           placeholder: "Your answer...",
         },
         {
           id: "thu-ta-3",
           prompt: "Evaluate: $(12 - 4) \\div 2^2$",
+          promptVi: "Tính: $(12 - 4) \\div 2^2$",
           placeholder: "Your answer...",
         },
         {
           id: "thu-ta-4",
           prompt:
             "A classroom has 5 tables with 4 chairs each, plus 2 extra chairs by the door. Write and solve an expression for the total number of chairs.",
+          promptVi:
+            "Một lớp học có 5 bàn, mỗi bàn 4 ghế, cộng thêm 2 ghế ở cửa ra vào. Viết và giải biểu thức tính tổng số ghế.",
           multiline: true,
           placeholder: "Expression: ... Answer: ...",
         },
         {
           id: "thu-ta-5",
           prompt: "Evaluate: $7 + 3 \\times (6 - 2)$",
+          promptVi: "Tính: $7 + 3 \\times (6 - 2)$",
           placeholder: "Your answer...",
         },
         {
           id: "thu-ta-6",
           prompt: "Explain in your own words why $2 + 3 \\times 4$ is not equal to $(2+3)\\times4$.",
+          promptVi: "Giải thích bằng lời của bạn tại sao $2 + 3 \\times 4$ không bằng $(2+3)\\times4$.",
           multiline: true,
           placeholder: "Your explanation...",
         },

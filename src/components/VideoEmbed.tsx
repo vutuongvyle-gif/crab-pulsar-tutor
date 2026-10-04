@@ -19,6 +19,7 @@ export default function VideoEmbed({
   onWatchedChange,
   onProgressPercent,
   watchThresholdPercent = DEFAULT_WATCH_THRESHOLD_PERCENT,
+  preferredLang = "en",
 }: {
   video: VideoResource;
   onWatchedChange?: (watched: boolean) => void;
@@ -26,17 +27,22 @@ export default function VideoEmbed({
   onProgressPercent?: (percent: number) => void;
   /** 1-100 — parent-configurable via Admin Controls (see useEffectiveParentSettings). */
   watchThresholdPercent?: number;
+  /** The global Language Switcher's locale — auto-selects the matching video tab (see src/lib/i18n.ts). */
+  preferredLang?: Lang;
 }) {
   const watchThreshold = Math.min(1, Math.max(0.01, watchThresholdPercent / 100));
   const idFor = (lang: Lang) => extractYouTubeId(lang === "en" ? video.videoUrlEn : video.videoUrlVi);
   const idEn = idFor("en");
   const idVi = idFor("vi");
+  // Only honour preferredLang if that language actually has a video — a coming-soon lesson might
+  // only have one language's URL populated.
+  const initialLang: Lang = (preferredLang === "vi" ? idVi : idEn) ? preferredLang : idEn ? "en" : "vi";
 
   const apiReady = useYouTubeIframeApi();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YT.Player | null>(null);
   const playerCreatedRef = useRef(false);
-  const langRef = useRef<Lang>("en");
+  const langRef = useRef<Lang>(initialLang);
   const maxReachedRef = useRef<{ en: number; vi: number }>({ en: 0, vi: 0 });
   const watchedRef = useRef<{ en: boolean; vi: boolean }>({ en: false, vi: false });
   // The video id actually loaded per language — starts as the primary id, but can be swapped to
@@ -44,7 +50,7 @@ export default function VideoEmbed({
   const activeIdRef = useRef<{ en: string | null; vi: string | null }>({ en: idEn, vi: idVi });
   const curationRef = useRef<Partial<Record<Lang, VideoCurationResult>>>({});
 
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [duration, setDuration] = useState(0);
   const [progressSeconds, setProgressSeconds] = useState(0);
   const [watched, setWatched] = useState<{ en: boolean; vi: boolean }>({ en: false, vi: false });
@@ -122,7 +128,7 @@ export default function VideoEmbed({
   // Create the player once the IFrame API script is loaded.
   useEffect(() => {
     if (!apiReady || playerCreatedRef.current || !containerRef.current) return;
-    const initialId = activeIdRef.current.en ?? activeIdRef.current.vi;
+    const initialId = activeIdRef.current[initialLang] ?? activeIdRef.current.en ?? activeIdRef.current.vi;
     if (!initialId) return;
 
     playerCreatedRef.current = true;
@@ -145,7 +151,9 @@ export default function VideoEmbed({
         onError: () => handlePlaybackError(),
       },
     });
-  }, [apiReady]);
+    // playerCreatedRef guards this from ever running twice, so including initialLang here is
+    // just for lint correctness — it can't change the already-created player.
+  }, [apiReady, initialLang]);
 
   // Poll playback position: clamp forward seeks back to the furthest point actually watched,
   // and flag "watched" once 80% of the current language's video has been reached.
@@ -193,6 +201,13 @@ export default function VideoEmbed({
       playerRef.current?.destroy();
     };
   }, []);
+
+  // Reactively follow the global Language Switcher while this page is open — switchLang() is a
+  // no-op if that language has no video or is already active.
+  useEffect(() => {
+    switchLang(preferredLang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preferredLang]);
 
   function switchLang(next: Lang) {
     if (next === lang) return;

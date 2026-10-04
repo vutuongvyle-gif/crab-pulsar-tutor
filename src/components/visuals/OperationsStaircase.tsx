@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
 import type { BedmasStaircaseVisual } from "@/types/curriculum";
 
 const STEP_COLORS = [
@@ -18,6 +19,7 @@ const STEP_Y_OFFSET = 44;
 export default function OperationsStaircase({ visual }: { visual: BedmasStaircaseVisual }) {
   const [activeStep, setActiveStep] = useState(0);
   const { steps, expression } = visual;
+  const t = useT();
 
   const svgWidth = STEP_X_OFFSET * (steps.length - 1) + STEP_WIDTH + 20;
   const svgHeight = STEP_Y_OFFSET * (steps.length - 1) + STEP_HEIGHT + 20;
@@ -74,12 +76,13 @@ export default function OperationsStaircase({ visual }: { visual: BedmasStaircas
       </svg>
 
       <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
-        <p className="font-semibold text-slate-700">Worked example: {expression}</p>
+        <p className="font-semibold text-slate-700">{t("bedmasWorkedExample")} {expression}</p>
         <p className="mt-1 text-slate-600">
-          Step {activeStep + 1} — {steps[activeStep].note} → <span className="font-semibold">{steps[activeStep].expressionAfter}</span>
+          {t("bedmasStep")} {activeStep + 1} — {steps[activeStep].note} →{" "}
+          <span className="font-semibold">{steps[activeStep].expressionAfter}</span>
         </p>
       </div>
-      <p className="mt-1 text-xs text-slate-400">Click a step above to see how the expression changes at that stage.</p>
+      <p className="mt-1 text-xs text-slate-400">{t("bedmasClickHint")}</p>
     </div>
   );
 }

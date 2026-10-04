@@ -6,10 +6,12 @@ import { ArrowRight, Flame, Loader2, Zap } from "lucide-react";
 import { useActiveStudentStore } from "@/store/activeStudentStore";
 import { useProgressStore } from "@/store/progressStore";
 import { computeStreak, computeXP } from "@/lib/progress";
+import { useT } from "@/lib/i18n";
 import type { GetStudentsResponseBody, StudentProfile } from "@/types/student";
 
 export default function ProfileSwitcher() {
   const router = useRouter();
+  const t = useT();
   const setActiveStudent = useActiveStudentStore((s) => s.setActiveStudent);
   const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
 
@@ -50,13 +52,13 @@ export default function ProfileSwitcher() {
   if (loading) {
     return (
       <div className="flex items-center gap-2 text-sm text-slate-400">
-        <Loader2 className="h-4 w-4 animate-spin" /> Loading profiles...
+        <Loader2 className="h-4 w-4 animate-spin" /> {t("landingLoadingProfiles")}
       </div>
     );
   }
 
   if (!students || students.length === 0) {
-    return <p className="text-sm text-slate-400">No student profiles found yet.</p>;
+    return <p className="text-sm text-slate-400">{t("landingNoProfiles")}</p>;
   }
 
   return (
@@ -75,7 +77,7 @@ export default function ProfileSwitcher() {
           <span className="text-xs text-slate-400">{student.gradeLevel}</span>
           <div className="mt-3 flex items-center gap-3 text-sm font-medium text-amber-200">
             <span className="flex items-center gap-1">
-              <Flame className="h-4 w-4 text-orange-400" /> {student.streak} day{student.streak === 1 ? "" : "s"}
+              <Flame className="h-4 w-4 text-orange-400" /> {student.streak} {t("landingDaysStreak")}
             </span>
             <span className="text-slate-600">·</span>
             <span className="flex items-center gap-1">
@@ -83,7 +85,7 @@ export default function ProfileSwitcher() {
             </span>
           </div>
           <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-sky-400 group-hover:text-sky-300">
-            Start learning <ArrowRight className="h-4 w-4" />
+            {t("landingStartLearning")} <ArrowRight className="h-4 w-4" />
           </span>
         </button>
       ))}

@@ -32,6 +32,7 @@ export async function POST(req: NextRequest) {
 
   const studentName = body.studentName?.trim() || "the student";
   const gradeLevel = body.gradeLevel?.trim() || "Year 7";
+  const locale = body.locale === "vi" ? "vi" : "en";
   const clientHistory = (body.history ?? []).slice(-MAX_HISTORY_TURNS);
 
   // A fresh conversation (empty client-side history — the panel was just opened) gets primed
@@ -66,6 +67,7 @@ export async function POST(req: NextRequest) {
     reply = await generateTutorChatReply({
       studentName,
       gradeLevel,
+      locale,
       lessonTitle: body.lessonTitle ?? "",
       subject: body.subject ?? "",
       learningIntentions: body.learningIntentions ?? [],

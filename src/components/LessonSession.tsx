@@ -36,11 +36,22 @@ import { useProgressStore } from "@/store/progressStore";
 import { buildPerformanceNotes, computeWeakTopics } from "@/lib/progress";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
+import { localizeLesson } from "@/lib/localizeLesson";
+import { useLocale, useT, type DictionaryKey } from "@/lib/i18n";
 
 const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
 type Stage = (typeof STAGES)[number];
 
-const STAGE_LABEL: Record<Stage, string> = {
+const STAGE_LABEL_KEY: Record<Stage, DictionaryKey> = {
+  intro: "stageIntro",
+  "concept-check": "stageConceptCheck",
+  break: "stageBreak",
+  practice: "stagePractice",
+  signoff: "stageSignoff",
+};
+
+/** Raw English stage labels — sent to the AI/Supabase as context metadata, not shown in the UI. */
+const STAGE_LABEL_EN: Record<Stage, string> = {
   intro: "Introduction",
   "concept-check": "Concept Check",
   break: "Break",
@@ -49,6 +60,9 @@ const STAGE_LABEL: Record<Stage, string> = {
 };
 
 export default function LessonSession({ lesson }: { lesson: Lesson }) {
+  const locale = useLocale();
+  const t = useT();
+  const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
   const [stage, setStage] = useState<Stage>("intro");
   const [modalOpen, setModalOpen] = useState(false);
   const [signedOff, setSignedOff] = useState(false);
@@ -106,6 +120,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           body: JSON.stringify({
             studentName: activeStudent?.name,
             gradeLevel: activeStudent?.gradeLevel,
+            locale,
             lessonTitle: lesson.title,
             subject: lesson.subject,
             learningIntentions: lesson.learningIntentions,
@@ -190,7 +205,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
     <div className="mx-auto max-w-3xl">
       <div className="print:hidden mb-6">
         <Link href="/student" className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700">
-          <ArrowLeft className="h-4 w-4" /> Back to timetable
+          <ArrowLeft className="h-4 w-4" /> {t("lessonBackToTimetable")}
         </Link>
 
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
@@ -205,14 +220,14 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
                       : "bg-slate-100 text-slate-400"
                 }`}
               >
-                {STAGE_LABEL[s]}
+                {t(STAGE_LABEL_KEY[s])}
               </span>
               {i < STAGES.length - 1 && <span className="text-slate-300">→</span>}
             </span>
           ))}
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold text-slate-900">{lesson.title}</h1>
+        <h1 className="mt-4 text-2xl font-bold text-slate-900">{displayLesson.title}</h1>
         <p className="text-sm text-slate-500">
           {lesson.day} · {lesson.weekLabel} · {lesson.subject.toUpperCase()}
         </p>
@@ -222,25 +237,33 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
         <section className="space-y-6">
           <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 text-sky-900">
             <p className="flex items-center gap-2 font-semibold">
-              <Sparkles className="h-4 w-4" /> Your Tutor says:
+              <Sparkles className="h-4 w-4" /> {t("lessonTutorSays")}
             </p>
             <p className="mt-2 text-sm leading-relaxed">
-              Are you ready to start learning today, {activeStudent.name}? Today is about{" "}
-              <strong>{lesson.title}</strong>. We are going to walk through:
+              {locale === "vi" ? (
+                <>
+                  Con đã sẵn sàng học chưa, {activeStudent.name}? Hôm nay chúng ta học về{" "}
+                  <strong>{displayLesson.title}</strong>. Chúng ta sẽ cùng tìm hiểu:
+                </>
+              ) : (
+                <>
+                  Are you ready to start learning today, {activeStudent.name}? Today is about{" "}
+                  <strong>{displayLesson.title}</strong>. We are going to walk through:
+                </>
+              )}
             </p>
             <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
-              {lesson.learningIntentions.map((li) => (
+              {displayLesson.learningIntentions.map((li) => (
                 <li key={li}>{li}</li>
               ))}
             </ul>
             <p className="mt-2 text-sm leading-relaxed">
-              This video is about {lesson.video.durationMinutes} minutes long — watch it to understand the
-              key idea. Let me know (in English or Vietnamese) if you have any questions before we start the
-              practice exercises.
+              {t("lessonVideoIntroPrefix")} {lesson.video.durationMinutes} {t("lessonVideoIntroSuffix")}{" "}
+              {t("lessonVideoHint")}
             </p>
 
             {tutorLoading && (
-              <p className="mt-3 text-xs italic text-sky-700/70">Your tutor is thinking of a personal note for you...</p>
+              <p className="mt-3 text-xs italic text-sky-700/70">{t("lessonTutorThinking")}</p>
             )}
             {tutorGreeting && (
               <p className="mt-3 rounded-lg bg-white/60 p-3 text-sm italic leading-relaxed text-sky-900">
@@ -256,30 +279,31 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
               videoWatchPercentRef.current = Math.max(videoWatchPercentRef.current, percent);
             }}
             watchThresholdPercent={videoWatchThreshold}
+            preferredLang={locale}
           />
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
-              <BookMarked className="h-4 w-4 text-sky-600" /> Visual Model
+              <BookMarked className="h-4 w-4 text-sky-600" /> {t("lessonVisualModel")}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600">{lesson.visualModel.description}</p>
-            {lesson.visualModel.interactive?.kind === "number-line" && (
+            <p className="text-sm leading-relaxed text-slate-600">{displayLesson.visualModel.description}</p>
+            {displayLesson.visualModel.interactive?.kind === "number-line" && (
               <div className="mt-4">
                 <NaturalNumberLine
-                  max={lesson.visualModel.interactive.max}
-                  highlighted={lesson.visualModel.interactive.highlighted}
-                  caption={lesson.visualModel.interactive.caption}
+                  max={displayLesson.visualModel.interactive.max}
+                  highlighted={displayLesson.visualModel.interactive.highlighted}
+                  caption={displayLesson.visualModel.interactive.caption}
                 />
               </div>
             )}
-            {lesson.visualModel.interactive?.kind === "sentence-diagram" && (
+            {displayLesson.visualModel.interactive?.kind === "sentence-diagram" && (
               <div className="mt-4">
-                <SentenceDiagram visual={lesson.visualModel.interactive} glossary={lesson.visualModel.glossary} />
+                <SentenceDiagram visual={displayLesson.visualModel.interactive} glossary={displayLesson.visualModel.glossary} />
               </div>
             )}
-            {lesson.visualModel.interactive?.kind === "bedmas-staircase" && (
+            {displayLesson.visualModel.interactive?.kind === "bedmas-staircase" && (
               <div className="mt-4">
-                <OperationsStaircase visual={lesson.visualModel.interactive} />
+                <OperationsStaircase visual={displayLesson.visualModel.interactive} />
               </div>
             )}
           </div>
@@ -287,7 +311,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           {lesson.visualModel.glossary.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
-                <Languages className="h-4 w-4 text-sky-600" /> Bilingual Glossary
+                <Languages className="h-4 w-4 text-sky-600" /> {t("lessonGlossary")}
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {lesson.visualModel.glossary.map((term) => (
@@ -310,7 +334,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             lessonTitle={lesson.title}
             subject={lesson.subject}
             learningIntentions={lesson.learningIntentions}
-            stage={STAGE_LABEL.intro}
+            stage={STAGE_LABEL_EN.intro}
           />
 
           <button
@@ -322,11 +346,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           >
             {videoWatched ? (
               <>
-                I&apos;m ready for the Concept Check <ArrowRight className="h-4 w-4" />
+                {t("lessonReadyForQuiz")} <ArrowRight className="h-4 w-4" />
               </>
             ) : (
               <>
-                <Lock className="h-4 w-4" /> Watch the video to continue
+                <Lock className="h-4 w-4" /> {t("lessonWatchVideoFirst")}
               </>
             )}
           </button>
@@ -335,35 +359,35 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
 
       {stage === "concept-check" && (
         <section className="space-y-6">
-          {lesson.conceptCheck.multipleChoice.length > 0 && (
+          {displayLesson.conceptCheck.multipleChoice.length > 0 && (
             <div className="space-y-4">
               <p className="flex items-center gap-2 font-semibold text-slate-800">
-                <ListChecks className="h-4 w-4 text-sky-600" /> Quick Quiz
+                <ListChecks className="h-4 w-4 text-sky-600" /> {t("lessonQuickQuiz")}
               </p>
-              {lesson.conceptCheck.multipleChoice.map((item, i) => (
+              {displayLesson.conceptCheck.multipleChoice.map((item, i) => (
                 <MultipleChoiceCard
                   key={item.id}
                   item={item}
                   index={i}
-                  total={lesson.conceptCheck.multipleChoice.length}
+                  total={displayLesson.conceptCheck.multipleChoice.length}
                   onAnswered={(correct) => setMcCorrect((prev) => ({ ...prev, [item.id]: correct }))}
                 />
               ))}
             </div>
           )}
 
-          {lesson.conceptCheck.flashcards.length > 0 && (
+          {displayLesson.conceptCheck.flashcards.length > 0 && (
             <div>
-              <p className="mb-3 font-semibold text-slate-800">Flashcards</p>
+              <p className="mb-3 font-semibold text-slate-800">{t("lessonFlashcards")}</p>
               <FlashcardDeck
-                cards={lesson.conceptCheck.flashcards}
+                cards={displayLesson.conceptCheck.flashcards}
                 onReviewed={(id) => setReviewedCards((prev) => new Set(prev).add(id))}
               />
             </div>
           )}
 
-          {lesson.conceptCheck.multipleChoice.length === 0 && lesson.conceptCheck.flashcards.length === 0 && (
-            <p className="text-sm text-slate-500">This lesson&apos;s concept check hasn&apos;t been written yet.</p>
+          {displayLesson.conceptCheck.multipleChoice.length === 0 && displayLesson.conceptCheck.flashcards.length === 0 && (
+            <p className="text-sm text-slate-500">{t("lessonConceptCheckMissing")}</p>
           )}
 
           <button
@@ -371,7 +395,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             onClick={() => goTo("break")}
             className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
           >
-            Take a Break <Coffee className="h-4 w-4" />
+            {t("lessonTakeBreak")} <Coffee className="h-4 w-4" />
           </button>
         </section>
       )}
@@ -384,41 +408,41 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             onClick={() => goTo("practice")}
             className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
           >
-            Continue to Practice <ArrowRight className="h-4 w-4" />
+            {t("lessonContinuePractice")} <ArrowRight className="h-4 w-4" />
           </button>
         </section>
       )}
 
       {stage === "practice" && (
         <section className="space-y-6">
-          {lesson.practice.kind === "worksheet" ? (
+          {displayLesson.practice.kind === "worksheet" ? (
             <>
               <div className="print:hidden flex items-center justify-between">
                 <p className="flex items-center gap-2 font-semibold text-slate-800">
-                  <NotebookPen className="h-4 w-4 text-sky-600" /> Printable Worksheet
+                  <NotebookPen className="h-4 w-4 text-sky-600" /> {t("lessonPrintableWorksheet")}
                 </p>
                 <PrintWorksheetButton />
               </div>
-              <WorksheetA4 worksheet={lesson.practice.worksheet} />
+              <WorksheetA4 worksheet={displayLesson.practice.worksheet} />
             </>
           ) : (
             <div className="print:hidden space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-4">
                 <p className="flex items-center gap-2 font-semibold text-slate-800">
-                  <NotebookPen className="h-4 w-4 text-sky-600" /> {lesson.practice.textbookName}
+                  <NotebookPen className="h-4 w-4 text-sky-600" /> {displayLesson.practice.textbookName}
                 </p>
                 <p className="text-sm text-slate-500">
-                  Page {lesson.practice.pageNumber} · {lesson.practice.exerciseNumber}
+                  Page {displayLesson.practice.pageNumber} · {displayLesson.practice.exerciseNumber}
                 </p>
                 <p className="mt-2 text-sm text-slate-600">
-                  <MathText text={lesson.practice.description} />
+                  <MathText text={displayLesson.practice.description} />
                 </p>
               </div>
-              {lesson.practice.items.length === 0 ? (
-                <p className="text-sm text-slate-500">This lesson&apos;s practice hasn&apos;t been written yet.</p>
+              {displayLesson.practice.items.length === 0 ? (
+                <p className="text-sm text-slate-500">{t("lessonPracticeMissing")}</p>
               ) : (
                 <div className="space-y-3">
-                  {lesson.practice.items.map((item, i) => (
+                  {displayLesson.practice.items.map((item, i) => (
                     <TextAnswerField
                       key={item.id}
                       item={item}
@@ -442,7 +466,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             lessonTitle={lesson.title}
             subject={lesson.subject}
             learningIntentions={lesson.learningIntentions}
-            stage={STAGE_LABEL.practice}
+            stage={STAGE_LABEL_EN.practice}
           />
 
           <button
@@ -450,7 +474,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             onClick={handleFinishSession}
             className="print:hidden flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
           >
-            <CheckCircle2 className="h-4 w-4" /> Finish Session
+            <CheckCircle2 className="h-4 w-4" /> {t("lessonFinishSession")}
           </button>
         </section>
       )}
@@ -458,15 +482,15 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       {signedOff && (
         <section className="print:hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-          <p className="mt-2 text-lg font-bold text-emerald-900">Great work, {activeStudent.name}!</p>
-          <p className="text-sm text-emerald-700">
-            This session is signed off and Mum &amp; Dad have been notified on Telegram.
+          <p className="mt-2 text-lg font-bold text-emerald-900">
+            {t("lessonGreatWork")} {activeStudent.name}!
           </p>
+          <p className="text-sm text-emerald-700">{t("lessonSignedOffNotified")}</p>
           <Link
             href="/student"
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
           >
-            Back to Timetable
+            {t("lessonBackToTimetable")}
           </Link>
         </section>
       )}

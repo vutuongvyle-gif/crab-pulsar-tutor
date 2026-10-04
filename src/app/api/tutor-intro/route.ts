@@ -18,6 +18,7 @@ export async function POST(req: NextRequest) {
     const message = await generateTutorGreeting({
       studentName: body.studentName?.trim() || "the student",
       gradeLevel: body.gradeLevel?.trim() || "Year 7",
+      locale: body.locale === "vi" ? "vi" : "en",
       lessonTitle: body.lessonTitle,
       subject: body.subject ?? "",
       learningIntentions: body.learningIntentions ?? [],

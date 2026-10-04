@@ -73,6 +73,12 @@ export default function ParentDashboardPage() {
     setSelectedStudentId(student.id);
   }
 
+  function handleStudentArchived(studentId: string) {
+    const remaining = students.filter((s) => s.id !== studentId);
+    setStudents(remaining);
+    setSelectedStudentId((prevSelected) => (prevSelected === studentId ? (remaining[0]?.id ?? null) : prevSelected));
+  }
+
   if (!hydrated) return null;
 
   if (!pin) {
@@ -174,6 +180,7 @@ export default function ParentDashboardPage() {
           students={students}
           supabaseConfigured={supabaseConfigured}
           onStudentCreated={handleStudentCreated}
+          onStudentArchived={handleStudentArchived}
         />
       )}
     </div>

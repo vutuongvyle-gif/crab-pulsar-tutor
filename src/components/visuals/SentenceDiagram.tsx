@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT, type DictionaryKey } from "@/lib/i18n";
 import type { GlossaryTerm, SentenceDiagramVisual } from "@/types/curriculum";
 
 const ROLE_STYLES: Record<SentenceDiagramVisual["parts"][number]["role"], { bg: string; border: string; text: string; chip: string }> = {
@@ -9,10 +10,10 @@ const ROLE_STYLES: Record<SentenceDiagramVisual["parts"][number]["role"], { bg: 
   object: { bg: "bg-emerald-50", border: "border-emerald-400", text: "text-emerald-900", chip: "bg-emerald-600" },
 };
 
-const ROLE_LABEL: Record<SentenceDiagramVisual["parts"][number]["role"], string> = {
-  subject: "Subject",
-  verb: "Verb",
-  object: "Object",
+const ROLE_LABEL_KEY: Record<SentenceDiagramVisual["parts"][number]["role"], DictionaryKey> = {
+  subject: "sentenceSubject",
+  verb: "sentenceVerb",
+  object: "sentenceObject",
 };
 
 export default function SentenceDiagram({
@@ -24,6 +25,7 @@ export default function SentenceDiagram({
 }) {
   const [activeRole, setActiveRole] = useState<string | null>(null);
   const activeTerm = glossary.find((g) => g.en === activeRole);
+  const t = useT();
 
   return (
     <div>
@@ -41,7 +43,7 @@ export default function SentenceDiagram({
               }`}
             >
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white ${styles.chip}`}>
-                {ROLE_LABEL[part.role]}
+                {t(ROLE_LABEL_KEY[part.role])}
               </span>
               <span className={`text-sm font-semibold ${styles.text}`}>{part.text}</span>
             </button>
@@ -57,7 +59,7 @@ export default function SentenceDiagram({
           {activeTerm.note && <p className="mt-0.5">{activeTerm.note}</p>}
         </div>
       ) : (
-        <p className="mt-2 text-xs text-slate-400">Click a box above to see what that part of the sentence is called.</p>
+        <p className="mt-2 text-xs text-slate-400">{t("sentenceClickHint")}</p>
       )}
     </div>
   );

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import MathText from "./MathText";
+import { useT } from "@/lib/i18n";
 import type { MultipleChoiceItem } from "@/types/curriculum";
 
 export default function MultipleChoiceCard({
@@ -17,6 +18,7 @@ export default function MultipleChoiceCard({
   onAnswered: (correct: boolean) => void;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
+  const t = useT();
 
   function choose(optionIndex: number) {
     if (selected !== null) return;
@@ -29,7 +31,7 @@ export default function MultipleChoiceCard({
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-sky-600">
-        Question {index + 1} of {total}
+        {t("quizQuestionOf")} {index + 1} {t("quizOf")} {total}
       </p>
       <div className="mb-4 text-base font-medium text-slate-800">
         <MathText text={item.prompt} />
@@ -66,7 +68,7 @@ export default function MultipleChoiceCard({
       {revealed && (
         <div className="mt-4 rounded-xl bg-sky-50 p-4 text-sm text-sky-900">
           <p className="mb-1 font-semibold">
-            {selected === item.correctIndex ? "Correct! 🎉" : "Not quite — here's why:"}
+            {selected === item.correctIndex ? t("quizCorrect") : t("quizIncorrect")}
           </p>
           <MathText text={item.explanation} />
         </div>

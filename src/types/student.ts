@@ -28,3 +28,14 @@ export interface CreateStudentResponseBody {
   error?: string;
   student?: StudentProfile;
 }
+
+/** Soft-deletes (archives) a student profile — see supabase/schema.sql's `profiles.archived`. */
+export interface ArchiveStudentRequestBody {
+  pin: string;
+  studentId: string;
+}
+
+export interface ArchiveStudentResponseBody {
+  success: boolean;
+  error?: string;
+}

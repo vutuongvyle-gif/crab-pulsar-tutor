@@ -8,6 +8,8 @@ import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useProgressStore } from "@/store/progressStore";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
+import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
+import { useLocale, useT } from "@/lib/i18n";
 import WeekSelector from "@/components/WeekSelector";
 import WeeklyProgressHub from "@/components/WeeklyProgressHub";
 import WeeklyReportCard from "@/components/WeeklyReportCard";
@@ -17,6 +19,8 @@ export default function StudentDashboard() {
   const activeStudent = useRequireActiveStudent();
   const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
   const { lessonLockOverride } = useEffectiveParentSettings(activeStudent?.id ?? null);
+  const locale = useLocale();
+  const t = useT();
 
   const weekRanges = useMemo(
     () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
@@ -30,6 +34,8 @@ export default function StudentDashboard() {
 
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
   const lessons = getLessonsForWeek(selectedWeek);
+  const localizedLessons = useMemo(() => lessons.map((l) => localizeLesson(l, locale)), [lessons, locale]);
+  const localizedWeekMeta = weekMeta ? localizeWeekMeta(weekMeta, locale) : undefined;
 
   function changeWeek(week: number) {
     setSelectedWeek(Math.min(currentWeek, Math.max(minWeek, week)));
@@ -46,17 +52,17 @@ export default function StudentDashboard() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Crab Pulsar Tutor</p>
           <h1 className="mt-1 text-3xl font-bold text-slate-900">
-            Kia ora, {activeStudent.name}! {activeStudent.avatar}
+            {locale === "vi" ? "Xin chào" : "Kia ora"}, {activeStudent.name}! {activeStudent.avatar}
           </h1>
           <p className="mt-1 text-sm font-medium italic text-slate-500">
-            Auckland Mind, Global Edge — {activeStudent.gradeLevel} Dual-Curriculum Quest
+            Auckland Mind, Global Edge — {activeStudent.gradeLevel} {t("studentSlogan")}
           </p>
         </div>
         <Link
           href="/"
           className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50"
         >
-          <Users className="h-3.5 w-3.5" /> Switch Student
+          <Users className="h-3.5 w-3.5" /> {t("studentSwitchStudent")}
         </Link>
       </section>
 
@@ -64,17 +70,17 @@ export default function StudentDashboard() {
         <WeekSelector weeks={WEEK_META} selectedWeek={selectedWeek} currentWeek={currentWeek} onChange={changeWeek} />
       </section>
 
-      {lessons.length === 0 || !weekMeta ? (
+      {lessons.length === 0 || !weekMeta || !localizedWeekMeta ? (
         <section className="mb-10 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
-          Week {selectedWeek}&apos;s content hasn&apos;t been written yet — check back soon!
+          {t("weekWord")} {selectedWeek} {t("studentWeekContentMissing")}
         </section>
       ) : (
         <>
           <section className="mb-6">
             <WeeklyProgressHub
-              weekTitle={weekMeta.title}
-              weekTheme={weekMeta.theme}
-              lessons={lessons}
+              weekTitle={localizedWeekMeta.title}
+              weekTheme={localizedWeekMeta.theme}
+              lessons={localizedLessons}
               attempts={attempts}
               isCurrentWeek={selectedWeek === currentWeek}
               lockOverride={lessonLockOverride}
@@ -98,7 +104,7 @@ export default function StudentDashboard() {
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold text-slate-800">Maths Modules (Vietnam Grade 6 + NZ pacing)</h2>
+        <h2 className="mb-3 text-lg font-bold text-slate-800">{t("studentMathsModules")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((module) => (
             <div key={module.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

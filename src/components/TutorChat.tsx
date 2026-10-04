@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Loader2, MessageCircleQuestion, Send, Sparkles } from "lucide-react";
 import type { TutorChatResponseBody, TutorChatTurnDTO } from "@/types/tutor";
 import { useSettingsStore } from "@/store/settingsStore";
+import { useLocale, useT } from "@/lib/i18n";
 
 interface ChatMessage {
   role: "user" | "model";
@@ -48,6 +49,8 @@ export default function TutorChat({
     sessionIdRef.current = generateSessionId();
   }
   const aiCustomGuidance = useSettingsStore((s) => s.getSettings(studentId).aiCustomGuidance);
+  const locale = useLocale();
+  const t = useT();
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -68,6 +71,7 @@ export default function TutorChat({
           studentId,
           studentName,
           gradeLevel,
+          locale,
           sessionId: sessionIdRef.current,
           lessonId,
           lessonTitle,
@@ -81,12 +85,12 @@ export default function TutorChat({
       });
       const data: TutorChatResponseBody = await res.json();
       if (!res.ok || !data.success || !data.reply) {
-        setError(data.error ?? "The tutor couldn't reply right now. Please try again.");
+        setError(data.error ?? t("tutorNoReply"));
         return;
       }
       setMessages((prev) => [...prev, { role: "model", text: data.reply! }]);
     } catch {
-      setError("Couldn't reach the tutor. Check your connection and try again.");
+      setError(t("tutorUnreachable"));
     } finally {
       setSending(false);
     }
@@ -99,7 +103,7 @@ export default function TutorChat({
         onClick={() => setOpen(true)}
         className="print:hidden flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-sky-700 shadow-sm hover:bg-sky-50"
       >
-        <MessageCircleQuestion className="h-4 w-4" /> Ask your tutor a question
+        <MessageCircleQuestion className="h-4 w-4" /> {t("tutorAskQuestion")}
       </button>
     );
   }
@@ -108,24 +112,19 @@ export default function TutorChat({
     <div className="print:hidden rounded-2xl border border-sky-200 bg-white shadow-sm">
       <div className="flex items-center justify-between border-b border-sky-100 bg-sky-50 px-4 py-3">
         <p className="flex items-center gap-2 text-sm font-semibold text-sky-900">
-          <Sparkles className="h-4 w-4" /> Ask your tutor
+          <Sparkles className="h-4 w-4" /> {t("tutorAskYourTutor")}
         </p>
         <button
           type="button"
           onClick={() => setOpen(false)}
           className="text-xs font-medium text-sky-600 hover:text-sky-800"
         >
-          Close
+          {t("tutorClose")}
         </button>
       </div>
 
       <div className="max-h-72 space-y-3 overflow-y-auto p-4">
-        {messages.length === 0 && (
-          <p className="text-sm text-slate-500">
-            Ask me anything about today&apos;s lesson, in English or Vietnamese — I&apos;ll help you think it
-            through, but I won&apos;t do the practice questions for you!
-          </p>
-        )}
+        {messages.length === 0 && <p className="text-sm text-slate-500">{t("tutorEmptyPrompt")}</p>}
         {messages.map((m, i) => (
           <div
             key={i}
@@ -140,7 +139,7 @@ export default function TutorChat({
         ))}
         {sending && (
           <div className="mr-auto flex max-w-[85%] items-center gap-2 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-500">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" /> Thinking of a helpful hint...
+            <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t("tutorThinking")}
           </div>
         )}
         {error && <p className="text-xs font-medium text-red-600">{error}</p>}
@@ -151,7 +150,7 @@ export default function TutorChat({
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your question (English or Vietnamese)..."
+          placeholder={t("tutorInputPlaceholder")}
           className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
         />
         <button
