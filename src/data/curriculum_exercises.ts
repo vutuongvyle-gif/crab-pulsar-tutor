@@ -2,7 +2,11 @@
 
 export interface WorksheetData {
   questionEn: string;
-  /** Vietnamese translation of the question, when available. */
+  /**
+   * Original Vietnamese SGK source text for the question, when available.
+   * Rendered instead of `questionEn` when the UI locale is "vi" (see
+   * CurriculumExplorer.tsx). Falls back to `questionEn` when absent.
+   */
   questionVi?: string;
   hints: string[];
   answerKey: string;
@@ -576,6 +580,7 @@ So $(a + b) \\in \\{9; 18\\}$.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `A group of $55$ tourists wants to cross a river by boat. Each boat can carry at most $5$ people, including the boat operator. What is the minimum number of boats needed to transport all the tourists across?`,
+      questionVi: `Một đoàn khách du lịch gồm $55$ người muốn qua sông bằng thuyền. Mỗi thuyền chở được nhiều nhất $5$ người, kể cả người lái thuyền. Hỏi cần ít nhất bao nhiêu thuyền để chở hết số khách du lịch qua sông?`,
       hints: [`If each boat can hold $5$ people in total including the operator, how many passengers can one boat carry?`, `Divide the total number of passengers by the boat's passenger capacity. How do you handle any remainder?`],
       answerKey: `14 boats`,
       explanationEn: `Each boat can carry $5$ people in total including the boat operator, so each boat carries at most $5 - 1 = 4$ tourists per trip.
@@ -592,6 +597,12 @@ The minimum number of boats required is $13 + 1 = 14$.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Which of the following statements about a regular hexagon $MNPQRH$ is false?
+
+A. $MQ = NR$
+B. $MH = RQ$
+C. $MN = HR$
+D. $MH = MQ$`,
+      questionVi: `Trong các khẳng định sau về lục giác đều $MNPQRH$, khẳng định nào sai?
 
 A. $MQ = NR$
 B. $MH = RQ$
@@ -620,6 +631,12 @@ A. Father 34 years old, mother 34 years old, child 3 years old.
 B. Father 30 years old, mother 34 years old, child 3 years old.
 C. Father 34 years old, mother 29 years old, child 3 years old.
 D. Father 31 years old, mother 34 years old, child 3 years old.`,
+      questionVi: `Hiện nay tổng số tuổi của bố, mẹ và con là 66. Sau 10 năm nữa thì tổng số tuổi của mẹ và con hơn tuổi bố là 8 tuổi và tuổi mẹ gấp 3 lần tuổi con. Tính tuổi của mỗi người hiện nay.
+
+A. Bố 34 tuổi, mẹ 34 tuổi, con 3 tuổi.
+B. Bố 30 tuổi, mẹ 34 tuổi, con 3 tuổi.
+C. Bố 34 tuổi, mẹ 29 tuổi, con 3 tuổi.
+D. Bố 31 tuổi, mẹ 34 tuổi, con 3 tuổi.`,
       hints: [`Let the current ages of the father, mother, and child be $f$, $m$, and $c$ respectively. Set up a system of equations based on the given information.`, `Use the information about their ages in 10 years to create two more equations and solve the system.`],
       answerKey: `C`,
       explanationEn: `Let the current ages of the father, mother, and child be $f$, $m$, and $c$ respectively.
@@ -647,6 +664,12 @@ A. $36$
 B. $37$
 C. $38$
 D. $39$`,
+      questionVi: `Khi chia số tự nhiên $a$ cho $148$ thì được số dư là $111$. Số $a$ chia hết cho số nào sau đây?
+
+A. $36$
+B. $37$
+C. $38$
+D. $39$`,
       hints: [`Write the number $a$ as $a = 148k + 111$.`, `Find the greatest common divisor of $148$ and $111$.`],
       answerKey: `B`,
       explanationEn: `We can write $a = 148k + 111$. Notice that $148 = 37 \\times 4$ and $111 = 37 \\times 3$. Therefore, $a = 37(4k) + 37(3) = 37(4k + 3)$. This shows that $a$ is a multiple of $37$.`,
@@ -659,6 +682,12 @@ D. $39$`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find the natural numbers $x, y$ given that $\\overline{23x5y}$ is divisible by 2, 5, and 9.
+
+A. $x = 0; y = 6$.
+B. $x = 6; y = 0$.
+C. $x = 8; y = 0$.
+D. $x = 0; y = 8$.`,
+      questionVi: `Tìm các số tự nhiên $x, y$ sao cho $\\overline{23x5y}$ chia hết cho 2, 5 và 9.
 
 A. $x = 0; y = 6$.
 B. $x = 6; y = 0$.
@@ -679,6 +708,7 @@ So $x = 8, y = 0$.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `A piece of copper wire is bent to form a square with a side length of $15\\text{ cm}$. Calculate the length of the copper wire.`,
+      questionVi: `Một đoạn dây đồng được uốn thành một hình vuông có cạnh dài $15\\text{ cm}$. Tính độ dài của đoạn dây đồng đó.`,
       hints: [`What is the relationship between the length of the wire and the perimeter of the square?`, `How do you calculate the perimeter of a square given its side length?`],
       answerKey: `60 cm`,
       explanationEn: `The length of the copper wire is equal to the perimeter of the square. The perimeter of a square is $4 \\times \\text{side length}$. Therefore, the length of the wire is $4 \\times 15 = 60\\text{ cm}$.`,
@@ -691,6 +721,7 @@ So $x = 8, y = 0$.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `10 October 2000 fell on a Tuesday. On which day of the week did 10 October 2010 fall?`,
+      questionVi: `Ngày 10 tháng 10 năm 2000 rơi vào thứ Ba. Hỏi ngày 10 tháng 10 năm 2010 rơi vào thứ mấy trong tuần?`,
       hints: [`How many total years are there between 2000 and 2010? How many of those are leap years?`, `Each regular year has $365$ days (which leaves a remainder of $1$ when divided by $7$), while a leap year has $366$ days (leaving a remainder of $2$).`],
       answerKey: `Sunday`,
       explanationEn: `From 10 October 2000 to 10 October 2010, exactly $10$ years elapsed.
@@ -718,6 +749,7 @@ Thus, 10 October 2010 was a Sunday.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find $x \\in \\mathbb{N}$, given: $(x - 10) : 20 = 20$`,
+      questionVi: `Tìm $x \\in \\mathbb{N}$, biết: $(x - 10) : 20 = 20$`,
       hints: [`Think of $(x - 10)$ as a single unknown value. What number divided by $20$ gives $20$?`, `Once you find the value of $(x - 10)$, how do you solve for $x$?`],
       answerKey: `410`,
       explanationEn: `First, we find the value of the expression in the brackets: $(x - 10) = 20 \\times 20 = 400$. Then, we solve for $x$: $x = 400 + 10 = 410$.`,
@@ -735,6 +767,12 @@ A. 15,200 thousand VND.
 B. 256,000 thousand VND.
 C. 134,000 thousand VND.
 D. 150,200 thousand VND.`,
+      questionVi: `Căn hộ nhà bác Hoa có diện tích $270m^2$. Diện tích phòng vệ sinh là $14m^2$, diện tích còn lại được lát gỗ như sau: Cầu thang ($40m^2$) lát bằng gỗ Lim giá 2 000 nghìn đồng/$m^2$; Tầng 2 + Tầng 3 lát gỗ công nghiệp giá 500 nghìn đồng/$m^2$; Tầng 1 + Tầng 4 lát gạch giá 150 nghìn đồng/$m^2$. Tính tổng số tiền bác Hoa phải trả? (Các tầng có diện tích bằng nhau)
+
+A. 15 200 nghìn đồng.
+B. 256 000 nghìn đồng.
+C. 134 000 nghìn đồng.
+D. 150 200 nghìn đồng.`,
       hints: [`Calculate the total area of the 4 floors by subtracting the bathroom and stairs area from the total apartment area.`, `Divide the total floor area by 4 to find the area of each floor, then calculate the cost for each type of tiling.`],
       answerKey: `C`,
       explanationEn: `The total area of the 4 floors is: $270 - 14 - 40 = 216 (m^2)$.
@@ -757,6 +795,12 @@ A. $a + b$ is divisible by $3$.
 B. $a + b$ has a remainder of $1$ when divided by $3$.
 C. $a + b$ has a remainder of $2$ when divided by $3$.
 D. No conclusion can be made about the remainder of $a + b$ divided by $3$.`,
+      questionVi: `Cho hai số tự nhiên $a$ và $b$ không chia hết cho $3$. Khi chia cho $3$, chúng có số dư khác nhau. Khẳng định nào sau đây là đúng về tổng $a + b$?
+
+A. $a + b$ chia hết cho $3$.
+B. $a + b$ chia cho $3$ dư $1$.
+C. $a + b$ chia cho $3$ dư $2$.
+D. Không thể kết luận được gì về số dư của $a + b$ khi chia cho $3$.`,
       hints: [`What are the possible remainders when a number is divided by $3$?`, `If neither number is divisible by $3$ and they have different remainders, what must those two remainders be? Add them together.`],
       answerKey: `A`,
       explanationEn: `When dividing by $3$, the possible remainders are $0, 1,$ or $2$. Since neither number is divisible by $3$, their remainders must be $1$ or $2$. Because they have different remainders, one must have a remainder of $1$ and the other a remainder of $2$. The sum of their remainders is $1 + 2 = 3$, which is divisible by $3$. Therefore, their sum $a + b$ is divisible by $3$.`,
@@ -774,6 +818,12 @@ A. $39.2 \\times 020$ is divisible by 13.
 B. $2 \\times 010.2 \\times 011$ is divisible by 3.
 C. $1 \\times 411.2 \\times 002$ is divisible by 17.
 D. All of the above are correct.`,
+      questionVi: `Không thực hiện phép tính, hãy chọn khẳng định đúng:
+
+A. $39.2020$ chia hết cho 13.
+B. $2010.2011$ chia hết cho 3.
+C. $1411.2002$ chia hết cho 17.
+D. Tất cả các đáp án trên đều đúng.`,
       hints: [`Look at the factors in each product. Is there a factor that is a multiple of the divisor?`, `For example, in option A, is 39 a multiple of 13?`],
       answerKey: `A`,
       explanationEn: `Note: The notation in the original text seems to use '.' for multiplication and spaces for thousands separators, but it's written ambiguously. Assuming it means $39 \\times 2020$, $2010 \\times 2011$, $1411 \\times 2002$.
@@ -799,6 +849,7 @@ Therefore, D is the correct answer.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `How many square tiles with a side length of $50\\text{ cm}$ are needed to completely cover the floor of a room that is a square with a side length of $12\\text{ m}$?`,
+      questionVi: `Cần bao nhiêu viên gạch hình vuông có cạnh $50\\text{ cm}$ để lát kín nền một căn phòng hình vuông có cạnh $12\\text{ m}$?`,
       hints: [`First, make sure all measurements are in the same unit. How many centimeters are in $12\\text{ m}$?`, `Calculate the area of the room and the area of one tile. How can you use these two areas to find the number of tiles needed?`],
       answerKey: `576 tiles`,
       explanationEn: `First, convert the side length of the room to centimeters: $12\\text{ m} = 1200\\text{ cm}$.
@@ -814,6 +865,7 @@ The number of tiles needed is $1440000 \\div 2500 = 576$ tiles.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `A bakery uses two types of baking trays. The first type holds $3$ cakes, and the second type holds $6$ cakes. After several full batches using both types of trays, the shopkeeper counted a total of $125$ cakes, while the baker counted $126$ cakes. Knowing that every tray used was completely filled, who counted correctly?`,
+      questionVi: `Một tiệm bánh sử dụng hai loại khay nướng. Loại thứ nhất chứa $3$ cái bánh, loại thứ hai chứa $6$ cái bánh. Sau nhiều mẻ nướng đầy đủ bằng cả hai loại khay, người bán đếm được tổng cộng $125$ cái bánh, còn người thợ làm bánh đếm được $126$ cái bánh. Biết rằng mọi khay được dùng đều đầy, hỏi ai đếm đúng?`,
       hints: [`Both tray types hold a number of cakes that is a multiple of which number?`, `Can the total number of cakes produced be a number that is not divisible by $3$?`],
       answerKey: `The baker counted correctly`,
       explanationEn: `Let $x$ be the number of small trays used (each holding $3$ cakes) and $y$ be the number of large trays used (each holding $6$ cakes), where $x, y \\in \\mathbb{N}$.
@@ -833,6 +885,7 @@ Therefore, the baker counted correctly.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find $x \\in \\mathbb{N}$, given: $45 : (x + 7) + 23 = 28$`,
+      questionVi: `Tìm $x \\in \\mathbb{N}$, biết: $45 : (x + 7) + 23 = 28$`,
       hints: [`Isolate the term with $x$. What is the value of $45 : (x + 7)$?`, `Now that you know $45 : (x + 7) = 5$, what must $(x + 7)$ be?`],
       answerKey: `2`,
       explanationEn: `First, subtract 23 from both sides: $45 : (x + 7) = 28 - 23 = 5$. Next, find the divisor: $(x + 7) = 45 : 5 = 9$. Finally, solve for $x$: $x = 9 - 7 = 2$.`,
@@ -850,6 +903,12 @@ A. Lan $\\$40$, Ha $\\$30$
 B. Lan $\\$48$, Ha $\\$30$
 C. Lan $\\$40$, Ha $\\$3$
 D. Lan $\\$4$, Ha $\\$30$`,
+      questionVi: `Lan và Hà cùng đi đến hiệu sách. Hai bạn có tất cả $\\$78$. Lan tiêu hết $\\$32$ và Hà tiêu hết $\\$14$. Sau khi mua hàng, số tiền còn lại của hai bạn bằng nhau. Hỏi ban đầu mỗi bạn có bao nhiêu tiền?
+
+A. Lan $\\$40$, Hà $\\$30$
+B. Lan $\\$48$, Hà $\\$30$
+C. Lan $\\$40$, Hà $\\$3$
+D. Lan $\\$4$, Hà $\\$30$`,
       hints: [`First, calculate the total amount of money they spent together and subtract it from their initial total to find out how much money they have left in total.`, `Since they both have the same amount of money left, divide the total remaining money by $2$. Then, add back the amount each person spent to find their initial amounts.`],
       answerKey: `B`,
       explanationEn: `The total amount of money spent by both friends is $\\$32 + \\$14 = \\$46$.
@@ -871,6 +930,12 @@ A. $1$
 B. $2$
 C. $6$
 D. $1$ or $6$`,
+      questionVi: `Chữ số tận cùng của một số chia cho $5$ dư $1$ là:
+
+A. $1$
+B. $2$
+C. $6$
+D. $1$ hoặc $6$`,
       hints: [`Think about the last digits of numbers that are perfectly divisible by $5$.`, `If a number leaves a remainder of $1$ when divided by $5$, how does its last digit relate to the last digits of multiples of $5$?`],
       answerKey: `D`,
       explanationEn: `A number that is perfectly divisible by $5$ must end in either $0$ or $5$. If a number leaves a remainder of $1$ when divided by $5$, it must be $1$ more than a multiple of $5$. Therefore, its last digit must be $0 + 1 = 1$ or $5 + 1 = 6$.`,
@@ -888,6 +953,12 @@ A. $x$ is divisible by 3.
 B. $x$ is not divisible by 3.
 C. $x$ is divisible by 2.
 D. All answers are incorrect.`,
+      questionVi: `Cho $A = 15 + 18 + 24 + x$ với $x \\in \\mathbb{N}$. Tìm điều kiện của $x$ để $A$ chia hết cho 3.
+
+A. $x$ chia hết cho 3.
+B. $x$ không chia hết cho 3.
+C. $x$ chia hết cho 2.
+D. Tất cả các đáp án đều sai.`,
       hints: [`Look at the numbers 15, 18, and 24. Are they divisible by 3?`, `If the sum of several numbers is divisible by 3, and all but one of the numbers are divisible by 3, what must be true about the last number?`],
       answerKey: `A`,
       explanationEn: `We have $A = 15 + 18 + 24 + x$.
@@ -902,6 +973,7 @@ For the entire sum $A$ to be divisible by 3, the remaining term $x$ must also be
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `A piece of land is shaped like a rhombus with the shorter diagonal measuring $24\\text{ m}$. The longer diagonal is twice as long as the shorter diagonal. What is the area of the piece of land?`,
+      questionVi: `Một mảnh đất có dạng hình thoi với đường chéo ngắn dài $24\\text{ m}$. Đường chéo dài gấp đôi đường chéo ngắn. Tính diện tích mảnh đất đó.`,
       hints: [`How do you find the length of the longer diagonal?`, `What is the formula for the area of a rhombus given the lengths of its diagonals?`],
       answerKey: `576 m^2`,
       explanationEn: `The length of the longer diagonal is $24 \\times 2 = 48\\text{ m}$.
@@ -915,6 +987,7 @@ The area of the rhombus is $\\frac{1}{2} \\times 24 \\times 48 = 576\\text{ m}^2
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `A leap year has $366$ days. How many full weeks are there in a leap year, and how many days are left over?`,
+      questionVi: `Một năm nhuận có $366$ ngày. Hỏi một năm nhuận có bao nhiêu tuần đầy đủ và còn dư bao nhiêu ngày?`,
       hints: [`How many days are in one week?`, `Use division with remainder to divide $366$ by $7$.`],
       answerKey: `52 weeks and 2 days`,
       explanationEn: `There are $7$ days in a week.
@@ -930,6 +1003,7 @@ Therefore, a leap year consists of $52$ full weeks and $2$ leftover days.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find $x \\in \\mathbb{N}$, given: $13(x - 67) = 0$`,
+      questionVi: `Tìm $x \\in \\mathbb{N}$, biết: $13(x - 67) = 0$`,
       hints: [`If the product of two numbers is $0$, what do you know about at least one of the numbers?`, `Since $13$ is not $0$, what must be true about $(x - 67)$?`],
       answerKey: `67`,
       explanationEn: `Since $13 \\neq 0$, the expression in the brackets must be zero: $x - 67 = 0$. Therefore, $x = 67$.`,
@@ -947,6 +1021,12 @@ A. $10$ days
 B. $11$ days
 C. $15$ days
 D. $16$ days`,
+      questionVi: `An đi nghỉ mát trong một số ngày. Trong kỳ nghỉ đó có $10$ ngày mưa. An nhận thấy có $11$ buổi sáng không mưa và $9$ buổi chiều không mưa. Trời không bao giờ mưa cả buổi sáng lẫn buổi chiều trong cùng một ngày. Hỏi An đã đi nghỉ mát bao nhiêu ngày?
+
+A. $10$ ngày
+B. $11$ ngày
+C. $15$ ngày
+D. $16$ ngày`,
       hints: [`Let the total number of days on holiday be $x$. Can you express the number of rainy mornings and rainy afternoons in terms of $x$?`, `Since it never rains in both the morning and afternoon of the same day, the total number of rainy days is exactly the sum of rainy mornings and rainy afternoons.`],
       answerKey: `C`,
       explanationEn: `Let $x$ be the total number of days An was on holiday.
@@ -971,6 +1051,11 @@ A. $1$
 B. $2$
 C. $6$
 D. $1$ or $6$`,
+      questionVi: `Một số chia hết cho $2$ và chia cho $5$ dư $1$ có chữ số tận cùng là:
+A. $1$
+B. $2$
+C. $6$
+D. $1$ hoặc $6$`,
       hints: [`What must the last digit of a number be if it is divisible by $2$?`, `If a number leaves a remainder of $1$ when divided by $5$, what are the possible last digits? Which of these is also even?`],
       answerKey: `C`,
       explanationEn: `A number divisible by $2$ must end in $0, 2, 4, 6,$ or $8$.
@@ -990,6 +1075,12 @@ A. $a = 7, b = 0$.
 B. $a = 8, b = 0$.
 C. $a = 2, b = 5$.
 D. Both A and C are correct.`,
+      questionVi: `Tìm $a$ và $b$ sao cho $\\overline{a56b}$ chia hết cho 45.
+
+A. $a = 7, b = 0$.
+B. $a = 8, b = 0$.
+C. $a = 2, b = 5$.
+D. Cả A và C đều đúng.`,
       hints: [`If a number is divisible by 45, what two smaller, coprime numbers must it be divisible by?`, `What are the possible values for the last digit $b$ for the number to be divisible by 5? Check each case for divisibility by 9.`],
       answerKey: `D`,
       explanationEn: `For a number to be divisible by 45, it must be divisible by both 5 and 9.
@@ -1006,6 +1097,7 @@ Both A and C are correct.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Calculate the area of a square, given that its perimeter is $16\\text{ cm}$.`,
+      questionVi: `Tính diện tích của một hình vuông, biết chu vi của nó là $16\\text{ cm}$.`,
       hints: [`If you know the perimeter of a square, how can you find its side length?`, `Once you have the side length, how do you calculate the area?`],
       answerKey: `16 cm^2`,
       explanationEn: `The side length of the square is $16 \\div 4 = 4\\text{ cm}$.
@@ -1019,6 +1111,11 @@ The area of the square is $4 \\times 4 = 16\\text{ cm}^2$.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find all two-digit natural numbers that leave a remainder of $1$ when divided by $2$, a remainder of $2$ when divided by $3$, and a remainder of $4$ when divided by $5$.
+A. $29, 59, 89$
+B. $20, 39, 56$
+C. $50, 79, 34$
+D. $21, 30, 60$`,
+      questionVi: `Tìm tất cả các số tự nhiên có hai chữ số mà khi chia cho $2$ dư $1$, chia cho $3$ dư $2$, chia cho $5$ dư $4$.
 A. $29, 59, 89$
 B. $20, 39, 56$
 C. $50, 79, 34$
@@ -1049,6 +1146,7 @@ Thus, option A is correct.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find $x \\in \\mathbb{N}$, given: $3^x - 21 = 6^6 : 6^5$`,
+      questionVi: `Tìm $x \\in \\mathbb{N}$, biết: $3^x - 21 = 6^6 : 6^5$`,
       hints: [`Simplify the right side of the equation first. What is $6^6 : 6^5$?`, `Now you have $3^x - 21 = 6$. How can you find $3^x$?`],
       answerKey: `3`,
       explanationEn: `First, simplify the right side using exponent rules: $6^6 : 6^5 = 6^{6-5} = 6^1 = 6$. The equation becomes $3^x - 21 = 6$. Add 21 to both sides: $3^x = 6 + 21 = 27$. Since $27 = 3^3$, we have $3^x = 3^3$, so $x = 3$.`,
@@ -1061,6 +1159,12 @@ Thus, option A is correct.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `A packet of $15$ chocolate bars is sold for $\\$60$. If bought individually, each bar costs $\\$5$. How much money do you save by buying the packet of $15$ bars instead of buying $15$ individual bars?
+
+A. $\\$15$
+B. $\\$10$
+C. $\\$16$
+D. $\\$5$`,
+      questionVi: `Một gói gồm $15$ thanh sô-cô-la được bán với giá $\\$60$. Nếu mua lẻ, mỗi thanh có giá $\\$5$. Hỏi mua cả gói $15$ thanh thì tiết kiệm được bao nhiêu tiền so với mua $15$ thanh lẻ?
 
 A. $\\$15$
 B. $\\$10$
@@ -1084,6 +1188,11 @@ A. $59$
 B. $58$
 C. $57$
 D. $56$`,
+      questionVi: `Một cửa hàng có $465\\text{ kg}$ gạo cần đóng vào các túi nhỏ. Mỗi túi chứa được nhiều nhất $8\\text{ kg}$. Hỏi cần ít nhất bao nhiêu túi để đựng hết số gạo đó?
+A. $59$
+B. $58$
+C. $57$
+D. $56$`,
       hints: [`How many full $8\\text{ kg}$ bags can you make from $465\\text{ kg}$ of rice?`, `What happens to the remaining rice? Do you need another bag for it?`],
       answerKey: `A`,
       explanationEn: `We divide $465$ by $8$: $465 = 8 \\times 58 + 1$.
@@ -1098,6 +1207,12 @@ We need one more bag for the remaining $1\\text{ kg}$, so the total number of ba
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Find $a$ and $b$ so that $\\overline{46ab}$ is divisible by $2$, $3$, $5$, and $9$.
+
+A. $a = 0; b = 6$
+B. $a = 6; b = 0$
+C. $a = 8; b = 0$
+D. $a = 0; b = 8$`,
+      questionVi: `Tìm $a$ và $b$ sao cho $\\overline{46ab}$ chia hết cho $2$, $3$, $5$ và $9$.
 
 A. $a = 0; b = 6$
 B. $a = 6; b = 0$
@@ -1121,6 +1236,7 @@ Therefore, $a = 8$ and $b = 0$.`,
     sourceType: `sgk_vietnam`,
     worksheetData: {
       questionEn: `Calculate the perimeter and area of the parallelogram $ABCD$ (as shown in the figure). Given $AD = 6\\text{ cm}$, $AB = 10\\text{ cm}$, $DH = 9\\text{ cm}$.`,
+      questionVi: `Tính chu vi và diện tích của hình bình hành $ABCD$ (như hình vẽ). Biết $AD = 6\\text{ cm}$, $AB = 10\\text{ cm}$, $DH = 9\\text{ cm}$.`,
       hints: [`What is the formula for the perimeter of a parallelogram?`, `What is the formula for the area of a parallelogram? Make sure to use the correct base and corresponding height.`],
       answerKey: `Perimeter: 32 cm, Area: 90 cm^2`,
       explanationEn: `The perimeter of the parallelogram is $2 \\times (10 + 6) = 32\\text{ cm}$.

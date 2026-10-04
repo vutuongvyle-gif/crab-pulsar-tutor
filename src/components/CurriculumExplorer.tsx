@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DUAL_CURRICULUM_BANK, type CurriculumExercise } from "@/data/curriculum_exercises";
 import { WEEK_META } from "@/data/curriculum";
 import MathText from "@/components/MathText";
+import { useLocaleStore } from "@/store/localeStore";
 
 const DAYS = [
   { dayIndex: 1, label: "Monday", nameVi: "Thứ Hai" },
@@ -17,6 +18,7 @@ const WEEKS = Array.from({ length: 9 }, (_, i) => i + 1);
 
 export default function CurriculumExplorer() {
   const [selectedWeek, setSelectedWeek] = useState<number>(1);
+  const locale = useLocaleStore((s) => s.locale);
 
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
 
@@ -91,6 +93,12 @@ export default function CurriculumExplorer() {
                 ) : (
                   exercises.map((item, idx) => {
                     const isNZ = item.sourceType === "startup_maths";
+                    // Vietnamese UI shows the original SGK source text when we have it;
+                    // otherwise fall back to the English localization.
+                    const questionText =
+                      locale === "vi" && item.worksheetData?.questionVi
+                        ? item.worksheetData.questionVi
+                        : item.worksheetData?.questionEn;
                     return (
                       <div
                         key={item.id || idx}
@@ -110,9 +118,9 @@ export default function CurriculumExplorer() {
                         </div>
 
                         {/* SGK question content */}
-                        {item.worksheetData?.questionEn && (
+                        {questionText && (
                           <div className="mb-1 font-medium text-slate-800">
-                            <MathText text={item.worksheetData.questionEn} />
+                            <MathText text={questionText} />
                           </div>
                         )}
 
