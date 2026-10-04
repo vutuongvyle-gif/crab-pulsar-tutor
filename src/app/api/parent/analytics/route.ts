@@ -10,14 +10,20 @@ const MAX_CHAT_ROWS = 150;
 const MAX_CHAT_SESSIONS = 5;
 
 interface LessonHistoryRow {
-  lesson_date: string;
-  quiz_correct: number | null;
-  quiz_total: number | null;
-  duration_minutes: number;
-  video_watch_pct: number | null;
-  visual_model_opened: boolean | null;
-  is_on_schedule: boolean | null;
-  signed_off_at: string;
+  lesson_date: string | null;
+  created_at: string | null;
+  completed_at: string | null;
+  video_watch_percent: number | null;
+  quiz_accuracy: number | null;
+}
+
+/** Resolve a row's calendar day, tolerating a missing/null `lesson_date`. */
+function resolveLessonDate(item: LessonHistoryRow): string {
+  return (
+    item.lesson_date ??
+    (item.completed_at || item.created_at)?.split("T")[0] ??
+    new Date().toISOString().split("T")[0]
+  );
 }
 
 interface ChatMessageRow {
@@ -61,12 +67,10 @@ export async function POST(req: NextRequest) {
     const [historyRes, chatRes] = await Promise.all([
       supabase
         .from("lesson_history")
-        .select(
-          "lesson_date, quiz_correct, quiz_total, duration_minutes, video_watch_pct, visual_model_opened, is_on_schedule, signed_off_at"
-        )
+        .select("lesson_date, created_at, completed_at, video_watch_percent, quiz_accuracy")
         .eq("student_id", body.studentId)
         .gte("lesson_date", startOfDaysAgo(LOOKBACK_DAYS))
-        .order("signed_off_at", { ascending: false }),
+        .order("created_at", { ascending: false }),
       supabase
         .from("chat_messages")
         .select("session_id, lesson_id, role, content, created_at")
@@ -82,9 +86,10 @@ export async function POST(req: NextRequest) {
     const chatRowsDesc = (chatRes.data ?? []) as ChatMessageRow[];
 
     // --- KPIs ---------------------------------------------------------------------------------
-    const mostRecent = history[0]; // already ordered desc by signed_off_at
+    // `history` may be empty (no telemetry yet) — every access below is null-safe.
+    const mostRecent = history[0]; // already ordered desc by created_at
     const lastChatAt = chatRowsDesc[0]?.created_at ?? null;
-    const lastHistoryAt = mostRecent?.signed_off_at ?? null;
+    const lastHistoryAt = mostRecent?.completed_at ?? mostRecent?.created_at ?? null;
     const lastActiveISO =
       lastChatAt && lastHistoryAt
         ? new Date(lastChatAt) > new Date(lastHistoryAt)
@@ -92,31 +97,26 @@ export async function POST(req: NextRequest) {
           : lastHistoryAt
         : (lastChatAt ?? lastHistoryAt);
 
-    const watchPercents = history.map((h) => h.video_watch_pct).filter((v): v is number => v != null);
+    const watchPercents = history.map((h) => h.video_watch_percent).filter((v): v is number => v != null);
     const avgVideoWatchPercent =
       watchPercents.length > 0 ? Math.round(watchPercents.reduce((a, b) => a + b, 0) / watchPercents.length) : null;
 
-    const visualFlags = history.map((h) => h.visual_model_opened).filter((v): v is boolean => v != null);
-    const visualEngagementPercent =
-      visualFlags.length > 0 ? Math.round((visualFlags.filter(Boolean).length / visualFlags.length) * 100) : null;
-
-    const latestQuizRow = history.find((h) => h.quiz_total != null && h.quiz_total > 0);
-    const latestQuizAccuracyPercent = latestQuizRow
-      ? Math.round(((latestQuizRow.quiz_correct ?? 0) / latestQuizRow.quiz_total!) * 100)
-      : null;
+    const latestQuizRow = history.find((h) => h.quiz_accuracy != null);
+    const latestQuizAccuracyPercent =
+      latestQuizRow?.quiz_accuracy != null ? Math.round(latestQuizRow.quiz_accuracy) : null;
 
     const kpis: AnalyticsKpis = {
       lastActiveISO,
-      onSchedule: mostRecent?.is_on_schedule ?? null,
+      onSchedule: null,
       avgVideoWatchPercent,
-      visualEngagementPercent,
+      visualEngagementPercent: null,
       latestQuizAccuracyPercent,
     };
 
     // --- 7-day activity breakdown --------------------------------------------------------------
     const byDate = new Map<string, DayActivity>();
     for (const row of history) {
-      const key = row.lesson_date;
+      const key = resolveLessonDate(row);
       const entry = byDate.get(key) ?? {
         dateISO: key,
         durationMinutes: 0,
@@ -124,10 +124,7 @@ export async function POST(req: NextRequest) {
         quizCorrect: 0,
         quizTotal: 0,
       };
-      entry.durationMinutes += row.duration_minutes ?? 0;
       entry.completions += 1;
-      entry.quizCorrect += row.quiz_correct ?? 0;
-      entry.quizTotal += row.quiz_total ?? 0;
       byDate.set(key, entry);
     }
     const last7Days = Array.from(byDate.values()).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
