@@ -32,6 +32,22 @@ const DICTIONARY = {
   landingLoadingProfiles: { en: "Loading profiles...", vi: "Đang tải hồ sơ..." },
   landingNoProfiles: { en: "No student profiles found yet.", vi: "Chưa tìm thấy hồ sơ học sinh nào." },
   landingDaysStreak: { en: "day streak", vi: "ngày liên tiếp" },
+  landingStudentAccessTitle: { en: "Student Access", vi: "Cổng Học Sinh" },
+  landingStudentAccessSubtitle: {
+    en: "Year 7 Dual-Curriculum Quest • Log in with your passcode",
+    vi: "Hành Trình Song Ngữ Kép Lớp 7 • Đăng nhập bằng mã số của bạn",
+  },
+  landingEnterStudentPortal: { en: "Enter Student Portal", vi: "Vào Cổng Học Sinh" },
+
+  // Student Access login modal
+  studentLoginTitle: { en: "Student Login", vi: "Đăng Nhập Học Sinh" },
+  studentLoginChooseProfile: { en: "Choose your profile", vi: "Chọn hồ sơ của bạn" },
+  studentLoginPasscodeLabel: { en: "4-Digit Passcode", vi: "Mã Số 4 Chữ Số" },
+  studentLoginSubmit: { en: "Log In", vi: "Đăng Nhập" },
+  studentLoginVerifying: { en: "Verifying...", vi: "Đang xác minh..." },
+  studentLoginSelectFirst: { en: "Select a student profile first.", vi: "Hãy chọn hồ sơ học sinh trước." },
+  studentLoginIncorrect: { en: "Incorrect passcode. Please try again.", vi: "Mã số không đúng. Vui lòng thử lại." },
+  commonClose: { en: "Close", vi: "Đóng" },
 
   // Student dashboard
   weekWord: { en: "Week", vi: "Tuần" },

@@ -1,12 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
-import ProfileSwitcher from "@/components/ProfileSwitcher";
+import StudentLoginModal from "@/components/StudentLoginModal";
 import { useT } from "@/lib/i18n";
 
 export default function LandingPage() {
   const t = useT();
+  const [loginOpen, setLoginOpen] = useState(false);
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-slate-100">
@@ -36,12 +38,20 @@ export default function LandingPage() {
         </div>
 
         <div className="mx-auto mt-10 grid w-full max-w-4xl grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-          <div className="flex h-full flex-col">
-            <p className="mb-3 text-left text-sm font-semibold text-slate-300">{t("landingWhoIsLearning")}</p>
-            <div className="flex-1">
-              <ProfileSwitcher />
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => setLoginOpen(true)}
+            className="group flex h-full flex-col items-start rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left transition hover:border-sky-500/50 hover:bg-slate-900"
+          >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500/10 text-xl">
+              🧑‍🚀
+            </span>
+            <span className="mt-4 font-semibold text-slate-100">{t("landingStudentAccessTitle")}</span>
+            <span className="mt-1 text-xs text-slate-400">{t("landingStudentAccessSubtitle")}</span>
+            <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-sky-400 group-hover:text-sky-300">
+              {t("landingEnterStudentPortal")} <ArrowRight className="h-4 w-4" />
+            </span>
+          </button>
 
           <Link
             href="/parent-dashboard"
@@ -63,6 +73,8 @@ export default function LandingPage() {
 
         <p className="mt-12 text-xs text-slate-500">Built with passion by Serena Le — LocVy Project (Auckland, 2026)</p>
       </main>
+
+      {loginOpen && <StudentLoginModal onClose={() => setLoginOpen(false)} />}
     </div>
   );
 }

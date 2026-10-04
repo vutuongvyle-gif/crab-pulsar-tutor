@@ -47,12 +47,12 @@ function DayCard({
         onClick={() => onReview(lesson.id)}
         className="flex h-full flex-col gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
       >
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wide text-emerald-500">{lesson.day}</span>
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+        <div className="flex items-center justify-between gap-2">
+          <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-emerald-500">{lesson.day}</span>
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
         </div>
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-900">
-          <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
+        <p className="flex items-start gap-1.5 text-xs font-semibold text-emerald-900">
+          <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{lesson.title}</span>
         </p>
         <div className="mt-auto space-y-0.5 text-xs text-emerald-700">
           <p>{new Date(attempt!.dateISO).toLocaleDateString("en-NZ", { month: "short", day: "numeric" })}</p>
@@ -74,15 +74,15 @@ function DayCard({
           clickable ? "transition hover:-translate-y-0.5" : ""
         }`}
       >
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wide text-sky-500">{lesson.day}</span>
-          <span className="relative flex h-2.5 w-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-sky-500">{lesson.day}</span>
+          <span className="relative flex h-2.5 w-2.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-500" />
           </span>
         </div>
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-          <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
+        <p className="flex items-start gap-1.5 text-xs font-semibold text-slate-800">
+          <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{lesson.title}</span>
         </p>
         <div className="mt-auto">
           {clickable ? (
@@ -112,12 +112,14 @@ function DayCard({
           clickable ? "transition hover:-translate-y-0.5 hover:shadow-md" : "opacity-70"
         }`}
       >
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wide text-amber-500">{lesson.day}</span>
-          <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">{t("hubCatchUp")}</span>
+        <div className="flex items-center justify-between gap-2">
+          <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-amber-500">{lesson.day}</span>
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">
+            {t("hubCatchUp")}
+          </span>
         </div>
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-900">
-          <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
+        <p className="flex items-start gap-1.5 text-xs font-semibold text-amber-900">
+          <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{lesson.title}</span>
         </p>
         <div className="mt-auto text-xs font-medium text-amber-600">
           {clickable ? t("hubNotDoneYet") : t("hubComingSoon")}
@@ -141,14 +143,14 @@ function DayCard({
           clickable ? "transition hover:-translate-y-0.5 hover:shadow-md" : "opacity-70"
         }`}
       >
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wide text-violet-500">{lesson.day}</span>
-          <span className="flex items-center gap-1 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">
-            <Unlock className="h-2.5 w-2.5" /> {t("hubUnlockedEarly")}
+        <div className="flex items-center justify-between gap-2">
+          <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-violet-500">{lesson.day}</span>
+          <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold text-violet-700">
+            <Unlock className="h-2.5 w-2.5 shrink-0" /> {t("hubUnlockedEarly")}
           </span>
         </div>
-        <p className="flex items-center gap-1.5 text-sm font-semibold text-violet-900">
-          <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
+        <p className="flex items-start gap-1.5 text-xs font-semibold text-violet-900">
+          <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{lesson.title}</span>
         </p>
         <div className="mt-auto text-xs font-medium text-violet-600">
           {clickable ? t("hubUnlockedEarlyNote") : t("hubComingSoon")}
@@ -167,12 +169,12 @@ function DayCard({
   // "upcoming" (current week, locked preview) or "not-completed" (a past week, permanently over)
   return (
     <div className="flex h-full flex-col gap-2 rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-4 opacity-70">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wide text-slate-400">{lesson.day}</span>
-        <Lock className="h-3.5 w-3.5 text-slate-300" />
+      <div className="flex items-center justify-between gap-2">
+        <span className="shrink-0 text-xs font-bold uppercase tracking-wide text-slate-400">{lesson.day}</span>
+        <Lock className="h-3.5 w-3.5 shrink-0 text-slate-300" />
       </div>
-      <p className="flex items-center gap-1.5 text-sm font-medium text-slate-500">
-        <Icon className="h-3.5 w-3.5 shrink-0" /> {lesson.title}
+      <p className="flex items-start gap-1.5 text-xs font-medium text-slate-500">
+        <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">{lesson.title}</span>
       </p>
       <p className="mt-auto text-xs text-slate-400">
         {status === "upcoming" ? `${t("hubUnlocks")} ${lesson.day}` : t("hubNotCompleted")}
@@ -238,11 +240,15 @@ export default function WeeklyProgressHub({
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+      <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
         {lessons.map((lesson) => {
           const attempt = attemptByLessonId.get(lesson.id);
           const status = computeDayStatus({ lesson, completed: Boolean(attempt), isCurrentWeek, lockOverride });
-          return <DayCard key={lesson.id} lesson={lesson} attempt={attempt} status={status} onReview={onReview} />;
+          return (
+            <div key={lesson.id} className="min-w-[155px] flex-shrink-0 snap-start">
+              <DayCard lesson={lesson} attempt={attempt} status={status} onReview={onReview} />
+            </div>
+          );
         })}
       </div>
     </div>

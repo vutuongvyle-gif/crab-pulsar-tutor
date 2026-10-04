@@ -1,11 +1,101 @@
 "use client";
 
 import { useState } from "react";
-import { Flame, Loader2, Plus, Trash2, UserPlus, Zap } from "lucide-react";
-import type { ArchiveStudentResponseBody, CreateStudentResponseBody, StudentProfile } from "@/types/student";
+import { Flame, KeyRound, Loader2, Plus, Trash2, UserPlus, Zap } from "lucide-react";
+import type {
+  ArchiveStudentResponseBody,
+  CreateStudentResponseBody,
+  ResetStudentPasscodeResponseBody,
+  StudentProfile,
+} from "@/types/student";
 
 const AVATAR_CHOICES = ["🧑‍🚀", "👧", "🦸", "🐯", "🦊", "🐼", "🧑‍🔬", "🐸"];
 const GRADE_CHOICES = ["Year 5", "Year 6", "Year 7", "Year 8", "Year 9", "Year 10"];
+const DEFAULT_PASSCODE = "1234";
+
+function PasscodeReset({ studentId, pin }: { studentId: string; pin: string }) {
+  const [open, setOpen] = useState(false);
+  const [passcode, setPasscode] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSave() {
+    if (passcode.length !== 4) return;
+    setSaving(true);
+    setStatus("idle");
+    setError(null);
+    try {
+      const res = await fetch("/api/parent/students", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin, studentId, passcode }),
+      });
+      const data: ResetStudentPasscodeResponseBody = await res.json();
+      if (!res.ok || !data.success) {
+        setStatus("error");
+        setError(data.error ?? "Couldn't update the passcode.");
+        return;
+      }
+      setStatus("saved");
+      setPasscode("");
+      setTimeout(() => setOpen(false), 1200);
+    } catch {
+      setStatus("error");
+      setError("Couldn't reach the server.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex shrink-0 items-center gap-1 rounded-full p-1.5 text-slate-300 hover:bg-sky-50 hover:text-sky-600"
+        aria-label="Reset passcode"
+      >
+        <KeyRound className="h-4 w-4" />
+      </button>
+    );
+  }
+
+  return (
+    <div className="mt-3 rounded-lg bg-sky-50 p-2.5 text-xs">
+      <p className="font-medium text-sky-800">Set a new 4-digit passcode</p>
+      <div className="mt-2 flex items-center gap-2">
+        <input
+          type="password"
+          inputMode="numeric"
+          maxLength={4}
+          value={passcode}
+          onChange={(e) => setPasscode(e.target.value.replace(/\D/g, "").slice(0, 4))}
+          placeholder="1234"
+          className="w-20 rounded-lg border border-sky-200 bg-white px-2 py-1 text-center tracking-[0.3em] outline-none focus:border-sky-400"
+        />
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={saving || passcode.length !== 4}
+          className="rounded-lg bg-sky-600 px-2.5 py-1 font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+        >
+          {saving ? "Saving..." : "Save"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          disabled={saving}
+          className="rounded-lg border border-sky-200 px-2.5 py-1 font-semibold text-sky-700 hover:bg-sky-100"
+        >
+          Cancel
+        </button>
+      </div>
+      {status === "saved" && <p className="mt-1.5 font-medium text-emerald-700">Passcode updated.</p>}
+      {status === "error" && <p className="mt-1.5 font-medium text-rose-700">{error}</p>}
+    </div>
+  );
+}
 
 function StudentCard({
   student,
@@ -62,6 +152,7 @@ function StudentCard({
             </span>
           </div>
         </div>
+        <PasscodeReset studentId={student.id} pin={pin} />
         {canRemove && !confirming && (
           <button
             type="button"
@@ -120,19 +211,20 @@ export default function StudentManager({
   const [name, setName] = useState("");
   const [gradeLevel, setGradeLevel] = useState(GRADE_CHOICES[2]);
   const [avatar, setAvatar] = useState(AVATAR_CHOICES[0]);
+  const [passcode, setPasscode] = useState(DEFAULT_PASSCODE);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim() || passcode.length !== 4) return;
     setCreating(true);
     setError(null);
     try {
       const res = await fetch("/api/parent/students", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin, name: name.trim(), gradeLevel, avatar }),
+        body: JSON.stringify({ pin, name: name.trim(), gradeLevel, avatar, passcode }),
       });
       const data: CreateStudentResponseBody = await res.json();
       if (!res.ok || !data.success || !data.student) {
@@ -141,6 +233,7 @@ export default function StudentManager({
       }
       onStudentCreated(data.student);
       setName("");
+      setPasscode(DEFAULT_PASSCODE);
     } catch {
       setError("Couldn't reach the server.");
     } finally {
@@ -224,11 +317,26 @@ export default function StudentManager({
             </div>
           </div>
 
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-500">4-Digit Passcode</label>
+            <input
+              type="text"
+              inputMode="numeric"
+              maxLength={4}
+              value={passcode}
+              onChange={(e) => setPasscode(e.target.value.replace(/\D/g, "").slice(0, 4))}
+              placeholder={DEFAULT_PASSCODE}
+              disabled={!supabaseConfigured}
+              className="w-24 rounded-lg border border-slate-200 px-3 py-2 text-center text-sm tracking-[0.3em] outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 disabled:opacity-50"
+            />
+            <p className="mt-1 text-[11px] text-slate-400">Used to log in on the Student Access portal. Defaults to {DEFAULT_PASSCODE}.</p>
+          </div>
+
           {error && <p className="text-xs font-medium text-rose-600">{error}</p>}
 
           <button
             type="submit"
-            disabled={creating || !name.trim() || !supabaseConfigured}
+            disabled={creating || !name.trim() || passcode.length !== 4 || !supabaseConfigured}
             className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
           >
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}

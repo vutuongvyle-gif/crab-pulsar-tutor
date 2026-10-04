@@ -4,8 +4,8 @@ import type { StudentProfile } from "@/types/student";
 /**
  * The single-student fallback this app has always had, used whenever Supabase isn't configured
  * (no cloud student directory exists in that mode — see getAllStudents). `xp`/`streak` here are
- * placeholders; the caller (ProfileSwitcher) overwrites them with this device's real local numbers
- * for the id "steve" before rendering.
+ * placeholders; the caller (the landing page's Student Access card) overwrites them with this
+ * device's real local numbers for the id "steve" before rendering.
  */
 export const DEFAULT_STUDENT: StudentProfile = {
   id: STUDENT_ID,
@@ -16,6 +16,9 @@ export const DEFAULT_STUDENT: StudentProfile = {
   streak: 0,
 };
 
+/** Every student's passcode until a parent changes it — see supabase/schema.sql's `profiles.passcode`. */
+export const DEFAULT_STUDENT_PASSCODE = "1234";
+
 interface ProfileRow {
   id: string;
   name: string | null;
@@ -23,6 +26,7 @@ interface ProfileRow {
   avatar: string | null;
   xp: number;
   streak: number;
+  passcode?: string | null;
 }
 
 function toStudentProfile(row: ProfileRow): StudentProfile {
@@ -79,6 +83,13 @@ export interface CreateStudentInput {
   name: string;
   gradeLevel: string;
   avatar: string;
+  /** 4-digit login passcode for the Student Access portal. Defaults to DEFAULT_STUDENT_PASSCODE. */
+  passcode?: string;
+}
+
+/** Exactly 4 digits — enforced both on create and on a parent-initiated reset. */
+export function isValidPasscode(passcode: string | undefined | null): passcode is string {
+  return typeof passcode === "string" && /^\d{4}$/.test(passcode);
 }
 
 export interface CreateStudentResult {
@@ -116,6 +127,7 @@ export async function createStudent(input: CreateStudentInput): Promise<CreateSt
       // Explicit rather than relying on the column default — this app has repeatedly found live
       // Supabase schemas drifted from supabase/schema.sql, so being explicit here is cheap insurance.
       archived: false,
+      passcode: isValidPasscode(input.passcode) ? input.passcode : DEFAULT_STUDENT_PASSCODE,
     });
     if (insertError) throw new Error(insertError.message);
 
@@ -156,5 +168,72 @@ export async function archiveStudent(studentId: string): Promise<ArchiveStudentR
     return { success: true };
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : "Unknown error removing student." };
+  }
+}
+
+export interface VerifyStudentPasscodeResult {
+  success: boolean;
+  error?: string;
+  student?: StudentProfile;
+}
+
+/**
+ * Checks a 4-digit passcode against a student profile for the landing page's Student Access
+ * login (see /api/student/verify-pin) — the student-facing counterpart to PARENT_PIN. Without
+ * Supabase there's no per-student passcode store, so the single built-in default student accepts
+ * DEFAULT_STUDENT_PASSCODE, same as every other offline-mode fallback in this file.
+ */
+export async function verifyStudentPasscode(studentId: string, passcode: string): Promise<VerifyStudentPasscodeResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    if (studentId === DEFAULT_STUDENT.id && passcode === DEFAULT_STUDENT_PASSCODE) {
+      return { success: true, student: DEFAULT_STUDENT };
+    }
+    return { success: false, error: "Incorrect passcode. Please try again." };
+  }
+
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, name, grade_level, avatar, xp, streak, passcode")
+      .eq("id", studentId)
+      .eq("role", "student")
+      .eq("archived", false)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!data) return { success: false, error: "Student profile not found." };
+
+    const row = data as ProfileRow;
+    // Schema-drift safety net: an existing row written before the `passcode` column was added
+    // reads back null here, not missing — so it still falls back to the documented default.
+    const storedPasscode = row.passcode ?? DEFAULT_STUDENT_PASSCODE;
+    if (storedPasscode !== passcode) return { success: false, error: "Incorrect passcode. Please try again." };
+    return { success: true, student: toStudentProfile(row) };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : "Unknown error verifying passcode." };
+  }
+}
+
+export interface UpdateStudentPasscodeResult {
+  success: boolean;
+  error?: string;
+}
+
+/** Parent-initiated passcode reset (see Parent Dashboard's "Manage Students" tab). */
+export async function updateStudentPasscode(studentId: string, passcode: string): Promise<UpdateStudentPasscodeResult> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { success: false, error: "Supabase isn't configured — student profiles need a cloud directory." };
+  }
+  if (!isValidPasscode(passcode)) {
+    return { success: false, error: "Passcode must be exactly 4 digits." };
+  }
+
+  try {
+    const { error } = await supabase.from("profiles").update({ passcode }).eq("id", studentId);
+    if (error) throw new Error(error.message);
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : "Unknown error updating passcode." };
   }
 }

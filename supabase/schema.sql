@@ -27,6 +27,9 @@ create table if not exists profiles (
   streak integer not null default 0,
   badges text[] not null default '{}',
   role text not null default 'student' check (role in ('student', 'parent')),
+  -- Student Access login (see /api/student/verify-pin) — a 4-digit passcode a student enters to
+  -- pick their own profile on a shared device, separate from the parent-only PARENT_PIN.
+  passcode text not null default '1234',
   -- Soft-delete flag for the Parent Dashboard's "remove student" action (see
   -- POST/DELETE /api/parent/students) — archived profiles are hidden from the Profile Switcher
   -- and Parent Dashboard but never hard-deleted, since lesson_history/chat_messages/etc. all
@@ -40,6 +43,7 @@ alter table profiles add column if not exists name text not null default 'Steve'
 alter table profiles add column if not exists grade_level text not null default 'Year 7';
 alter table profiles add column if not exists avatar text not null default '🧑‍🚀';
 alter table profiles add column if not exists archived boolean not null default false;
+alter table profiles add column if not exists passcode text not null default '1234';
 
 -- One row per completed, parent-signed-off lesson.
 create table if not exists lesson_history (
