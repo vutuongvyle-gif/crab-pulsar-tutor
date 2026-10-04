@@ -79,34 +79,44 @@ alter table lesson_history add column if not exists scratchpad_png text;
 
 create index if not exists lesson_history_student_id_idx on lesson_history (student_id, signed_off_at desc);
 
--- AI memory ledger: short natural-language notes + structured weak topics, written after each
--- session, so a server-side Gemini call (or a future feature) can pull the latest row instead of
--- relying solely on whatever is in the client's localStorage.
+-- AI memory ledger + persistent pedagogical memory, merged into one table.
+--
+-- Two shapes share this table:
+--   1. Session-level ledger rows (written after each signed-off session): `summary` +
+--      `weak_topics`, read by src/lib/chatSync.ts's fetchRecentChatContext for continuity.
+--   2. Per-concept pedagogical memory rows (upserted by /api/tutor-chat after each turn):
+--      `concept` + `status` + `notes`, read by src/lib/studentMemory.ts and prepended to the
+--      Socratic system prompt so known knowledge gaps steer scaffolding from the first turn.
+-- `status` is a coarse tri-state so the tutor can distinguish "already mastered, don't re-drill"
+-- from "needs_practice, scaffold harder".
 create table if not exists student_memory (
   id uuid primary key default gen_random_uuid(),
-  student_id text not null references profiles (id),
-  summary text not null,
+  student_id text not null references profiles (id) on delete cascade,
+  -- Shape 1: session-level ledger.
+  summary text,
   weak_topics text[] not null default '{}',
-  created_at timestamptz not null default now()
-);
-
-create index if not exists student_memory_student_id_idx on student_memory (student_id, created_at desc);
-
--- Persistent pedagogical memory: one row per (student, concept) pair, upserted by
--- /api/tutor-chat after each turn so the Socratic engine can prepend known knowledge gaps
--- to its system prompt on the next request. `status` is a coarse tri-state so the tutor can
--- distinguish "already mastered, don't re-drill" from "needs_practice, scaffold harder".
-create table if not exists student_memory (
-  id uuid primary key default gen_random_uuid(),
-  student_id text references profiles (id) on delete cascade,
-  concept text not null,
-  status text not null check (status in ('mastered', 'needs_practice', 'review_pending')),
+  -- Shape 2: per-concept pedagogical memory.
+  concept text,
+  status text check (status in ('mastered', 'needs_practice', 'review_pending')),
   notes text,
+  created_at timestamptz not null default now(),
   last_updated timestamptz default now(),
+  -- Only enforce uniqueness for the per-concept shape; ledger rows (concept IS NULL) are
+  -- append-only and must not collide with each other.
   unique (student_id, concept)
 );
 
-create index if not exists student_memory_student_id_idx on student_memory (student_id, last_updated desc);
+-- Backfill columns for projects that already ran an earlier version of this file.
+alter table student_memory add column if not exists summary text;
+alter table student_memory add column if not exists weak_topics text[] not null default '{}';
+alter table student_memory add column if not exists concept text;
+alter table student_memory add column if not exists status text;
+alter table student_memory add column if not exists notes text;
+alter table student_memory add column if not exists created_at timestamptz not null default now();
+alter table student_memory add column if not exists last_updated timestamptz default now();
+
+create index if not exists student_memory_student_id_idx on student_memory (student_id, created_at desc);
+create index if not exists student_memory_student_concept_idx on student_memory (student_id, last_updated desc);
 
 -- One row per chat turn (both Steve's question and the tutor's reply) from the Socratic
 -- TutorChat widget. `session_id` groups the turns of one open-panel conversation together;

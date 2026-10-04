@@ -44,7 +44,7 @@ export async function fetchRecentChatContext(studentId: string, limit = 10): Pro
         .limit(limit),
       supabase
         .from("student_memory")
-        .select("summary, weak_topics, created_at")
+        .select("summary, weak_topics, concept, status, notes, created_at")
         .eq("student_id", studentId)
         .order("created_at", { ascending: false })
         .limit(3),
@@ -55,11 +55,22 @@ export async function fetchRecentChatContext(studentId: string, limit = 10): Pro
       .reverse()
       .map((row) => ({ role: row.role as "user" | "model", content: row.content as string }));
 
-    const memoryNotes = (memoryRes.data ?? []).map((row) => {
-      const weakTopics = row.weak_topics as string[] | null;
-      const weakPart = weakTopics && weakTopics.length > 0 ? ` (weak topics: ${weakTopics.join(", ")})` : "";
-      return `${row.summary as string}${weakPart}`;
-    });
+    // The merged `student_memory` table holds two row shapes (see supabase/schema.sql): session
+    // ledger rows (`summary` + `weak_topics`) and per-concept pedagogical rows (`concept` +
+    // `status` + `notes`). Render whichever shape this row actually is.
+    const memoryNotes = (memoryRes.data ?? [])
+      .map((row) => {
+        if (row.concept) {
+          const statusPart = row.status ? ` — ${row.status}` : "";
+          const notesPart = row.notes ? ` (${row.notes})` : "";
+          return `${row.concept}${statusPart}${notesPart}`;
+        }
+        if (!row.summary) return null;
+        const weakTopics = row.weak_topics as string[] | null;
+        const weakPart = weakTopics && weakTopics.length > 0 ? ` (weak topics: ${weakTopics.join(", ")})` : "";
+        return `${row.summary as string}${weakPart}`;
+      })
+      .filter((note): note is string => note !== null);
 
     return { priorTurns, memoryNotes };
   } catch {
