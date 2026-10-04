@@ -222,7 +222,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
   );
 }
 
-export default function CurriculumExplorer() {
+export default function CurriculumExplorer({ adminView = false }: { adminView?: boolean }) {
   const weekRanges = useMemo(
     () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
     []
