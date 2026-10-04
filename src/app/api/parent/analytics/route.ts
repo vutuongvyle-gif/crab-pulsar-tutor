@@ -10,20 +10,42 @@ const MAX_CHAT_ROWS = 150;
 const MAX_CHAT_SESSIONS = 5;
 
 interface LessonHistoryRow {
-  lesson_date: string | null;
-  created_at: string | null;
-  completed_at: string | null;
-  video_watch_percent: number | null;
-  quiz_accuracy: number | null;
+  id?: string;
+  student_id?: string;
+  lesson_date?: string | null;
+  created_at?: string | null;
+  completed_at?: string | null;
+  video_watch_percent?: number | null;
+  quiz_accuracy?: number | null;
 }
 
 /** Resolve a row's calendar day, tolerating a missing/null `lesson_date`. */
 function resolveLessonDate(item: LessonHistoryRow): string {
   return (
-    item.lesson_date ??
-    (item.completed_at || item.created_at)?.split("T")[0] ??
+    item.lesson_date ||
+    item.completed_at?.split("T")[0] ||
+    item.created_at?.split("T")[0] ||
     new Date().toISOString().split("T")[0]
   );
+}
+
+/** Safe fallback payload returned whenever telemetry can't be loaded. */
+function fallbackPayload() {
+  return {
+    success: true,
+    supabaseConfigured: true,
+    kpis: {
+      lastActive: null,
+      avgVideoWatch: 0,
+      visualEngagement: 0,
+      latestQuizAccuracy: 0,
+    },
+    activity7Days: [],
+    telemetry: [],
+    last7Days: [],
+    chatSessions: [],
+    roadblockSummary: "",
+  };
 }
 
 interface ChatMessageRow {
@@ -67,9 +89,8 @@ export async function POST(req: NextRequest) {
     const [historyRes, chatRes] = await Promise.all([
       supabase
         .from("lesson_history")
-        .select("lesson_date, created_at, completed_at, video_watch_percent, quiz_accuracy")
+        .select("id, student_id, completed_at, created_at, video_watch_percent, quiz_accuracy")
         .eq("student_id", body.studentId)
-        .gte("lesson_date", startOfDaysAgo(LOOKBACK_DAYS))
         .order("created_at", { ascending: false }),
       supabase
         .from("chat_messages")
@@ -79,11 +100,17 @@ export async function POST(req: NextRequest) {
         .limit(MAX_CHAT_ROWS),
     ]);
 
-    if (historyRes.error) throw new Error(historyRes.error.message);
-    if (chatRes.error) throw new Error(chatRes.error.message);
+    // Telemetry tables/columns may be missing or empty — degrade gracefully rather than 502.
+    if (historyRes.error) {
+      console.error("[parent/analytics] lesson_history query failed:", historyRes.error.message);
+      return NextResponse.json(fallbackPayload());
+    }
+    if (chatRes.error) {
+      console.error("[parent/analytics] chat_messages query failed:", chatRes.error.message);
+    }
 
     const history = (historyRes.data ?? []) as LessonHistoryRow[];
-    const chatRowsDesc = (chatRes.data ?? []) as ChatMessageRow[];
+    const chatRowsDesc = (chatRes.error ? [] : (chatRes.data ?? [])) as ChatMessageRow[];
 
     // --- KPIs ---------------------------------------------------------------------------------
     // `history` may be empty (no telemetry yet) — every access below is null-safe.
@@ -112,6 +139,12 @@ export async function POST(req: NextRequest) {
       visualEngagementPercent: null,
       latestQuizAccuracyPercent,
     };
+
+    const telemetry = history.map((row) => ({
+      lessonDate: resolveLessonDate(row),
+      videoWatchPercent: row.video_watch_percent ?? null,
+      quizAccuracy: row.quiz_accuracy ?? null,
+    }));
 
     // --- 7-day activity breakdown --------------------------------------------------------------
     const byDate = new Map<string, DayActivity>();
@@ -150,11 +183,14 @@ export async function POST(req: NextRequest) {
       supabaseConfigured: true,
       kpis,
       last7Days,
+      activity7Days: last7Days,
+      telemetry,
       chatSessions,
       roadblockSummary,
     });
   } catch (err) {
-    const errorMessage = err instanceof Error ? err.message : "Unknown error loading analytics.";
-    return NextResponse.json({ success: false, supabaseConfigured: true, error: errorMessage }, { status: 502 });
+    // Never surface a 502 to the parent portal — return a safe, empty-but-valid payload.
+    console.error("[parent/analytics] unexpected error:", err instanceof Error ? err.message : err);
+    return NextResponse.json(fallbackPayload());
   }
 }
