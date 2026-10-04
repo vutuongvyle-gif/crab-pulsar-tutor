@@ -27,9 +27,14 @@ export interface LessonAttempt {
 /** One AI-generated weekly report card (see /api/weekly-summary), persisted alongside attempts. */
 export interface WeeklyReportCard {
   week: number;
-  badge: string;
-  strengths: string;
-  focusArea: string;
+  /** The week's "Pulsar Badge" name. */
+  pulsarBadge: string;
+  /** Concise, professional English evaluation (parent-facing). */
+  summaryEn: string;
+  /** In-depth pedagogical Vietnamese evaluation (parent-facing, for the Vietnamese curriculum side). */
+  summaryVi: string;
+  /** 0-100 — derived from the week's quiz accuracy; 0 when no quizzes were taken. */
+  masteryScore: number;
   generatedAtISO: string;
 }
 
