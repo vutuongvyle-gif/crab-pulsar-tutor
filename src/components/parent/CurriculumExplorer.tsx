@@ -171,7 +171,24 @@ function WeekBankPanel({ week }: { week: number }) {
                 />
               </div>
             )}
-            {activeVideoId && (
+            {activeVideoId && videoError && (
+              <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center">
+                <p className="max-w-md text-sm text-slate-600">
+                  {isVi
+                    ? "Video đang được cập nhật. Bạn có thể mở xem trực tiếp tại YouTube hoặc tham khảo tóm tắt kiến thức bên dưới."
+                    : "The video is being updated. You can open it directly on YouTube or review the concept summary below."}
+                </p>
+                <a
+                  href={`https://www.youtube.com/watch?v=${activeVideoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  {isVi ? "Xem trên YouTube ↗" : "Watch on YouTube ↗"}
+                </a>
+              </div>
+            )}
+            {activeVideoId && !videoError && (
               <a
                 href={`https://www.youtube.com/watch?v=${activeVideoId}`}
                 target="_blank"
@@ -267,6 +284,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
   const locale = useLocaleStore((s) => s.locale);
   const isVi = locale === "vi";
   const [lang, setLang] = useState<"en" | "vi">("en");
+  const [videoError, setVideoError] = useState(false);
   const idEn = extractYouTubeId(lesson.video.videoUrlEn);
   const idVi = extractYouTubeId(lesson.video.videoUrlVi);
   const activeId = lang === "en" ? idEn : idVi;
@@ -285,7 +303,10 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
         {idEn && (
           <button
             type="button"
-            onClick={() => setLang("en")}
+            onClick={() => {
+              setLang("en");
+              setVideoError(false);
+            }}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
               lang === "en" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
@@ -296,7 +317,10 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
         {idVi && (
           <button
             type="button"
-            onClick={() => setLang("vi")}
+            onClick={() => {
+              setLang("vi");
+              setVideoError(false);
+            }}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
               lang === "vi" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
@@ -305,7 +329,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
           </button>
         )}
       </div>
-      {activeId && (
+      {activeId && !videoError && (
         <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
           <iframe
             key={activeId}
@@ -314,7 +338,25 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
             title="Lesson video preview"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
+            onError={() => setVideoError(true)}
           />
+        </div>
+      )}
+      {activeId && videoError && (
+        <div className="flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center">
+          <p className="max-w-md text-sm text-slate-600">
+            {isVi
+              ? "Video đang được cập nhật. Bạn có thể mở xem trực tiếp tại YouTube hoặc tham khảo tóm tắt kiến thức bên dưới."
+              : "The video is being updated. You can open it directly on YouTube or review the concept summary below."}
+          </p>
+          <a
+            href={`https://www.youtube.com/watch?v=${activeId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+          >
+            {isVi ? "Xem trên YouTube ↗" : "Watch on YouTube ↗"}
+          </a>
         </div>
       )}
       <p className="mt-1 text-xs text-slate-400">
@@ -446,10 +488,12 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                     </p>
                   ))}
                 </div>
-                <p className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
-                  <span className="font-semibold">{isVi ? "Giải thích:" : "Explanation:"}</span>{" "}
-                  {isVi ? item.explanationVi ?? item.explanation : item.explanation}
-                </p>
+                <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-sm text-emerald-800">
+                  <span className="shrink-0 font-semibold text-emerald-900">
+                    {isVi ? "Giải thích:" : "Explanation:"}
+                  </span>
+                  <MathText text={isVi ? item.explanationVi ?? item.explanation : item.explanation} />
+                </div>
               </div>
             ))}
           </div>
