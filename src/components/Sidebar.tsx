@@ -39,6 +39,27 @@ export default function Sidebar() {
   // Parent portal: lesson clicks must stay in-page (no /lesson/[id] navigation).
   const isParentMode = pathname?.startsWith("/parent-dashboard") ?? false;
 
+  // Portal-specific accent palette. Parent = indigo/slate (managerial); student = sky/amber (energetic).
+  const accent = isParentMode
+    ? {
+        activeBg: "bg-indigo-50",
+        activeBorder: "border-l-4 border-indigo-600",
+        activeText: "text-indigo-700",
+        activeIcon: "text-indigo-600",
+        hoverBg: "hover:bg-indigo-50",
+        hoverText: "group-hover:text-indigo-700",
+        hoverIcon: "group-hover:text-indigo-600",
+      }
+    : {
+        activeBg: "bg-sky-50",
+        activeBorder: "border-l-4 border-sky-500",
+        activeText: "text-sky-700",
+        activeIcon: "text-sky-600",
+        hoverBg: "hover:bg-sky-50",
+        hoverText: "group-hover:text-sky-700",
+        hoverIcon: "group-hover:text-sky-600",
+      };
+
   const minWeek = WEEK_META[0]?.week ?? 1;
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
   const weekLessons = getLessonsForWeek(selectedWeek);
@@ -141,14 +162,16 @@ export default function Sidebar() {
                 <>
                   <Icon
                     className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      isActive ? "text-sky-600" : "text-slate-400 group-hover:text-sky-600"
+                      isActive ? accent.activeIcon : `text-slate-400 ${accent.hoverIcon}`
                     }`}
                   />
                   <span className="flex-1">
                     <span className="block text-xs font-semibold text-slate-400">{lesson.day}</span>
                     <span
-                      className={`block font-medium leading-snug ${
-                        isActive ? "text-sky-700" : "text-slate-700 group-hover:text-sky-700"
+                      className={`block leading-snug ${
+                        isActive
+                          ? `font-bold ${accent.activeText}`
+                          : `font-medium text-slate-700 ${accent.hoverText}`
                       }`}
                     >
                       {title}
@@ -171,7 +194,7 @@ export default function Sidebar() {
                     onClick={() => selectDay(lesson.day)}
                     aria-current={isActive ? "true" : undefined}
                     className={`group flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm ${
-                      isActive ? "bg-sky-50" : "hover:bg-sky-50"
+                      isActive ? `${accent.activeBg} ${accent.activeBorder}` : accent.hoverBg
                     }`}
                   >
                     {inner}
@@ -183,7 +206,7 @@ export default function Sidebar() {
                 <Link
                   key={lesson.id}
                   href={`/lesson/${lesson.id}`}
-                  className="group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
+                  className={`group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm ${accent.hoverBg}`}
                 >
                   {inner}
                 </Link>
@@ -195,10 +218,18 @@ export default function Sidebar() {
 
       <Link
         href="/parent-dashboard"
-        className="group mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-violet-50"
+        className={`group mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm ${
+          isParentMode ? "bg-indigo-50" : "hover:bg-indigo-50"
+        }`}
       >
-        <ShieldCheck className="h-4 w-4 shrink-0 text-violet-500" />
-        <span className="font-semibold text-slate-700 group-hover:text-violet-700">{t("sidebarParentDashboard")}</span>
+        <ShieldCheck className={`h-4 w-4 shrink-0 ${isParentMode ? "text-indigo-600" : "text-indigo-500"}`} />
+        <span
+          className={`font-semibold ${
+            isParentMode ? "text-indigo-700" : "text-slate-700 group-hover:text-indigo-700"
+          }`}
+        >
+          {t("sidebarParentDashboard")}
+        </span>
       </Link>
     </aside>
   );

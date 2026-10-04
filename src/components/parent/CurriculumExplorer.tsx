@@ -133,7 +133,7 @@ function WeekBankPanel({ week }: { week: number }) {
       {/* 3) Video Section */}
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <p className="mb-1 flex items-center gap-1.5 font-semibold text-slate-800">
-          <Video className="h-4 w-4 text-sky-600" />
+          <Video className="h-4 w-4 text-indigo-600" />
           {isVi ? "Video Bài Giảng" : "Lesson Video"}
         </p>
         {videos ? (
@@ -143,7 +143,7 @@ function WeekBankPanel({ week }: { week: number }) {
                 type="button"
                 onClick={() => setVideoLang("en")}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                  videoLang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  videoLang === "en" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
                 🇬🇧 English Video
@@ -152,7 +152,7 @@ function WeekBankPanel({ week }: { week: number }) {
                 type="button"
                 onClick={() => setVideoLang("vi")}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                  videoLang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  videoLang === "vi" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
                 🇻🇳 Video Tiếng Việt
@@ -176,7 +176,7 @@ function WeekBankPanel({ week }: { week: number }) {
                 href={`https://www.youtube.com/watch?v=${activeVideoId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-block text-xs font-semibold text-sky-600 hover:underline"
+                className="mt-2 inline-block text-xs font-semibold text-indigo-600 hover:underline"
               >
                 {isVi ? "Xem trực tiếp trên YouTube ↗" : "Watch directly on YouTube ↗"}
               </a>
@@ -214,7 +214,7 @@ function WeekBankPanel({ week }: { week: number }) {
             <section key={day} className="rounded-2xl border border-slate-200 bg-white p-4">
               <div className="mb-3 flex items-center justify-between">
                 <p className="flex items-center gap-1.5 font-semibold text-slate-800">
-                  <FileText className="h-4 w-4 text-sky-600" />
+                  <FileText className="h-4 w-4 text-indigo-600" />
                   {isVi ? DAY_LABELS_VI[day] : DAY_LABELS[day]}
                 </p>
               </div>
@@ -287,7 +287,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
             type="button"
             onClick={() => setLang("en")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-              lang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              lang === "en" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             🇬🇧 English Video
@@ -298,7 +298,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
             type="button"
             onClick={() => setLang("vi")}
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-              lang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              lang === "vi" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             🇻🇳 Video Tiếng Việt
@@ -421,7 +421,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
       {lesson.conceptCheck.multipleChoice.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
-            <ListChecks className="h-4 w-4 text-sky-600" /> {isVi ? "Trắc Nghiệm — Đáp Án" : "Quiz — Answer Key"}
+            <ListChecks className="h-4 w-4 text-indigo-600" /> {isVi ? "Trắc Nghiệm — Đáp Án" : "Quiz — Answer Key"}
           </p>
           <div className="space-y-4">
             {lesson.conceptCheck.multipleChoice.map((item, i) => (
@@ -458,7 +458,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
-          <FileText className="h-4 w-4 text-sky-600" /> {isVi ? "Luyện Tập" : "Practice"}
+          <FileText className="h-4 w-4 text-indigo-600" /> {isVi ? "Luyện Tập" : "Practice"}
         </p>
         {lesson.practice.kind === "worksheet" ? (
           <div>
@@ -596,7 +596,7 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
           <button
             type="button"
             onClick={() => setSelectedDay(null)}
-            className="text-xs font-semibold text-sky-600 hover:underline"
+            className="text-xs font-semibold text-indigo-600 hover:underline"
           >
             ← {locale === "vi" ? "Quay lại tổng quan tuần" : "Back to week overview"}
           </button>
