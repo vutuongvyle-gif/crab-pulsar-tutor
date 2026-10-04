@@ -91,6 +91,7 @@ export default function ParentDashboardPage() {
   }
 
   const selectedStudent = students.find((s) => s.id === selectedStudentId);
+  const adminView = selectedStudentId === "admin";
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -100,12 +101,18 @@ export default function ParentDashboardPage() {
           <h1 className="mt-1 text-2xl font-bold text-slate-900">Serena & Loc&apos;s Dashboard</h1>
         </div>
         <div className="flex items-center gap-3">
-          {students.length > 1 && (
+          {students.length > 0 && (
             <select
               value={selectedStudentId ?? ""}
-              onChange={(e) => setSelectedStudentId(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setSelectedStudentId(next);
+                // Analytics & Admin tabs have no real student to act on in Admin view.
+                if (next === "admin") setTab("explorer");
+              }}
               className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700"
             >
+              <option value="admin">👑 Admin (All Unlocked)</option>
               {students.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.avatar} {s.name}
@@ -133,24 +140,28 @@ export default function ParentDashboardPage() {
         >
           <BookOpenText className="h-4 w-4" /> Curriculum Explorer
         </button>
-        <button
-          type="button"
-          onClick={() => setTab("analytics")}
-          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
-            tab === "analytics" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
-          }`}
-        >
-          <LineChart className="h-4 w-4" /> Analytics & Telemetry
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("admin")}
-          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
-            tab === "admin" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
-          }`}
-        >
-          <ShieldAlert className="h-4 w-4" /> Admin & Reset
-        </button>
+        {!adminView && (
+          <button
+            type="button"
+            onClick={() => setTab("analytics")}
+            className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
+              tab === "analytics" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+            }`}
+          >
+            <LineChart className="h-4 w-4" /> Analytics & Telemetry
+          </button>
+        )}
+        {!adminView && (
+          <button
+            type="button"
+            onClick={() => setTab("admin")}
+            className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
+              tab === "admin" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+            }`}
+          >
+            <ShieldAlert className="h-4 w-4" /> Admin & Reset
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setTab("students")}
@@ -163,8 +174,8 @@ export default function ParentDashboardPage() {
       </div>
 
       {tab === "explorer" && (
-        <ErrorBoundary label="Curriculum Explorer" resetKey="explorer">
-          <CurriculumExplorer />
+        <ErrorBoundary label="Curriculum Explorer" resetKey={`explorer-${selectedStudentId ?? "none"}`}>
+          <CurriculumExplorer adminView={adminView} />
         </ErrorBoundary>
       )}
       {tab === "analytics" && (

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
+import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import WeekSelector from "@/components/WeekSelector";
 import { extractYouTubeId } from "@/lib/youtube";
@@ -12,6 +13,76 @@ import NaturalNumberLine from "@/components/visuals/NaturalNumberLine";
 import SentenceDiagram from "@/components/visuals/SentenceDiagram";
 import OperationsStaircase from "@/components/visuals/OperationsStaircase";
 import type { Lesson } from "@/types/curriculum";
+
+/** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
+const BANK_DAYS = [1, 2, 3, 4, 5] as const;
+const DAY_LABELS: Record<number, string> = {
+  1: "Monday",
+  2: "Tuesday",
+  3: "Wednesday",
+  4: "Thursday",
+  5: "Friday",
+};
+
+/**
+ * Parent-facing 5-day grid of the raw DUAL_CURRICULUM_BANK entries for a week. Weeks 2-9 have no
+ * hand-written Lesson objects yet (see WEEK_META), so this is what lets a parent inspect the
+ * seeded NZ Start Up Maths references and SGK Vietnam exercises for those weeks. Every weekday
+ * gets a card — days with no seeded items show a graceful placeholder instead of a blank screen.
+ */
+function WeekBankPanel({ week }: { week: number }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {BANK_DAYS.map((day) => {
+        const items = DUAL_CURRICULUM_BANK[`week-${week}-day-${day}`] ?? [];
+        return (
+          <section key={day} className="rounded-2xl border border-slate-200 bg-white p-4">
+            <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
+              <FileText className="h-3.5 w-3.5 text-sky-600" /> {DAY_LABELS[day]}
+            </p>
+            {items.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
+                Independent Review &amp; Practice Checkpoint
+              </p>
+            ) : (
+              <ol className="space-y-3">
+                {items.map((item, i) => (
+                  <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
+                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                      {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
+                    </p>
+                    {item.bookRef && (
+                      <p className="mt-1 text-slate-700">
+                        <span className="font-semibold">{item.bookRef.bookTitle}</span>
+                        {item.bookRef.page ? ` — p.${item.bookRef.page}` : ""} · {item.bookRef.exercises}
+                      </p>
+                    )}
+                    {item.worksheetData && (
+                      <div className="mt-1 space-y-1">
+                        <p className="text-slate-700">
+                          <span className="font-semibold">{i + 1}.</span>{" "}
+                          <MathText text={item.worksheetData.questionEn} />
+                        </p>
+                        {item.worksheetData.mathLatex && (
+                          <p className="text-slate-600">
+                            <MathText text={`$$${item.worksheetData.mathLatex}$$`} />
+                          </p>
+                        )}
+                        <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+                          <span className="font-semibold">Answer:</span> {item.worksheetData.answerKey}
+                        </p>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
 
 function VideoPreview({ lesson }: { lesson: Lesson }) {
   const [lang, setLang] = useState<"en" | "vi">("en");
@@ -254,6 +325,9 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
         maxWeek={maxWeek}
         previewMode={adminView}
       />
+      {weekLessons.length === 0 ? (
+        <WeekBankPanel week={selectedWeek} />
+      ) : (
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
       <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
         {weekLessons.map((lesson) => (
@@ -282,6 +356,7 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
 
       <div>{selected && <LessonDetail lesson={selected} />}</div>
       </div>
+      )}
     </div>
   );
 }
