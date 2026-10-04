@@ -4476,3 +4476,16 @@ Therefore, both A and B are divisible by 3.`,
     weekKey: `week-9-day-5`,
   },
 ];
+
+/**
+ * Alias for `curriculumExercises`, keyed by `week-N-day-M` (see the `weekKey` field on each
+ * entry). Consumers that want a lookup map — e.g. /api/tutor-chat and CurriculumExplorer — import
+ * this name; the underlying data is the same array.
+ */
+export const DUAL_CURRICULUM_BANK: Record<string, CurriculumExercise[]> = curriculumExercises.reduce(
+  (bank, exercise) => {
+    (bank[exercise.weekKey] ??= []).push(exercise);
+    return bank;
+  },
+  {} as Record<string, CurriculumExercise[]>
+);
