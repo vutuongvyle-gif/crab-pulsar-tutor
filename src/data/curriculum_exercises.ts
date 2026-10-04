@@ -2,6 +2,8 @@
 
 export interface WorksheetData {
   questionEn: string;
+  /** Vietnamese translation of the question, when available. */
+  questionVi?: string;
   hints: string[];
   answerKey: string;
   explanationEn: string;

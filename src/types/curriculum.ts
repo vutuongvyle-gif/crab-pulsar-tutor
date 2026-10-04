@@ -167,6 +167,11 @@ export interface WeekMeta {
   titleVi?: string;
   theme: string;
   themeVi?: string;
+  /** YouTube video IDs for the week's introductory concept video, per language. */
+  videos?: {
+    en: string;
+    vi: string;
+  };
 }
 
 export interface Lesson {

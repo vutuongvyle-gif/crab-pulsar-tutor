@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer } from "lucide-react";
+import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer, Video } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
+import { useLocaleStore } from "@/store/localeStore";
 import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import WeekSelector from "@/components/WeekSelector";
@@ -23,6 +24,13 @@ const DAY_LABELS: Record<number, string> = {
   4: "Thursday",
   5: "Friday",
 };
+const DAY_LABELS_VI: Record<number, string> = {
+  1: "Thứ Hai",
+  2: "Thứ Ba",
+  3: "Thứ Tư",
+  4: "Thứ Năm",
+  5: "Thứ Sáu",
+};
 
 /**
  * Parent-facing 5-day grid of the raw DUAL_CURRICULUM_BANK entries for a week. Weeks 2-9 have no
@@ -31,44 +39,112 @@ const DAY_LABELS: Record<number, string> = {
  * gets a card — days with no seeded items show a graceful placeholder instead of a blank screen.
  */
 function WeekBankPanel({ week }: { week: number }) {
+  const locale = useLocaleStore((s) => s.locale);
+  const isVi = locale === "vi";
+  const weekMeta = WEEK_META.find((w) => w.week === week);
+  const videos = weekMeta?.videos;
+  const [videoLang, setVideoLang] = useState<"en" | "vi">("en");
+  const activeVideoId = videos ? (videoLang === "en" ? videos.en : videos.vi) : null;
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {BANK_DAYS.map((day) => {
-        const items = DUAL_CURRICULUM_BANK[`week-${week}-day-${day}`] ?? [];
-        return (
-          <section key={day} className="rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
-              <FileText className="h-3.5 w-3.5 text-sky-600" /> {DAY_LABELS[day]}
-            </p>
-            {items.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
-                Independent Review &amp; Practice Checkpoint
-              </p>
-            ) : (
-              <ol className="space-y-3">
-                {items.map((item, i) => (
-                  <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                      {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
-                    </p>
-                    {item.worksheetData && (
-                      <div className="mt-1 space-y-1">
-                        <p className="text-slate-700">
-                          <span className="font-semibold">{i + 1}.</span>{" "}
-                          <MathText text={item.worksheetData.questionEn} />
-                        </p>
-                        <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
-                          <span className="font-semibold">Answer:</span> {item.worksheetData.answerKey}
-                        </p>
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ol>
+    <div className="space-y-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="mb-1 flex items-center gap-1.5 font-semibold text-slate-800">
+          <Video className="h-4 w-4 text-sky-600" />
+          {isVi ? "Video Khái Niệm Tuần & Mục Tiêu Chính" : "Weekly Concept Video & Key Objectives"}
+        </p>
+        {weekMeta && (
+          <p className="mb-3 text-sm text-slate-500">
+            {isVi ? weekMeta.titleVi : weekMeta.title} — {isVi ? weekMeta.themeVi : weekMeta.theme}
+          </p>
+        )}
+        {videos ? (
+          <>
+            <div className="mb-2 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setVideoLang("en")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                  videoLang === "en" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                🇬🇧 English Video
+              </button>
+              <button
+                type="button"
+                onClick={() => setVideoLang("vi")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
+                  videoLang === "vi" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                🇻🇳 Video Tiếng Việt
+              </button>
+            </div>
+            {activeVideoId && (
+              <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
+                <iframe
+                  key={activeVideoId}
+                  className="h-full w-full"
+                  src={`https://www.youtube.com/embed/${activeVideoId}`}
+                  title="Weekly concept video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
             )}
-          </section>
-        );
-      })}
+          </>
+        ) : (
+          <p className="text-sm text-slate-500">
+            {isVi ? "Chưa có video cho tuần này." : "No video configured for this week yet."}
+          </p>
+        )}
+      </section>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {BANK_DAYS.map((day) => {
+          const items = DUAL_CURRICULUM_BANK[`week-${week}-day-${day}`] ?? [];
+          return (
+            <section key={day} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <FileText className="h-3.5 w-3.5 text-sky-600" /> {isVi ? DAY_LABELS_VI[day] : DAY_LABELS[day]}
+              </p>
+              {items.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
+                  {isVi ? "Điểm Kiểm Tra Ôn Tập & Luyện Tập Độc Lập" : "Independent Review & Practice Checkpoint"}
+                </p>
+              ) : (
+                <ol className="space-y-3">
+                  {items.map((item, i) => (
+                    <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                        {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
+                      </p>
+                      {item.worksheetData && (
+                        <div className="mt-1 space-y-1">
+                          <p className="text-slate-700">
+                            <span className="font-semibold">{i + 1}.</span>{" "}
+                            <MathText
+                              text={
+                                isVi
+                                  ? item.worksheetData.questionVi || item.worksheetData.questionEn
+                                  : item.worksheetData.questionEn
+                              }
+                            />
+                          </p>
+                          <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+                            <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span>{" "}
+                            {item.worksheetData.answerKey}
+                          </p>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -12,6 +12,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Tuần Khởi Động",
     theme: "Building sentence and number foundations — sets, strong verbs, and order of operations.",
     themeVi: "Xây dựng nền tảng câu và số — tập hợp, động từ mạnh, và thứ tự thực hiện phép tính.",
+    videos: { en: "7b4u9v_78t4", vi: "04G4b_kZkXg" },
   },
   {
     week: 2,
@@ -19,6 +20,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Số Tự Nhiên & Giá Trị Hàng",
     theme: "Reading, writing, and ordering natural numbers; place value and rounding.",
     themeVi: "Đọc, viết và sắp xếp số tự nhiên; giá trị theo hàng và làm tròn số.",
+    videos: { en: "-zUmvpkhvW8", vi: "h6d8e-XmJ10" },
   },
   {
     week: 3,
@@ -26,6 +28,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Lũy Thừa & Số Mũ",
     theme: "Index notation, repeated multiplication, and powers of 10.",
     themeVi: "Ký hiệu lũy thừa, phép nhân lặp lại, và lũy thừa của 10.",
+    videos: { en: "ClYdw4d4OmA", vi: "kS3_Y1N5Q4o" },
   },
   {
     week: 4,
@@ -33,6 +36,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Thứ Tự Thực Hiện Phép Tính (BEDMAS)",
     theme: "Applying BEDMAS to multi-step expressions and real-world word problems.",
     themeVi: "Áp dụng BEDMAS vào biểu thức nhiều bước và bài toán thực tế.",
+    videos: { en: "780e3qgL7_g", vi: "wYv2W3v7kXw" },
   },
   {
     week: 5,
@@ -40,6 +44,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Tính Chia Hết & Tính Chất Số",
     theme: "Divisibility rules, factors, multiples, primes, and composites.",
     themeVi: "Quy tắc chia hết, ước, bội, số nguyên tố và hợp số.",
+    videos: { en: "_gK5hG2L23k", vi: "gT-mK8zV6gM" },
   },
   {
     week: 6,
@@ -47,6 +52,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Hình Học Phẳng",
     theme: "Points, lines, angles, and the properties of quadrilaterals and regular polygons.",
     themeVi: "Điểm, đường thẳng, góc, và tính chất của tứ giác và đa giác đều.",
+    videos: { en: "2a5w3S6xY8s", vi: "mO-1B7s2v1w" },
   },
   {
     week: 7,
@@ -54,6 +60,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Diện Tích & Chu Vi",
     theme: "Perimeter and area of rectangles, squares, parallelograms, rhombi, and trapezoids.",
     themeVi: "Chu vi và diện tích hình chữ nhật, hình vuông, hình bình hành, hình thoi và hình thang.",
+    videos: { en: "yiYyZ4P9WkI", vi: "aB8X7eK9rLM" },
   },
   {
     week: 8,
@@ -61,6 +68,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Số Nguyên & Trục Số",
     theme: "Positive and negative numbers, the number line, and integer operations.",
     themeVi: "Số dương và số âm, trục số, và các phép toán với số nguyên.",
+    videos: { en: "rSVMrPu0_E4", vi: "bV9cE8wM2pL" },
   },
   {
     week: 9,
@@ -68,6 +76,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Tổng Hợp & Ôn Tập",
     theme: "Consolidating the term's number, geometry, and problem-solving skills.",
     themeVi: "Củng cố kỹ năng số học, hình học và giải toán của cả học kỳ.",
+    videos: { en: "kL7wM9nQ3xZ", vi: "cN4vM8xL0kQ" },
   },
 ];
 
