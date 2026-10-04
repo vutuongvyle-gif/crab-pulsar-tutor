@@ -87,7 +87,7 @@ function WeekBankPanel({ week }: { week: number }) {
                   className="h-full w-full"
                   src={`https://www.youtube.com/embed/${activeVideoId}`}
                   title="Weekly concept video"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />
               </div>
@@ -133,7 +133,7 @@ function WeekBankPanel({ week }: { week: number }) {
                         <div className="mt-1 space-y-1">
                           {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math,
                               which is invalid inside a <p> and causes a hydration error. */}
-                          <div className="text-slate-700">
+                          <div className="space-y-2 leading-relaxed text-slate-800">
                             <span className="font-semibold">{i + 1}.</span>{" "}
                             <MathText
                               text={
@@ -204,7 +204,7 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
             className="h-full w-full"
             src={`https://www.youtube.com/embed/${activeId}`}
             title="Lesson video preview"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />
         </div>

@@ -40,17 +40,24 @@ export default function MathText({ text, className }: { text: string; className?
   const segments = parseMath(text);
 
   return (
-    <span className={className}>
+    <span className={`break-words whitespace-normal ${className ?? ""}`}>
       {segments.map((segment, index) => {
         if (segment.type === "block") {
           return (
-            <span key={index} className="my-1 block">
+            <span
+              key={index}
+              className="my-1 block max-w-full overflow-x-auto overflow-y-hidden py-1 leading-relaxed"
+            >
               <BlockMath math={segment.content} />
             </span>
           );
         }
         if (segment.type === "inline") {
-          return <InlineMath key={index} math={segment.content} />;
+          return (
+            <span key={index} className="mx-0.5 my-0.5 inline-block align-middle">
+              <InlineMath math={segment.content} />
+            </span>
+          );
         }
         return <span key={index}>{segment.content}</span>;
       })}

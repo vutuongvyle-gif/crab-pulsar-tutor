@@ -28,7 +28,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Lũy Thừa & Số Mũ",
     theme: "Index notation, repeated multiplication, and powers of 10.",
     themeVi: "Ký hiệu lũy thừa, phép nhân lặp lại, và lũy thừa của 10.",
-    videos: { en: "ClYdw4d4OmA", vi: "9g3_1b0G1k8" },
+    videos: { en: "ClYdw4d4OmA", vi: "7UaF6UoIe1M" },
   },
   {
     week: 4,
