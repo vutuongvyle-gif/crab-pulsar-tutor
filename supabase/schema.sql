@@ -92,6 +92,22 @@ create table if not exists student_memory (
 
 create index if not exists student_memory_student_id_idx on student_memory (student_id, created_at desc);
 
+-- Persistent pedagogical memory: one row per (student, concept) pair, upserted by
+-- /api/tutor-chat after each turn so the Socratic engine can prepend known knowledge gaps
+-- to its system prompt on the next request. `status` is a coarse tri-state so the tutor can
+-- distinguish "already mastered, don't re-drill" from "needs_practice, scaffold harder".
+create table if not exists student_memory (
+  id uuid primary key default gen_random_uuid(),
+  student_id text references profiles (id) on delete cascade,
+  concept text not null,
+  status text not null check (status in ('mastered', 'needs_practice', 'review_pending')),
+  notes text,
+  last_updated timestamptz default now(),
+  unique (student_id, concept)
+);
+
+create index if not exists student_memory_student_id_idx on student_memory (student_id, last_updated desc);
+
 -- One row per chat turn (both Steve's question and the tutor's reply) from the Socratic
 -- TutorChat widget. `session_id` groups the turns of one open-panel conversation together;
 -- the client generates a fresh one each time the chat panel is opened.

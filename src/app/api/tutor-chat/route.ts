@@ -3,7 +3,9 @@ import { generateTutorChatReply } from "@/lib/gemini";
 import { fetchRecentChatContext, persistChatMessages } from "@/lib/chatSync";
 import { looksLikeFactualQuestion, searchWeb } from "@/lib/tavily";
 import { getParentSettings } from "@/lib/parentSettings";
-import type { TutorChatRequestBody } from "@/types/tutor";
+import { fetchStudentMemory, upsertStudentMemory, detectMisconceptions } from "@/lib/studentMemory";
+import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
+import type { TutorChatRequestBody, TutorChatExerciseDTO } from "@/types/tutor";
 
 const MAX_HISTORY_TURNS = 12;
 const MAX_MESSAGE_LENGTH = 1000;
@@ -36,6 +38,19 @@ export async function POST(req: NextRequest) {
   const locale = body.locale === "vi" ? "vi" : "en";
   const clientHistory = (body.history ?? []).slice(-MAX_HISTORY_TURNS);
 
+  // Pull today's exercises straight from the auto-generated dual-curriculum bank (see
+  // src/data/curriculum_exercises.ts) rather than trusting a client-sent list — the client can
+  // only ever see prompt/options anyway, but sourcing server-side keeps the answer-bearing fields
+  // (answerKey/explanationEn) structurally out of the request path.
+  const bankKey = body.week != null && body.day != null ? `week-${body.week}-day-${body.day}` : null;
+  const bankExercises: TutorChatExerciseDTO[] = bankKey
+    ? (DUAL_CURRICULUM_BANK[bankKey] ?? []).map((item) => ({
+        prompt: item.worksheetData?.questionEn ?? item.bookRef?.exercises ?? "",
+        options: undefined,
+      })).filter((e) => e.prompt.length > 0)
+    : [];
+  const exercisesForChat = bankExercises.length > 0 ? bankExercises : (body.exercises ?? []).slice(0, MAX_EXERCISES);
+
   // A fresh conversation (empty client-side history — the panel was just opened) gets primed
   // with whatever continuity Supabase can offer; once a conversation is under way, the client's
   // own accumulated history already carries that context, so there's no need to re-fetch it
@@ -47,6 +62,14 @@ export async function POST(req: NextRequest) {
     priorTurns = context.priorTurns.map((t) => ({ role: t.role, text: t.content }));
     memoryNotes = context.memoryNotes;
   }
+
+  // Persistent pedagogical memory (see src/lib/studentMemory.ts) — prepended to the tutor's
+  // system prompt so known knowledge gaps steer scaffolding from the very first turn, not just
+  // after the model has re-derived them from the transcript.
+  const memory = await fetchStudentMemory(body.studentId);
+  const persistentMemoryNotes = memory.rows.map(
+    (r) => `${r.concept} — ${r.status}${r.notes ? ` (${r.notes})` : ""}`
+  );
 
   // Best-effort grounding for general conceptual/factual questions only (see
   // looksLikeFactualQuestion) — skipped for practice-problem-shaped messages so a search can never
@@ -74,10 +97,10 @@ export async function POST(req: NextRequest) {
       learningIntentions: body.learningIntentions ?? [],
       stage: body.stage ?? "",
       history: [...priorTurns, ...clientHistory],
-      memoryNotes,
+      memoryNotes: [...persistentMemoryNotes, ...memoryNotes],
       searchSnippets,
       customGuidance,
-      exercises: (body.exercises ?? []).slice(0, MAX_EXERCISES),
+      exercises: exercisesForChat,
       message,
     });
   } catch (err) {
@@ -93,6 +116,15 @@ export async function POST(req: NextRequest) {
       { studentId: body.studentId, sessionId: body.sessionId, lessonId: body.lessonId, stage: body.stage, role: "model", content: reply },
     ])
   );
+
+  // Best-effort pedagogical-memory upsert (see src/lib/studentMemory.ts) — heuristic extraction
+  // from the student's own message, so no extra Gemini round-trip is needed. Scheduled after the
+  // response so a slow Supabase never adds latency to the reply.
+  after(async () => {
+    for (const m of detectMisconceptions(message)) {
+      await upsertStudentMemory(body.studentId, m.concept, m.status, m.notes);
+    }
+  });
 
   return NextResponse.json({ success: true, reply });
 }

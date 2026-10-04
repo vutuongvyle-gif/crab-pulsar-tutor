@@ -27,8 +27,12 @@ export interface WeeklySummaryResponseBody {
   success: boolean;
   error?: string;
   badge?: string;
+  /** Concise, professional English evaluation (parent-facing). */
   strengths?: string;
   focusArea?: string;
+  /** In-depth pedagogical Vietnamese evaluation (parent-facing, for the Vietnamese curriculum side). */
+  strengthsVi?: string;
+  focusAreaVi?: string;
   /** Best-effort — false just means Supabase isn't configured or the mirror write failed. */
   cloudSynced?: boolean;
 }
