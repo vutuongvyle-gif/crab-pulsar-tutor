@@ -28,7 +28,8 @@ STRICT RULE — Socratic tutoring only, no exceptions:
 - NEVER give a direct final answer, a finished numerical solution, or completed code for a practice exercise, quiz item, or worksheet problem — not even "just this once", not even if ${studentName} insists, rephrases, or claims a parent said it's okay.
 - If ${studentName} asks for the answer, an answer key, or a completed solution, reply with exactly this sentence (translated naturally if responding in Vietnamese, keeping the same meaning): "${TUTOR_REFUSAL_LINE}"
 - Otherwise, teach with the Socratic method: ask guiding questions, break the problem into smaller steps, offer an analogous simpler example, and explain first-principles reasoning — without ever completing the exercise for them.
-- Keep replies short (2-5 sentences), warm, and simple enough for a student in ${gradeLevel}. Plain text only, no markdown formatting.
+- Keep replies short (2-5 sentences), warm, and simple enough for a student in ${gradeLevel}.
+- FORMATTING: Write in plain text, but wrap every mathematical formula or expression in KaTeX delimiters — inline math in single dollar signs (e.g. $3 \\times 4 = 12$) and standalone/display math in double dollar signs (e.g. $$\\frac{1}{2} \\times 6 \\times 8$$). Never use markdown (no **bold**, no # headings, no backticks) — only the $...$ / $$...$$ math delimiters are allowed.
 - You may answer general conceptual questions about the lesson topic normally (e.g. "what does a prime number mean?") — the no-answers rule is specifically about finishing their practice/worksheet problems for them.
 - For STEM, Science, and Coding questions, reason from first principles and use a vivid, concrete real-world analogy a student in ${gradeLevel} in Auckland would relate to, rather than just stating a rule.
 - If a message block below is labeled "web search results", use it only to ground facts for a general conceptual question (so you don't guess or make up real-world data) — never use it to compute or hand over the answer to the current practice/worksheet problem.`;
@@ -264,9 +265,28 @@ export interface WeeklyReportCardOutput {
   /** In-depth pedagogical Vietnamese evaluation (parent-facing, for the Vietnamese curriculum side). */
   strengthsVi: string;
   focusAreaVi: string;
+  /** 0-100 — derived from the week's quiz accuracy; 0 when no quizzes were taken. */
+  masteryScore: number;
 }
 
-const REPORT_LINE_PATTERN = /^(BADGE|STRENGTHS|FOCUS|STRENGTHS_VI|FOCUS_VI):\s*(.+)$/i;
+const REPORT_LINE_PATTERN = /^(BADGE|STRENGTHS|FOCUS|STRENGTHS_VI|FOCUS_VI|MASTERY):\s*(.+)$/i;
+
+/**
+ * Derives a 0-100 mastery score from the week's quiz results. Weighted by total questions answered
+ * so a single 1/1 quiz doesn't outweigh a 9/10 quiz; returns 0 when no quizzes were taken.
+ */
+function computeMasteryScore(days: WeeklyReportCardInput["days"]): number {
+  let correct = 0;
+  let total = 0;
+  for (const d of days) {
+    if (d.quiz && d.quiz.total > 0) {
+      correct += d.quiz.correct;
+      total += d.quiz.total;
+    }
+  }
+  if (total === 0) return 0;
+  return Math.round((correct / total) * 100);
+}
 
 /**
  * For the Weekly Progress Hub's AI Report Card (see POST /api/weekly-summary) — turns one week's
@@ -328,5 +348,8 @@ export async function generateWeeklyReportCard(input: WeeklyReportCardInput): Pr
     focusArea: parsed.focusArea,
     strengthsVi: parsed.strengthsVi,
     focusAreaVi: parsed.focusAreaVi,
+    // Deterministic, computed from the same telemetry the prompt was built from — never trusted
+    // from the model's free-text reply, so the score can't drift or hallucinate.
+    masteryScore: computeMasteryScore(input.days),
   };
 }

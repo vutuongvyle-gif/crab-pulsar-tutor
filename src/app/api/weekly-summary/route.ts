@@ -54,11 +54,12 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     success: true,
-    badge: card.badge,
-    strengths: card.strengths,
+    pulsarBadge: card.badge,
+    summaryEn: card.strengths,
     focusArea: card.focusArea,
-    strengthsVi: card.strengthsVi,
+    summaryVi: card.strengthsVi,
     focusAreaVi: card.focusAreaVi,
+    masteryScore: card.masteryScore,
     cloudSynced: syncResult.synced,
   });
 }

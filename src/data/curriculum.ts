@@ -13,6 +13,62 @@ export const WEEK_META: WeekMeta[] = [
     theme: "Building sentence and number foundations — sets, strong verbs, and order of operations.",
     themeVi: "Xây dựng nền tảng câu và số — tập hợp, động từ mạnh, và thứ tự thực hiện phép tính.",
   },
+  {
+    week: 2,
+    title: "Natural Numbers & Place Value",
+    titleVi: "Số Tự Nhiên & Giá Trị Hàng",
+    theme: "Reading, writing, and ordering natural numbers; place value and rounding.",
+    themeVi: "Đọc, viết và sắp xếp số tự nhiên; giá trị theo hàng và làm tròn số.",
+  },
+  {
+    week: 3,
+    title: "Powers & Exponents",
+    titleVi: "Lũy Thừa & Số Mũ",
+    theme: "Index notation, repeated multiplication, and powers of 10.",
+    themeVi: "Ký hiệu lũy thừa, phép nhân lặp lại, và lũy thừa của 10.",
+  },
+  {
+    week: 4,
+    title: "Order of Operations (BEDMAS)",
+    titleVi: "Thứ Tự Thực Hiện Phép Tính (BEDMAS)",
+    theme: "Applying BEDMAS to multi-step expressions and real-world word problems.",
+    themeVi: "Áp dụng BEDMAS vào biểu thức nhiều bước và bài toán thực tế.",
+  },
+  {
+    week: 5,
+    title: "Divisibility & Number Properties",
+    titleVi: "Tính Chia Hết & Tính Chất Số",
+    theme: "Divisibility rules, factors, multiples, primes, and composites.",
+    themeVi: "Quy tắc chia hết, ước, bội, số nguyên tố và hợp số.",
+  },
+  {
+    week: 6,
+    title: "Plane Shapes & Geometry",
+    titleVi: "Hình Học Phẳng",
+    theme: "Points, lines, angles, and the properties of quadrilaterals and regular polygons.",
+    themeVi: "Điểm, đường thẳng, góc, và tính chất của tứ giác và đa giác đều.",
+  },
+  {
+    week: 7,
+    title: "Area & Perimeter",
+    titleVi: "Diện Tích & Chu Vi",
+    theme: "Perimeter and area of rectangles, squares, parallelograms, rhombi, and trapezoids.",
+    themeVi: "Chu vi và diện tích hình chữ nhật, hình vuông, hình bình hành, hình thoi và hình thang.",
+  },
+  {
+    week: 8,
+    title: "Integers & Number Line",
+    titleVi: "Số Nguyên & Trục Số",
+    theme: "Positive and negative numbers, the number line, and integer operations.",
+    themeVi: "Số dương và số âm, trục số, và các phép toán với số nguyên.",
+  },
+  {
+    week: 9,
+    title: "Synthesis & Review",
+    titleVi: "Tổng Hợp & Ôn Tập",
+    theme: "Consolidating the term's number, geometry, and problem-solving skills.",
+    themeVi: "Củng cố kỹ năng số học, hình học và giải toán của cả học kỳ.",
+  },
 ];
 
 /** The 6 seeded Maths modules (Vietnam Grade 6 SGK topics, paced against NZ levels). */
