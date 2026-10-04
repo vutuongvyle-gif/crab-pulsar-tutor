@@ -121,7 +121,9 @@ function WeekBankPanel({ week }: { week: number }) {
                       </p>
                       {item.worksheetData && (
                         <div className="mt-1 space-y-1">
-                          <p className="text-slate-700">
+                          {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math,
+                              which is invalid inside a <p> and causes a hydration error. */}
+                          <div className="text-slate-700">
                             <span className="font-semibold">{i + 1}.</span>{" "}
                             <MathText
                               text={
@@ -130,11 +132,11 @@ function WeekBankPanel({ week }: { week: number }) {
                                   : item.worksheetData.questionEn
                               }
                             />
-                          </p>
-                          <p className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+                          </div>
+                          <div className="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
                             <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span>{" "}
                             {item.worksheetData.answerKey}
-                          </p>
+                          </div>
                         </div>
                       )}
                     </li>

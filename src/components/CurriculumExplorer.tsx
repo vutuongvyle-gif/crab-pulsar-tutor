@@ -117,7 +117,8 @@ export default function CurriculumExplorer() {
                           </span>
                         </div>
 
-                        {/* SGK question content */}
+                        {/* SGK question content. MathText renders a block <div> for $$...$$
+                            math, so this must be a <div> (not a <p>) to avoid a hydration error. */}
                         {questionText && (
                           <div className="mb-1 font-medium text-slate-800">
                             <MathText text={questionText} />
