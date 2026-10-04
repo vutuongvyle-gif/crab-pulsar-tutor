@@ -244,7 +244,13 @@ export default function CurriculumExplorer() {
 
   return (
     <div className="space-y-4">
-      <WeekSelector weeks={WEEK_META} selectedWeek={selectedWeek} currentWeek={currentWeek} onChange={changeWeek} />
+      <WeekSelector
+        weeks={WEEK_META}
+        selectedWeek={selectedWeek}
+        currentWeek={currentWeek}
+        onChange={changeWeek}
+        maxWeek={maxWeek}
+      />
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
       <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
         {weekLessons.map((lesson) => (

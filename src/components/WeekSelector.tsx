@@ -22,15 +22,22 @@ export default function WeekSelector({
   selectedWeek,
   currentWeek,
   onChange,
+  maxWeek,
 }: {
   weeks: WeekMeta[];
   selectedWeek: number;
   currentWeek: number;
   onChange: (week: number) => void;
+  /**
+   * Optional upper bound for navigation. Defaults to `currentWeek` (the student-facing lock).
+   * The parent/teacher portal passes 9 so every seeded week can be inspected.
+   */
+  maxWeek?: number;
 }) {
   const locale = useLocale();
   const t = useT();
   const minWeek = weeks[0]?.week ?? 1;
+  const upperBound = maxWeek ?? currentWeek;
   const meta = weeks.find((w) => w.week === selectedWeek);
   const status = computeWeekStatus(selectedWeek, currentWeek);
 
@@ -61,9 +68,9 @@ export default function WeekSelector({
       <button
         type="button"
         onClick={() => onChange(selectedWeek + 1)}
-        disabled={selectedWeek >= currentWeek}
+        disabled={selectedWeek >= upperBound}
         aria-label="Next week"
-        title={selectedWeek >= currentWeek ? "Next week unlocks once this week is underway" : undefined}
+        title={selectedWeek >= upperBound ? "Next week unlocks once this week is underway" : undefined}
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
       >
         <ChevronRight className="h-4 w-4" />
