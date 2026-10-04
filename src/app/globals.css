@@ -26,4 +26,24 @@ body {
   body {
     background: #ffffff;
   }
+
+  /* The on-screen interactive preview is hidden; only the print target renders. Components opt
+     in via `hidden print:block` (the print target) and `print:hidden` (the on-screen chrome). */
+  .print\:hidden {
+    display: none !important;
+  }
+  .hidden.print\:block {
+    display: block !important;
+  }
+
+  /* Keep each worksheet problem (and its KaTeX math) on one page where possible. */
+  .worksheet-problem {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* KaTeX renders as inline-block spans; make sure they don't get clipped at page edges. */
+  .katex {
+    overflow: visible;
+  }
 }

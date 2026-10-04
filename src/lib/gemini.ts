@@ -3,7 +3,8 @@ import { GoogleGenAI } from "@google/genai";
 // The spec calls for `gemini-1.5-flash`, but that model id has since been retired from the
 // Gemini API — `gemini-flash-latest` is the maintained alias for "the current flash model"
 // (resolves to gemini-3.8-flash at time of writing) and avoids needing to bump this by hand.
-const MODEL = "gemini-flash-latest";
+// Overridable via GEMINI_MODEL so a deployment can pin a specific model id without a code change.
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
 export const TUTOR_REFUSAL_LINE =
   "I can help guide your thinking, but I cannot give you the answer! If you really need the full answer key, please let me know and I will ask Mom and Dad to review and provide it to you.";
@@ -257,11 +258,15 @@ export interface WeeklyReportCardInput {
 
 export interface WeeklyReportCardOutput {
   badge: string;
+  /** Concise, professional English evaluation (parent-facing). */
   strengths: string;
   focusArea: string;
+  /** In-depth pedagogical Vietnamese evaluation (parent-facing, for the Vietnamese curriculum side). */
+  strengthsVi: string;
+  focusAreaVi: string;
 }
 
-const REPORT_LINE_PATTERN = /^(BADGE|STRENGTHS|FOCUS):\s*(.+)$/i;
+const REPORT_LINE_PATTERN = /^(BADGE|STRENGTHS|FOCUS|STRENGTHS_VI|FOCUS_VI):\s*(.+)$/i;
 
 /**
  * For the Weekly Progress Hub's AI Report Card (see POST /api/weekly-summary) — turns one week's
@@ -280,7 +285,7 @@ export async function generateWeeklyReportCard(input: WeeklyReportCardInput): Pr
     })
     .join("\n");
 
-  const prompt = `${input.studentName} is a student in ${input.gradeLevel} in Auckland, New Zealand, following a dual NZ/Vietnam curriculum. Here is their performance this week, "${input.weekTitle}" (theme: ${input.weekTheme}):\n\n${daysText || "No sessions completed yet this week."}\n\nThey completed ${input.completedCount} of ${input.totalCount} scheduled lessons and earned ${input.totalXP} XP.\n\nWrite an encouraging, age-appropriate weekly evaluation as exactly these 3 lines, each starting with its label and nothing else before it:\nBADGE: a short, fun "Pulsar Badge of the Week" name (e.g. "Cosmic Problem Solver") that fits what they actually did well this week\nSTRENGTHS: 1-2 sentences on the key strengths they showed this week\nFOCUS: 1 short sentence naming one focus area for next week\n\nPlain text only, no markdown, no extra commentary before or after the 3 lines.`;
+  const prompt = `${input.studentName} is a student in ${input.gradeLevel} in Auckland, New Zealand, following a dual NZ/Vietnam curriculum. Here is their performance this week, "${input.weekTitle}" (theme: ${input.weekTheme}):\n\n${daysText || "No sessions completed yet this week."}\n\nThey completed ${input.completedCount} of ${input.totalCount} scheduled lessons and earned ${input.totalXP} XP.\n\nWrite an encouraging, age-appropriate weekly evaluation as exactly these 5 lines, each starting with its label and nothing else before it:\nBADGE: a short, fun "Pulsar Badge of the Week" name (e.g. "Cosmic Problem Solver") that fits what they actually did well this week\nSTRENGTHS: 1-2 concise, professional sentences in English on the key strengths they showed this week\nFOCUS: 1 short English sentence naming one focus area for next week\nSTRENGTHS_VI: an in-depth pedagogical evaluation in Vietnamese (3-4 sentences) of the same strengths, written for a Vietnamese-curriculum parent — reference the specific topics/skills, not just generic praise\nFOCUS_VI: 1-2 sentences in Vietnamese naming the focus area for next week and a concrete suggested practice\n\nPlain text only, no markdown, no extra commentary before or after the 5 lines.`;
 
   const response = await ai.models.generateContent({
     model: MODEL,
@@ -304,14 +309,24 @@ export async function generateWeeklyReportCard(input: WeeklyReportCardInput): Pr
     const match = REPORT_LINE_PATTERN.exec(line.trim());
     if (!match) continue;
     const [, label, value] = match;
+    // Order matters: check the _VI variants before their English prefixes, since
+    // /strengths/i would otherwise also match "STRENGTHS_VI".
     if (/badge/i.test(label)) parsed.badge = value.trim();
+    else if (/strengths_vi/i.test(label)) parsed.strengthsVi = value.trim();
+    else if (/focus_vi/i.test(label)) parsed.focusAreaVi = value.trim();
     else if (/strengths/i.test(label)) parsed.strengths = value.trim();
     else if (/focus/i.test(label)) parsed.focusArea = value.trim();
   }
 
-  if (!parsed.badge || !parsed.strengths || !parsed.focusArea) {
-    throw new Error("Gemini's reply didn't include all 3 expected report-card lines.");
+  if (!parsed.badge || !parsed.strengths || !parsed.focusArea || !parsed.strengthsVi || !parsed.focusAreaVi) {
+    throw new Error("Gemini's reply didn't include all 5 expected report-card lines.");
   }
 
-  return { badge: parsed.badge, strengths: parsed.strengths, focusArea: parsed.focusArea };
+  return {
+    badge: parsed.badge,
+    strengths: parsed.strengths,
+    focusArea: parsed.focusArea,
+    strengthsVi: parsed.strengthsVi,
+    focusAreaVi: parsed.focusAreaVi,
+  };
 }

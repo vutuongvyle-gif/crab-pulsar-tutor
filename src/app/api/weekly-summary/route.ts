@@ -57,6 +57,8 @@ export async function POST(req: NextRequest) {
     badge: card.badge,
     strengths: card.strengths,
     focusArea: card.focusArea,
+    strengthsVi: card.strengthsVi,
+    focusAreaVi: card.focusAreaVi,
     cloudSynced: syncResult.synced,
   });
 }
