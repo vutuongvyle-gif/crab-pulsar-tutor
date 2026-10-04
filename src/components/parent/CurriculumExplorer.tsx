@@ -44,7 +44,9 @@ function WeekBankPanel({ week }: { week: number }) {
   const weekMeta = WEEK_META.find((w) => w.week === week);
   const videos = weekMeta?.videos;
   const [videoLang, setVideoLang] = useState<"en" | "vi">("en");
+  const [videoError, setVideoError] = useState(false);
   const activeVideoId = videos ? (videoLang === "en" ? videos.en : videos.vi) : null;
+  const showConceptFallback = !activeVideoId || videoError;
 
   return (
     <div className="space-y-6">
@@ -80,15 +82,16 @@ function WeekBankPanel({ week }: { week: number }) {
                 🇻🇳 Video Tiếng Việt
               </button>
             </div>
-            {activeVideoId && (
+            {activeVideoId && !videoError && (
               <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200">
                 <iframe
                   key={activeVideoId}
                   className="h-full w-full"
-                  src={`https://www.youtube.com/embed/${activeVideoId}`}
+                  src={`https://www.youtube-nocookie.com/embed/${activeVideoId}?rel=0`}
                   title="Weekly concept video"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
+                  onError={() => setVideoError(true)}
                 />
               </div>
             )}
@@ -109,6 +112,22 @@ function WeekBankPanel({ week }: { week: number }) {
           </p>
         )}
       </section>
+
+      {showConceptFallback && weekMeta && (
+        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <p className="mb-1 font-semibold text-amber-900">
+            {isVi ? "Tóm Tắt Kiến Thức Cốt Lõi" : "Core Concept Summary"}
+          </p>
+          <p className="mb-2 text-sm text-amber-800">
+            {isVi
+              ? "Video bài giảng đang được đồng bộ. Xem tóm tắt kiến thức cốt lõi dưới đây hoặc mở hướng dẫn trong Sách Bài Tập."
+              : "The lesson video is being synced. Review the core concept summary below, or open the guidance in the Workbook."}
+          </p>
+          <p className="text-sm font-medium text-amber-900">
+            {isVi ? weekMeta.titleVi : weekMeta.title} — {isVi ? weekMeta.themeVi : weekMeta.theme}
+          </p>
+        </section>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {BANK_DAYS.map((day) => {

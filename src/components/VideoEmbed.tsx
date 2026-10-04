@@ -14,6 +14,12 @@ const DEFAULT_WATCH_THRESHOLD_PERCENT = 80;
 const POLL_MS = 500;
 const SEEK_SLACK_SECONDS = 3;
 
+/** A source is a direct file (native <video>) if it's an http(s) URL or ends in .mp4. */
+function isDirectVideoSource(src: string | null | undefined): src is string {
+  if (!src) return false;
+  return /^https?:\/\//i.test(src) || /\.mp4(\?|$)/i.test(src);
+}
+
 export default function VideoEmbed({
   video,
   onWatchedChange,
@@ -61,6 +67,9 @@ export default function VideoEmbed({
   const [watched, setWatched] = useState<{ en: boolean; vi: boolean }>({ en: false, vi: false });
   const [curation, setCuration] = useState<Partial<Record<Lang, VideoCurationResult>>>({});
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
+  // Set when the current source fails to load (bad embed, 404, network error). Drives the
+  // fallback banner + concept-summary card instead of leaving a black player on screen.
+  const [hasError, setHasError] = useState(false);
 
   const anyWatched = watched.en || watched.vi;
   const activeCuration = curation[lang];
@@ -111,6 +120,7 @@ export default function VideoEmbed({
     const player = playerRef.current;
     if (!fallbackId || !player) {
       setFallbackNotice("This video isn't available right now, and no backup video is configured yet.");
+      setHasError(true);
       return;
     }
 
@@ -120,6 +130,7 @@ export default function VideoEmbed({
     setWatched((prev) => ({ ...prev, [failedLang]: false }));
     setProgressSeconds(0);
     setFallbackNotice("This video couldn't play, so we've switched to a backup video.");
+    setHasError(false);
     setCurrentVideoId(fallbackId);
     if (typeof player.loadVideoById === "function") {
       player.loadVideoById(fallbackId);
@@ -227,6 +238,7 @@ export default function VideoEmbed({
     langRef.current = next;
     setProgressSeconds(maxReachedRef.current[next]);
     setFallbackNotice(null);
+    setHasError(false);
 
     if (playerRef.current && typeof playerRef.current.cueVideoById === "function") {
       playerRef.current.cueVideoById(id, maxReachedRef.current[next]);
@@ -281,18 +293,36 @@ export default function VideoEmbed({
       </div>
 
       <div className="aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-        {playerCreatedRef.current ? (
+        {hasError ? (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-slate-50 p-4 text-center">
+            <Film className="h-8 w-8 text-slate-300" />
+            <p className="max-w-md text-sm font-medium text-slate-600">
+              Video bài giảng đang được đồng bộ. Xem tóm tắt kiến thức cốt lõi dưới đây hoặc mở hướng dẫn trong Sách
+              Bài Tập.
+            </p>
+          </div>
+        ) : isDirectVideoSource(currentVideoId) ? (
+          // Direct file source (e.g. an .mp4 URL) — use the native HTML5 player.
+          <video
+            key={currentVideoId}
+            src={currentVideoId}
+            controls
+            className="h-full w-full rounded-xl"
+            onError={() => setHasError(true)}
+          />
+        ) : playerCreatedRef.current ? (
           <div ref={containerRef} className="h-full w-full" />
         ) : (
           // Pre-player fallback: render a plain iframe so a language switch before the YT API
           // finishes loading still shows the correct video instead of a blank box.
           <iframe
             key={currentVideoId ?? "none"}
-            src={currentVideoId ? `https://www.youtube.com/embed/${currentVideoId}` : undefined}
+            src={currentVideoId ? `https://www.youtube-nocookie.com/embed/${currentVideoId}?rel=0` : undefined}
             title={video.title}
             className="h-full w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
+            onError={() => setHasError(true)}
           />
         )}
       </div>
