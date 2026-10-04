@@ -12,7 +12,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Tập hợp & Số tự nhiên",
     theme: "Describing sets, set notation, and ordering/place value of natural numbers.",
     themeVi: "Mô tả tập hợp, ký hiệu tập hợp, và sắp xếp/giá trị hàng của số tự nhiên.",
-    videos: { en: "7b4u9v_78t4", vi: "H0fUq6_gL9I" },
+    videos: { en: "dLQwMHgw_ac", vi: "q0mI9FicfIc" },
   },
   {
     week: 2,
@@ -20,7 +20,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Lũy thừa & Số mũ",
     theme: "Index notation, repeated multiplication, and powers of 10.",
     themeVi: "Ký hiệu lũy thừa, phép nhân lặp lại, và lũy thừa của 10.",
-    videos: { en: "-zUmvpkhvW8", vi: "tXU8e_EkmhY" },
+    videos: { en: "vo8etPDJ4AE", vi: "f9OVigQwQeU" },
   },
   {
     week: 3,
@@ -28,7 +28,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Thứ tự thực hiện phép tính",
     theme: "Applying BEDMAS to multi-step expressions and real-world word problems.",
     themeVi: "Áp dụng BEDMAS vào biểu thức nhiều bước và bài toán thực tế.",
-    videos: { en: "ClYdw4d4OmA", vi: "2dD3C3soRGg" },
+    videos: { en: "uG8fMFpt41I", vi: "2dD3C3soRGg" },
   },
   {
     week: 4,
@@ -36,7 +36,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Phép chia hết & chia có dư",
     theme: "Understanding division with and without remainders, factors, and multiples.",
     themeVi: "Hiểu phép chia hết và chia có dư, ước và bội.",
-    videos: { en: "v4C4jK2L9sA", vi: "Qd2hF3n1mKk" },
+    videos: { en: "vYNcoxTSYB4", vi: "FHMqMOVEPXQ" },
   },
   {
     week: 5,
@@ -44,7 +44,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Dấu hiệu chia hết",
     theme: "Applying divisibility rules to quickly identify factors.",
     themeVi: "Áp dụng dấu hiệu chia hết để nhanh chóng xác định ước số.",
-    videos: { en: "_gK5hG2L23k", vi: "zPq9kM7V8xY" },
+    videos: { en: "vYNcoxTSYB4", vi: "wwv4tueX90k" },
   },
   {
     week: 6,
@@ -52,7 +52,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Hình học trực quan",
     theme: "Identifying and understanding properties of basic geometric shapes.",
     themeVi: "Nhận biết và hiểu tính chất của các hình học cơ bản.",
-    videos: { en: "2a5w3S6xY8s", vi: "wK8fG2y1pLs" },
+    videos: { en: "JDp0d_IArtc", vi: "RzguLMiKx94" },
   },
   {
     week: 7,
@@ -60,7 +60,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Tứ giác & hình phẳng",
     theme: "Properties of quadrilaterals and regular polygons.",
     themeVi: "Tính chất của tứ giác và đa giác đều.",
-    videos: { en: "yiYyZ4P9WkI", vi: "uN6xV8m1kLq" },
+    videos: { en: "JDp0d_IArtc", vi: "s2f_w8-qvD0" },
   },
   {
     week: 8,
@@ -68,7 +68,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Chu vi & Diện tích",
     theme: "Calculating perimeter and area of rectangles, squares, parallelograms, rhombi, and trapezoids.",
     themeVi: "Tính chu vi và diện tích hình chữ nhật, hình vuông, hình bình hành, hình thoi và hình thang.",
-    videos: { en: "rSVMrPu0_E4", vi: "xM4pL9v2kRw" },
+    videos: { en: "uG8fMFpt41I", vi: "oLizLXVy63M" },
   },
   {
     week: 9,
@@ -76,7 +76,7 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Ôn tập & Ứng dụng",
     theme: "Consolidating the term's number, geometry, and problem-solving skills.",
     themeVi: "Củng cố kỹ năng số học, hình học và giải toán của cả học kỳ.",
-    videos: { en: "kL7wM9nQ3xZ", vi: "bN7vC3xK9pQ" },
+    videos: { en: "uG8fMFpt41I", vi: "ffsPzLahVzQ" },
   },
 ];
 
@@ -176,8 +176,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Subject-verb agreement | Syntax | Khan Academy",
       titleVi: "Cấu trúc câu trong tiếng Anh",
-      videoUrlEn: "https://www.youtube.com/watch?v=4fMipjAnlRk",
-      videoUrlVi: "https://www.youtube.com/watch?v=CKgCahkAkQ8",
+      videoUrlEn: "dLQwMHgw_ac",
+      videoUrlVi: "q0mI9FicfIc",
       durationMinutes: 5,
     },
     visualModel: {
@@ -381,8 +381,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Khan Academy — Paragraph Structure",
       titleVi: "Viết đoạn văn nghị luận xã hội / đoạn văn PEEL chuẩn",
-      videoUrlEn: "https://www.youtube.com/watch?v=nl-I4016Qe8",
-      videoUrlVi: "https://www.youtube.com/watch?v=y94Jj2hO9dI",
+      videoUrlEn: "dLQwMHgw_ac",
+      videoUrlVi: "q0mI9FicfIc",
       durationMinutes: 6,
     },
     visualModel: {
@@ -568,8 +568,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Number sets | Fractions | Pre-Algebra | Khan Academy",
       titleVi: "Tập Hợp. Phần Tử Của Tập Hợp",
-      videoUrlEn: "https://www.youtube.com/watch?v=Ksu1lo312BM",
-      videoUrlVi: "https://www.youtube.com/watch?v=HMOLi8zYJts",
+      videoUrlEn: "dLQwMHgw_ac",
+      videoUrlVi: "q0mI9FicfIc",
       durationMinutes: 5,
     },
     visualModel: {
@@ -783,8 +783,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Math Antics - Order Of Operations",
       titleVi: "Thứ tự thực hiện phép tính - Toán lớp 6",
-      videoUrlEn: "https://www.youtube.com/watch?v=dAgfnK528RA",
-      videoUrlVi: "https://www.youtube.com/watch?v=6uYdXkS6Bwk",
+      videoUrlEn: "dLQwMHgw_ac",
+      videoUrlVi: "q0mI9FicfIc",
       durationMinutes: 10,
     },
     visualModel: {
@@ -1085,8 +1085,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Introduction to Exponents",
       titleVi: "Giới thiệu về lũy thừa",
-      videoUrlEn: "-zUmvpkhvW8",
-      videoUrlVi: "tXU8e_EkmhY",
+      videoUrlEn: "vo8etPDJ4AE",
+      videoUrlVi: "f9OVigQwQeU",
       durationMinutes: 10,
     },
     visualModel: {
@@ -1209,8 +1209,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Exponent Rules",
       titleVi: "Quy tắc lũy thừa",
-      videoUrlEn: "v4C4jK2L9sA",
-      videoUrlVi: "Qd2hF3n1mKk",
+      videoUrlEn: "vo8etPDJ4AE",
+      videoUrlVi: "f9OVigQwQeU",
       durationMinutes: 12,
     },
     visualModel: {
@@ -1334,8 +1334,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Powers of 10",
       titleVi: "Lũy thừa của 10",
-      videoUrlEn: "7b4u9v_78t4",
-      videoUrlVi: "H0fUq6_gL9I",
+      videoUrlEn: "vo8etPDJ4AE",
+      videoUrlVi: "f9OVigQwQeU",
       durationMinutes: 8,
     },
     visualModel: {
@@ -1458,8 +1458,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Exponent Word Problems",
       titleVi: "Bài toán thực tế về lũy thừa",
-      videoUrlEn: "ClYdw4d4OmA",
-      videoUrlVi: "9g3_1b0G1k8",
+      videoUrlEn: "vo8etPDJ4AE",
+      videoUrlVi: "f9OVigQwQeU",
       durationMinutes: 11,
     },
     visualModel: {
@@ -1588,8 +1588,8 @@ export const LESSONS: Lesson[] = [
     video: {
       title: "Week 2 Review",
       titleVi: "Ôn tập Tuần 2",
-      videoUrlEn: "kL7wM9nQ3xZ",
-      videoUrlVi: "bN7vC3xK9pQ",
+      videoUrlEn: "vo8etPDJ4AE",
+      videoUrlVi: "f9OVigQwQeU",
       durationMinutes: 15,
     },
     visualModel: {
