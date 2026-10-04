@@ -988,72 +988,376 @@ export const LESSONS: Lesson[] = [
   },
 
   // ---------------------------------------------------------------------
-  // FRIDAY — STEM: Logic & Coding (COMING SOON)
+  // FRIDAY — STEM: Logic & Coding (READY)
   // ---------------------------------------------------------------------
   {
     id: "w1-fri-logic-coding",
     week: 1,
-    status: "coming-soon",
+    status: "ready",
     day: "Friday",
     weekLabel: "Week 1 · Term 4",
     date: "2026-10-09",
     subject: "stem",
     title: "Advanced Problem Solving, Logic & Coding (Python)",
+    titleVi: "Tư duy logic & Thuật toán cơ bản với Python",
     learningIntentions: [
-      "Break a problem down into small, ordered steps (an algorithm).",
-      "Write and run a short Python program using variables and a loop.",
+      "Trace a step-by-step algorithm and predict its output.",
+      "Use variables to store and update values inside a program.",
+      "Follow a loop through each iteration and count how many times it runs.",
     ],
-    video: comingSoonVideo,
-    visualModel: { description: "Coming soon.", glossary: [] },
-    conceptCheck: { multipleChoice: [], flashcards: [] },
+    learningIntentionsVi: [
+      "Theo dõi thuật toán từng bước và dự đoán kết quả.",
+      "Dùng biến để lưu trữ và cập nhật giá trị trong chương trình.",
+      "Theo dõi vòng lặp qua từng lần lặp và đếm số lần lặp.",
+    ],
+    video: {
+      title: "Coming soon",
+      videoUrlEn: "",
+      videoUrlVi: "",
+      durationMinutes: 0,
+    },
+    visualModel: {
+      description:
+        "An algorithm is a finite, ordered list of steps. A variable is a named box that stores a value, e.g. $x = 5$. A loop repeats a block of steps a fixed number of times: `for i in range(3)` runs the body $3$ times, with $i = 0, 1, 2$.",
+      descriptionVi:
+        "Thuật toán là một danh sách hữu hạn, có thứ tự các bước. Biến là một 'chiếc hộp' có tên dùng để lưu giá trị, ví dụ $x = 5$. Vòng lặp lặp lại một khối lệnh một số lần cố định: `for i in range(3)` chạy thân vòng lặp $3$ lần, với $i = 0, 1, 2$.",
+      glossary: [
+        { en: "algorithm", vi: "thuật toán", note: "a finite, ordered list of steps to solve a problem" },
+        { en: "variable", vi: "biến", note: "a named container that stores a value" },
+        { en: "loop", vi: "vòng lặp", note: "a block of steps that repeats" },
+        { en: "iteration", vi: "lần lặp", note: "one pass through the body of a loop" },
+        { en: "condition", vi: "điều kiện", note: "a true/false test that decides which branch runs" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w1-fri-mc-1",
+          prompt: "How many times does the body of `for i in range(4):` run?",
+          promptVi: "Thân vòng lặp `for i in range(4):` chạy bao nhiêu lần?",
+          options: ["$3$", "$4$", "$5$", "$0$"],
+          correctIndex: 1,
+          explanation: "`range(4)` produces $0, 1, 2, 3$ — four values, so the body runs $4$ times.",
+          explanationVi: "`range(4)` sinh ra $0, 1, 2, 3$ — bốn giá trị, nên thân vòng lặp chạy $4$ lần.",
+        },
+        {
+          id: "w1-fri-mc-2",
+          prompt: "After `x = 3` then `x = x + 2`, what is the value of `x`?",
+          promptVi: "Sau `x = 3` rồi `x = x + 2`, giá trị của `x` là bao nhiêu?",
+          options: ["$3$", "$5$", "$2$", "$32$"],
+          correctIndex: 1,
+          explanation: "`x = x + 2` reads the old value ($3$), adds $2$, and stores $5$ back into `x`.",
+          explanationVi: "`x = x + 2` đọc giá trị cũ ($3$), cộng thêm $2$, rồi lưu $5$ trở lại vào `x`.",
+        },
+        {
+          id: "w1-fri-mc-3",
+          prompt: "What does `if x > 10:` do?",
+          promptVi: "`if x > 10:` làm gì?",
+          options: [
+            "Always runs the next block",
+            "Runs the next block only when $x > 10$ is true",
+            "Repeats the next block 10 times",
+            "Stops the program",
+          ],
+          correctIndex: 1,
+          explanation: "An `if` statement runs its block only when the condition is true.",
+          explanationVi: "Câu lệnh `if` chỉ chạy khối lệnh khi điều kiện đúng.",
+        },
+      ],
+      flashcards: [
+        { id: "w1-fri-fc-1", front: "Algorithm", frontVi: "Thuật toán", back: "A finite, ordered list of steps.", backVi: "Danh sách hữu hạn, có thứ tự các bước." },
+        { id: "w1-fri-fc-2", front: "`range(3)`", frontVi: "`range(3)`", back: "$0, 1, 2$", backVi: "$0, 1, 2$" },
+        { id: "w1-fri-fc-3", front: "`x = x + 1`", frontVi: "`x = x + 1`", back: "Increases `x` by $1$.", backVi: "Tăng `x` thêm $1$." },
+      ],
+    },
     breakMinutes: 5,
-    practice: comingSoonPractice,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right STEM 7",
+      pageNumber: 8,
+      exerciseNumber: "Exercise 1A — Logic & Coding",
+      description:
+        "Trace each algorithm by hand, write down the value of every variable at each step, then state the final output.",
+      descriptionVi:
+        "Theo dõi từng thuật toán bằng tay, ghi lại giá trị của mỗi biến ở từng bước, rồi nêu kết quả cuối cùng.",
+      items: [
+        {
+          id: "w1-fri-ta-1",
+          prompt:
+            "Trace this algorithm and state the final value of `total`:\n```\ntotal = 0\nfor i in range(1, 5):\n    total = total + i\n```",
+          promptVi:
+            "Theo dõi thuật toán sau và nêu giá trị cuối cùng của `total`:\n```\ntotal = 0\nfor i in range(1, 5):\n    total = total + i\n```",
+          multiline: true,
+          placeholder: "i = 1: total = ...\ni = 2: total = ...\nFinal total = ...",
+        },
+        {
+          id: "w1-fri-ta-2",
+          prompt:
+            "How many times does the body of this loop run, and what is the final value of `count`?\n```\ncount = 0\nfor i in range(6):\n    count = count + 2\n```",
+          promptVi:
+            "Thân vòng lặp sau chạy bao nhiêu lần, và giá trị cuối cùng của `count` là bao nhiêu?\n```\ncount = 0\nfor i in range(6):\n    count = count + 2\n```",
+          multiline: true,
+          placeholder: "Iterations: ...\nFinal count: ...",
+        },
+        {
+          id: "w1-fri-ta-3",
+          prompt:
+            "Trace this branching algorithm and state what is printed:\n```\nx = 7\nif x > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```",
+          promptVi:
+            "Theo dõi thuật toán rẽ nhánh sau và nêu kết quả in ra:\n```\nx = 7\nif x > 10:\n    print(\"big\")\nelse:\n    print(\"small\")\n```",
+          multiline: true,
+          placeholder: "Condition x > 10 is ...\nPrinted: ...",
+        },
+      ],
+    },
   },
 
   // ---------------------------------------------------------------------
-  // SATURDAY — English: Extended Composition (COMING SOON)
+  // SATURDAY — English: Extended Composition (READY)
   // ---------------------------------------------------------------------
   {
     id: "w1-sat-extended-composition",
     week: 1,
-    status: "coming-soon",
+    status: "ready",
     day: "Saturday",
     weekLabel: "Week 1 · Term 4",
     date: "2026-10-10",
     subject: "english",
     title: "Extended Composition & Polishing",
+    titleVi: "Thực hành viết mở rộng & Rà soát văn bản",
     learningIntentions: [
-      "Draft a multi-paragraph piece of writing on a given topic.",
-      "Edit a draft for clarity, spelling, and punctuation.",
+      "Vary sentence length and structure to keep the reader engaged.",
+      "Replace weak verbs and vague words with precise, vivid choices.",
+      "Use PEEL transitions to link paragraphs into a coherent whole.",
     ],
-    video: comingSoonVideo,
-    visualModel: { description: "Coming soon.", glossary: [] },
-    conceptCheck: { multipleChoice: [], flashcards: [] },
+    learningIntentionsVi: [
+      "Thay đổi độ dài và cấu trúc câu để giữ người đọc hứng thú.",
+      "Thay động từ yếu và từ mơ hồ bằng lựa chọn chính xác, sinh động.",
+      "Dùng từ nối PEEL để liên kết các đoạn văn thành một chỉnh thể mạch lạc.",
+    ],
+    video: {
+      title: "Coming soon",
+      videoUrlEn: "",
+      videoUrlVi: "",
+      durationMinutes: 0,
+    },
+    visualModel: {
+      description:
+        "A polished paragraph alternates short and long sentences. Short sentences punch; long sentences explain. PEEL transitions (\"Furthermore,\", \"However,\", \"Therefore,\") link each paragraph back to the argument.",
+      descriptionVi:
+        "Một đoạn văn được trau chuốt sẽ xen kẽ câu ngắn và câu dài. Câu ngắn tạo điểm nhấn; câu dài giải thích. Từ nối PEEL (\"Furthermore,\", \"However,\", \"Therefore,\") liên kết mỗi đoạn trở lại lập luận.",
+      glossary: [
+        { en: "sentence variety", vi: "đa dạng câu", note: "mixing short and long sentences for rhythm" },
+        { en: "precise verb", vi: "động từ chính xác", note: "a vivid verb that replaces a weak one" },
+        { en: "transition", vi: "từ nối", note: "a word or phrase that links ideas between sentences or paragraphs" },
+        { en: "proofread", vi: "rà soát", note: "read carefully to find and fix errors" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w1-sat-mc-1",
+          prompt: "Which sentence is the most polished?",
+          promptVi: "Câu nào được trau chuốt nhất?",
+          options: [
+            "The dog went to the park and it was good.",
+            "The dog bounded into the park, tail wagging.",
+            "The dog is at the park.",
+            "The dog did go to the park.",
+          ],
+          correctIndex: 1,
+          explanation: "It uses a precise verb (\"bounded\") and a vivid detail (\"tail wagging\").",
+          explanationVi: "Câu này dùng động từ chính xác (\"bounded\") và chi tiết sinh động (\"tail wagging\").",
+        },
+        {
+          id: "w1-sat-mc-2",
+          prompt: "Which transition best links two paragraphs that contrast?",
+          promptVi: "Từ nối nào phù hợp nhất để liên kết hai đoạn văn tương phản?",
+          options: ["Furthermore,", "However,", "Therefore,", "For example,"],
+          correctIndex: 1,
+          explanation: "\"However,\" signals a contrast between the two paragraphs.",
+          explanationVi: "\"However,\" báo hiệu sự tương phản giữa hai đoạn văn.",
+        },
+        {
+          id: "w1-sat-mc-3",
+          prompt: "Why do writers mix short and long sentences?",
+          promptVi: "Tại sao người viết xen kẽ câu ngắn và câu dài?",
+          options: [
+            "To make the writing longer",
+            "To create rhythm and keep the reader engaged",
+            "To confuse the reader",
+            "Because short sentences are always better",
+          ],
+          correctIndex: 1,
+          explanation: "Variety creates rhythm and holds the reader's attention.",
+          explanationVi: "Sự đa dạng tạo nhịp điệu và giữ sự chú ý của người đọc.",
+        },
+      ],
+      flashcards: [
+        { id: "w1-sat-fc-1", front: "Weak: \"The food was good.\"", frontVi: "Yếu: \"The food was good.\"", back: "Strong: \"The food was delicious.\"", backVi: "Mạnh: \"The food was delicious.\"" },
+        { id: "w1-sat-fc-2", front: "Contrast transition", frontVi: "Từ nối tương phản", back: "\"However,\"", backVi: "\"However,\"" },
+        { id: "w1-sat-fc-3", front: "Cause transition", frontVi: "Từ nối nguyên nhân", back: "\"Therefore,\"", backVi: "\"Therefore,\"" },
+      ],
+    },
     breakMinutes: 5,
-    practice: comingSoonPractice,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Writing 7",
+      pageNumber: 24,
+      exerciseNumber: "Exercise 2C — Polishing",
+      description:
+        "Analyse the sample paragraph, then rewrite it with stronger verbs, varied sentence lengths, and a clear PEEL transition.",
+      descriptionVi:
+        "Phân tích đoạn văn mẫu, rồi viết lại với động từ mạnh hơn, độ dài câu đa dạng, và từ nối PEEL rõ ràng.",
+      items: [
+        {
+          id: "w1-sat-ta-1",
+          prompt:
+            "Read this paragraph and identify one weak verb and one place where a PEEL transition is missing:\n\"Reading is good. It helps you learn words. It also helps you write better. So you should read every day.\"",
+          promptVi:
+            "Đọc đoạn văn sau và chỉ ra một động từ yếu và một chỗ thiếu từ nối PEEL:\n\"Reading is good. It helps you learn words. It also helps you write better. So you should read every day.\"",
+          multiline: true,
+          placeholder: "Weak verb: ...\nMissing transition: ...",
+        },
+        {
+          id: "w1-sat-ta-2",
+          prompt:
+            "Rewrite the paragraph from question 1 with at least one strong verb, one short sentence, and one long sentence.",
+          promptVi:
+            "Viết lại đoạn văn ở câu 1 với ít nhất một động từ mạnh, một câu ngắn, và một câu dài.",
+          multiline: true,
+          placeholder: "Your rewritten paragraph...",
+        },
+        {
+          id: "w1-sat-ta-3",
+          prompt:
+            "Proofread this sentence and correct all errors: \"the student's was very proud of there work on the project\"",
+          promptVi:
+            "Rà soát câu sau và sửa tất cả lỗi: \"the student's was very proud of there work on the project\"",
+          placeholder: "Corrected sentence...",
+        },
+      ],
+    },
   },
 
   // ---------------------------------------------------------------------
-  // SUNDAY — Review & Prep (COMING SOON)
+  // SUNDAY — Review & Prep (READY)
   // ---------------------------------------------------------------------
   {
     id: "w1-sun-review-prep",
     week: 1,
-    status: "coming-soon",
+    status: "ready",
     day: "Sunday",
     weekLabel: "Week 1 · Term 4",
     date: "2026-10-11",
     subject: "maths",
-    title: "Review & Prep — Visual Maths Wrap-up + Critical Reading",
+    title: "Review & Prep — Visual Maths Wrap-up",
+    titleVi: "Tổng kết & Ôn tập trực quan Toán Tuần 1",
     learningIntentions: [
-      "Revisit the week's key maths ideas using a visual summary.",
-      "Practise close reading and comprehension of a short passage.",
+      "Consolidate sets, natural numbers, and place value from Week 1.",
+      "Apply the order of operations (BEDMAS) to mixed expressions.",
+      "Check answers by substituting them back into the original problem.",
     ],
-    video: comingSoonVideo,
-    visualModel: { description: "Coming soon.", glossary: [] },
-    conceptCheck: { multipleChoice: [], flashcards: [] },
+    learningIntentionsVi: [
+      "Củng cố tập hợp, số tự nhiên và giá trị hàng của Tuần 1.",
+      "Áp dụng thứ tự thực hiện phép tính (BEDMAS) cho biểu thức hỗn hợp.",
+      "Kiểm tra đáp số bằng cách thay vào bài toán ban đầu.",
+    ],
+    video: {
+      title: "Coming soon",
+      videoUrlEn: "",
+      videoUrlVi: "",
+      durationMinutes: 0,
+    },
+    visualModel: {
+      description:
+        "Week 1 maths summary: a set is a collection of elements, e.g. $A = \\{0, 1, 2, 3\\}$; natural numbers are $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$; place value breaks a number into powers of 10; and BEDMAS orders operations: Brackets, Exponents, $\\times \\div$, then $+ -$.",
+      descriptionVi:
+        "Tóm tắt Toán Tuần 1: tập hợp là một bộ sưu tập các phần tử, ví dụ $A = \\{0, 1, 2, 3\\}$; số tự nhiên là $\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}$; giá trị hàng phân tích số thành các lũy thừa của 10; và BEDMAS sắp xếp thứ tự phép tính: Ngoặc, Lũy thừa, $\\times \\div$, rồi $+ -$.",
+      glossary: [
+        { en: "set", vi: "tập hợp", note: "a collection of distinct elements" },
+        { en: "natural number", vi: "số tự nhiên", note: "the counting numbers 0, 1, 2, 3, ..." },
+        { en: "place value", vi: "giá trị hàng", note: "the value of a digit based on its position" },
+        { en: "BEDMAS", vi: "BEDMAS", note: "the order of operations: Brackets, Exponents, ×÷, +−" },
+      ],
+    },
+    conceptCheck: {
+      multipleChoice: [
+        {
+          id: "w1-sun-mc-1",
+          prompt: "Which set lists the natural numbers less than 4?",
+          promptVi: "Tập hợp nào liệt kê các số tự nhiên nhỏ hơn 4?",
+          options: ["$\\{1, 2, 3, 4\\}$", "$\\{0, 1, 2, 3\\}$", "$\\{4, 5, 6\\}$", "$\\{-1, 0, 1\\}$"],
+          correctIndex: 1,
+          explanation: "Natural numbers less than 4 start at 0 and stop before 4: $\\{0, 1, 2, 3\\}$.",
+          explanationVi: "Số tự nhiên nhỏ hơn 4 bắt đầu từ 0 và dừng trước 4: $\\{0, 1, 2, 3\\}$.",
+        },
+        {
+          id: "w1-sun-mc-2",
+          prompt: "What is the place value of the digit $5$ in $3{,}542$?",
+          promptVi: "Chữ số $5$ trong số $3{,}542$ có giá trị hàng nào?",
+          options: ["5 ones", "5 tens", "5 hundreds", "5 thousands"],
+          correctIndex: 2,
+          explanation: "In 3,542 the digit 5 sits in the hundreds column, so its value is 5 hundreds (500).",
+          explanationVi: "Trong số 3.542, chữ số 5 nằm ở hàng trăm, nên giá trị của nó là 5 trăm (500).",
+        },
+        {
+          id: "w1-sun-mc-3",
+          prompt: "Evaluate $4 + 3 \\times 2^2$.",
+          promptVi: "Tính $4 + 3 \\times 2^2$.",
+          options: ["$16$", "$28$", "$14$", "$10$"],
+          correctIndex: 0,
+          explanation: "Exponent first: $2^2 = 4$. Multiply: $3 \\times 4 = 12$. Add: $4 + 12 = 16$.",
+          explanationVi: "Lũy thừa trước: $2^2 = 4$. Nhân: $3 \\times 4 = 12$. Cộng: $4 + 12 = 16$.",
+        },
+      ],
+      flashcards: [
+        { id: "w1-sun-fc-1", front: "$\\mathbb{N}$", frontVi: "$\\mathbb{N}$", back: "$0, 1, 2, 3, \\dots$", backVi: "$0, 1, 2, 3, \\dots$" },
+        { id: "w1-sun-fc-2", front: "BEDMAS order", frontVi: "Thứ tự BEDMAS", back: "Brackets, Exponents, ×÷, +−", backVi: "Ngoặc, Lũy thừa, ×÷, +−" },
+        { id: "w1-sun-fc-3", front: "Place value of 7 in 7,204", frontVi: "Giá trị hàng của 7 trong 7.204", back: "7 thousands (7,000)", backVi: "7 nghìn (7.000)" },
+      ],
+    },
     breakMinutes: 5,
-    practice: comingSoonPractice,
+    practice: {
+      kind: "textbook",
+      textbookName: "Start Right Maths 7",
+      pageNumber: 38,
+      exerciseNumber: "Exercise 3C — Week 1 Review",
+      description:
+        "Synthesis review covering sets, natural numbers, place value, and order of operations. Show all working.",
+      descriptionVi:
+        "Ôn tập tổng hợp bao gồm tập hợp, số tự nhiên, giá trị hàng và thứ tự phép tính. Trình bày đầy đủ các bước.",
+      items: [
+        {
+          id: "w1-sun-ta-1",
+          prompt: "Write the set $A$ of natural numbers greater than 2 and less than 8, by listing its elements.",
+          promptVi: "Viết tập hợp $A$ các số tự nhiên lớn hơn 2 và nhỏ hơn 8 bằng cách liệt kê các phần tử.",
+          placeholder: "A = { ... }",
+        },
+        {
+          id: "w1-sun-ta-2",
+          prompt: "Write $5{,}306$ in expanded (place value) form.",
+          promptVi: "Viết $5{,}306$ dưới dạng phân tích theo giá trị hàng.",
+          placeholder: "5,306 = ...",
+        },
+        {
+          id: "w1-sun-ta-3",
+          prompt: "Evaluate: $20 - 3 \\times (4 + 2)$",
+          promptVi: "Tính: $20 - 3 \\times (4 + 2)$",
+          multiline: true,
+          placeholder: "Step 1: ...\nStep 2: ...\nAnswer: ...",
+        },
+        {
+          id: "w1-sun-ta-4",
+          prompt:
+            "A shop sells 5 notebooks at \\$3 each and 2 pens at \\$4 each. Write an expression for the total cost, then solve it.",
+          promptVi:
+            "Cửa hàng bán 5 quyển vở giá \\$3 mỗi quyển và 2 cây bút giá \\$4 mỗi cây. Viết biểu thức tính tổng chi phí, rồi giải.",
+          multiline: true,
+          placeholder: "Expression: ...\nAnswer: ...",
+        },
+      ],
+    },
   },
 
   // =====================================================================
