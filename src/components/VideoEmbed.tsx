@@ -310,10 +310,18 @@ export default function VideoEmbed({
             className="h-full w-full rounded-xl"
             onError={() => setHasError(true)}
           />
-        ) : playerCreatedRef.current ? (
+        ) : apiReady ? (
+          // Host div for the YT.Player API object. Must render unconditionally once apiReady is
+          // true (not gated behind playerCreatedRef) — the "create player" effect below needs
+          // containerRef.current to already exist, and refs only attach once their element is
+          // actually rendered. Gating this on playerCreatedRef created a deadlock: the div (and
+          // the ref it provides) never rendered until the player existed, but the player could
+          // never be created without the ref — so the component got stuck on the plain <iframe>
+          // fallback forever, meaning playback worked (native YouTube controls) but none of our
+          // own watch-time tracking ever ran, leaving progress frozen at 0%.
           <div ref={containerRef} className="h-full w-full" />
         ) : (
-          // Pre-player fallback: render a plain iframe so a language switch before the YT API
+          // Pre-API fallback: render a plain iframe so a language switch before the YT API
           // finishes loading still shows the correct video instead of a blank box.
           <iframe
             key={currentVideoId ?? "none"}
