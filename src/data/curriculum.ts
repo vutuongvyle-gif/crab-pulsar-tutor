@@ -883,8 +883,9 @@ export const LESSONS: Lesson[] = [
     ],
     video: {
       title: "Coming soon",
+      titleVi: "Lập trình Python - Bài 7. Vòng lặp for, while trong python",
       videoUrlEn: "",
-      videoUrlVi: "",
+      videoUrlVi: "xbxfr6C4i2M",
       durationMinutes: 0,
     },
     visualModel: {

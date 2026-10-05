@@ -101,6 +101,26 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
   const [videoWatched, setVideoWatched] = useState(!hasVideo);
 
+  // The most recent past attempt at THIS lesson, if any — lets a returning student see their
+  // completed progress (and freely revisit every stage) instead of the session resetting to a
+  // locked, from-scratch state every time they reopen an already-finished lesson.
+  const priorAttempt = useMemo(() => {
+    const matches = attempts.filter((a) => a.lessonId === lesson.id);
+    if (matches.length === 0) return null;
+    return matches.reduce((latest, a) => (a.dateISO > latest.dateISO ? a : latest));
+  }, [attempts, lesson.id]);
+
+  // `attempts` hydrates from localStorage asynchronously (see the tutor-greeting effect below for
+  // the same caveat), so this can't be a lazy useState initializer — it has to react once the
+  // prior attempt actually shows up, applied only once per lesson visit.
+  const appliedPriorAttemptForLesson = useRef<string | null>(null);
+  useEffect(() => {
+    if (!priorAttempt || appliedPriorAttemptForLesson.current === lesson.id) return;
+    appliedPriorAttemptForLesson.current = lesson.id;
+    setVideoWatched(true);
+    if (priorAttempt.answers) setAnswers(priorAttempt.answers);
+  }, [priorAttempt, lesson.id]);
+
   useEffect(() => {
     // The intro stage (where the visual model renders) is always shown first, so reaching it at
     // all counts as "opened" for this telemetry — this is a presence signal, not a dwell-time one.
@@ -224,17 +244,27 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
           {STAGES.map((s, i) => (
             <span key={s} className="flex items-center gap-2">
-              <span
-                className={`rounded-full px-2.5 py-1 ${
-                  i === stageIndex
-                    ? "bg-sky-600 text-white"
-                    : i < stageIndex
-                      ? "bg-sky-100 text-sky-700"
-                      : "bg-slate-100 text-slate-400"
-                }`}
-              >
-                {t(STAGE_LABEL_KEY[s])}
-              </span>
+              {/* A lesson already completed before unlocks free navigation to every real stage
+                  (not just backward from wherever this fresh page load happens to land) — "signoff"
+                  has no content section of its own, so it's never directly clickable. */}
+              {s !== "signoff" && (priorAttempt ? i !== stageIndex : i < stageIndex) ? (
+                <button
+                  type="button"
+                  onClick={() => goTo(s)}
+                  aria-label={`${t("lessonReviewStage")}: ${t(STAGE_LABEL_KEY[s])}`}
+                  className="cursor-pointer rounded-full bg-sky-100 px-2.5 py-1 text-sky-700 transition hover:bg-sky-200"
+                >
+                  {t(STAGE_LABEL_KEY[s])}
+                </button>
+              ) : (
+                <span
+                  className={`rounded-full px-2.5 py-1 ${
+                    i === stageIndex ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-400"
+                  }`}
+                >
+                  {t(STAGE_LABEL_KEY[s])}
+                </span>
+              )}
               {i < STAGES.length - 1 && <span className="text-slate-300">→</span>}
             </span>
           ))}
@@ -244,6 +274,28 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
         <p className="text-sm text-slate-500">
           {lesson.day} · {lesson.weekLabel} · {lesson.subject.toUpperCase()}
         </p>
+
+        {priorAttempt && (
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>
+              {t("lessonAlreadyCompletedPrefix")}{" "}
+              {new Date(priorAttempt.dateISO).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-NZ", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+              })}
+              {priorAttempt.quiz && priorAttempt.quiz.total > 0 && (
+                <>
+                  {" "}
+                  · {t("lessonAlreadyCompletedScore")}: {priorAttempt.quiz.correct}/{priorAttempt.quiz.total}
+                </>
+              )}
+              <br />
+              <span className="text-emerald-700/80">{t("lessonAlreadyCompletedHint")}</span>
+            </p>
+          </div>
+        )}
       </div>
 
       {stage === "intro" && (
@@ -546,6 +598,7 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             markSignedOff(activeStudent.id, lesson.id, summary.dateISO);
             setSignedOff(true);
             setModalOpen(false);
+            setStage("signoff");
           }}
         />
       )}

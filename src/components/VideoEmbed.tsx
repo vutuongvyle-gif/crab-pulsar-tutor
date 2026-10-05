@@ -75,9 +75,14 @@ export default function VideoEmbed({
   const activeCuration = curation[lang];
 
   useEffect(() => {
+    // No video at all (a coming-soon lesson): this component's own `watched` state always starts
+    // false, and this effect always fires once on mount — without this guard it would immediately
+    // clobber the parent's own correct "nothing to watch, don't block progress" default back to
+    // false, permanently locking lessons that were never supposed to be gated on watch time.
+    if (!idEn && !idVi) return;
     onWatchedChange?.(anyWatched);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [anyWatched]);
+  }, [anyWatched, idEn, idVi]);
 
   useEffect(() => {
     if (!onProgressPercent) return;

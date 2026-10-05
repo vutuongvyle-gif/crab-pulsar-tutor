@@ -87,6 +87,16 @@ const DICTIONARY = {
   stagePractice: { en: "Practice", vi: "Luyện Tập" },
   stageSignoff: { en: "Sign-off", vi: "Xác Nhận" },
   lessonBackToTimetable: { en: "Back to timetable", vi: "Về thời khóa biểu" },
+  lessonAlreadyCompletedPrefix: {
+    en: "You already completed this lesson on",
+    vi: "Con đã hoàn thành bài học này vào",
+  },
+  lessonAlreadyCompletedScore: { en: "Quiz score", vi: "Điểm trắc nghiệm" },
+  lessonAlreadyCompletedHint: {
+    en: "Feel free to look back through any step below — nothing is locked.",
+    vi: "Con có thể xem lại bất kỳ bước nào bên dưới — không có gì bị khóa cả.",
+  },
+  lessonReviewStage: { en: "Review", vi: "Xem lại" },
   lessonTutorSays: { en: "Your Tutor says:", vi: "Gia sư của bạn nói:" },
   lessonVideoIntroPrefix: { en: "This video is about", vi: "Video này dài khoảng" },
   lessonVideoIntroSuffix: { en: "minutes long —", vi: "phút —" },
