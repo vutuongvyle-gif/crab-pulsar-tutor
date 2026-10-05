@@ -2123,7 +2123,7 @@ export const LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w2-fri-mc-1",
+          id: "w2-sun-mc-1",
           prompt: "Simplify: $3^4 \\cdot 3^2 : 3^3$",
           promptVi: "Rút gọn: $3^4 \\cdot 3^2 : 3^3$",
           options: ["$3^3$", "$3^5$", "$3^9$", "$3^1$"],
@@ -2132,7 +2132,7 @@ export const LESSONS: Lesson[] = [
           explanationVi: "$3^{4+2-3} = 3^3$.",
         },
         {
-          id: "w2-fri-mc-2",
+          id: "w2-sun-mc-2",
           prompt: "Which is larger: $2^5$ or $5^2$?",
           promptVi: "Số nào lớn hơn: $2^5$ hay $5^2$?",
           options: ["$2^5$", "$5^2$", "They are equal", "Cannot be compared"],
@@ -2141,7 +2141,7 @@ export const LESSONS: Lesson[] = [
           explanationVi: "$2^5 = 32$ và $5^2 = 25$, nên $2^5$ lớn hơn.",
         },
         {
-          id: "w2-fri-mc-3",
+          id: "w2-sun-mc-3",
           prompt: "Find $x$: $2^x = 64$",
           promptVi: "Tìm $x$: $2^x = 64$",
           options: ["$x = 5$", "$x = 6$", "$x = 7$", "$x = 8$"],
@@ -2152,21 +2152,21 @@ export const LESSONS: Lesson[] = [
       ],
       flashcards: [
         {
-          id: "w2-fri-fc-1",
+          id: "w2-sun-fc-1",
           front: "$a^m \\cdot a^n : a^p$",
           frontVi: "$a^m \\cdot a^n : a^p$",
           back: "$a^{m+n-p}$",
           backVi: "$a^{m+n-p}$",
         },
         {
-          id: "w2-fri-fc-2",
+          id: "w2-sun-fc-2",
           front: "$2^6$",
           frontVi: "$2^6$",
           back: "$64$",
           backVi: "$64$",
         },
         {
-          id: "w2-fri-fc-3",
+          id: "w2-sun-fc-3",
           front: "$5^3$",
           frontVi: "$5^3$",
           back: "$125$",
@@ -2186,19 +2186,19 @@ export const LESSONS: Lesson[] = [
         "Ôn tập tổng hợp: rút gọn, tính giá trị, và tìm số mũ chưa biết. Trình bày đầy đủ các bước.",
       items: [
         {
-          id: "w2-fri-ta-1",
+          id: "w2-sun-ta-1",
           prompt: "Simplify: $x^5 \\cdot x^3 : x^2$",
           promptVi: "Rút gọn: $x^5 \\cdot x^3 : x^2$",
           placeholder: "Your answer...",
         },
         {
-          id: "w2-fri-ta-2",
+          id: "w2-sun-ta-2",
           prompt: "Find $n$: $3^n = 243$",
           promptVi: "Tìm $n$: $3^n = 243$",
           placeholder: "n = ...",
         },
         {
-          id: "w2-fri-ta-3",
+          id: "w2-sun-ta-3",
           prompt: "Evaluate: $2^3 + 3^2$",
           promptVi: "Tính: $2^3 + 3^2$",
           placeholder: "Your answer...",
@@ -2896,7 +2896,7 @@ const WEEK3_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w3-fri-mc-1",
+          id: "w3-sun-mc-1",
           prompt: "Evaluate $6 + 2 \\times (5 - 3)^2$.",
           promptVi: "Tính $6 + 2 \\times (5 - 3)^2$.",
           options: ["$14$", "$16$", "$22$", "$10$"],
@@ -2905,7 +2905,7 @@ const WEEK3_LESSONS: Lesson[] = [
           explanationVi: "Ngoặc: $5 - 3 = 2$. Lũy thừa: $2^2 = 4$. Nhân: $2 \\times 4 = 8$. Cộng: $6 + 8 = 14$.",
         },
         {
-          id: "w3-fri-mc-2",
+          id: "w3-sun-mc-2",
           prompt: "Which expression equals $20$?",
           promptVi: "Biểu thức nào bằng $20$?",
           options: ["$2 + 3 \\times 6$", "$(2 + 3) \\times 4$", "$2 \\times 3 + 6$", "$2 + 3 + 6$"],
@@ -2914,7 +2914,7 @@ const WEEK3_LESSONS: Lesson[] = [
           explanationVi: "$(2 + 3) \\times 4 = 5 \\times 4 = 20$.",
         },
         {
-          id: "w3-fri-mc-3",
+          id: "w3-sun-mc-3",
           prompt: "Find the mistake: $10 - 2 \\times 3 = 8 \\times 3 = 24$.",
           promptVi: "Tìm lỗi sai: $10 - 2 \\times 3 = 8 \\times 3 = 24$.",
           options: [
@@ -2929,36 +2929,36 @@ const WEEK3_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w3-fri-fc-1", front: "$2 + 3 \\times 4$", frontVi: "$2 + 3 \\times 4$", back: "$14$", backVi: "$14$" },
-        { id: "w3-fri-fc-2", front: "$(2 + 3) \\times 4$", frontVi: "$(2 + 3) \\times 4$", back: "$20$", backVi: "$20$" },
-        { id: "w3-fri-fc-3", front: "BEDMAS priority", frontVi: "Ưu tiên BEDMAS", back: "B → E → ×÷ → +−", backVi: "B → E → ×÷ → +−" },
+        { id: "w3-sun-fc-1", front: "$2 + 3 \\times 4$", frontVi: "$2 + 3 \\times 4$", back: "$14$", backVi: "$14$" },
+        { id: "w3-sun-fc-2", front: "$(2 + 3) \\times 4$", frontVi: "$(2 + 3) \\times 4$", back: "$20$", backVi: "$20$" },
+        { id: "w3-sun-fc-3", front: "BEDMAS priority", frontVi: "Ưu tiên BEDMAS", back: "B → E → ×÷ → +−", backVi: "B → E → ×÷ → +−" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(3, 4, "Mixed BEDMAS review: evaluate, spot the mistake, and correct it.", "Ôn tập BEDMAS tổng hợp: tính giá trị, tìm lỗi sai và sửa lại.", [
       {
-        id: "w3-fri-bedmas-synthesis-ta-1",
+        id: "w3-sun-bedmas-synthesis-ta-1",
         prompt: "Evaluate $4 + 3 \\times (6 - 2)^2$.",
         promptVi: "Tính $4 + 3 \\times (6 - 2)^2$.",
         multiline: true,
         sampleAnswer: "Hint: Brackets first, then the exponent, then multiply, then add. Answer: $52$, since $6-2=4$, $4^2=16$, $3\\times16=48$, then $4+48=52$.",
       },
       {
-        id: "w3-fri-bedmas-synthesis-ta-2",
+        id: "w3-sun-bedmas-synthesis-ta-2",
         prompt: "Evaluate $(5 + 5) \\times 3$ and $5 + 5 \\times 3$. Which is bigger, and by how much?",
         promptVi: "Tính $(5 + 5) \\times 3$ và $5 + 5 \\times 3$. Biểu thức nào lớn hơn, và lớn hơn bao nhiêu?",
         multiline: true,
         sampleAnswer: "Hint: Brackets change which operation happens first — compare the two results. Answer: $(5+5)\\times3 = 30$ and $5+5\\times3 = 20$; the bracketed one is bigger by $10$.",
       },
       {
-        id: "w3-fri-bedmas-synthesis-ta-3",
+        id: "w3-sun-bedmas-synthesis-ta-3",
         prompt: "Find the mistake and correct it: $12 - 4 \\times 2 = 8 \\times 2 = 16$.",
         promptVi: "Tìm lỗi sai và sửa lại: $12 - 4 \\times 2 = 8 \\times 2 = 16$.",
         multiline: true,
         sampleAnswer: "Hint: Multiplication must happen before subtraction, not the other way around. Answer: The correct value is $4$: $4 \\times 2 = 8$ first, then $12 - 8 = 4$.",
       },
       {
-        id: "w3-fri-bedmas-synthesis-ta-4",
+        id: "w3-sun-bedmas-synthesis-ta-4",
         prompt: "Evaluate $2^3 \\times (7 - 5) + 6 \\div 2$.",
         promptVi: "Tính $2^3 \\times (7 - 5) + 6 \\div 2$.",
         multiline: true,
@@ -3636,7 +3636,7 @@ const WEEK4_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w4-fri-mc-1",
+          id: "w4-sun-mc-1",
           prompt: "If $a \\vdots 6$ and $b \\vdots 6$, which is NOT necessarily true?",
           promptVi: "Nếu $a \\vdots 6$ và $b \\vdots 6$, điều nào KHÔNG chắc chắn đúng?",
           options: ["$(a + b) \\vdots 6$", "$(a - b) \\vdots 6$", "$(a \\times b) \\vdots 6$", "$(a \\div b) \\vdots 6$"],
@@ -3645,7 +3645,7 @@ const WEEK4_LESSONS: Lesson[] = [
           explanationVi: "Phép chia a cho b không chắc là số tự nhiên, càng không chắc chia hết cho 6.",
         },
         {
-          id: "w4-fri-mc-2",
+          id: "w4-sun-mc-2",
           prompt: "What is the smallest natural number that leaves remainder 1 when divided by 2, 3, and 5?",
           promptVi: "Số tự nhiên nhỏ nhất chia cho 2, 3, 5 đều dư 1 là số nào?",
           options: ["$11$", "$31$", "$16$", "$21$"],
@@ -3654,7 +3654,7 @@ const WEEK4_LESSONS: Lesson[] = [
           explanationVi: "$31 = 2 \\times 15 + 1 = 3 \\times 10 + 1 = 5 \\times 6 + 1$.",
         },
         {
-          id: "w4-fri-mc-3",
+          id: "w4-sun-mc-3",
           prompt: "How many factors does $36$ have?",
           promptVi: "Số $36$ có bao nhiêu ước?",
           options: ["$6$", "$8$", "$9$", "$12$"],
@@ -3664,36 +3664,36 @@ const WEEK4_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w4-fri-fc-1", front: "Factors of 36", frontVi: "Ước của 36", back: "1, 2, 3, 4, 6, 9, 12, 18, 36", backVi: "1, 2, 3, 4, 6, 9, 12, 18, 36" },
-        { id: "w4-fri-fc-2", front: "$a = b \\cdot q + r$", frontVi: "$a = b \\cdot q + r$", back: "Division with remainder", backVi: "Phép chia có dư" },
-        { id: "w4-fri-fc-3", front: "Smallest number ≡ 1 (mod 2, 3, 5)", frontVi: "Số nhỏ nhất ≡ 1 (mod 2, 3, 5)", back: "$31$", backVi: "$31$" },
+        { id: "w4-sun-fc-1", front: "Factors of 36", frontVi: "Ước của 36", back: "1, 2, 3, 4, 6, 9, 12, 18, 36", backVi: "1, 2, 3, 4, 6, 9, 12, 18, 36" },
+        { id: "w4-sun-fc-2", front: "$a = b \\cdot q + r$", frontVi: "$a = b \\cdot q + r$", back: "Division with remainder", backVi: "Phép chia có dư" },
+        { id: "w4-sun-fc-3", front: "Smallest number ≡ 1 (mod 2, 3, 5)", frontVi: "Số nhỏ nhất ≡ 1 (mod 2, 3, 5)", back: "$31$", backVi: "$31$" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(4, 4, "Mixed divisibility review and challenge problems.", "Ôn tập chia hết tổng hợp và bài toán nâng cao.", [
       {
-        id: "w4-fri-divisibility-challenge-ta-1",
+        id: "w4-sun-divisibility-challenge-ta-1",
         prompt: "If $a \\vdots 8$ and $b \\vdots 8$, is $3a + 2b$ always divisible by $8$? Explain.",
         promptVi: "Nếu $a \\vdots 8$ và $b \\vdots 8$, thì $3a + 2b$ có luôn chia hết cho $8$ không? Giải thích.",
         multiline: true,
         sampleAnswer: "Hint: Think of $3a$ and $2b$ as each being a multiple of 8. Answer: Yes, since $3a$ and $2b$ are each multiples of 8 (a multiple of a multiple is still a multiple), so their sum is too.",
       },
       {
-        id: "w4-fri-divisibility-challenge-ta-2",
+        id: "w4-sun-divisibility-challenge-ta-2",
         prompt: "What is the smallest natural number greater than $1$ that leaves remainder $1$ when divided by both $4$ and $6$?",
         promptVi: "Số tự nhiên nhỏ nhất lớn hơn $1$ chia cho cả $4$ và $6$ đều dư $1$ là số nào?",
         multiline: true,
         sampleAnswer: "Hint: Find the smallest common multiple of 4 and 6, then add 1. Answer: $13$, since the smallest common multiple of $4$ and $6$ is $12$, and $12+1=13$.",
       },
       {
-        id: "w4-fri-divisibility-challenge-ta-3",
+        id: "w4-sun-divisibility-challenge-ta-3",
         prompt: "List all factors of $48$.",
         promptVi: "Liệt kê tất cả các ước của $48$.",
         multiline: true,
         sampleAnswer: "Hint: Pair up factors: find one, then divide 48 by it to find its partner. Answer: $1, 2, 3, 4, 6, 8, 12, 16, 24, 48$.",
       },
       {
-        id: "w4-fri-divisibility-challenge-ta-4",
+        id: "w4-sun-divisibility-challenge-ta-4",
         prompt: "A number is divisible by both $6$ and $8$. What is the smallest such number greater than $0$?",
         promptVi: "Một số chia hết cho cả $6$ và $8$. Số nhỏ nhất lớn hơn $0$ như vậy là số nào?",
         multiline: true,
@@ -4370,7 +4370,7 @@ const WEEK5_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w5-fri-mc-1",
+          id: "w5-sun-mc-1",
           prompt: "Which number is divisible by 9?",
           promptVi: "Số nào chia hết cho 9?",
           options: ["$123$", "$234$", "$345$", "$456$"],
@@ -4379,7 +4379,7 @@ const WEEK5_LESSONS: Lesson[] = [
           explanationVi: "$2+3+4=9$, nên 234 chia hết cho 9.",
         },
         {
-          id: "w5-fri-mc-2",
+          id: "w5-sun-mc-2",
           prompt: "Find $x$ so that $\\overline{1x5}$ is divisible by 3.",
           promptVi: "Tìm $x$ để $\\overline{1x5}$ chia hết cho 3.",
           options: ["$x = 0$", "$x = 1$", "$x = 2$", "$x = 4$"],
@@ -4388,7 +4388,7 @@ const WEEK5_LESSONS: Lesson[] = [
           explanationVi: "$1 + x + 5 = 6 + x \\vdots 3$ cho $x \\in \\{0, 3, 6, 9\\}$; chỉ có $x = 0$ trong đáp án.",
         },
         {
-          id: "w5-fri-mc-3",
+          id: "w5-sun-mc-3",
           prompt: "Which number is divisible by 2, 3, and 5?",
           promptVi: "Số nào chia hết cho 2, 3 và 5?",
           options: ["$30$", "$45$", "$50$", "$63$"],
@@ -4398,36 +4398,36 @@ const WEEK5_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w5-fri-fc-1", front: "Divisible by 2", frontVi: "Chia hết cho 2", back: "Last digit even", backVi: "Chữ số tận cùng chẵn" },
-        { id: "w5-fri-fc-2", front: "Divisible by 5", frontVi: "Chia hết cho 5", back: "Last digit 0 or 5", backVi: "Chữ số tận cùng 0 hoặc 5" },
-        { id: "w5-fri-fc-3", front: "Divisible by 9", frontVi: "Chia hết cho 9", back: "Digit sum is a multiple of 9", backVi: "Tổng chữ số là bội của 9" },
+        { id: "w5-sun-fc-1", front: "Divisible by 2", frontVi: "Chia hết cho 2", back: "Last digit even", backVi: "Chữ số tận cùng chẵn" },
+        { id: "w5-sun-fc-2", front: "Divisible by 5", frontVi: "Chia hết cho 5", back: "Last digit 0 or 5", backVi: "Chữ số tận cùng 0 hoặc 5" },
+        { id: "w5-sun-fc-3", front: "Divisible by 9", frontVi: "Chia hết cho 9", back: "Digit sum is a multiple of 9", backVi: "Tổng chữ số là bội của 9" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(5, 4, "Mixed divisibility review and challenge problems.", "Ôn tập dấu hiệu chia hết tổng hợp và bài toán nâng cao.", [
       {
-        id: "w5-fri-div-rules-review-ta-1",
+        id: "w5-sun-div-rules-review-ta-1",
         prompt: "Which of $81, 92, 108$ is divisible by $9$? Show your check.",
         promptVi: "Trong $81, 92, 108$, số nào chia hết cho $9$? Trình bày cách kiểm tra.",
         multiline: true,
         sampleAnswer: "Hint: Add the digits of each number and compare to a multiple of 9. Answer: $81$ (digit sum $9$) and $108$ (digit sum $9$) are both divisible by $9$; $92$ is not.",
       },
       {
-        id: "w5-fri-div-rules-review-ta-2",
+        id: "w5-sun-div-rules-review-ta-2",
         prompt: "Find all values of $x$ so that $\\overline{4x8}$ is divisible by $3$.",
         promptVi: "Tìm tất cả giá trị $x$ để $\\overline{4x8}$ chia hết cho $3$.",
         multiline: true,
         sampleAnswer: "Hint: Set up $4 + x + 8 \\vdots 3$. Answer: $x \\in \\{0, 3, 6, 9\\}$, since $12+x$ must be a multiple of 3.",
       },
       {
-        id: "w5-fri-div-rules-review-ta-3",
+        id: "w5-sun-div-rules-review-ta-3",
         prompt: "Is $630$ divisible by $2$, $3$, $5$, and $9$ all at once? Check each rule.",
         promptVi: "$630$ có chia hết cho cả $2$, $3$, $5$ và $9$ không? Kiểm tra từng dấu hiệu.",
         multiline: true,
         sampleAnswer: "Hint: Check the last digit for 2 and 5, and the digit sum for 3 and 9. Answer: Yes to all four: it ends in $0$ (÷2, ÷5) and its digit sum $9$ is divisible by both $3$ and $9$.",
       },
       {
-        id: "w5-fri-div-rules-review-ta-4",
+        id: "w5-sun-div-rules-review-ta-4",
         prompt: "Give an example of a number between $50$ and $100$ that is divisible by both $2$ and $9$.",
         promptVi: "Cho ví dụ về một số từ $50$ đến $100$ chia hết cho cả $2$ và $9$.",
         multiline: true,
@@ -5088,7 +5088,7 @@ const WEEK6_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w6-fri-mc-1",
+          id: "w6-sun-mc-1",
           prompt: "Which shape has all angles equal to 60°?",
           promptVi: "Hình nào có tất cả các góc bằng 60°?",
           options: ["Square", "Equilateral triangle", "Regular hexagon", "Rectangle"],
@@ -5097,7 +5097,7 @@ const WEEK6_LESSONS: Lesson[] = [
           explanationVi: "Tam giác đều có ba góc 60°.",
         },
         {
-          id: "w6-fri-mc-2",
+          id: "w6-sun-mc-2",
           prompt: "A regular hexagon has side $7\\text{ cm}$. What is its perimeter?",
           promptVi: "Lục giác đều có cạnh $7\\text{ cm}$. Chu vi là bao nhiêu?",
           options: ["$28\\text{ cm}$", "$35\\text{ cm}$", "$42\\text{ cm}$", "$49\\text{ cm}$"],
@@ -5106,7 +5106,7 @@ const WEEK6_LESSONS: Lesson[] = [
           explanationVi: "Chu vi $= 6 \\times 7 = 42\\text{ cm}$.",
         },
         {
-          id: "w6-fri-mc-3",
+          id: "w6-sun-mc-3",
           prompt: "A square has perimeter $20\\text{ cm}$. What is its side length?",
           promptVi: "Hình vuông có chu vi $20\\text{ cm}$. Cạnh của nó là bao nhiêu?",
           options: ["$4\\text{ cm}$", "$5\\text{ cm}$", "$6\\text{ cm}$", "$10\\text{ cm}$"],
@@ -5116,36 +5116,36 @@ const WEEK6_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w6-fri-fc-1", front: "Equilateral triangle angles", frontVi: "Góc tam giác đều", back: "$60°$ each", backVi: "$60°$ mỗi góc" },
-        { id: "w6-fri-fc-2", front: "Square angles", frontVi: "Góc hình vuông", back: "$90°$ each", backVi: "$90°$ mỗi góc" },
-        { id: "w6-fri-fc-3", front: "Regular hexagon angles", frontVi: "Góc lục giác đều", back: "$120°$ each", backVi: "$120°$ mỗi góc" },
+        { id: "w6-sun-fc-1", front: "Equilateral triangle angles", frontVi: "Góc tam giác đều", back: "$60°$ each", backVi: "$60°$ mỗi góc" },
+        { id: "w6-sun-fc-2", front: "Square angles", frontVi: "Góc hình vuông", back: "$90°$ each", backVi: "$90°$ mỗi góc" },
+        { id: "w6-sun-fc-3", front: "Regular hexagon angles", frontVi: "Góc lục giác đều", back: "$120°$ each", backVi: "$120°$ mỗi góc" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(6, 4, "Mixed geometry review and challenge problems.", "Ôn tập hình học tổng hợp và bài toán nâng cao.", [
       {
-        id: "w6-fri-geometry-review-ta-1",
+        id: "w6-sun-geometry-review-ta-1",
         prompt: "An equilateral triangle and a square have the same perimeter of $24\\text{ cm}$. Find each shape's side length.",
         promptVi: "Tam giác đều và hình vuông có cùng chu vi $24\\text{ cm}$. Tìm cạnh mỗi hình.",
         multiline: true,
         sampleAnswer: "Hint: Divide the perimeter by the number of sides for each shape. Answer: Triangle side $=24\\div3=8\\text{ cm}$; square side $=24\\div4=6\\text{ cm}$.",
       },
       {
-        id: "w6-fri-geometry-review-ta-2",
+        id: "w6-sun-geometry-review-ta-2",
         prompt: "A regular hexagon has side $5\\text{ cm}$. Find its perimeter, then compare it to a square of side $8\\text{ cm}$.",
         promptVi: "Lục giác đều có cạnh $5\\text{ cm}$. Tính chu vi, rồi so với hình vuông cạnh $8\\text{ cm}$.",
         multiline: true,
         sampleAnswer: "Hint: Find both perimeters, then compare. Answer: Hexagon perimeter $=30\\text{ cm}$; square perimeter $=32\\text{ cm}$, so the square's is bigger by $2\\text{ cm}$.",
       },
       {
-        id: "w6-fri-geometry-review-ta-3",
+        id: "w6-sun-geometry-review-ta-3",
         prompt: "A square has area $49\\text{ cm}^2$. Find its perimeter.",
         promptVi: "Hình vuông có diện tích $49\\text{ cm}^2$. Tính chu vi.",
         multiline: true,
         sampleAnswer: "Hint: Find the side length first (what squared gives 49?), then multiply by 4. Answer: $28\\text{ cm}$, since the side is $7\\text{ cm}$ ($7^2=49$) and $4 \\times 7 = 28$.",
       },
       {
-        id: "w6-fri-geometry-review-ta-4",
+        id: "w6-sun-geometry-review-ta-4",
         prompt: "Explain, using angle sums, why regular pentagons cannot tile a flat surface with no gaps, but equilateral triangles, squares, and regular hexagons can.",
         promptVi: "Dùng tổng số đo góc giải thích vì sao ngũ giác đều không thể lát kín mặt phẳng, nhưng tam giác đều, hình vuông, lục giác đều thì có thể.",
         multiline: true,
@@ -5832,7 +5832,7 @@ const WEEK7_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w7-fri-mc-1",
+          id: "w7-sun-mc-1",
           prompt: "A rhombus has side $9\\text{ cm}$. What is its perimeter?",
           promptVi: "Hình thoi có cạnh $9\\text{ cm}$. Chu vi là bao nhiêu?",
           options: ["$18\\text{ cm}$", "$27\\text{ cm}$", "$36\\text{ cm}$", "$45\\text{ cm}$"],
@@ -5841,7 +5841,7 @@ const WEEK7_LESSONS: Lesson[] = [
           explanationVi: "Chu vi $= 4 \\times 9 = 36\\text{ cm}$.",
         },
         {
-          id: "w7-fri-mc-2",
+          id: "w7-sun-mc-2",
           prompt: "A rectangle has perimeter $30\\text{ cm}$ and length $10\\text{ cm}$. What is its width?",
           promptVi: "Hình chữ nhật có chu vi $30\\text{ cm}$ và chiều dài $10\\text{ cm}$. Chiều rộng là bao nhiêu?",
           options: ["$3\\text{ cm}$", "$5\\text{ cm}$", "$10\\text{ cm}$", "$15\\text{ cm}$"],
@@ -5850,7 +5850,7 @@ const WEEK7_LESSONS: Lesson[] = [
           explanationVi: "$2(10 + w) = 30 \\Rightarrow 10 + w = 15 \\Rightarrow w = 5\\text{ cm}$.",
         },
         {
-          id: "w7-fri-mc-3",
+          id: "w7-sun-mc-3",
           prompt: "Which quadrilateral has opposite sides parallel but no right angles?",
           promptVi: "Tứ giác nào có cạnh đối song song nhưng không có góc vuông?",
           options: ["Rectangle", "Square", "Rhombus (non-square)", "Trapezoid"],
@@ -5860,36 +5860,36 @@ const WEEK7_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w7-fri-fc-1", front: "Rectangle perimeter", frontVi: "Chu vi hình chữ nhật", back: "$2(l + w)$", backVi: "$2(l + w)$" },
-        { id: "w7-fri-fc-2", front: "Rhombus perimeter", frontVi: "Chu vi hình thoi", back: "$4s$", backVi: "$4s$" },
-        { id: "w7-fri-fc-3", front: "Parallelogram perimeter", frontVi: "Chu vi hình bình hành", back: "$2(a + b)$", backVi: "$2(a + b)$" },
+        { id: "w7-sun-fc-1", front: "Rectangle perimeter", frontVi: "Chu vi hình chữ nhật", back: "$2(l + w)$", backVi: "$2(l + w)$" },
+        { id: "w7-sun-fc-2", front: "Rhombus perimeter", frontVi: "Chu vi hình thoi", back: "$4s$", backVi: "$4s$" },
+        { id: "w7-sun-fc-3", front: "Parallelogram perimeter", frontVi: "Chu vi hình bình hành", back: "$2(a + b)$", backVi: "$2(a + b)$" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(7, 4, "Mixed quadrilateral review and challenge problems.", "Ôn tập tứ giác tổng hợp và bài toán nâng cao.", [
       {
-        id: "w7-fri-quadrilateral-review-ta-1",
+        id: "w7-sun-quadrilateral-review-ta-1",
         prompt: "A rectangle has length $12\\text{ cm}$ and width $5\\text{ cm}$. Find its perimeter and area.",
         promptVi: "Hình chữ nhật có chiều dài $12\\text{ cm}$ và chiều rộng $5\\text{ cm}$. Tính chu vi và diện tích.",
         multiline: true,
         sampleAnswer: "Hint: Perimeter is $2(l+w)$; area is $l \\times w$. Answer: Perimeter $=34\\text{ cm}$, area $=60\\text{ cm}^2$.",
       },
       {
-        id: "w7-fri-quadrilateral-review-ta-2",
+        id: "w7-sun-quadrilateral-review-ta-2",
         prompt: "A rhombus has perimeter $44\\text{ cm}$. Find its side length.",
         promptVi: "Hình thoi có chu vi $44\\text{ cm}$. Tính độ dài cạnh.",
         multiline: true,
         sampleAnswer: "Hint: Divide the perimeter by 4. Answer: $11\\text{ cm}$, since $44 \\div 4 = 11$.",
       },
       {
-        id: "w7-fri-quadrilateral-review-ta-3",
+        id: "w7-sun-quadrilateral-review-ta-3",
         prompt: "A parallelogram has one side $13\\text{ cm}$ and perimeter $38\\text{ cm}$. Find the other side.",
         promptVi: "Hình bình hành có một cạnh $13\\text{ cm}$ và chu vi $38\\text{ cm}$. Tính cạnh còn lại.",
         multiline: true,
         sampleAnswer: "Hint: Set up $2(13+b)=38$. Answer: $6\\text{ cm}$, since $13+b=19$ gives $b=6$.",
       },
       {
-        id: "w7-fri-quadrilateral-review-ta-4",
+        id: "w7-sun-quadrilateral-review-ta-4",
         prompt: "Describe, in words, the hierarchy linking squares, rectangles, rhombuses, and parallelograms.",
         promptVi: "Mô tả bằng lời sơ đồ phân cấp liên kết hình vuông, hình chữ nhật, hình thoi và hình bình hành.",
         multiline: true,
@@ -6547,7 +6547,7 @@ const WEEK8_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w8-fri-mc-1",
+          id: "w8-sun-mc-1",
           prompt: "A rectangle is $15\\text{ m}$ by $4\\text{ m}$. What is its perimeter?",
           promptVi: "Hình chữ nhật có kích thước $15\\text{ m}$ và $4\\text{ m}$. Chu vi là bao nhiêu?",
           options: ["$19\\text{ m}$", "$38\\text{ m}$", "$60\\text{ m}$", "$30\\text{ m}$"],
@@ -6556,7 +6556,7 @@ const WEEK8_LESSONS: Lesson[] = [
           explanationVi: "Chu vi $= 2(15 + 4) = 38\\text{ m}$.",
         },
         {
-          id: "w8-fri-mc-2",
+          id: "w8-sun-mc-2",
           prompt: "A parallelogram has base $10\\text{ cm}$ and height $6\\text{ cm}$. What is its area?",
           promptVi: "Hình bình hành có đáy $10\\text{ cm}$ và chiều cao $6\\text{ cm}$. Diện tích là bao nhiêu?",
           options: ["$16\\text{ cm}^2$", "$30\\text{ cm}^2$", "$60\\text{ cm}^2$", "$120\\text{ cm}^2$"],
@@ -6565,7 +6565,7 @@ const WEEK8_LESSONS: Lesson[] = [
           explanationVi: "Diện tích $= 10 \\times 6 = 60\\text{ cm}^2$.",
         },
         {
-          id: "w8-fri-mc-3",
+          id: "w8-sun-mc-3",
           prompt: "A trapezoid has parallel sides $8\\text{ m}$ and $12\\text{ m}$, height $5\\text{ m}$. What is its area?",
           promptVi: "Hình thang có hai đáy $8\\text{ m}$ và $12\\text{ m}$, chiều cao $5\\text{ m}$. Diện tích là bao nhiêu?",
           options: ["$25\\text{ m}^2$", "$50\\text{ m}^2$", "$100\\text{ m}^2$", "$20\\text{ m}^2$"],
@@ -6575,36 +6575,36 @@ const WEEK8_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w8-fri-fc-1", front: "Rectangle area", frontVi: "Diện tích hình chữ nhật", back: "$l \\times w$", backVi: "$l \\times w$" },
-        { id: "w8-fri-fc-2", front: "Parallelogram area", frontVi: "Diện tích hình bình hành", back: "$b \\times h$", backVi: "$b \\times h$" },
-        { id: "w8-fri-fc-3", front: "Trapezoid area", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
+        { id: "w8-sun-fc-1", front: "Rectangle area", frontVi: "Diện tích hình chữ nhật", back: "$l \\times w$", backVi: "$l \\times w$" },
+        { id: "w8-sun-fc-2", front: "Parallelogram area", frontVi: "Diện tích hình bình hành", back: "$b \\times h$", backVi: "$b \\times h$" },
+        { id: "w8-sun-fc-3", front: "Trapezoid area", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(8, 4, "Mixed perimeter and area review and challenge problems.", "Ôn tập chu vi và diện tích tổng hợp và bài toán nâng cao.", [
       {
-        id: "w8-fri-area-perimeter-review-ta-1",
+        id: "w8-sun-area-perimeter-review-ta-1",
         prompt: "A rectangular pool is $20\\text{ m}$ by $8\\text{ m}$. Find its perimeter and area.",
         promptVi: "Hồ bơi hình chữ nhật có kích thước $20\\text{ m}$ và $8\\text{ m}$. Tính chu vi và diện tích.",
         multiline: true,
         sampleAnswer: "Hint: Perimeter is $2(l+w)$; area is $l \\times w$. Answer: Perimeter $=56\\text{ m}$, area $=160\\text{ m}^2$.",
       },
       {
-        id: "w8-fri-area-perimeter-review-ta-2",
+        id: "w8-sun-area-perimeter-review-ta-2",
         prompt: "A parallelogram has base $9\\text{ cm}$ and height $7\\text{ cm}$. Find its area.",
         promptVi: "Hình bình hành có đáy $9\\text{ cm}$ và chiều cao $7\\text{ cm}$. Tính diện tích.",
         multiline: true,
         sampleAnswer: "Hint: Area is base × height. Answer: $63\\text{ cm}^2$, since $9 \\times 7 = 63$.",
       },
       {
-        id: "w8-fri-area-perimeter-review-ta-3",
+        id: "w8-sun-area-perimeter-review-ta-3",
         prompt: "A trapezoid has parallel sides $6\\text{ m}$ and $10\\text{ m}$, height $5\\text{ m}$. Find its area.",
         promptVi: "Hình thang có hai đáy $6\\text{ m}$ và $10\\text{ m}$, chiều cao $5\\text{ m}$. Tính diện tích.",
         multiline: true,
         sampleAnswer: "Hint: Area is $\\frac{1}{2}(a+b)h$. Answer: $40\\text{ m}^2$, since $\\frac{1}{2}(6+10)\\times5=40$.",
       },
       {
-        id: "w8-fri-area-perimeter-review-ta-4",
+        id: "w8-sun-area-perimeter-review-ta-4",
         prompt: "A square and a rectangle both have area $36\\text{ cm}^2$. The rectangle has length $12\\text{ cm}$. Find the square's side and the rectangle's width.",
         promptVi: "Hình vuông và hình chữ nhật đều có diện tích $36\\text{ cm}^2$. Hình chữ nhật có chiều dài $12\\text{ cm}$. Tìm cạnh hình vuông và chiều rộng hình chữ nhật.",
         multiline: true,
@@ -7291,7 +7291,7 @@ const WEEK9_LESSONS: Lesson[] = [
     conceptCheck: {
       multipleChoice: [
         {
-          id: "w9-fri-mc-1",
+          id: "w9-sun-mc-1",
           prompt: "Evaluate $2^4 + 3^2$.",
           promptVi: "Tính $2^4 + 3^2$.",
           options: ["$25$", "$17$", "$13$", "$49$"],
@@ -7300,7 +7300,7 @@ const WEEK9_LESSONS: Lesson[] = [
           explanationVi: "$2^4 = 16$; $3^2 = 9$; $16 + 9 = 25$.",
         },
         {
-          id: "w9-fri-mc-2",
+          id: "w9-sun-mc-2",
           prompt: "A rhombus has diagonals $12\\text{ cm}$ and $8\\text{ cm}$. What is its area?",
           promptVi: "Hình thoi có hai đường chéo $12\\text{ cm}$ và $8\\text{ cm}$. Diện tích là bao nhiêu?",
           options: ["$20\\text{ cm}^2$", "$48\\text{ cm}^2$", "$96\\text{ cm}^2$", "$40\\text{ cm}^2$"],
@@ -7309,7 +7309,7 @@ const WEEK9_LESSONS: Lesson[] = [
           explanationVi: "Diện tích $= \\frac{1}{2} \\times 12 \\times 8 = 48\\text{ cm}^2$.",
         },
         {
-          id: "w9-fri-mc-3",
+          id: "w9-sun-mc-3",
           prompt: "Which number is divisible by 2, 3, and 5?",
           promptVi: "Số nào chia hết cho 2, 3 và 5?",
           options: ["$30$", "$45$", "$50$", "$63$"],
@@ -7319,36 +7319,36 @@ const WEEK9_LESSONS: Lesson[] = [
         },
       ],
       flashcards: [
-        { id: "w9-fri-fc-1", front: "Term 4 key formula", frontVi: "Công thức chính Học kỳ", back: "Rectangle area = l × w", backVi: "Diện tích hình chữ nhật = l × w" },
-        { id: "w9-fri-fc-2", front: "Term 4 key rule", frontVi: "Quy tắc chính Học kỳ", back: "BEDMAS order", backVi: "Thứ tự BEDMAS" },
-        { id: "w9-fri-fc-3", front: "Next term goal", frontVi: "Mục tiêu học kỳ sau", back: "Write one specific goal", backVi: "Viết một mục tiêu cụ thể" },
+        { id: "w9-sun-fc-1", front: "Term 4 key formula", frontVi: "Công thức chính Học kỳ", back: "Rectangle area = l × w", backVi: "Diện tích hình chữ nhật = l × w" },
+        { id: "w9-sun-fc-2", front: "Term 4 key rule", frontVi: "Quy tắc chính Học kỳ", back: "BEDMAS order", backVi: "Thứ tự BEDMAS" },
+        { id: "w9-sun-fc-3", front: "Next term goal", frontVi: "Mục tiêu học kỳ sau", back: "Write one specific goal", backVi: "Viết một mục tiêu cụ thể" },
       ],
     },
     breakMinutes: 5,
     practice: weekPractice(9, 4, "SGK Toán 6-style practice paper and term reflection.", "Đề luyện tập kiểu SGK Toán 6 và nhìn lại học kỳ.", [
       {
-        id: "w9-fri-vn-practice-ta-1",
+        id: "w9-sun-vn-practice-ta-1",
         prompt: "Evaluate $3^3 + 2 \\times 5^2$.",
         promptVi: "Tính $3^3 + 2 \\times 5^2$.",
         multiline: true,
         sampleAnswer: "Hint: Work out both exponents first, then multiply, then add. Answer: $77$, since $3^3=27$, $5^2=25$, $2\\times25=50$, and $27+50=77$.",
       },
       {
-        id: "w9-fri-vn-practice-ta-2",
+        id: "w9-sun-vn-practice-ta-2",
         prompt: "Find all values of $x$ so that $\\overline{72x}$ is divisible by $9$.",
         promptVi: "Tìm tất cả giá trị $x$ để $\\overline{72x}$ chia hết cho $9$.",
         multiline: true,
         sampleAnswer: "Hint: Set up $7+2+x \\vdots 9$. Answer: $x = 0$ or $x = 9$, since $9+x$ must be a multiple of 9.",
       },
       {
-        id: "w9-fri-vn-practice-ta-3",
+        id: "w9-sun-vn-practice-ta-3",
         prompt: "A trapezoid has parallel sides $8\\text{ cm}$ and $14\\text{ cm}$, height $5\\text{ cm}$. Find its area.",
         promptVi: "Hình thang có hai đáy $8\\text{ cm}$ và $14\\text{ cm}$, chiều cao $5\\text{ cm}$. Tính diện tích.",
         multiline: true,
         sampleAnswer: "Hint: Area is $\\frac{1}{2}(a+b)h$. Answer: $55\\text{ cm}^2$, since $\\frac{1}{2}(8+14)\\times5=55$.",
       },
       {
-        id: "w9-fri-vn-practice-ta-4",
+        id: "w9-sun-vn-practice-ta-4",
         prompt: "Write down one maths topic from this term you feel confident about, and one you want to practise more.",
         promptVi: "Viết ra một chủ đề toán trong học kỳ này em tự tin, và một chủ đề em muốn luyện tập thêm.",
         multiline: true,
