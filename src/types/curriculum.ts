@@ -116,13 +116,24 @@ export interface BedmasSimulatorVisual {
   kind: "bedmas-simulator";
 }
 
+/**
+ * The interactive "Robot Code Explorer" — a line-by-line Python stepper (Kiwi-Bot collecting
+ * diamonds), an animated variable basket + room grid, a simplified trace table, and a
+ * predict-the-output gate. Bilingual via the global Language Switcher (see src/lib/i18n.ts); the
+ * Python code itself never translates.
+ */
+export interface RobotCodeExplorerVisual {
+  kind: "robot-code-explorer";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
   | BedmasStaircaseVisual
   | PeelBuilderVisual
   | SetsPlaceValueVisual
-  | BedmasSimulatorVisual;
+  | BedmasSimulatorVisual
+  | RobotCodeExplorerVisual;
 
 export interface FlashcardItem {
   id: string;

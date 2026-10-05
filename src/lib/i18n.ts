@@ -336,6 +336,54 @@ const DICTIONARY = {
   bedmasSimVerifyCheck: { en: "Check", vi: "Kiểm Tra" },
   bedmasSimVerifyCorrect: { en: "Balanced! Your answer is correct.", vi: "Cân bằng! Đáp án của bạn chính xác." },
   bedmasSimVerifyIncorrect: { en: "Not balanced yet — try again.", vi: "Chưa cân bằng — thử lại nhé." },
+
+  // Robot Code Explorer chrome (src/components/visuals/RobotCodeExplorer.tsx) — Python code
+  // tokens/keywords never translate (code is code), only the surrounding UI chrome does.
+  robotSimCodeBookTitle: { en: "The Magical Code Book", vi: "Cuốn Sách Mã Diệu Kỳ" },
+  robotSimRunFull: { en: "Run Full Code", vi: "Chạy Toàn Bộ Mã" },
+  robotSimStepNext: { en: "Step to Next Line! ➡️", vi: "Bước Tới Dòng Tiếp! ➡️" },
+  robotSimReset: { en: "Reset", vi: "Làm Lại" },
+  robotSimStepCounterPrefix: { en: "Step", vi: "Bước" },
+  robotSimStepCounterJoin: { en: "of", vi: "trên" },
+  robotSimNotStartedHint: {
+    en: "Click Step to Next Line to begin!",
+    vi: "Nhấn Bước Tới Dòng Tiếp để bắt đầu!",
+  },
+  robotSimAllDoneHint: { en: "All done! Final answer: 18 diamonds 🎉", vi: "Xong rồi! Đáp án cuối: 18 viên kim cương 🎉" },
+
+  robotSimDiamondsLabel: { en: "💰 Diamonds", vi: "💰 Kim Cương" },
+  robotSimRoomsClearedLabel: { en: "📍 Rooms Cleared", vi: "📍 Phòng Đã Dọn" },
+  robotSimRoomLabel: { en: "Room", vi: "Phòng" },
+
+  robotSimNotebookTitle: { en: "Robot Memory Notebook", vi: "Sổ Tay Trí Nhớ Robot" },
+  robotSimColLine: { en: "🔢 Code Line", vi: "🔢 Dòng Mã" },
+  robotSimColBag: { en: "💎 Bag Count", vi: "💎 Túi Đựng" },
+  robotSimColRoom: { en: "🚪 Current Room", vi: "🚪 Phòng Hiện Tại" },
+  robotSimColLoopDone: { en: "🏁 Loop Finished?", vi: "🏁 Hết Phòng Chưa?" },
+  robotSimYes: { en: "Yes", vi: "Đúng" },
+  robotSimNo: { en: "No", vi: "Sai" },
+
+  robotSimPredictTitle: { en: "Predict the Output!", vi: "Dự Đoán Kết Quả!" },
+  robotSimPredictQuestion: {
+    en: "How many diamonds will Kiwi-Bot have in its bag after completing the final loop?",
+    vi: "Kiwi-Bot sẽ có bao nhiêu viên kim cương trong túi sau khi hoàn thành vòng lặp cuối cùng?",
+  },
+  robotSimPredictCorrect: {
+    en: "🎉 Yes! Kiwi-Bot will have 18 diamonds!",
+    vi: "🎉 Đúng rồi! Kiwi-Bot sẽ có 18 viên kim cương!",
+  },
+  robotSimPredictIncorrectHint: {
+    en: "Remember, the loop runs 4 times, adding 2 diamonds each time!",
+    vi: "Hãy nhớ rằng, vòng lặp chạy 4 lần, mỗi lần thêm 2 viên kim cương!",
+  },
+  robotSimUnlockedHint: {
+    en: "Great! Now try the Step button below to see it happen live.",
+    vi: "Tuyệt vời! Giờ hãy thử nút Bước bên dưới để xem trực tiếp.",
+  },
+  robotSimLockedHint: {
+    en: "Answer the question above to unlock the code stepper.",
+    vi: "Trả lời câu hỏi ở trên để mở khóa trình chạy từng bước.",
+  },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;

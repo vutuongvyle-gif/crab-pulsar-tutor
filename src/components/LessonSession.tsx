@@ -32,6 +32,7 @@ import OperationsStaircase from "./visuals/OperationsStaircase";
 import PeelBuilder from "./visuals/PeelBuilder";
 import SetsPlaceValueBuilder from "./visuals/SetsPlaceValueBuilder";
 import BedmasSimulator from "./visuals/BedmasSimulator";
+import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import { extractYouTubeId } from "@/lib/youtube";
 import type { Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
@@ -331,6 +332,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             {displayLesson.visualModel.interactive?.kind === "bedmas-simulator" && (
               <div className="mt-4">
                 <BedmasSimulator />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "robot-code-explorer" && (
+              <div className="mt-4">
+                <RobotCodeExplorer />
               </div>
             )}
           </div>

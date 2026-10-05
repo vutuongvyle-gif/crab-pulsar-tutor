@@ -39,7 +39,9 @@ export default function Sidebar() {
   // Parent portal: lesson clicks must stay in-page (no /lesson/[id] navigation).
   const isParentMode = pathname?.startsWith("/parent-dashboard") ?? false;
 
-  // Portal-specific accent palette. Parent = indigo/slate (managerial); student = sky/amber (energetic).
+  // Portal-specific accent palette. Parent = indigo (the active-day highlight for whichever day is
+  // selected in-page). Student = sky for hover, but a distinct deep blue for the active day — kept
+  // apart from the sky hover tone so "currently open lesson" doesn't look like a plain hover state.
   const accent = isParentMode
     ? {
         activeBg: "bg-indigo-50",
@@ -51,10 +53,10 @@ export default function Sidebar() {
         hoverIcon: "group-hover:text-indigo-600",
       }
     : {
-        activeBg: "bg-sky-50",
-        activeBorder: "border-l-4 border-sky-500",
-        activeText: "text-sky-700",
-        activeIcon: "text-sky-600",
+        activeBg: "bg-blue-50",
+        activeBorder: "border-l-4 border-blue-700",
+        activeText: "text-blue-800",
+        activeIcon: "text-blue-700",
         hoverBg: "hover:bg-sky-50",
         hoverText: "group-hover:text-sky-700",
         hoverIcon: "group-hover:text-sky-600",
@@ -190,7 +192,9 @@ export default function Sidebar() {
             {weekLessons.map((lesson) => {
               const Icon = SUBJECT_ICON[lesson.subject];
               const title = localizeLesson(lesson, locale).title;
-              const isActive = isParentMode && selectedDay === lesson.day.toLowerCase();
+              const isActive = isParentMode
+                ? selectedDay === lesson.day.toLowerCase()
+                : pathname === `/lesson/${lesson.id}`;
 
               const inner = (
                 <>
@@ -242,7 +246,10 @@ export default function Sidebar() {
                 <Link
                   key={lesson.id}
                   href={`/lesson/${lesson.id}`}
-                  className={`group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm ${accent.hoverBg}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors ${
+                    isActive ? `${accent.activeBg} ${accent.activeBorder}` : accent.hoverBg
+                  }`}
                 >
                   {inner}
                 </Link>

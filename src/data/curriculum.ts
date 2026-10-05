@@ -899,6 +899,7 @@ export const LESSONS: Lesson[] = [
         { en: "iteration", vi: "lần lặp", note: "one pass through the body of a loop" },
         { en: "condition", vi: "điều kiện", note: "a true/false test that decides which branch runs" },
       ],
+      interactive: { kind: "robot-code-explorer" },
     },
     conceptCheck: {
       multipleChoice: [
