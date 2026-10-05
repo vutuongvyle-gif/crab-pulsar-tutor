@@ -480,9 +480,9 @@ export const LESSONS: Lesson[] = [
       "So sánh và sắp xếp các số tự nhiên theo giá trị hàng (đơn vị, chục, trăm, nghìn).",
     ],
     video: {
-      title: "Coming soon",
+      title: "Set Theory: Types of Sets, Unions and Intersections",
       titleVi: "Tập Hợp. Phần Tử Của Tập Hợp",
-      videoUrlEn: "",
+      videoUrlEn: "6JkCmZAQaio",
       videoUrlVi: "q0mI9FicfIc",
       durationMinutes: 5,
     },
