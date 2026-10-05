@@ -25,14 +25,24 @@ function splitByDelimiter(
   return segments;
 }
 
+/**
+ * A backslash-escaped `\$` (e.g. currency like "\$4 each") must never be treated as a math
+ * delimiter — without this, two currency amounts in the same string (`\$4 ... \$5`) would get
+ * paired up as one bogus inline-math span. Delimiters only match a bare, unescaped `$`.
+ */
 function parseMath(input: string): Segment[] {
-  const blockSplit = splitByDelimiter(input, /\$\$([\s\S]+?)\$\$/g, "block");
+  const blockSplit = splitByDelimiter(input, /(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g, "block");
 
   return blockSplit.flatMap((segment) =>
     segment.type === "text"
-      ? splitByDelimiter(segment.content, /\$([^$\n]+?)\$/g, "inline")
+      ? splitByDelimiter(segment.content, /(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, "inline")
       : [segment]
   );
+}
+
+/** Unescapes `\$` back to a literal `$` for display in plain-text segments. */
+function unescapeCurrency(text: string): string {
+  return text.replace(/\\\$/g, "$");
 }
 
 /** Renders a string that may contain inline ($...$) or block ($$...$$) KaTeX math. */
@@ -59,7 +69,7 @@ export default function MathText({ text, className }: { text: string; className?
             </span>
           );
         }
-        return <span key={index}>{segment.content}</span>;
+        return <span key={index}>{unescapeCurrency(segment.content)}</span>;
       })}
     </span>
   );

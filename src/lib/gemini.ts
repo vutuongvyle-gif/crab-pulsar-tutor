@@ -1,8 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
 
-// The spec calls for `gemini-1.5-flash`, but that model id has since been retired from the
-// Gemini API — `gemini-flash-latest` is the maintained alias for "the current flash model"
-// (resolves to gemini-3.8-flash at time of writing) and avoids needing to bump this by hand.
 // Overridable via GEMINI_MODEL so a deployment can pin a specific model id without a code change.
 export const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
