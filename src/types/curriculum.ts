@@ -93,7 +93,12 @@ export interface BedmasStaircaseVisual {
   }[];
 }
 
-export type InteractiveVisual = NumberLineVisual | SentenceDiagramVisual | BedmasStaircaseVisual;
+/** The interactive "PEEL Paragraph Builder" — example breakdown + sandbox drafting tool. */
+export interface PeelBuilderVisual {
+  kind: "peel-builder";
+}
+
+export type InteractiveVisual = NumberLineVisual | SentenceDiagramVisual | BedmasStaircaseVisual | PeelBuilderVisual;
 
 export interface FlashcardItem {
   id: string;

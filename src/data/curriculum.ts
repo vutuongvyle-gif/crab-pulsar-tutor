@@ -150,29 +150,20 @@ export const LESSONS: Lesson[] = [
     date: "2026-10-05",
     subject: "english",
     title: "Sentence Architecture & Strong Verbs",
-    titleVi: "Cấu Trúc Câu & Động Từ Mạnh",
     learningIntentions: [
       "Identify the subject, verb, and object inside a sentence.",
       "Swap weak, overused verbs (is, get, go, said) for strong, precise verbs.",
       "Combine two short simple sentences into one well-built compound sentence.",
     ],
-    learningIntentionsVi: [
-      "Xác định chủ ngữ, động từ và tân ngữ trong một câu.",
-      "Thay các động từ yếu, dùng quá nhiều (is, get, go, said) bằng động từ mạnh, chính xác hơn.",
-      "Kết hợp hai câu đơn ngắn thành một câu ghép hoàn chỉnh.",
-    ],
     video: {
-      title: "Subject-verb agreement | Syntax | Khan Academy",
-      titleVi: "Cấu trúc câu trong tiếng Anh",
-      videoUrlEn: "dLQwMHgw_ac",
-      videoUrlVi: "q0mI9FicfIc",
+      title: "English Sentence Structure: Subject, Verb, Object (SVO)",
+      videoUrlEn: "OserH3YLBgg",
+      videoUrlVi: "",
       durationMinutes: 5,
     },
     visualModel: {
       description:
         "A colour-coded sentence diagram: the subject is boxed in blue, the verb in red, and the object in green, showing how 'The dog sprinted across the muddy park' breaks down into its working parts.",
-      descriptionVi:
-        "Sơ đồ câu theo màu sắc: chủ ngữ được khoanh màu xanh dương, động từ màu đỏ, tân ngữ màu xanh lá — cho thấy câu 'The dog sprinted across the muddy park' được chia thành các thành phần như thế nào (ví dụ vẫn giữ nguyên tiếng Anh vì đây là bài học về cấu trúc câu tiếng Anh).",
       interactive: {
         kind: "sentence-diagram",
         sentence: "The dog sprinted across the muddy park.",
@@ -183,17 +174,17 @@ export const LESSONS: Lesson[] = [
         ],
       },
       glossary: [
-        { en: "subject", vi: "chủ ngữ", note: "the noun doing the action in a sentence" },
-        { en: "verb", vi: "động từ", note: "the action or state word in a sentence" },
-        { en: "object", vi: "tân ngữ", note: "the noun receiving the action" },
+        { en: "subject", vi: "", note: "the noun doing the action in a sentence" },
+        { en: "verb", vi: "", note: "the action or state word in a sentence" },
+        { en: "object", vi: "", note: "the noun receiving the action" },
         {
           en: "strong verb",
-          vi: "động từ mạnh",
+          vi: "",
           note: "a precise, vivid verb that replaces a weak or overused one",
         },
         {
           en: "compound sentence",
-          vi: "câu ghép",
+          vi: "",
           note: "two independent clauses joined by a conjunction (and, but, so)",
         },
       ],
@@ -203,7 +194,6 @@ export const LESSONS: Lesson[] = [
         {
           id: "mon-mc-1",
           prompt: "Which sentence uses the strongest, most precise verb?",
-          promptVi: "Câu nào dùng động từ mạnh và chính xác nhất?",
           options: [
             "The cat went across the room.",
             "The cat crept across the room.",
@@ -213,22 +203,17 @@ export const LESSONS: Lesson[] = [
           correctIndex: 1,
           explanation:
             "'Crept' is a precise, vivid verb that shows how the cat moved, while 'went', 'is', and 'does go' are weak or vague.",
-          explanationVi:
-            "'Crept' (bò/rón rén) là động từ sinh động, cho thấy rõ con mèo di chuyển thế nào, trong khi 'went', 'is', 'does go' đều yếu hoặc mơ hồ.",
         },
         {
           id: "mon-mc-2",
           prompt: "What is the verb in this sentence: 'Steve finished his homework before dinner.'?",
-          promptVi: "Động từ trong câu sau là gì: 'Steve finished his homework before dinner.'?",
           options: ["Steve", "finished", "homework", "dinner"],
           correctIndex: 1,
           explanation: "'Finished' is the action word — it tells us what Steve did.",
-          explanationVi: "'Finished' (đã hoàn thành) là từ chỉ hành động — cho biết Steve đã làm gì.",
         },
         {
           id: "mon-mc-3",
           prompt: "Which of these is a compound sentence?",
-          promptVi: "Câu nào dưới đây là câu ghép?",
           options: [
             "Steve likes maths.",
             "Steve likes maths, but he loves science.",
@@ -238,62 +223,47 @@ export const LESSONS: Lesson[] = [
           correctIndex: 1,
           explanation:
             "This sentence joins two independent clauses with the conjunction 'but', making it compound.",
-          explanationVi: "Câu này nối hai mệnh đề độc lập bằng liên từ 'but' (nhưng), nên đây là câu ghép.",
         },
         {
           id: "mon-mc-4",
           prompt: "Which word is the strongest replacement for the weak verb in 'She got the ball.'?",
-          promptVi: "Từ nào thay thế tốt nhất cho động từ yếu trong câu 'She got the ball.'?",
           options: ["had", "grabbed", "did", "was"],
           correctIndex: 1,
           explanation: "'Grabbed' is specific and vivid, showing exactly how she got the ball.",
-          explanationVi: "'Grabbed' (chộp lấy) cụ thể và sinh động, cho thấy chính xác cách cô ấy lấy quả bóng.",
         },
         {
           id: "mon-mc-5",
           prompt: "In 'The wind howled through the trees,' what is the subject?",
-          promptVi: "Trong câu 'The wind howled through the trees,' đâu là chủ ngữ?",
           options: ["howled", "through", "the wind", "the trees"],
           correctIndex: 2,
           explanation: "'The wind' is the noun performing the action (howling).",
-          explanationVi: "'The wind' (cơn gió) là danh từ thực hiện hành động (gào rú).",
         },
       ],
       flashcards: [
         {
           id: "mon-fc-1",
           front: "Weak verb: 'said' (angrily)",
-          frontVi: "Động từ yếu: 'said' (nói, một cách giận dữ)",
           back: "Strong verb: 'snapped' or 'shouted'",
-          backVi: "Động từ mạnh: 'snapped' (quát) hoặc 'shouted' (hét lên)",
         },
         {
           id: "mon-fc-2",
           front: "Weak verb: 'walked' (slowly)",
-          frontVi: "Động từ yếu: 'walked' (đi, một cách chậm rãi)",
           back: "Strong verb: 'shuffled' or 'trudged'",
-          backVi: "Động từ mạnh: 'shuffled' (lê bước) hoặc 'trudged' (lầm lũi bước đi)",
         },
         {
           id: "mon-fc-3",
           front: "What is a subject?",
-          frontVi: "Chủ ngữ là gì?",
           back: "The noun or pronoun doing the action in the sentence.",
-          backVi: "Danh từ hoặc đại từ thực hiện hành động trong câu.",
         },
         {
           id: "mon-fc-4",
           front: "What is a compound sentence?",
-          frontVi: "Câu ghép là gì?",
           back: "Two independent clauses joined with 'and', 'but', 'so', or 'or'.",
-          backVi: "Hai mệnh đề độc lập được nối bằng 'and', 'but', 'so', hoặc 'or'.",
         },
         {
           id: "mon-fc-5",
           front: "Weak verb: 'looked' (quickly)",
-          frontVi: "Động từ yếu: 'looked' (nhìn, một cách nhanh chóng)",
           back: "Strong verb: 'glanced' or 'glimpsed'",
-          backVi: "Động từ mạnh: 'glanced' (liếc nhìn) hoặc 'glimpsed' (thoáng thấy)",
         },
       ],
     },
@@ -305,38 +275,31 @@ export const LESSONS: Lesson[] = [
       exerciseNumber: "Exercise 2A",
       description:
         "Rewrite each sentence using a stronger, more precise verb, then combine the two simple sentences into one compound sentence.",
-      descriptionVi:
-        "Viết lại mỗi câu bằng một động từ mạnh, chính xác hơn, sau đó kết hợp hai câu đơn thành một câu ghép hoàn chỉnh.",
       items: [
         {
           id: "mon-ta-1",
           prompt: "Rewrite this sentence with a stronger verb: 'The boy went to school quickly.'",
-          promptVi: "Viết lại câu sau bằng động từ mạnh hơn: 'The boy went to school quickly.'",
           placeholder: "Type your improved sentence...",
         },
         {
           id: "mon-ta-2",
           prompt: "Rewrite this sentence with a stronger verb: 'The storm was very loud.'",
-          promptVi: "Viết lại câu sau bằng động từ mạnh hơn: 'The storm was very loud.'",
           placeholder: "Type your improved sentence...",
         },
         {
           id: "mon-ta-3",
           prompt: "Combine these two sentences into one compound sentence: 'Steve studied hard. He passed the test.'",
-          promptVi: "Kết hợp hai câu sau thành một câu ghép: 'Steve studied hard. He passed the test.'",
           placeholder: "Type your combined sentence...",
         },
         {
           id: "mon-ta-4",
           prompt: "Identify the subject, verb, and object in this sentence: 'The teacher explained the lesson.'",
-          promptVi: "Xác định chủ ngữ, động từ và tân ngữ trong câu: 'The teacher explained the lesson.'",
           multiline: true,
           placeholder: "Subject: ... Verb: ... Object: ...",
         },
         {
           id: "mon-ta-5",
           prompt: "Write your own sentence using a strong verb instead of the weak verb 'got'.",
-          promptVi: "Viết một câu của riêng bạn, dùng động từ mạnh thay cho động từ yếu 'got'.",
           placeholder: "Type your sentence...",
         },
       ],
@@ -355,52 +318,41 @@ export const LESSONS: Lesson[] = [
     date: "2026-10-06",
     subject: "english",
     title: "Paragraph Structure (PEEL) & Argumentation",
-    titleVi: "Cấu Trúc Đoạn Văn (PEEL) & Lập Luận",
     learningIntentions: [
       "Understand Point, Evidence, Explain, Link (PEEL) and how each part builds an argument.",
       "Draft clear analytical topic sentences that state a single, arguable point.",
       "Support an opinion with relevant evidence and explain how it proves the point.",
     ],
-    learningIntentionsVi: [
-      "Hiểu mô hình đoạn văn PEEL (Luận điểm, Bằng chứng, Giải thích, Liên kết) và cách mỗi phần xây dựng lập luận.",
-      "Viết câu chủ đề rõ ràng, nêu một luận điểm duy nhất có thể tranh luận.",
-      "Dùng bằng chứng phù hợp để hỗ trợ ý kiến và giải thích bằng chứng đó chứng minh luận điểm như thế nào.",
-    ],
     video: {
-      title: "Khan Academy — Paragraph Structure",
-      titleVi: "Viết đoạn văn nghị luận xã hội / đoạn văn PEEL chuẩn",
-      videoUrlEn: "dLQwMHgw_ac",
-      videoUrlVi: "q0mI9FicfIc",
+      title: "PEEL Paragraphs Explained Simply",
+      videoUrlEn: "rtn62zCDR0E",
+      videoUrlVi: "",
       durationMinutes: 6,
     },
     visualModel: {
       description:
         "A four-step PEEL ladder: Point (the topic sentence), Evidence (a quote or fact), Explain (how the evidence proves the point), Link (a closing sentence that ties back to the argument).",
-      descriptionVi:
-        "Sơ đồ 'thang PEEL' bốn bước: Point (câu chủ đề), Evidence (dẫn chứng hoặc số liệu), Explain (giải thích dẫn chứng chứng minh luận điểm), Link (câu kết nối trở lại lập luận).",
       glossary: [
-        { en: "point", vi: "luận điểm", note: "the topic sentence that states your main claim" },
-        { en: "evidence", vi: "bằng chứng", note: "a quote, fact, or example that supports the point" },
-        { en: "explain", vi: "giải thích", note: "how the evidence proves the point" },
-        { en: "link", vi: "liên kết", note: "a closing sentence that ties the paragraph back to the argument" },
-        { en: "topic sentence", vi: "câu chủ đề", note: "the first sentence of a paragraph, stating its main idea" },
+        { en: "point", vi: "", note: "the topic sentence that states your main claim" },
+        { en: "evidence", vi: "", note: "a quote, fact, or example that supports the point" },
+        { en: "explain", vi: "", note: "how the evidence proves the point" },
+        { en: "link", vi: "", note: "a closing sentence that ties the paragraph back to the argument" },
+        { en: "topic sentence", vi: "", note: "the first sentence of a paragraph, stating its main idea" },
       ],
+      interactive: { kind: "peel-builder" },
     },
     conceptCheck: {
       multipleChoice: [
         {
           id: "tue-mc-1",
           prompt: "In the PEEL model, what does the first 'E' stand for?",
-          promptVi: "Trong mô hình PEEL, chữ 'E' đầu tiên là viết tắt của từ gì?",
           options: ["Explain", "Evidence", "Example", "Evaluate"],
           correctIndex: 1,
           explanation: "The first E is Evidence — the quote, fact, or example that supports your point.",
-          explanationVi: "Chữ E đầu tiên là Evidence (Bằng chứng) — dẫn chứng, số liệu hoặc ví dụ hỗ trợ luận điểm của bạn.",
         },
         {
           id: "tue-mc-2",
           prompt: "Which sentence is the best topic sentence for a PEEL paragraph about school uniforms?",
-          promptVi: "Câu nào là câu chủ đề tốt nhất cho đoạn văn PEEL về đồng phục học sinh?",
           options: [
             "School uniforms are a topic.",
             "School uniforms should be required because they reduce bullying and build school pride.",
@@ -410,22 +362,17 @@ export const LESSONS: Lesson[] = [
           correctIndex: 1,
           explanation:
             "A strong topic sentence states a single, arguable point — this one gives two clear reasons.",
-          explanationVi:
-            "Câu chủ đề mạnh nêu một luận điểm duy nhất có thể tranh luận — câu này đưa ra hai lý do rõ ràng.",
         },
         {
           id: "tue-mc-3",
           prompt: "Which part of PEEL explains how the evidence proves the point?",
-          promptVi: "Phần nào của PEEL giải thích bằng chứng chứng minh luận điểm như thế nào?",
           options: ["Point", "Evidence", "Explain", "Link"],
           correctIndex: 2,
           explanation: "The Explain step connects the evidence back to the point.",
-          explanationVi: "Bước Explain (Giải thích) kết nối bằng chứng trở lại luận điểm.",
         },
         {
           id: "tue-mc-4",
           prompt: "What is the job of the Link sentence?",
-          promptVi: "Nhiệm vụ của câu Link (Liên kết) là gì?",
           options: [
             "To introduce a new topic",
             "To tie the paragraph back to the main argument",
@@ -434,12 +381,10 @@ export const LESSONS: Lesson[] = [
           ],
           correctIndex: 1,
           explanation: "The Link sentence closes the paragraph by tying it back to the overall argument.",
-          explanationVi: "Câu Link kết thúc đoạn văn bằng cách kết nối trở lại lập luận chung.",
         },
         {
           id: "tue-mc-5",
           prompt: "Which of these is the strongest evidence for the point 'Reading improves vocabulary'?",
-          promptVi: "Đâu là bằng chứng mạnh nhất cho luận điểm 'Đọc sách giúp mở rộng vốn từ'?",
           options: [
             "I think reading is good.",
             "A 2019 study found students who read 20 minutes a day learned 1,800 new words a year.",
@@ -448,44 +393,33 @@ export const LESSONS: Lesson[] = [
           ],
           correctIndex: 1,
           explanation: "A specific study with numbers is strong, verifiable evidence.",
-          explanationVi: "Một nghiên cứu cụ thể có số liệu là bằng chứng mạnh, có thể kiểm chứng.",
         },
       ],
       flashcards: [
         {
           id: "tue-fc-1",
           front: "PEEL stands for...",
-          frontVi: "PEEL là viết tắt của...",
           back: "Point, Evidence, Explain, Link",
-          backVi: "Luận điểm, Bằng chứng, Giải thích, Liên kết",
         },
         {
           id: "tue-fc-2",
           front: "What is a topic sentence?",
-          frontVi: "Câu chủ đề là gì?",
           back: "The first sentence of a paragraph, stating its main idea.",
-          backVi: "Câu đầu tiên của đoạn văn, nêu ý chính của đoạn.",
         },
         {
           id: "tue-fc-3",
           front: "Weak connector: 'and then'",
-          frontVi: "Từ nối yếu: 'and then'",
           back: "Strong connector: 'furthermore' or 'consequently'",
-          backVi: "Từ nối mạnh: 'furthermore' (hơn nữa) hoặc 'consequently' (do đó)",
         },
         {
           id: "tue-fc-4",
           front: "What makes evidence strong?",
-          frontVi: "Điều gì làm bằng chứng trở nên mạnh?",
           back: "It is specific, verifiable, and directly supports the point.",
-          backVi: "Bằng chứng cụ thể, có thể kiểm chứng, và trực tiếp hỗ trợ luận điểm.",
         },
         {
           id: "tue-fc-5",
           front: "Weak connector: 'also'",
-          frontVi: "Từ nối yếu: 'also'",
           back: "Strong connector: 'moreover' or 'in addition'",
-          backVi: "Từ nối mạnh: 'moreover' (hơn nữa) hoặc 'in addition' (thêm vào đó)",
         },
       ],
     },
@@ -497,23 +431,17 @@ export const LESSONS: Lesson[] = [
       exerciseNumber: "Exercise 2B",
       description:
         "Identify the parts of a PEEL paragraph, reconstruct a scrambled paragraph, and replace weak connectors with stronger ones.",
-      descriptionVi:
-        "Xác định các phần của đoạn văn PEEL, sắp xếp lại đoạn văn bị xáo trộn, và thay các từ nối yếu bằng từ nối mạnh hơn.",
       items: [
         {
           id: "tue-ta-1",
           prompt:
             "Read this sentence and label it as Point, Evidence, Explain, or Link: 'For example, a 2019 study found that students who read daily learned 1,800 new words a year.'",
-          promptVi:
-            "Đọc câu sau và ghi nhãn Point, Evidence, Explain, hoặc Link: 'For example, a 2019 study found that students who read daily learned 1,800 new words a year.'",
           placeholder: "Point / Evidence / Explain / Link",
         },
         {
           id: "tue-ta-2",
           prompt:
             "Reconstruct this scrambled PEEL paragraph into the correct order (write the letters in order):\nA. This shows that daily reading directly builds vocabulary.\nB. Reading every day improves vocabulary.\nC. A 2019 study found students who read 20 minutes a day learned 1,800 new words a year.\nD. Therefore, schools should set aside daily reading time.",
-          promptVi:
-            "Sắp xếp lại đoạn văn PEEL bị xáo trộn sau theo đúng thứ tự (viết các chữ cái theo thứ tự):\nA. This shows that daily reading directly builds vocabulary.\nB. Reading every day cải thiện vốn từ vựng.\nC. A 2019 study found students who read 20 minutes a day learned 1,800 new words a year.\nD. Therefore, schools should set aside daily reading time.",
           multiline: true,
           placeholder: "Order: ...",
         },
@@ -521,8 +449,6 @@ export const LESSONS: Lesson[] = [
           id: "tue-ta-3",
           prompt:
             "Replace the weak connector in this sentence with a stronger one: 'I like reading, and also I like writing.'",
-          promptVi:
-            "Thay từ nối yếu trong câu sau bằng một từ nối mạnh hơn: 'I like reading, and also I like writing.'",
           placeholder: "Your improved sentence...",
         },
       ],
@@ -554,9 +480,9 @@ export const LESSONS: Lesson[] = [
       "So sánh và sắp xếp các số tự nhiên theo giá trị hàng (đơn vị, chục, trăm, nghìn).",
     ],
     video: {
-      title: "Number sets | Fractions | Pre-Algebra | Khan Academy",
+      title: "Coming soon",
       titleVi: "Tập Hợp. Phần Tử Của Tập Hợp",
-      videoUrlEn: "dLQwMHgw_ac",
+      videoUrlEn: "",
       videoUrlVi: "q0mI9FicfIc",
       durationMinutes: 5,
     },
@@ -769,11 +695,11 @@ export const LESSONS: Lesson[] = [
       "Kiểm tra lại đáp số bằng cách thay vào bài toán ban đầu.",
     ],
     video: {
-      title: "Math Antics - Order Of Operations",
-      titleVi: "Thứ tự thực hiện phép tính - Toán lớp 6",
-      videoUrlEn: "dLQwMHgw_ac",
-      videoUrlVi: "q0mI9FicfIc",
-      durationMinutes: 10,
+      title: "Coming soon",
+      titleVi: "Coming soon",
+      videoUrlEn: "",
+      videoUrlVi: "",
+      durationMinutes: 0,
     },
     visualModel: {
       description:
@@ -1112,16 +1038,10 @@ export const LESSONS: Lesson[] = [
     date: "2026-10-10",
     subject: "english",
     title: "Extended Composition & Polishing",
-    titleVi: "Thực hành viết mở rộng & Rà soát văn bản",
     learningIntentions: [
       "Vary sentence length and structure to keep the reader engaged.",
       "Replace weak verbs and vague words with precise, vivid choices.",
       "Use PEEL transitions to link paragraphs into a coherent whole.",
-    ],
-    learningIntentionsVi: [
-      "Thay đổi độ dài và cấu trúc câu để giữ người đọc hứng thú.",
-      "Thay động từ yếu và từ mơ hồ bằng lựa chọn chính xác, sinh động.",
-      "Dùng từ nối PEEL để liên kết các đoạn văn thành một chỉnh thể mạch lạc.",
     ],
     video: {
       title: "Coming soon",
@@ -1132,13 +1052,11 @@ export const LESSONS: Lesson[] = [
     visualModel: {
       description:
         "A polished paragraph alternates short and long sentences. Short sentences punch; long sentences explain. PEEL transitions (\"Furthermore,\", \"However,\", \"Therefore,\") link each paragraph back to the argument.",
-      descriptionVi:
-        "Một đoạn văn được trau chuốt sẽ xen kẽ câu ngắn và câu dài. Câu ngắn tạo điểm nhấn; câu dài giải thích. Từ nối PEEL (\"Furthermore,\", \"However,\", \"Therefore,\") liên kết mỗi đoạn trở lại lập luận.",
       glossary: [
-        { en: "sentence variety", vi: "đa dạng câu", note: "mixing short and long sentences for rhythm" },
-        { en: "precise verb", vi: "động từ chính xác", note: "a vivid verb that replaces a weak one" },
-        { en: "transition", vi: "từ nối", note: "a word or phrase that links ideas between sentences or paragraphs" },
-        { en: "proofread", vi: "rà soát", note: "read carefully to find and fix errors" },
+        { en: "sentence variety", vi: "", note: "mixing short and long sentences for rhythm" },
+        { en: "precise verb", vi: "", note: "a vivid verb that replaces a weak one" },
+        { en: "transition", vi: "", note: "a word or phrase that links ideas between sentences or paragraphs" },
+        { en: "proofread", vi: "", note: "read carefully to find and fix errors" },
       ],
     },
     conceptCheck: {
@@ -1146,7 +1064,6 @@ export const LESSONS: Lesson[] = [
         {
           id: "w1-sat-mc-1",
           prompt: "Which sentence is the most polished?",
-          promptVi: "Câu nào được trau chuốt nhất?",
           options: [
             "The dog went to the park and it was good.",
             "The dog bounded into the park, tail wagging.",
@@ -1155,21 +1072,17 @@ export const LESSONS: Lesson[] = [
           ],
           correctIndex: 1,
           explanation: "It uses a precise verb (\"bounded\") and a vivid detail (\"tail wagging\").",
-          explanationVi: "Câu này dùng động từ chính xác (\"bounded\") và chi tiết sinh động (\"tail wagging\").",
         },
         {
           id: "w1-sat-mc-2",
           prompt: "Which transition best links two paragraphs that contrast?",
-          promptVi: "Từ nối nào phù hợp nhất để liên kết hai đoạn văn tương phản?",
           options: ["Furthermore,", "However,", "Therefore,", "For example,"],
           correctIndex: 1,
           explanation: "\"However,\" signals a contrast between the two paragraphs.",
-          explanationVi: "\"However,\" báo hiệu sự tương phản giữa hai đoạn văn.",
         },
         {
           id: "w1-sat-mc-3",
           prompt: "Why do writers mix short and long sentences?",
-          promptVi: "Tại sao người viết xen kẽ câu ngắn và câu dài?",
           options: [
             "To make the writing longer",
             "To create rhythm and keep the reader engaged",
@@ -1178,13 +1091,12 @@ export const LESSONS: Lesson[] = [
           ],
           correctIndex: 1,
           explanation: "Variety creates rhythm and holds the reader's attention.",
-          explanationVi: "Sự đa dạng tạo nhịp điệu và giữ sự chú ý của người đọc.",
         },
       ],
       flashcards: [
-        { id: "w1-sat-fc-1", front: "Weak: \"The food was good.\"", frontVi: "Yếu: \"The food was good.\"", back: "Strong: \"The food was delicious.\"", backVi: "Mạnh: \"The food was delicious.\"" },
-        { id: "w1-sat-fc-2", front: "Contrast transition", frontVi: "Từ nối tương phản", back: "\"However,\"", backVi: "\"However,\"" },
-        { id: "w1-sat-fc-3", front: "Cause transition", frontVi: "Từ nối nguyên nhân", back: "\"Therefore,\"", backVi: "\"Therefore,\"" },
+        { id: "w1-sat-fc-1", front: "Weak: \"The food was good.\"", back: "Strong: \"The food was delicious.\"" },
+        { id: "w1-sat-fc-2", front: "Contrast transition", back: "\"However,\"" },
+        { id: "w1-sat-fc-3", front: "Cause transition", back: "\"Therefore,\"" },
       ],
     },
     breakMinutes: 5,
@@ -1195,15 +1107,11 @@ export const LESSONS: Lesson[] = [
       exerciseNumber: "Exercise 2C — Polishing",
       description:
         "Analyse the sample paragraph, then rewrite it with stronger verbs, varied sentence lengths, and a clear PEEL transition.",
-      descriptionVi:
-        "Phân tích đoạn văn mẫu, rồi viết lại với động từ mạnh hơn, độ dài câu đa dạng, và từ nối PEEL rõ ràng.",
       items: [
         {
           id: "w1-sat-ta-1",
           prompt:
             "Read this paragraph and identify one weak verb and one place where a PEEL transition is missing:\n\"Reading is good. It helps you learn words. It also helps you write better. So you should read every day.\"",
-          promptVi:
-            "Đọc đoạn văn sau và chỉ ra một động từ yếu và một chỗ thiếu từ nối PEEL:\n\"Reading is good. It helps you learn words. It also helps you write better. So you should read every day.\"",
           multiline: true,
           placeholder: "Weak verb: ...\nMissing transition: ...",
         },
@@ -1211,8 +1119,6 @@ export const LESSONS: Lesson[] = [
           id: "w1-sat-ta-2",
           prompt:
             "Rewrite the paragraph from question 1 with at least one strong verb, one short sentence, and one long sentence.",
-          promptVi:
-            "Viết lại đoạn văn ở câu 1 với ít nhất một động từ mạnh, một câu ngắn, và một câu dài.",
           multiline: true,
           placeholder: "Your rewritten paragraph...",
         },
@@ -1220,8 +1126,6 @@ export const LESSONS: Lesson[] = [
           id: "w1-sat-ta-3",
           prompt:
             "Proofread this sentence and correct all errors: \"the student's was very proud of there work on the project\"",
-          promptVi:
-            "Rà soát câu sau và sửa tất cả lỗi: \"the student's was very proud of there work on the project\"",
           placeholder: "Corrected sentence...",
         },
       ],

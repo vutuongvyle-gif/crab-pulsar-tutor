@@ -54,7 +54,8 @@ export default function SentenceDiagram({
       {activeTerm ? (
         <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm text-slate-600">
           <span className="font-semibold text-slate-800">
-            {activeTerm.en} <span className="font-normal text-slate-400">/ {activeTerm.vi}</span>
+            {activeTerm.en}
+            {activeTerm.vi && <span className="font-normal text-slate-400"> / {activeTerm.vi}</span>}
           </span>
           {activeTerm.note && <p className="mt-0.5">{activeTerm.note}</p>}
         </div>

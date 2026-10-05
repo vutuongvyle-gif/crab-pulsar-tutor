@@ -29,6 +29,7 @@ import Scratchpad, { type ScratchpadHandle } from "./Scratchpad";
 import NaturalNumberLine from "./visuals/NaturalNumberLine";
 import SentenceDiagram from "./visuals/SentenceDiagram";
 import OperationsStaircase from "./visuals/OperationsStaircase";
+import PeelBuilder from "./visuals/PeelBuilder";
 import { extractYouTubeId } from "@/lib/youtube";
 import type { Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
@@ -315,6 +316,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
                 <OperationsStaircase visual={displayLesson.visualModel.interactive} />
               </div>
             )}
+            {displayLesson.visualModel.interactive?.kind === "peel-builder" && (
+              <div className="mt-4">
+                <PeelBuilder />
+              </div>
+            )}
           </div>
 
           {lesson.visualModel.glossary.length > 0 && (
@@ -326,7 +332,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
                 {lesson.visualModel.glossary.map((term) => (
                   <div key={term.en} className="rounded-lg bg-slate-50 p-3 text-sm">
                     <p className="font-semibold text-slate-800">
-                      {term.en} <span className="font-normal text-slate-400">/ {term.vi}</span>
+                      {term.en}
+                      {term.vi && <span className="font-normal text-slate-400"> / {term.vi}</span>}
                     </p>
                     {term.note && <p className="mt-0.5 text-slate-500">{term.note}</p>}
                   </div>

@@ -15,6 +15,7 @@ import WorksheetA4 from "@/components/WorksheetA4";
 import NaturalNumberLine from "@/components/visuals/NaturalNumberLine";
 import SentenceDiagram from "@/components/visuals/SentenceDiagram";
 import OperationsStaircase from "@/components/visuals/OperationsStaircase";
+import PeelBuilder from "@/components/visuals/PeelBuilder";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -494,6 +495,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
             <OperationsStaircase visual={lesson.visualModel.interactive} />
           </div>
         )}
+        {lesson.visualModel.interactive?.kind === "peel-builder" && (
+          <div className="mt-3">
+            <PeelBuilder />
+          </div>
+        )}
         {lesson.visualModel.glossary.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-3">
             <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
@@ -502,7 +508,8 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
             <div className="grid gap-1.5 sm:grid-cols-2">
               {lesson.visualModel.glossary.map((term) => (
                 <p key={term.en} className="text-xs text-slate-600">
-                  <span className="font-semibold">{term.en}</span> / {term.vi}
+                  <span className="font-semibold">{term.en}</span>
+                  {term.vi && <> / {term.vi}</>}
                   {term.note && <span className="text-slate-400"> — {term.note}</span>}
                 </p>
               ))}
