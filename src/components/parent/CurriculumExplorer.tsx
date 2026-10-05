@@ -17,6 +17,7 @@ import SentenceDiagram from "@/components/visuals/SentenceDiagram";
 import OperationsStaircase from "@/components/visuals/OperationsStaircase";
 import PeelBuilder from "@/components/visuals/PeelBuilder";
 import SetsPlaceValueBuilder from "@/components/visuals/SetsPlaceValueBuilder";
+import BedmasSimulator from "@/components/visuals/BedmasSimulator";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -504,6 +505,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.interactive?.kind === "sets-place-value-builder" && (
           <div className="mt-3">
             <SetsPlaceValueBuilder />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "bedmas-simulator" && (
+          <div className="mt-3">
+            <BedmasSimulator />
           </div>
         )}
         {lesson.visualModel.glossary.length > 0 && (

@@ -689,55 +689,18 @@ export const LESSONS: Lesson[] = [
       "Kiểm tra lại đáp số bằng cách thay vào bài toán ban đầu.",
     ],
     video: {
-      title: "Coming soon",
-      titleVi: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
+      title: "Math Antics - Order Of Operations",
+      titleVi: "Giới thiệu về thứ tự thực hiện các phép tính | Khan Academy Tiếng Việt",
+      videoUrlEn: "dAgfnK528RA",
+      videoUrlVi: "pt9VhU3nXmw",
+      durationMinutes: 10,
     },
     visualModel: {
       description:
         "A step-by-step 'operations staircase' diagram showing the BEDMAS order — Brackets, then Exponents, then Division & Multiplication (left to right), then Addition & Subtraction (left to right) — worked through using a shopping receipt example.",
       descriptionVi:
         "Sơ đồ 'cầu thang phép tính' từng bước thể hiện thứ tự BEDMAS — Dấu ngoặc, rồi Lũy thừa, rồi Nhân & Chia (từ trái sang phải), rồi Cộng & Trừ (từ trái sang phải) — minh họa bằng ví dụ hóa đơn mua sắm.",
-      interactive: {
-        kind: "bedmas-staircase",
-        expression: "6 × (2 + 1)²",
-        steps: [
-          {
-            label: "Brackets",
-            labelVi: "Dấu ngoặc",
-            symbol: "( )",
-            expressionAfter: "6 × 3²",
-            note: "(2 + 1) = 3",
-            noteVi: "(2 + 1) = 3",
-          },
-          {
-            label: "Exponents",
-            labelVi: "Lũy thừa",
-            symbol: "x²",
-            expressionAfter: "6 × 9",
-            note: "3² = 9",
-            noteVi: "3² = 9",
-          },
-          {
-            label: "× ÷ (left to right)",
-            labelVi: "× ÷ (trái sang phải)",
-            symbol: "× ÷",
-            expressionAfter: "54",
-            note: "6 × 9 = 54",
-            noteVi: "6 × 9 = 54",
-          },
-          {
-            label: "+ − (left to right)",
-            labelVi: "+ − (trái sang phải)",
-            symbol: "+ −",
-            expressionAfter: "54",
-            note: "Nothing left to add or subtract — done!",
-            noteVi: "Không còn gì để cộng hoặc trừ — xong rồi!",
-          },
-        ],
-      },
+      interactive: { kind: "bedmas-simulator" },
       glossary: [
         {
           en: "order of operations",

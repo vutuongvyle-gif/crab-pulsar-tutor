@@ -2,17 +2,27 @@
 
 import { useRef, useState } from "react";
 import { Hammer, Layers } from "lucide-react";
+import { useT, type DictionaryKey } from "@/lib/i18n";
 
 type PeelKey = "point" | "evidence" | "explanation" | "link";
 
 const ORDER: PeelKey[] = ["point", "evidence", "explanation", "link"];
 
+/**
+ * UI chrome (labels, hints, placeholders) follows the global Language Switcher like every other
+ * interactive visual in the app — but the English writing content itself (EXAMPLES below, the
+ * sentence starters, and whatever the student types) intentionally stays English-only, since this
+ * is an English-subject lesson and translating the actual writing samples/scaffolds would defeat
+ * the point of the exercise.
+ */
 const PEEL_META: Record<
   PeelKey,
   {
     letter: string;
-    label: string;
-    hint: string;
+    labelKey: DictionaryKey;
+    hintKey: DictionaryKey;
+    placeholderKey: DictionaryKey;
+    previewEmptyKey: DictionaryKey;
     bg: string;
     border: string;
     text: string;
@@ -22,8 +32,10 @@ const PEEL_META: Record<
 > = {
   point: {
     letter: "P",
-    label: "Point",
-    hint: "Draft a clear topic sentence stating a single, arguable point.",
+    labelKey: "peelLabelPoint",
+    hintKey: "peelHintPoint",
+    placeholderKey: "peelPlaceholderPoint",
+    previewEmptyKey: "peelPreviewEmptyPoint",
     bg: "bg-emerald-50",
     border: "border-emerald-400",
     text: "text-emerald-900",
@@ -37,8 +49,10 @@ const PEEL_META: Record<
   },
   evidence: {
     letter: "E",
-    label: "Evidence",
-    hint: "Support your opinion with a quote, fact, or metric.",
+    labelKey: "peelLabelEvidence",
+    hintKey: "peelHintEvidence",
+    placeholderKey: "peelPlaceholderEvidence",
+    previewEmptyKey: "peelPreviewEmptyEvidence",
     bg: "bg-sky-50",
     border: "border-sky-400",
     text: "text-sky-900",
@@ -52,8 +66,10 @@ const PEEL_META: Record<
   },
   explanation: {
     letter: "E",
-    label: "Explanation",
-    hint: "Explain exactly HOW the evidence proves your point.",
+    labelKey: "peelLabelExplanation",
+    hintKey: "peelHintExplanation",
+    placeholderKey: "peelPlaceholderExplanation",
+    previewEmptyKey: "peelPreviewEmptyExplanation",
     bg: "bg-amber-50",
     border: "border-amber-400",
     text: "text-amber-900",
@@ -67,8 +83,10 @@ const PEEL_META: Record<
   },
   link: {
     letter: "L",
-    label: "Link",
-    hint: "Tie it all together and loop back to your opening thought.",
+    labelKey: "peelLabelLink",
+    hintKey: "peelHintLink",
+    placeholderKey: "peelPlaceholderLink",
+    previewEmptyKey: "peelPreviewEmptyLink",
     bg: "bg-purple-50",
     border: "border-purple-400",
     text: "text-purple-900",
@@ -79,8 +97,9 @@ const PEEL_META: Record<
 
 const EXAMPLES = {
   camping: {
-    label: "🏕️ Going Camping",
-    sublabel: "Informal / personal",
+    labelKey: "peelExampleCampingLabel" as DictionaryKey,
+    sublabelKey: "peelExampleCampingSublabel" as DictionaryKey,
+    emoji: "🏕️",
     point: "Going camping with my family is my favourite way to spend a weekend.",
     evidence:
       "Last summer, we pitched our tent next to a lake and I caught my first fish within twenty minutes.",
@@ -89,8 +108,9 @@ const EXAMPLES = {
     link: "That's why, whenever I have a free weekend, camping is always my first choice.",
   },
   mars: {
-    label: "🚀 The Mars Expedition",
-    sublabel: "Formal / analytical",
+    labelKey: "peelExampleMarsLabel" as DictionaryKey,
+    sublabelKey: "peelExampleMarsSublabel" as DictionaryKey,
+    emoji: "🚀",
     point:
       "Sending humans to Mars would represent one of the greatest achievements in the history of space exploration.",
     evidence:
@@ -106,11 +126,11 @@ type ExampleKey = keyof typeof EXAMPLES;
 function PeelStack({
   values,
   assembled,
-  emptyPlaceholder,
+  emptyText,
 }: {
   values: Record<PeelKey, string>;
   assembled: boolean;
-  emptyPlaceholder?: (key: PeelKey) => string;
+  emptyText?: (key: PeelKey) => string;
 }) {
   return (
     <div className={assembled ? "overflow-hidden rounded-2xl" : "space-y-1.5"}>
@@ -131,7 +151,7 @@ function PeelStack({
               {meta.letter}
             </span>
             <span className={`text-sm leading-relaxed ${isEmpty ? "italic text-slate-400" : meta.text}`}>
-              {isEmpty ? emptyPlaceholder?.(key) ?? "" : text}
+              {isEmpty ? emptyText?.(key) ?? "" : text}
             </span>
           </div>
         );
@@ -141,6 +161,7 @@ function PeelStack({
 }
 
 function ExampleBreakdown() {
+  const t = useT();
   const [exampleKey, setExampleKey] = useState<ExampleKey>("camping");
   const [assembled, setAssembled] = useState(false);
   const example = EXAMPLES[exampleKey];
@@ -160,7 +181,7 @@ function ExampleBreakdown() {
                 active ? "border-slate-800 bg-slate-800 text-white" : "border-slate-200 text-slate-600 hover:border-slate-400"
               }`}
             >
-              {ex.label} <span className="font-normal opacity-70">· {ex.sublabel}</span>
+              {ex.emoji} {t(ex.labelKey)} <span className="font-normal opacity-70">· {t(ex.sublabelKey)}</span>
             </button>
           );
         })}
@@ -170,7 +191,7 @@ function ExampleBreakdown() {
           className="ml-auto flex items-center gap-1.5 rounded-full border border-sky-400 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-100"
         >
           {assembled ? <Layers className="h-3.5 w-3.5" /> : <Hammer className="h-3.5 w-3.5" />}
-          {assembled ? "Deconstruct" : "Assemble"}
+          {assembled ? t("peelDeconstruct") : t("peelAssemble")}
         </button>
       </div>
 
@@ -184,16 +205,13 @@ function ExampleBreakdown() {
         assembled={assembled}
       />
 
-      <p className="text-xs text-slate-400">
-        {assembled
-          ? "Assembled view: the four blocks snap together into one cohesive paragraph."
-          : "Deconstructed view: each PEEL step shown as its own block — click Assemble to see it read as one paragraph."}
-      </p>
+      <p className="text-xs text-slate-400">{assembled ? t("peelAssembledHint") : t("peelDeconstructedHint")}</p>
     </div>
   );
 }
 
 function SandboxBuilder() {
+  const t = useT();
   const [draft, setDraft] = useState<Record<PeelKey, string>>({
     point: "",
     evidence: "",
@@ -244,10 +262,10 @@ function SandboxBuilder() {
                   <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white ${meta.chip}`}>
                     {meta.letter}
                   </span>
-                  {meta.label}
+                  {t(meta.labelKey)}
                 </label>
                 <select
-                  aria-label={`Insert a ${meta.label} sentence starter`}
+                  aria-label={t("peelInsertStarterAria")}
                   className="rounded-md border border-slate-200 bg-white px-1.5 py-1 text-[11px] text-slate-500 outline-none focus:border-slate-400"
                   value=""
                   onChange={(e) => {
@@ -255,7 +273,7 @@ function SandboxBuilder() {
                     e.target.value = "";
                   }}
                 >
-                  <option value="">+ Sentence starter</option>
+                  <option value="">{t("peelSentenceStarterLabel")}</option>
                   {meta.starters.map((s) => (
                     <option key={s} value={s}>
                       {s}
@@ -263,7 +281,7 @@ function SandboxBuilder() {
                   ))}
                 </select>
               </div>
-              <p className="mb-1.5 text-[11px] italic text-slate-500">{meta.hint}</p>
+              <p className="mb-1.5 text-[11px] italic text-slate-500">{t(meta.hintKey)}</p>
               <textarea
                 id={`peel-${key}`}
                 ref={(el) => {
@@ -272,7 +290,7 @@ function SandboxBuilder() {
                 value={draft[key]}
                 onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
                 rows={3}
-                placeholder={`Write your ${meta.label.toLowerCase()} here...`}
+                placeholder={t(meta.placeholderKey)}
                 className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-sm text-slate-800 outline-none transition focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
               />
             </div>
@@ -281,13 +299,13 @@ function SandboxBuilder() {
       </div>
 
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Live Preview</p>
-        <PeelStack values={draft} assembled={false} emptyPlaceholder={(key) => `Your ${PEEL_META[key].label.toLowerCase()} will appear here...`} />
+        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t("peelLivePreview")}</p>
+        <PeelStack values={draft} assembled={false} emptyText={(key) => t(PEEL_META[key].previewEmptyKey)} />
 
         <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Assembled Paragraph</p>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{t("peelAssembledParagraph")}</p>
           <p className="text-sm leading-relaxed text-slate-700">
-            {paragraph || <span className="italic text-slate-400">Start writing above to see your paragraph come together.</span>}
+            {paragraph || <span className="italic text-slate-400">{t("peelStartWritingHint")}</span>}
           </p>
         </div>
       </div>
@@ -297,6 +315,7 @@ function SandboxBuilder() {
 
 /** Interactive PEEL (Point / Evidence / Explain / Link) paragraph builder — see PeelBuilderVisual. */
 export default function PeelBuilder() {
+  const t = useT();
   const [mode, setMode] = useState<"explore" | "build">("explore");
 
   return (
@@ -309,7 +328,7 @@ export default function PeelBuilder() {
             mode === "explore" ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700"
           }`}
         >
-          Explore Examples
+          {t("peelTabExplore")}
         </button>
         <button
           type="button"
@@ -318,7 +337,7 @@ export default function PeelBuilder() {
             mode === "build" ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700"
           }`}
         >
-          Build Your Own
+          {t("peelTabBuild")}
         </button>
       </div>
 

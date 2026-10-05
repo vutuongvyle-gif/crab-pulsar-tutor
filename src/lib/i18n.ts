@@ -236,6 +236,106 @@ const DICTIONARY = {
     vi: "So sánh từ hàng cao nhất — cột đầu tiên có chữ số khác nhau sẽ quyết định số nào lớn hơn.",
   },
   spvPlaceValueEqual: { en: "These numbers are equal.", vi: "Hai số này bằng nhau." },
+
+  // PEEL Paragraph Builder chrome (src/components/visuals/PeelBuilder.tsx) — the English writing
+  // content itself (example paragraphs, sentence starters, the student's own draft) intentionally
+  // stays English-only (this is an English-subject lesson), but the surrounding UI chrome still
+  // follows the global Language Switcher, same as every other interactive visual in the app.
+  peelTabExplore: { en: "Explore Examples", vi: "Khám Phá Ví Dụ" },
+  peelTabBuild: { en: "Build Your Own", vi: "Tự Viết Đoạn Văn" },
+
+  peelLabelPoint: { en: "Point", vi: "Luận Điểm" },
+  peelLabelEvidence: { en: "Evidence", vi: "Bằng Chứng" },
+  peelLabelExplanation: { en: "Explanation", vi: "Giải Thích" },
+  peelLabelLink: { en: "Link", vi: "Liên Kết" },
+
+  peelHintPoint: {
+    en: "Draft a clear topic sentence stating a single, arguable point.",
+    vi: "Viết một câu chủ đề rõ ràng, nêu một luận điểm duy nhất có thể tranh luận.",
+  },
+  peelHintEvidence: {
+    en: "Support your opinion with a quote, fact, or metric.",
+    vi: "Hỗ trợ ý kiến của bạn bằng một trích dẫn, sự kiện, hoặc số liệu.",
+  },
+  peelHintExplanation: {
+    en: "Explain exactly HOW the evidence proves your point.",
+    vi: "Giải thích chính xác bằng chứng đó chứng minh luận điểm của bạn NHƯ THẾ NÀO.",
+  },
+  peelHintLink: {
+    en: "Tie it all together and loop back to your opening thought.",
+    vi: "Kết nối tất cả lại và quay về ý mở đầu của bạn.",
+  },
+
+  peelPlaceholderPoint: { en: "Write your point here...", vi: "Viết luận điểm của bạn ở đây (bằng tiếng Anh)..." },
+  peelPlaceholderEvidence: { en: "Write your evidence here...", vi: "Viết bằng chứng của bạn ở đây (bằng tiếng Anh)..." },
+  peelPlaceholderExplanation: { en: "Write your explanation here...", vi: "Viết phần giải thích ở đây (bằng tiếng Anh)..." },
+  peelPlaceholderLink: { en: "Write your link here...", vi: "Viết câu liên kết ở đây (bằng tiếng Anh)..." },
+
+  peelPreviewEmptyPoint: { en: "Your point will appear here...", vi: "Luận điểm của bạn sẽ hiện ở đây..." },
+  peelPreviewEmptyEvidence: { en: "Your evidence will appear here...", vi: "Bằng chứng của bạn sẽ hiện ở đây..." },
+  peelPreviewEmptyExplanation: { en: "Your explanation will appear here...", vi: "Phần giải thích của bạn sẽ hiện ở đây..." },
+  peelPreviewEmptyLink: { en: "Your link will appear here...", vi: "Câu liên kết của bạn sẽ hiện ở đây..." },
+
+  peelSentenceStarterLabel: { en: "+ Sentence starter", vi: "+ Mẫu câu gợi ý" },
+  peelInsertStarterAria: { en: "Insert a sentence starter", vi: "Chèn một mẫu câu gợi ý" },
+
+  peelLivePreview: { en: "Live Preview", vi: "Xem Trước Trực Tiếp" },
+  peelAssembledParagraph: { en: "Assembled Paragraph", vi: "Đoạn Văn Hoàn Chỉnh" },
+  peelStartWritingHint: {
+    en: "Start writing above to see your paragraph come together.",
+    vi: "Hãy bắt đầu viết ở trên để xem đoạn văn của bạn dần hoàn chỉnh.",
+  },
+
+  peelAssemble: { en: "Assemble", vi: "Ghép Lại" },
+  peelDeconstruct: { en: "Deconstruct", vi: "Tách Rời" },
+  peelAssembledHint: {
+    en: "Assembled view: the four blocks snap together into one cohesive paragraph.",
+    vi: "Chế độ ghép lại: bốn khối ghép thành một đoạn văn liền mạch.",
+  },
+  peelDeconstructedHint: {
+    en: "Deconstructed view: each PEEL step shown as its own block — click Assemble to see it read as one paragraph.",
+    vi: "Chế độ tách rời: mỗi bước PEEL hiển thị thành một khối riêng — nhấn Ghép Lại để xem đoạn văn liền mạch.",
+  },
+
+  peelExampleCampingLabel: { en: "Going Camping", vi: "Đi Cắm Trại" },
+  peelExampleCampingSublabel: { en: "Informal / personal", vi: "Không trang trọng / cá nhân" },
+  peelExampleMarsLabel: { en: "The Mars Expedition", vi: "Chuyến Thám Hiểm Sao Hỏa" },
+  peelExampleMarsSublabel: { en: "Formal / analytical", vi: "Trang trọng / phân tích" },
+
+  // Real-World BEDMAS Simulator chrome (src/components/visuals/BedmasSimulator.tsx)
+  bedmasSimTabProblem: { en: "Word Problem", vi: "Bài Toán Thực Tế" },
+  bedmasSimTabEngine: { en: "Step-by-Step Solver", vi: "Giải Từng Bước" },
+  bedmasSimTabVerify: { en: "Check Your Answer", vi: "Kiểm Tra Kết Quả" },
+
+  bedmasSimScenarioAShort: { en: "Shopping & Change", vi: "Mua Sắm & Tiền Thừa" },
+  bedmasSimScenarioBShort: { en: "Group Split", vi: "Chia Tiền Nhóm" },
+  bedmasSimBuildEquation: { en: "Build the Equation", vi: "Xây Dựng Phép Tính" },
+  bedmasSimBuildHint: {
+    en: "Tap a scenario above, then watch the word problem turn into a math expression.",
+    vi: "Nhấn vào một tình huống ở trên, rồi xem bài toán biến thành biểu thức toán học.",
+  },
+
+  bedmasSimNextStep: { en: "Next Step", vi: "Bước Tiếp Theo" },
+  bedmasSimReset: { en: "Reset", vi: "Làm Lại" },
+  bedmasSimFinalAnswer: { en: "Final Answer", vi: "Đáp Số Cuối Cùng" },
+  bedmasSimClickNextHint: {
+    en: "Click Next Step to solve the highlighted part.",
+    vi: "Nhấn Bước Tiếp Theo để giải phần được tô sáng.",
+  },
+  bedmasSimAllDoneHint: {
+    en: "All steps complete! Here's the full solution.",
+    vi: "Hoàn thành tất cả các bước! Đây là lời giải đầy đủ.",
+  },
+
+  bedmasSimRulesChecklist: { en: "Rules Applied", vi: "Quy Tắc Đã Áp Dụng" },
+  bedmasSimRuleBrackets: { en: "Brackets ( )", vi: "Dấu Ngoặc ( )" },
+  bedmasSimRuleExponents: { en: "Exponents", vi: "Lũy Thừa" },
+  bedmasSimRuleDivMul: { en: "Division & Multiplication", vi: "Nhân & Chia" },
+  bedmasSimRuleAddSub: { en: "Addition & Subtraction", vi: "Cộng & Trừ" },
+
+  bedmasSimVerifyCheck: { en: "Check", vi: "Kiểm Tra" },
+  bedmasSimVerifyCorrect: { en: "Balanced! Your answer is correct.", vi: "Cân bằng! Đáp án của bạn chính xác." },
+  bedmasSimVerifyIncorrect: { en: "Not balanced yet — try again.", vi: "Chưa cân bằng — thử lại nhé." },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;

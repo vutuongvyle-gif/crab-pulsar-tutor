@@ -107,12 +107,22 @@ export interface SetsPlaceValueVisual {
   kind: "sets-place-value-builder";
 }
 
+/**
+ * The interactive "Real-World BEDMAS Simulator" — word-problem-to-equation translator, a
+ * step-by-step collapsing solver, and a substitution verification check. Bilingual via the global
+ * Language Switcher (see src/lib/i18n.ts).
+ */
+export interface BedmasSimulatorVisual {
+  kind: "bedmas-simulator";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
   | BedmasStaircaseVisual
   | PeelBuilderVisual
-  | SetsPlaceValueVisual;
+  | SetsPlaceValueVisual
+  | BedmasSimulatorVisual;
 
 export interface FlashcardItem {
   id: string;
