@@ -16,6 +16,7 @@ import NaturalNumberLine from "@/components/visuals/NaturalNumberLine";
 import SentenceDiagram from "@/components/visuals/SentenceDiagram";
 import OperationsStaircase from "@/components/visuals/OperationsStaircase";
 import PeelBuilder from "@/components/visuals/PeelBuilder";
+import SetsPlaceValueBuilder from "@/components/visuals/SetsPlaceValueBuilder";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -498,6 +499,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.interactive?.kind === "peel-builder" && (
           <div className="mt-3">
             <PeelBuilder />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "sets-place-value-builder" && (
+          <div className="mt-3">
+            <SetsPlaceValueBuilder />
           </div>
         )}
         {lesson.visualModel.glossary.length > 0 && (

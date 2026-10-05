@@ -30,6 +30,7 @@ import NaturalNumberLine from "./visuals/NaturalNumberLine";
 import SentenceDiagram from "./visuals/SentenceDiagram";
 import OperationsStaircase from "./visuals/OperationsStaircase";
 import PeelBuilder from "./visuals/PeelBuilder";
+import SetsPlaceValueBuilder from "./visuals/SetsPlaceValueBuilder";
 import { extractYouTubeId } from "@/lib/youtube";
 import type { Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
@@ -319,6 +320,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             {displayLesson.visualModel.interactive?.kind === "peel-builder" && (
               <div className="mt-4">
                 <PeelBuilder />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "sets-place-value-builder" && (
+              <div className="mt-4">
+                <SetsPlaceValueBuilder />
               </div>
             )}
           </div>

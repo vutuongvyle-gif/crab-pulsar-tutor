@@ -188,6 +188,54 @@ const DICTIONARY = {
     en: "Click a step above to see how the expression changes at that stage.",
     vi: "Nhấn vào một bước ở trên để xem biểu thức thay đổi thế nào ở giai đoạn đó.",
   },
+
+  // Sets, Natural Numbers & Place Value Builder chrome (src/components/visuals/SetsPlaceValueBuilder.tsx)
+  spvTabSets: { en: "Set Notation", vi: "Ký Hiệu Tập Hợp" },
+  spvTabClassifier: { en: "Number Classifier", vi: "Phân Loại Số" },
+  spvTabPlaceValue: { en: "Place Value", vi: "Giá Trị Hàng" },
+
+  spvSetsWordsLabel: { en: "In Words", vi: "Bằng Lời" },
+  spvSetsNotationLabel: { en: "In Set Notation", vi: "Bằng Ký Hiệu Tập Hợp" },
+  spvSetsExampleHint: {
+    en: "Tap an example, then switch between words and notation.",
+    vi: "Nhấn vào một ví dụ, rồi chuyển đổi giữa lời văn và ký hiệu.",
+  },
+  spvSetsSandboxTitle: { en: "Try It Yourself", vi: "Tự Thử Xem" },
+  spvSetsSandboxHint: {
+    en: "Type elements separated by commas — watch them drop into the set.",
+    vi: "Nhập các phần tử, cách nhau bằng dấu phẩy — xem chúng rơi vào tập hợp.",
+  },
+  spvSetsSandboxPlaceholder: { en: "e.g. 2, 4, 6, 8", vi: "ví dụ: 2, 4, 6, 8" },
+  spvSetsSandboxEmpty: { en: "Your set will appear here...", vi: "Tập hợp của bạn sẽ xuất hiện ở đây..." },
+
+  spvClassifierInstructions: {
+    en: "Click a number below, then click the bucket where it belongs.",
+    vi: "Nhấn vào một số bên dưới, rồi nhấn vào nhóm phù hợp.",
+  },
+  spvClassifierBucketNatural: { en: "Natural Numbers (ℕ)", vi: "Số Tự Nhiên (ℕ)" },
+  spvClassifierBucketNotNatural: { en: "Not Natural Numbers", vi: "Không Phải Số Tự Nhiên" },
+  spvClassifierCorrect: { en: "Correct!", vi: "Chính xác!" },
+  spvClassifierIncorrect: { en: "Not quite!", vi: "Chưa đúng!" },
+  spvClassifierReset: { en: "Reset", vi: "Làm Lại" },
+  spvClassifierAllSorted: {
+    en: "Great work! You've sorted every number.",
+    vi: "Tuyệt vời! Bạn đã phân loại xong tất cả các số.",
+  },
+  spvClassifierSortedCount: { en: "sorted", vi: "đã phân loại" },
+
+  spvPlaceValueThousands: { en: "Thousands", vi: "Hàng Nghìn" },
+  spvPlaceValueHundreds: { en: "Hundreds", vi: "Hàng Trăm" },
+  spvPlaceValueTens: { en: "Tens", vi: "Hàng Chục" },
+  spvPlaceValueOnes: { en: "Ones", vi: "Hàng Đơn Vị" },
+  spvPlaceValueEnterNumber: { en: "Enter a number (up to 4 digits)", vi: "Nhập một số (tối đa 4 chữ số)" },
+  spvPlaceValueFirstNumber: { en: "First number", vi: "Số thứ nhất" },
+  spvPlaceValueSecondNumber: { en: "Second number", vi: "Số thứ hai" },
+  spvPlaceValueCompareToggle: { en: "Compare Two Numbers", vi: "So Sánh Hai Số" },
+  spvPlaceValueCompareHint: {
+    en: "Compare from the highest place value — the first column where the digits differ decides which number is bigger.",
+    vi: "So sánh từ hàng cao nhất — cột đầu tiên có chữ số khác nhau sẽ quyết định số nào lớn hơn.",
+  },
+  spvPlaceValueEqual: { en: "These numbers are equal.", vi: "Hai số này bằng nhau." },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;

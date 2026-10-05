@@ -98,7 +98,21 @@ export interface PeelBuilderVisual {
   kind: "peel-builder";
 }
 
-export type InteractiveVisual = NumberLineVisual | SentenceDiagramVisual | BedmasStaircaseVisual | PeelBuilderVisual;
+/**
+ * The interactive "Sets, Natural Numbers & Place Value Builder" — set notation sandbox, a
+ * natural-number classifier sort, and a place-value comparison matrix. Bilingual via the global
+ * Language Switcher (see src/lib/i18n.ts), not a self-contained standalone tool.
+ */
+export interface SetsPlaceValueVisual {
+  kind: "sets-place-value-builder";
+}
+
+export type InteractiveVisual =
+  | NumberLineVisual
+  | SentenceDiagramVisual
+  | BedmasStaircaseVisual
+  | PeelBuilderVisual
+  | SetsPlaceValueVisual;
 
 export interface FlashcardItem {
   id: string;

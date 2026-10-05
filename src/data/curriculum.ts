@@ -506,13 +506,7 @@ export const LESSONS: Lesson[] = [
         },
         { en: "subset", vi: "tập hợp con", note: "a set whose elements all belong to another, larger set" },
       ],
-      interactive: {
-        kind: "number-line",
-        max: 12,
-        highlighted: [4, 5, 6, 7, 8, 9],
-        caption: "Set A = {4, 5, 6, 7, 8, 9} — the natural numbers greater than 3 and less than 10.",
-        captionVi: "Tập hợp A = {4, 5, 6, 7, 8, 9} — các số tự nhiên lớn hơn 3 và nhỏ hơn 10.",
-      },
+      interactive: { kind: "sets-place-value-builder" },
     },
     conceptCheck: {
       multipleChoice: [
