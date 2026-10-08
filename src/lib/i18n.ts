@@ -182,6 +182,26 @@ const DICTIONARY = {
   tutorUnreachable: { en: "Couldn't reach the tutor. Check your connection and try again.", vi: "Không thể kết nối gia sư. Hãy kiểm tra kết nối và thử lại." },
   tutorNoReply: { en: "The tutor couldn't reply right now. Please try again.", vi: "Gia sư chưa thể trả lời lúc này. Vui lòng thử lại." },
 
+  // /tutor standalone page
+  tutorPageTitle: { en: "AI Math Tutor", vi: "Gia Sư Toán AI" },
+  tutorPageSubtitle: {
+    en: "Pick a week to practise, or browse Extra Practice for extra workbook pages.",
+    vi: "Chọn một tuần để luyện tập, hoặc xem Luyện Tập Thêm cho các trang bài tập khác.",
+  },
+  tutorPageCoreTab: { en: "Core Lessons", vi: "Bài Học Chính" },
+  tutorPageExtraPracticeTab: { en: "Extra Practice", vi: "Luyện Tập Thêm" },
+  tutorPageDayWednesday: { en: "Wednesday", vi: "Thứ Tư" },
+  tutorPageDayThursday: { en: "Thursday", vi: "Thứ Năm" },
+  tutorPageNoExercises: { en: "No exercises for this week/day yet.", vi: "Chưa có bài tập cho tuần/ngày này." },
+  tutorPageNoTopics: { en: "No Extra Practice topics available.", vi: "Chưa có chủ đề Luyện Tập Thêm." },
+  tutorPageSelectExercise: { en: "Select an exercise to begin", vi: "Chọn một bài tập để bắt đầu" },
+  tutorPageSelectTopic: { en: "Select a topic to see its reference pages", vi: "Chọn một chủ đề để xem các trang tham khảo" },
+  tutorExtraPracticeReference: { en: "Workbook reference", vi: "Tài liệu tham khảo" },
+  tutorExtraPracticePage: { en: "Page", vi: "Trang" },
+  tutorAskAboutTopic: { en: "Ask Steve about this topic", vi: "Hỏi Steve về chủ đề này" },
+  tutorHintLabel: { en: "Hint", vi: "Gợi ý" },
+  sidebarAiMathTutor: { en: "AI Math Tutor", vi: "Gia Sư Toán AI" },
+
   // Sentence diagram chrome (the example sentence itself stays English — see src/lib/localizeLesson.ts)
   sentenceSubject: { en: "Subject", vi: "Chủ Ngữ" },
   sentenceVerb: { en: "Verb", vi: "Động Từ" },
