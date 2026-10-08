@@ -3,7 +3,7 @@
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpenText, Calculator, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, ShieldCheck, Trophy } from "lucide-react";
+import { BookOpenText, Calculator, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, MessageCircleQuestion, ShieldCheck, Trophy } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
@@ -101,6 +101,14 @@ export default function Sidebar() {
       >
         <Trophy className="h-4 w-4 shrink-0 text-amber-500" />
         <span className="font-semibold text-slate-700 group-hover:text-amber-700">{t("sidebarMyProgress")}</span>
+      </Link>
+
+      <Link
+        href="/tutor"
+        className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-violet-50"
+      >
+        <MessageCircleQuestion className="h-4 w-4 shrink-0 text-violet-500" />
+        <span className="font-semibold text-slate-700 group-hover:text-violet-700">{t("sidebarAiMathTutor")}</span>
       </Link>
 
       <nav className="flex flex-col gap-3">
