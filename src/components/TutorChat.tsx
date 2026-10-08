@@ -5,6 +5,7 @@ import { Loader2, MessageCircleQuestion, Send, Sparkles } from "lucide-react";
 import type { TutorChatExerciseDTO, TutorChatResponseBody, TutorChatTurnDTO } from "@/types/tutor";
 import { useSettingsStore } from "@/store/settingsStore";
 import { useLocale, useT } from "@/lib/i18n";
+import MathText from "./MathText";
 
 interface ChatMessage {
   role: "user" | "model";
@@ -28,19 +29,28 @@ export default function TutorChat({
   learningIntentions,
   stage,
   exercises,
+  week,
+  day,
+  startOpen,
 }: {
   studentId: string;
   studentName: string;
   gradeLevel: string;
-  lessonId: string;
+  /** Omitted for the /tutor page's exercise/topic-driven call sites — see LessonSession.tsx for the Lesson-driven case. */
+  lessonId?: string;
   lessonTitle: string;
   subject: string;
   learningIntentions: string[];
   stage: string;
   /** Today's practice questions, for grounded Socratic hints (see /api/tutor-chat). */
   exercises?: TutorChatExerciseDTO[];
+  /** The exercise's week/day — lets /api/tutor-chat resolve the real bank exercise server-side. */
+  week?: number;
+  day?: number;
+  /** Opens the chat panel immediately instead of showing the closed "Ask your tutor" button. */
+  startOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen ?? false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
@@ -85,6 +95,8 @@ export default function TutorChat({
           message,
           customGuidanceFallback: aiCustomGuidance,
           exercises,
+          week,
+          day,
         }),
       });
       const data: TutorChatResponseBody = await res.json();
@@ -138,7 +150,7 @@ export default function TutorChat({
                 : "mr-auto max-w-[85%] bg-slate-100 text-slate-800"
             }`}
           >
-            {m.text}
+            <MathText text={m.text} />
           </div>
         ))}
         {sending && (
