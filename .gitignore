@@ -29,3 +29,6 @@ next-env.d.ts
 # Aider runtime & history
 .aider*
 !.aider.conf.yml
+
+# Git worktrees (session-local, never commit)
+/.worktrees/
