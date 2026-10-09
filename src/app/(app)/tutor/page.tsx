@@ -31,7 +31,10 @@ export default function TutorPage() {
 
   const selectedDay = DAY_OPTIONS[selectedDayIndex];
   const bankKey = `week-${selectedWeek}-day-${selectedDay.day}`;
-  const coreExercises = DUAL_CURRICULUM_BANK[bankKey] ?? [];
+  // Exclude items with no worksheetData: they have only a bookRef (no digitized question), so
+  // ExerciseCard's core variant renders nothing for them — listing them as selectable here would
+  // show a blank panel on click instead of a question to work through.
+  const coreExercises = (DUAL_CURRICULUM_BANK[bankKey] ?? []).filter((e) => e.worksheetData);
   const selectedExercise = coreExercises.find((e) => e.id === selectedExerciseId) ?? coreExercises[0] ?? null;
 
   const matchedLesson = useMemo(
@@ -136,7 +139,7 @@ export default function TutorPage() {
           <div className="space-y-4">
             {selectedExercise ? (
               <>
-                <ExerciseCard variant="core" item={selectedExercise} />
+                <ExerciseCard key={selectedExercise.id} variant="core" item={selectedExercise} />
                 <TutorChat
                   key={selectedExercise.id}
                   studentId={activeStudent.id}
@@ -169,7 +172,13 @@ export default function TutorPage() {
             ) : (
               topicKeys.map((key) => {
                 const first = EXTRA_PRACTICE_BANK[key]?.[0];
-                const label = first?.bookRef?.unitTitle ?? first?.bookRef?.exercises ?? key;
+                // No unitTitle (e.g. "St Math Start Right"): describe the raw exercises label as
+                // what it is rather than showing a bare "1 to 4" as if it were a topic name.
+                const label = first?.bookRef?.unitTitle
+                  ? first.bookRef.unitTitle
+                  : first?.bookRef?.exercises
+                    ? `Exercises ${first.bookRef.exercises}`
+                    : key;
                 return (
                   <button
                     key={key}

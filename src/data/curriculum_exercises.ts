@@ -2435,7 +2435,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-1",
+      "id": "week-4-day-?-sgk_vietnam-1-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Without calculating the full sum, determine whether each of the following expressions is divisible by $6$:\na) $42 + 54$\nb) $600 - 14$\nc) $120 + 48 + 20$\nd) $60 + 15 + 4$",
@@ -2448,7 +2448,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-3",
+      "id": "week-4-day-?-sgk_vietnam-3-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Without working out the exact values, determine whether $2 \\times 3 \\times 4 \\times 6 + 27$ is divisible by:\na) $3$\nb) $4$",
@@ -2461,7 +2461,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-5",
+      "id": "week-4-day-?-sgk_vietnam-5-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "When a natural number $a$ is divided by $148$, the remainder is $111$. Is $a$ divisible by $37$?",
@@ -2474,7 +2474,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-7",
+      "id": "week-4-day-?-sgk_vietnam-7-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "10 October 2000 fell on a Tuesday. On which day of the week did 10 October 2010 fall?",
@@ -2487,7 +2487,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-9",
+      "id": "week-4-day-?-sgk_vietnam-9-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A leap year has $366$ days. How many full weeks are there in a leap year, and how many days are left over?",
@@ -2567,7 +2567,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-2",
+      "id": "week-4-day-?-sgk_vietnam-2-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Let $B = 121 - 110 + 99 - 88 + \\dots + 11$. Without calculating the final value of the expression, explain whether $B$ is divisible by $11$.",
@@ -2580,7 +2580,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-4",
+      "id": "week-4-day-?-sgk_vietnam-4-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find all natural numbers $n \\in \\mathbb{N}$ such that $(3n + 2)$ is divisible by $(2n + 1)$.",
@@ -2593,7 +2593,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-6",
+      "id": "week-4-day-?-sgk_vietnam-6-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A group of $55$ tourists wants to cross a river by boat. Each boat can carry at most $5$ people, including the boat operator. What is the minimum number of boats needed to transport all the tourists across?",
@@ -2606,7 +2606,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-8",
+      "id": "week-4-day-?-sgk_vietnam-8-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A bakery uses two types of baking trays. The first type holds $3$ cakes, and the second type holds $6$ cakes. After several full batches using both types of trays, the shopkeeper counted a total of $125$ cakes, while the baker counted $126$ cakes. Knowing that every tray used was completely filled, who counted correctly?",
@@ -2619,7 +2619,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-4-day-?-sgk_vietnam-10",
+      "id": "week-4-day-?-sgk_vietnam-10-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find all two-digit natural numbers that leave a remainder of $1$ when divided by $2$, a remainder of $2$ when divided by $3$, and a remainder of $4$ when divided by $5$.\nA. $29, 59, 89$\nB. $20, 39, 56$\nC. $50, 79, 34$\nD. $21, 30, 60$",
@@ -2728,7 +2728,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-1",
+      "id": "week-5-day-?-sgk_vietnam-1-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Which of the following numbers are divisible by both $2$ and $5$?\n$$100,\\; 101,\\; 102,\\; 103,\\; 104,\\; 105,\\; 106,\\; 107,\\; 108,\\; 109,\\; 110,\\; 111$$",
@@ -2741,7 +2741,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-3",
+      "id": "week-5-day-?-sgk_vietnam-3-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find a two-digit number whose two digits are identical, such that the number is divisible by $2$ and leaves a remainder of $4$ when divided by $5$.",
@@ -2754,7 +2754,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-5",
+      "id": "week-5-day-?-sgk_vietnam-5-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "From the list of numbers: $5319,\\; 3240,\\; 831,\\; 745890,\\; 123456789$, identify:\na) Which numbers are divisible by $3$ but not divisible by $9$?\nb) Which number is divisible by all four numbers: $2, 3, 5,$ and $9$?",
@@ -2767,7 +2767,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-6",
+      "id": "week-5-day-?-sgk_vietnam-6-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find the digits $a$ and $b$ so that the four-digit number $\\overline{a34b}$ is divisible by $2$, $3$, $5$, and $9$.",
@@ -2780,7 +2780,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-7",
+      "id": "week-5-day-?-sgk_vietnam-7-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find the digits $a$ and $b$ such that the four-digit number $\\overline{71ab}$ is divisible by $2$, $3$, $5$, and $9$.",
@@ -2793,7 +2793,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-8",
+      "id": "week-5-day-?-sgk_vietnam-8-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Prove that for any two-digit number $\\overline{ab}$ with $a > b$, the difference $\\overline{ab} - \\overline{ba}$ is always divisible by $9$.",
@@ -2806,7 +2806,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-10",
+      "id": "week-5-day-?-sgk_vietnam-10-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Using three of the four digits $7, 6, 2, 0$, form all possible three-digit numbers with distinct digits that are divisible by $3$ but not divisible by $9$.",
@@ -2860,7 +2860,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-2",
+      "id": "week-5-day-?-sgk_vietnam-2-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Determine whether the following expressions are divisible by $2$ and whether they are divisible by $5$:\n\na) $2020 + 45678$\nb) $1 \\times 2 \\times 3 \\times 4 \\times 5 + 42$",
@@ -2873,7 +2873,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-4",
+      "id": "week-5-day-?-sgk_vietnam-4-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "How many natural numbers strictly less than $1000$ are divisible by $2$ but not divisible by $5$?",
@@ -2886,7 +2886,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-5-day-?-sgk_vietnam-9",
+      "id": "week-5-day-?-sgk_vietnam-9-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find the following four-digit numbers:\na) The smallest four-digit number divisible by $3$.\nb) The smallest four-digit number with distinct digits that is divisible by $9$.",
@@ -3460,7 +3460,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-1",
+      "id": "week-7-day-?-sgk_vietnam-1-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Given a rhombus $ABCD$ with side length $AB = 10\\text{ cm}$, what is the length of side $CD$?\nA. $2.5\\text{ cm}$\nB. $10\\text{ cm}$\nC. $5\\text{ cm}$\nD. $7\\text{ cm}$",
@@ -3473,7 +3473,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-2",
+      "id": "week-7-day-?-sgk_vietnam-2-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "The perimeter of a rhombus is $10\\text{ cm}$. What is the length of each of its sides?\nA. $4\\text{ cm}$\nB. $2.5\\text{ cm}$\nC. $10\\text{ cm}$\nD. $5\\text{ cm}$",
@@ -3486,7 +3486,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-5",
+      "id": "week-7-day-?-sgk_vietnam-5-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "In a rectangle $HGFI$, the diagonals $GI$ and $HF$ intersect at $O$. Which of the following statements is FALSE?\nA. $HO = GO = FO = IO = HI = GF$\nB. $HO = GO = FO = IO$\nC. $HI = GF$ and $HG = FI$\nD. $GI = HF$",
@@ -3499,7 +3499,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-6",
+      "id": "week-7-day-?-sgk_vietnam-6-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Let $ABCD$ be a parallelogram whose diagonals intersect at point $O$. Given that $AB = 15\\text{ cm}$, $AD = 18\\text{ cm}$, and $OC = 16\\text{ cm}$, find the length of side $CD$.\nA. $18\\text{ cm}$\nB. $15\\text{ cm}$\nC. $16\\text{ cm}$\nD. $32\\text{ cm}$",
@@ -3512,7 +3512,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-8",
+      "id": "week-7-day-?-sgk_vietnam-8-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "The area of a parallelogram is $81\\text{ cm}^2$. Given that its height and the corresponding base are equal in length, find the length of the base.",
@@ -3592,7 +3592,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-3",
+      "id": "week-7-day-?-sgk_vietnam-3-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "The sum of the lengths of the two diagonals of a rhombus is $8\\text{ cm}$, and their difference is $2\\text{ cm}$. Find the area of this rhombus.",
@@ -3605,7 +3605,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-4",
+      "id": "week-7-day-?-sgk_vietnam-4-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rhombus has one diagonal that is twice as long as the other. The area of the rhombus is $36\\text{ cm}^2$. Find the length of each diagonal.",
@@ -3618,7 +3618,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-7",
+      "id": "week-7-day-?-sgk_vietnam-7-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A parallelogram has a base of $10\\text{ cm}$ and the corresponding perpendicular height is $5\\text{ cm}$. Calculate the area of this parallelogram.",
@@ -3631,7 +3631,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-9",
+      "id": "week-7-day-?-sgk_vietnam-9-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "In an isosceles trapezoid $ABCD$, the diagonal $AC = 20\\text{ cm}$. What is the length of the other diagonal, $BD$?\nA. $15\\text{ cm}$\nB. $20\\text{ cm}$\nC. $17\\text{ cm}$\nD. $10\\text{ cm}$",
@@ -3644,7 +3644,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-7-day-?-sgk_vietnam-10",
+      "id": "week-7-day-?-sgk_vietnam-10-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Five identical equilateral triangles of side length $4\\text{ cm}$ are arranged in a row to form an isosceles trapezoid. What are the lengths of the shorter base and the longer base of the trapezoid?\nA. $8\\text{ cm}$ and $12\\text{ cm}$\nB. $12\\text{ cm}$ and $8\\text{ cm}$\nC. $24\\text{ cm}$ and $16\\text{ cm}$\nD. $10\\text{ cm}$ and $15\\text{ cm}$",
@@ -3817,7 +3817,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-3",
+      "id": "week-8-day-?-sgk_vietnam-3-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A plot of land is shaped like a rhombus. Its shorter diagonal is $24\\text{ m}$, and its longer diagonal is twice as long as the shorter diagonal. What is the area of the plot of land?",
@@ -3830,7 +3830,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-5",
+      "id": "week-8-day-?-sgk_vietnam-5-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rhombus has a side length of $4\\text{ cm}$. What is its perimeter?",
@@ -3843,7 +3843,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-7",
+      "id": "week-8-day-?-sgk_vietnam-7-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangle has a perimeter of $30\\text{ cm}$ and a width of $7\\text{ cm}$. What is its length?",
@@ -3856,7 +3856,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-9",
+      "id": "week-8-day-?-sgk_vietnam-9-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangular field has a perimeter of $200\\text{ m}$. The length is $10\\text{ m}$ more than twice the width. Find the area of the field.",
@@ -3869,7 +3869,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-10",
+      "id": "week-8-day-?-sgk_vietnam-10-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangular garden has a length of $50\\text{ m}$ and a width of $40\\text{ m}$. A pathway in the shape of a parallelogram with a base of $1\\text{ m}$ runs across the garden parallel to one of the sides. Find the area of the remaining garden excluding the path.",
@@ -3949,7 +3949,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-2",
+      "id": "week-8-day-?-sgk_vietnam-2-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "How many square tiles with a side length of $50\\text{ cm}$ are needed to fully tile a square room with a side length of $12\\text{ m}$?",
@@ -3962,7 +3962,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-4",
+      "id": "week-8-day-?-sgk_vietnam-4-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find the area of a square whose perimeter is $16\\text{ cm}$.",
@@ -3975,7 +3975,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-6",
+      "id": "week-8-day-?-sgk_vietnam-6-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A square has a perimeter of $40\\text{ cm}$. What is the length of each side?",
@@ -3988,7 +3988,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-8-day-?-sgk_vietnam-8",
+      "id": "week-8-day-?-sgk_vietnam-8-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find the perimeter and area of a rectangle that has a width of $15\\text{ cm}$ and a semi-perimeter of $40\\text{ cm}$.",
@@ -4071,7 +4071,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-1",
+      "id": "week-9-day-?-sgk_vietnam-1-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangle has a perimeter of $30\\text{ cm}$ and a width of $7\\text{ cm}$. What is its length?",
@@ -4084,7 +4084,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-3",
+      "id": "week-9-day-?-sgk_vietnam-3-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangular garden is $15\\text{ m}$ long and $7\\text{ m}$ wide. Paths $1\\text{ m}$ wide run through the middle of the garden (one along the length and one across the width), dividing the remaining land into four smaller rectangular plots used for growing flowers and ornamental plants. What is the total area of the land used for planting?",
@@ -4097,7 +4097,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-5",
+      "id": "week-9-day-?-sgk_vietnam-5-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangular garden is $50\\text{ m}$ long and $40\\text{ m}$ wide. A path in the shape of a parallelogram with a base of $1\\text{ m}$ running across the width of the garden is constructed. Find the area of the garden excluding the path.",
@@ -4110,7 +4110,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-7",
+      "id": "week-9-day-?-sgk_vietnam-7-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A trapezoidal field has a shorter base of $26\\text{ m}$. The longer base is $8\\text{ m}$ longer than the shorter base, and the shorter base is $6\\text{ m}$ shorter than the height. On average, $70.5\\text{ kg}$ of rice grain is harvested per $100\\text{ m}^2$. How many kilograms of rice grain can be harvested from the entire field?",
@@ -4123,7 +4123,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-9",
+      "id": "week-9-day-?-sgk_vietnam-9-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "For an isosceles trapezium (trapezoid) $EFGH$ with parallel bases $EF$ and $HG$, which angle is equal to angle $H$?\n\nA. Angle $E$\nB. Angle $F$\nC. Angle $G$\nD. Angle $O$",
@@ -4203,7 +4203,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-2",
+      "id": "week-9-day-?-sgk_vietnam-2-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Find the perimeter and the area of a rectangle with a width of $15\\text{ cm}$ and a semi-perimeter of $40\\text{ cm}$.",
@@ -4216,7 +4216,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-4",
+      "id": "week-9-day-?-sgk_vietnam-4-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rectangular field has a perimeter of $200\\text{ m}$. The length of the field is $10\\text{ m}$ more than twice its width. Find the area of the field.",
@@ -4229,7 +4229,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-6",
+      "id": "week-9-day-?-sgk_vietnam-6-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A plot of land has the shape of a parallelogram with a base of $300\\text{ dm}$ and a height of $20\\text{ m}$. What is the area of the plot of land in square metres?",
@@ -4242,7 +4242,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-8",
+      "id": "week-9-day-?-sgk_vietnam-8-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "A rhombus has an area of $100\\text{ cm}^2$ and a longer diagonal of $25\\text{ cm}$. What is the length of the shorter diagonal?\n\nA. $8\\text{ cm}$\nB. $9\\text{ cm}$\nC. $18\\text{ cm}$\nD. $10\\text{ cm}$",
@@ -4255,7 +4255,7 @@ export const DUAL_CURRICULUM_BANK: Record<string, ExerciseItem[]> = {
       }
     },
     {
-      "id": "week-9-day-?-sgk_vietnam-10",
+      "id": "week-9-day-?-sgk_vietnam-10-dup2",
       "sourceType": "sgk_vietnam",
       "worksheetData": {
         "questionEn": "Which of the following statements about a regular hexagon $MNPQRH$ is false?\n\nA. $MQ = NR$\nB. $MH = RQ$\nC. $MN = HR$\nD. $MH = MQ$",

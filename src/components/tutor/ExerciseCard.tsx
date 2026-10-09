@@ -28,10 +28,14 @@ export type ExerciseCardProps = CoreExerciseCardProps | ExtraPracticeExerciseCar
 function buildExtraPracticePrompt(item: ExerciseItem): string {
   const bookRef = item.bookRef;
   if (!bookRef) return "Help me with this topic.";
+  if (!bookRef.unitTitle) {
+    // No unit numbering (e.g. "St Math Start Right"): describe the raw exercises label as what
+    // it is — a page/exercise-range reference — rather than echoing it as if it were a topic name.
+    const pageLabel = bookRef.page != null ? ` on page ${bookRef.page}` : "";
+    return `Help me with exercises ${bookRef.exercises}${pageLabel} of ${bookRef.bookTitle}.`;
+  }
   const unitLabel =
-    bookRef.unitNumber != null && bookRef.unitTitle
-      ? `Unit ${bookRef.unitNumber}: ${bookRef.unitTitle}`
-      : (bookRef.unitTitle ?? bookRef.exercises);
+    bookRef.unitNumber != null ? `Unit ${bookRef.unitNumber}: ${bookRef.unitTitle}` : bookRef.unitTitle;
   const pageLabel = bookRef.page != null ? `, p.${bookRef.page}` : "";
   return `Help me with ${unitLabel} (${bookRef.bookTitle}${pageLabel}).`;
 }
@@ -43,10 +47,16 @@ export default function ExerciseCard(props: ExerciseCardProps) {
   const bookRef = item.bookRef;
 
   if (props.variant === "extra-practice") {
-    const unitLabel =
-      bookRef?.unitNumber != null && bookRef.unitTitle
+    // When there's no unitTitle (e.g. "St Math Start Right", which has no unit numbering), show
+    // the raw exercises label as what it is — "Exercises N to M" — not a bare string standing in
+    // for a topic name. The page number is rendered on its own line below, so it isn't repeated here.
+    const unitLabel = bookRef?.unitTitle
+      ? bookRef.unitNumber != null
         ? `Unit ${bookRef.unitNumber}: ${bookRef.unitTitle}`
-        : (bookRef?.unitTitle ?? bookRef?.exercises ?? "");
+        : bookRef.unitTitle
+      : bookRef?.exercises
+        ? `Exercises ${bookRef.exercises}`
+        : "";
 
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-5">
