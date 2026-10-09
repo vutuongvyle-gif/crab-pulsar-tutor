@@ -9,24 +9,29 @@ const LOOKBACK_DAYS = 7;
 const MAX_CHAT_ROWS = 150;
 const MAX_CHAT_SESSIONS = 5;
 
+/** Matches lesson_history's real columns (see supabase/schema.sql) — there is no created_at,
+ *  completed_at, or quiz_accuracy column; signed_off_at is the row's timestamp, and quiz
+ *  accuracy is derived from quiz_correct/quiz_total below. */
 interface LessonHistoryRow {
   id?: string;
   student_id?: string;
   lesson_date?: string | null;
-  created_at?: string | null;
-  completed_at?: string | null;
-  video_watch_percent?: number | null;
-  quiz_accuracy?: number | null;
+  signed_off_at?: string | null;
+  video_watch_pct?: number | null;
+  quiz_correct?: number | null;
+  quiz_total?: number | null;
+  duration_minutes?: number | null;
 }
 
 /** Resolve a row's calendar day, tolerating a missing/null `lesson_date`. */
 function resolveLessonDate(item: LessonHistoryRow): string {
-  return (
-    item.lesson_date ||
-    item.completed_at?.split("T")[0] ||
-    item.created_at?.split("T")[0] ||
-    new Date().toISOString().split("T")[0]
-  );
+  return item.lesson_date || item.signed_off_at?.split("T")[0] || new Date().toISOString().split("T")[0];
+}
+
+/** 0-100, or null when no quiz was attempted on this row. */
+function quizAccuracyPercent(item: Pick<LessonHistoryRow, "quiz_correct" | "quiz_total">): number | null {
+  if (item.quiz_total == null || item.quiz_total <= 0 || item.quiz_correct == null) return null;
+  return Math.round((item.quiz_correct / item.quiz_total) * 100);
 }
 
 /** Safe fallback payload returned whenever telemetry can't be loaded. */
@@ -89,9 +94,9 @@ export async function POST(req: NextRequest) {
     const [historyRes, chatRes] = await Promise.all([
       supabase
         .from("lesson_history")
-        .select("id, student_id, completed_at, created_at, video_watch_percent, quiz_accuracy")
+        .select("id, student_id, lesson_date, signed_off_at, video_watch_pct, quiz_correct, quiz_total, duration_minutes")
         .eq("student_id", body.studentId)
-        .order("created_at", { ascending: false }),
+        .order("signed_off_at", { ascending: false }),
       supabase
         .from("chat_messages")
         .select("session_id, lesson_id, role, content, created_at")
@@ -114,9 +119,9 @@ export async function POST(req: NextRequest) {
 
     // --- KPIs ---------------------------------------------------------------------------------
     // `history` may be empty (no telemetry yet) — every access below is null-safe.
-    const mostRecent = history[0]; // already ordered desc by created_at
+    const mostRecent = history[0]; // already ordered desc by signed_off_at
     const lastChatAt = chatRowsDesc[0]?.created_at ?? null;
-    const lastHistoryAt = mostRecent?.completed_at ?? mostRecent?.created_at ?? null;
+    const lastHistoryAt = mostRecent?.signed_off_at ?? null;
     const lastActiveISO =
       lastChatAt && lastHistoryAt
         ? new Date(lastChatAt) > new Date(lastHistoryAt)
@@ -124,13 +129,12 @@ export async function POST(req: NextRequest) {
           : lastHistoryAt
         : (lastChatAt ?? lastHistoryAt);
 
-    const watchPercents = history.map((h) => h.video_watch_percent).filter((v): v is number => v != null);
+    const watchPercents = history.map((h) => h.video_watch_pct).filter((v): v is number => v != null);
     const avgVideoWatchPercent =
       watchPercents.length > 0 ? Math.round(watchPercents.reduce((a, b) => a + b, 0) / watchPercents.length) : null;
 
-    const latestQuizRow = history.find((h) => h.quiz_accuracy != null);
-    const latestQuizAccuracyPercent =
-      latestQuizRow?.quiz_accuracy != null ? Math.round(latestQuizRow.quiz_accuracy) : null;
+    const latestQuizRow = history.find((h) => quizAccuracyPercent(h) != null);
+    const latestQuizAccuracyPercent = latestQuizRow ? quizAccuracyPercent(latestQuizRow) : null;
 
     const kpis: AnalyticsKpis = {
       lastActiveISO,
@@ -142,8 +146,8 @@ export async function POST(req: NextRequest) {
 
     const telemetry = history.map((row) => ({
       lessonDate: resolveLessonDate(row),
-      videoWatchPercent: row.video_watch_percent ?? null,
-      quizAccuracy: row.quiz_accuracy ?? null,
+      videoWatchPercent: row.video_watch_pct ?? null,
+      quizAccuracy: quizAccuracyPercent(row),
     }));
 
     // --- 7-day activity breakdown --------------------------------------------------------------
@@ -158,6 +162,9 @@ export async function POST(req: NextRequest) {
         quizTotal: 0,
       };
       entry.completions += 1;
+      entry.durationMinutes += row.duration_minutes ?? 0;
+      entry.quizCorrect += row.quiz_correct ?? 0;
+      entry.quizTotal += row.quiz_total ?? 0;
       byDate.set(key, entry);
     }
     const last7Days = Array.from(byDate.values()).sort((a, b) => b.dateISO.localeCompare(a.dateISO));
