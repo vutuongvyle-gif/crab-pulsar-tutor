@@ -747,9 +747,9 @@ export const LESSONS: Lesson[] = [
           prompt: "What is $20 \\div 4 + 3^2$?",
           promptVi: "$20 \\div 4 + 3^2$ bằng bao nhiêu?",
           options: ["11", "14", "13", "29"],
-          correctIndex: 2,
-          explanation: "Exponent first: $3^2=9$. Then divide: $20\\div4=5$. Then add: $5+9=13$.",
-          explanationVi: "Lũy thừa trước: $3^2=9$. Rồi chia: $20\\div4=5$. Rồi cộng: $5+9=13$.",
+          correctIndex: 1,
+          explanation: "Exponent first: $3^2=9$. Then divide: $20\\div4=5$. Then add: $5+9=14$.",
+          explanationVi: "Lũy thừa trước: $3^2=9$. Rồi chia: $20\\div4=5$. Rồi cộng: $5+9=14$.",
         },
         {
           id: "thu-mc-5",
