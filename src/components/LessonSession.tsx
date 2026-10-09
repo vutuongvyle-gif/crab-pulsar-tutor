@@ -25,6 +25,7 @@ import PrintWorksheetButton from "./PrintWorksheetButton";
 import ParentSignoffModal from "./ParentSignoffModal";
 import MathText from "./MathText";
 import TutorChat from "./TutorChat";
+import ExerciseChatBox from "./tutor/ExerciseChatBox";
 import Scratchpad, { type ScratchpadHandle } from "./Scratchpad";
 import NaturalNumberLine from "./visuals/NaturalNumberLine";
 import SentenceDiagram from "./visuals/SentenceDiagram";
@@ -34,7 +35,8 @@ import SetsPlaceValueBuilder from "./visuals/SetsPlaceValueBuilder";
 import BedmasSimulator from "./visuals/BedmasSimulator";
 import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import { extractYouTubeId } from "@/lib/youtube";
-import type { Lesson } from "@/types/curriculum";
+import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
+import type { DayOfWeek, Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
 import type { TutorIntroResponseBody } from "@/types/tutor";
 import { useProgressStore } from "@/store/progressStore";
@@ -43,6 +45,17 @@ import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 import { localizeLesson } from "@/lib/localizeLesson";
 import { useLocale, useT, type DictionaryKey } from "@/lib/i18n";
+
+/** Monday-Friday → the 1-5 day index DUAL_CURRICULUM_BANK's `week-N-day-M` keys use (see
+ *  src/components/CurriculumExplorer.tsx's identical DAYS mapping). Weekend lessons have no
+ *  bank entry, which resolves to `undefined` here and an empty exercise list below. */
+const DAY_TO_BANK_INDEX: Partial<Record<DayOfWeek, number>> = {
+  Monday: 1,
+  Tuesday: 2,
+  Wednesday: 3,
+  Thursday: 4,
+  Friday: 5,
+};
 
 const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
 type Stage = (typeof STAGES)[number];
@@ -76,6 +89,16 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       ? practice.items.map((item) => ({ prompt: item.prompt }))
       : practice.worksheet.problems.map((p) => ({ prompt: p.prompt }));
   }, [displayLesson]);
+  // Digitized exercises for this lesson's own week/day (see src/data/curriculum_exercises.ts) —
+  // these carry real hints/answerKey, unlike lesson.practice's hand-authored items, so they get
+  // their own per-exercise Socratic chat box (see the practice stage below).
+  const bankExercises = useMemo(() => {
+    const dayIndex = DAY_TO_BANK_INDEX[lesson.day];
+    if (dayIndex == null) return [];
+    return (DUAL_CURRICULUM_BANK[`week-${lesson.week}-day-${dayIndex}`] ?? []).filter(
+      (item) => item.worksheetData != null
+    );
+  }, [lesson.week, lesson.day]);
   const [stage, setStage] = useState<Stage>("intro");
   const [modalOpen, setModalOpen] = useState(false);
   const [signedOff, setSignedOff] = useState(false);
@@ -228,6 +251,29 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       onSchedule: newSummary.onSchedule,
       answers: newSummary.answers,
       scratchpadDataUrl: newSummary.scratchpadDataUrl,
+    });
+    // Best-effort cloud mirror so Done status survives a different device/browser logging in,
+    // even if the parent never completes the PIN sign-off below (see /api/progress/complete).
+    fetch("/api/progress/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        studentId: activeStudent.id,
+        lessonId: lesson.id,
+        dateISO: newSummary.dateISO,
+        subject: lesson.subject,
+        topic: lesson.title,
+        quiz: newSummary.quiz,
+        flashcardsReviewed: newSummary.flashcardsReviewed,
+        durationMinutes: newSummary.durationMinutes,
+        videoWatchPercent: newSummary.videoWatchPercent,
+        visualModelOpened: newSummary.visualModelOpened,
+        onSchedule: newSummary.onSchedule,
+        answers: newSummary.answers,
+        scratchpadDataUrl: newSummary.scratchpadDataUrl,
+      }),
+    }).catch(() => {
+      // Silently fall back to localStorage-only — recordCompletion above already saved it there.
     });
     setModalOpen(true);
   }
@@ -535,16 +581,40 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
               ) : (
                 <div className="space-y-3">
                   {displayLesson.practice.items.map((item, i) => (
-                    <TextAnswerField
-                      key={item.id}
-                      item={item}
-                      index={i}
-                      value={answers[item.id] ?? ""}
-                      onChange={(value) => setAnswers((prev) => ({ ...prev, [item.id]: value }))}
-                    />
+                    <div key={item.id} className="space-y-2">
+                      <TextAnswerField
+                        item={item}
+                        index={i}
+                        value={answers[item.id] ?? ""}
+                        onChange={(value) => setAnswers((prev) => ({ ...prev, [item.id]: value }))}
+                      />
+                      {/* The surrounding div's `key={item.id}` is what gives each exercise its
+                          own from-scratch chat on remount — see ExerciseChatBox's doc comment. */}
+                      <ExerciseChatBox exerciseId={item.id} questionEn={item.prompt} answerKey={item.sampleAnswer} />
+                    </div>
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {bankExercises.length > 0 && (
+            <div className="print:hidden space-y-3">
+              <p className="font-semibold text-slate-800">{t("lessonBankExercisesTitle")}</p>
+              {bankExercises.map((item, i) => (
+                <div key={item.id} className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
+                  <p className="text-sm font-medium text-slate-800">
+                    <span className="mr-1 font-semibold text-slate-400">{i + 1}.</span>
+                    <MathText text={item.worksheetData!.questionEn} />
+                  </p>
+                  <ExerciseChatBox
+                    exerciseId={item.id}
+                    questionEn={item.worksheetData!.questionEn}
+                    hints={item.worksheetData!.hints}
+                    answerKey={item.worksheetData!.answerKey}
+                  />
+                </div>
+              ))}
             </div>
           )}
 

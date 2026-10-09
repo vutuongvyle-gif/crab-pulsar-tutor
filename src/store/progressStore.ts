@@ -8,6 +8,14 @@ interface ProgressState {
   attemptsByStudent: Record<string, LessonAttempt[]>;
   weeklyReportCardsByStudent: Record<string, Record<number, WeeklyReportCard>>;
   recordCompletion: (studentId: string, attempt: LessonAttempt) => void;
+  /**
+   * Fills in lessons from Supabase's `lesson_history` (see /api/progress/rehydrate) that aren't
+   * already recorded locally — used on login to recover Done status on a different device/browser
+   * than the one a lesson was completed on. Local attempts always win: this never overwrites an
+   * existing same-day entry for a lesson, since the local copy may have richer data (e.g. a
+   * scratchpad snapshot from the current, not-yet-synced session).
+   */
+  mergeRemoteAttempts: (studentId: string, remoteAttempts: LessonAttempt[]) => void;
   markSignedOff: (studentId: string, lessonId: string, dateISO: string) => void;
   setWeeklyReportCard: (studentId: string, card: WeeklyReportCard) => void;
   /** Local-fallback counterparts to the Admin Controls' reset actions (see /api/parent/reset). */
@@ -54,6 +62,23 @@ export const useProgressStore = create<ProgressState>()(
                 ),
                 attempt,
               ],
+            },
+          };
+        }),
+      mergeRemoteAttempts: (studentId, remoteAttempts) =>
+        set((state) => {
+          const existing = state.attemptsByStudent[studentId] ?? [];
+          const toAdd = remoteAttempts.filter(
+            (remote) =>
+              !existing.some(
+                (local) => local.lessonId === remote.lessonId && sameCalendarDay(local.dateISO, remote.dateISO)
+              )
+          );
+          if (toAdd.length === 0) return state;
+          return {
+            attemptsByStudent: {
+              ...state.attemptsByStudent,
+              [studentId]: [...existing, ...toAdd],
             },
           };
         }),

@@ -417,9 +417,17 @@ export default function BedmasSimulator() {
         ))}
       </div>
 
-      {tab === "problem" && <WordProblemTranslator key={`${scenarioId}-problem`} scenario={scenario} />}
-      {tab === "engine" && <StepByStepEngine key={`${scenarioId}-engine`} scenario={scenario} />}
-      {tab === "verify" && <VerificationTool key={`${scenarioId}-verify`} scenario={scenario} />}
+      {/* All three stay mounted (CSS-hidden, not unmounted) so switching tabs never loses a
+          student's in-progress input — only changing scenario resets them, via the `key` below. */}
+      <div className={tab === "problem" ? "" : "hidden"}>
+        <WordProblemTranslator key={`${scenarioId}-problem`} scenario={scenario} />
+      </div>
+      <div className={tab === "engine" ? "" : "hidden"}>
+        <StepByStepEngine key={`${scenarioId}-engine`} scenario={scenario} />
+      </div>
+      <div className={tab === "verify" ? "" : "hidden"}>
+        <VerificationTool key={`${scenarioId}-verify`} scenario={scenario} />
+      </div>
     </div>
   );
 }

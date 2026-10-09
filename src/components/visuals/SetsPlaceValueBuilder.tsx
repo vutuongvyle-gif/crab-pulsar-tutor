@@ -451,9 +451,17 @@ export default function SetsPlaceValueBuilder() {
         })}
       </div>
 
-      {tab === "sets" && <SetNotationVisualizer />}
-      {tab === "classifier" && <NumberClassifier />}
-      {tab === "place-value" && <PlaceValueMatrix />}
+      {/* All three stay mounted (CSS-hidden, not unmounted) so switching tabs never loses a
+          student's in-progress input (sandbox text, sorted items, entered numbers). */}
+      <div className={tab === "sets" ? "" : "hidden"}>
+        <SetNotationVisualizer />
+      </div>
+      <div className={tab === "classifier" ? "" : "hidden"}>
+        <NumberClassifier />
+      </div>
+      <div className={tab === "place-value" ? "" : "hidden"}>
+        <PlaceValueMatrix />
+      </div>
     </div>
   );
 }
