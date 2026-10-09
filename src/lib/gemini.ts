@@ -1,7 +1,9 @@
 import { GoogleGenAI } from "@google/genai";
 
 // Overridable via GEMINI_MODEL so a deployment can pin a specific model id without a code change.
-export const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+// gemini-2.5-flash is no longer available to new API keys (confirmed via a live 404 — Google's
+// error points to gemini-3.8-flash as the replacement), so that's the default now.
+export const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
 export const TUTOR_REFUSAL_LINE =
   "I can help guide your thinking, but I cannot give you the answer! If you really need the full answer key, please let me know and I will ask Mom and Dad to review and provide it to you.";
@@ -225,6 +227,65 @@ export async function generateTutorChatReply(params: TutorChatParams): Promise<s
       temperature: 0.6,
       // Guardrail-following benefits from the model's default reasoning budget here —
       // unlike the greeting, correctness matters more than shaving latency.
+      maxOutputTokens: 1024,
+    },
+  });
+
+  const text = response.text;
+  if (!text) {
+    throw new Error("Gemini returned an empty response.");
+  }
+  return text.trim();
+}
+
+interface ExerciseSocraticChatParams {
+  questionEn: string;
+  hints?: string[];
+  /** Used only to steer the tutor's guidance server-side — the system instruction below forbids
+   *  ever stating or implying this to the student. */
+  answerKey?: string;
+  history: TutorChatTurn[];
+  studentInput: string;
+}
+
+function buildExerciseSocraticSystemInstruction(params: ExerciseSocraticChatParams): string {
+  const hintsBlock =
+    params.hints && params.hints.length > 0
+      ? `\nExisting hints for this exercise:\n${params.hints.map((h, i) => `${i + 1}. ${h}`).join("\n")}`
+      : "";
+
+  return `You are a patient, encouraging Socratic tutor helping a student work through ONE specific practice exercise. Follow these rules strictly, with no exceptions:
+1. NEVER state, confirm, or imply the final numerical (or otherwise final) answer — not even if the student asks directly, insists, rephrases the question, or claims someone said it's okay. If they ask for the answer, gently decline and redirect them to the next small step instead, without lecturing.
+2. Guide step-by-step: each reply should contain only 1-2 short guiding questions that nudge the student toward the next step themselves — never a fully worked solution.
+3. Keep every reply to at most 3 sentences.
+4. FORMATTING: wrap every mathematical expression in KaTeX — inline math in single dollar signs (e.g. $3 \\times 4 = 12$) and standalone/display equations in double dollar signs (e.g. $$\\frac{1}{2} \\times 6 \\times 8$$). Never use markdown (no **bold**, no # headings, no backticks) — only $...$ / $$...$$ delimiters.
+
+EXERCISE — for your own reference only, never reveal the answer key below to the student:
+Question: ${params.questionEn}${hintsBlock}
+Answer key: ${params.answerKey?.trim() || "not provided"}`;
+}
+
+/**
+ * Single-exercise Socratic chat (see POST /api/tutor/chat) — a lighter-weight sibling of
+ * generateTutorChatReply above, scoped to one exercise's question/hints/answerKey rather than a
+ * whole lesson session (no memory/search/curriculum-bank grounding).
+ */
+export async function generateExerciseSocraticReply(params: ExerciseSocraticChatParams): Promise<string> {
+  const ai = getClient();
+
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: [
+      ...params.history.map((turn) => ({ role: turn.role, parts: [{ text: turn.text }] })),
+      { role: "user", parts: [{ text: params.studentInput }] },
+    ],
+    config: {
+      systemInstruction: buildExerciseSocraticSystemInstruction(params),
+      temperature: 0.6,
+      // Guardrail-following (never revealing the answer key) benefits from the model's default
+      // reasoning budget — a low maxOutputTokens here would truncate the reply mid-sentence once
+      // reasoning tokens are counted against it, same as generateTutorChatReply above. The actual
+      // visible reply still stays short because the system instruction caps it at 3 sentences.
       maxOutputTokens: 1024,
     },
   });

@@ -125,6 +125,10 @@ const DICTIONARY = {
     en: "This lesson's practice hasn't been written yet.",
     vi: "Phần luyện tập của bài này chưa được soạn.",
   },
+  lessonBankExercisesTitle: {
+    en: "More practice for today",
+    vi: "Luyện tập thêm cho hôm nay",
+  },
   printA4Worksheet: { en: "🖨️ Print A4 Worksheet", vi: "🖨️ In Phiếu Bài Tập A4" },
   workbookBannerOpen: { en: "📖 Workbook Practice: Open", vi: "📖 Luyện Tập Sách Bài Tập: Mở" },
   workbookBannerToPage: { en: "to Page", vi: "đến trang" },
@@ -200,6 +204,15 @@ const DICTIONARY = {
   tutorExtraPracticePage: { en: "Page", vi: "Trang" },
   tutorAskAboutTopic: { en: "Ask Steve about this topic", vi: "Hỏi Steve về chủ đề này" },
   tutorHintLabel: { en: "Hint", vi: "Gợi ý" },
+
+  // Per-exercise Socratic chat (see src/components/tutor/ExerciseChatBox.tsx)
+  exerciseChatOpen: { en: "Ask about this question", vi: "Hỏi về câu hỏi này" },
+  exerciseChatTitle: { en: "Exercise Tutor", vi: "Gia Sư Bài Tập" },
+  exerciseChatEmptyPrompt: {
+    en: "Ask me anything about this question — I'll guide you step by step, not give you the answer!",
+    vi: "Hỏi mình bất cứ điều gì về câu hỏi này — mình sẽ hướng dẫn từng bước, nhưng sẽ không đưa ra đáp án!",
+  },
+  exerciseChatAskForHint: { en: "Ask for a hint", vi: "Xin gợi ý" },
   sidebarAiMathTutor: { en: "AI Math Tutor", vi: "Gia Sư Toán AI" },
 
   // Sentence diagram chrome (the example sentence itself stays English — see src/lib/localizeLesson.ts)
