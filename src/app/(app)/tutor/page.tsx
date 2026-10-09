@@ -139,9 +139,9 @@ export default function TutorPage() {
           <div className="space-y-4">
             {selectedExercise ? (
               <>
-                <ExerciseCard key={selectedExercise.id} variant="core" item={selectedExercise} />
+                <ExerciseCard key={`exercise-${selectedExercise.id}`} variant="core" item={selectedExercise} />
                 <TutorChat
-                  key={selectedExercise.id}
+                  key={`chat-${selectedExercise.id}`}
                   studentId={activeStudent.id}
                   studentName={activeStudent.name}
                   gradeLevel={activeStudent.gradeLevel}
@@ -206,7 +206,7 @@ export default function TutorPage() {
             ) : (
               topicItems.map((item) => (
                 <ExerciseCard
-                  key={item.id}
+                  key={`exercise-${item.id}`}
                   variant="extra-practice"
                   item={item}
                   onAskAboutTopic={(prompt) => setExtraPracticePrompt({ item, prompt })}
@@ -216,7 +216,7 @@ export default function TutorPage() {
 
             {extraPracticePrompt && (
               <TutorChat
-                key={extraPracticePrompt.item.id}
+                key={`chat-${extraPracticePrompt.item.id}`}
                 studentId={activeStudent.id}
                 studentName={activeStudent.name}
                 gradeLevel={activeStudent.gradeLevel}

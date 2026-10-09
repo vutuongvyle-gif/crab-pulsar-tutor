@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BookOpen, Lightbulb } from "lucide-react";
 import MathText from "@/components/MathText";
 import type { ExerciseItem } from "@/data/curriculum_exercises";
+import { formatBookRefLabel } from "@/lib/formatBookRef";
 import { useT } from "@/lib/i18n";
 
 export interface CoreExerciseCardProps {
@@ -92,9 +93,7 @@ export default function ExerciseCard(props: ExerciseCardProps) {
       {bookRef && (
         <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
           <BookOpen className="h-3.5 w-3.5" />
-          {bookRef.bookTitle}
-          {bookRef.unitTitle ? ` · ${bookRef.unitTitle}` : ""}
-          {bookRef.page != null ? ` · p.${bookRef.page}` : ""}
+          {formatBookRefLabel(bookRef)}
         </p>
       )}
       <div className="text-base leading-relaxed text-slate-800">

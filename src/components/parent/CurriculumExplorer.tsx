@@ -6,6 +6,7 @@ import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer, Video }
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { useLocaleStore } from "@/store/localeStore";
 import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
+import { formatBookRefLabel } from "@/lib/formatBookRef";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
 import WeekSelector from "@/components/WeekSelector";
@@ -281,6 +282,11 @@ function WeekBankPanel({ week }: { week: number }) {
                       <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                         {item.sourceType === "startup_maths" ? "NZ · Start Up Maths" : "SGK Vietnam"}
                       </p>
+                      {item.bookRef && (
+                        <p className="mt-1 font-medium text-slate-700">
+                          {formatBookRefLabel(item.bookRef)}
+                        </p>
+                      )}
                       {item.worksheetData && (
                         <div className="mt-1 space-y-1">
                           {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math,
