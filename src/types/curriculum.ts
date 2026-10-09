@@ -163,9 +163,15 @@ export interface TextAnswerItem {
 /** Case A: practice referenced from a physical/NZ textbook. */
 export interface TextbookPractice {
   kind: "textbook";
-  textbookName: string;
-  pageNumber: number;
-  exerciseNumber: string;
+  /**
+   * Book/page/exercise citation — optional because it must only be shown when it's been
+   * verified against a real scanned source (see pipeline_script's output_json). Omit all three
+   * together rather than guessing a page number; the UI shows no workbook-reference banner when
+   * they're absent, just the description + items.
+   */
+  textbookName?: string;
+  pageNumber?: number;
+  exerciseNumber?: string;
   description: string;
   descriptionVi?: string;
   items: TextAnswerItem[];

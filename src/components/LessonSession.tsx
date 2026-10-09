@@ -519,12 +519,14 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
           ) : (
             <div className="print:hidden space-y-4">
               <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
-                <p className="font-semibold leading-relaxed">
-                  {t("workbookBannerOpen")} <strong>{displayLesson.practice.textbookName}</strong>{" "}
-                  {t("workbookBannerToPage")} <strong>{displayLesson.practice.pageNumber}</strong>{" "}
-                  {t("workbookBannerComplete")} <strong>{displayLesson.practice.exerciseNumber}</strong>.
-                </p>
-                <p className="mt-2 text-sm text-amber-800">
+                {displayLesson.practice.textbookName && (
+                  <p className="font-semibold leading-relaxed">
+                    {t("workbookBannerOpen")} <strong>{displayLesson.practice.textbookName}</strong>{" "}
+                    {t("workbookBannerToPage")} <strong>{displayLesson.practice.pageNumber}</strong>{" "}
+                    {t("workbookBannerComplete")} <strong>{displayLesson.practice.exerciseNumber}</strong>.
+                  </p>
+                )}
+                <p className={displayLesson.practice.textbookName ? "mt-2 text-sm text-amber-800" : "text-sm text-amber-800"}>
                   <MathText text={displayLesson.practice.description} />
                 </p>
               </div>

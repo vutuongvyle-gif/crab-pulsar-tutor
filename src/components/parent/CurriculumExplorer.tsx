@@ -615,10 +615,12 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
           </div>
         ) : (
           <div>
-            <p className="text-sm text-slate-600">
-              {lesson.practice.textbookName} — {isVi ? "Trang" : "Page"} {lesson.practice.pageNumber} ·{" "}
-              {lesson.practice.exerciseNumber}
-            </p>
+            {lesson.practice.textbookName && (
+              <p className="text-sm text-slate-600">
+                {lesson.practice.textbookName} — {isVi ? "Trang" : "Page"} {lesson.practice.pageNumber} ·{" "}
+                {lesson.practice.exerciseNumber}
+              </p>
+            )}
             <p className="mt-1 text-sm text-slate-500">
               <MathText
                 text={

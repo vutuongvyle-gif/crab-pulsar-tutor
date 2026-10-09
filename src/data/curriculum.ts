@@ -803,9 +803,6 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Maths 7",
-      pageNumber: 34,
-      exerciseNumber: "Exercise 3B",
       description:
         "Translate each situation into a numeric expression, apply the order of operations, and show your working before writing the final answer.",
       descriptionVi:
@@ -1171,9 +1168,6 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Maths 7",
-      pageNumber: 38,
-      exerciseNumber: "Exercise 3C — Week 1 Review",
       description:
         "Synthesis review covering sets, natural numbers, place value, and order of operations. Show all working.",
       descriptionVi:
@@ -1549,9 +1543,6 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Maths 7",
-      pageNumber: 50,
-      exerciseNumber: "Exercise 4C",
       description:
         "Write each number in expanded form using powers of 10, then write each expanded form back as a numeral.",
       descriptionVi:
@@ -1674,9 +1665,6 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Maths 7",
-      pageNumber: 54,
-      exerciseNumber: "Exercise 4D",
       description:
         "Model each real-world situation with a power, then evaluate it to answer the question.",
       descriptionVi:
@@ -2040,9 +2028,6 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Maths 7",
-      pageNumber: 58,
-      exerciseNumber: "Exercise 4E — Review",
       description:
         "Mixed review: simplify, evaluate, and solve for the unknown exponent. Show all working.",
       descriptionVi:
@@ -2097,9 +2082,6 @@ function weekPractice(
 ) {
   return {
     kind: "textbook" as const,
-    textbookName: "Start Right Maths 7",
-    pageNumber: 60 + week * 4 + dayIndex,
-    exerciseNumber: `Exercise ${week}.${dayIndex + 1}`,
     description,
     descriptionVi,
     items,
