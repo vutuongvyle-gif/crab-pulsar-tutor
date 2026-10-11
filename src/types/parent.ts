@@ -52,6 +52,23 @@ export interface ParentAnalyticsResponseBody {
   roadblockSummary?: string;
 }
 
+/** Manual parent/teacher override for one lesson's Done status (see Admin & Reset's lesson
+ *  checklist and /api/parent/lesson-override) — "complete" writes a signed-off lesson_history row
+ *  with no quiz/duration data (there was no real session), "undo" deletes it. */
+export interface LessonOverrideRequestBody {
+  pin: string;
+  studentId: string;
+  lessonId: string;
+  subject: string;
+  topic: string;
+  action: "complete" | "undo";
+}
+
+export interface LessonOverrideResponseBody {
+  success: boolean;
+  error?: string;
+}
+
 export interface TestTelegramRequestBody {
   pin: string;
 }

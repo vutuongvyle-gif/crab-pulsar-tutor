@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import {
   AlertTriangle,
+  CheckCircle2,
+  Circle,
   Download,
+  Loader2,
   RotateCcw,
   Save,
   Settings,
@@ -13,8 +16,10 @@ import { useProgressStore } from "@/store/progressStore";
 import { useSettingsStore } from "@/store/settingsStore";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { getWeekDateRange } from "@/lib/weeks";
+import { useSyncRemoteProgress } from "@/lib/useSyncRemoteProgress";
 import ResetConfirmModal from "./ResetConfirmModal";
 import type { LessonAttempt } from "@/types/progress";
+import type { LessonOverrideResponseBody } from "@/types/parent";
 import type {
   FullParentSettingsResponseBody,
   ResetRequestBody,
@@ -83,6 +88,10 @@ function exportCSV(studentId: string, attempts: LessonAttempt[]) {
 }
 
 export default function AdminControls({ pin, studentId, studentName }: { pin: string; studentId: string; studentName: string }) {
+  // This is a parent's browser, not the student's own — pull their real completion history down
+  // before the checklist below reads `attempts` to decide each lesson's current state.
+  useSyncRemoteProgress(studentId);
+
   const rawAttempts = useProgressStore((s) => s.attemptsByStudent[studentId]);
   // Array.isArray, not just `?? []` — guards the CSV/JSON export below against a corrupted/legacy
   // localStorage value that isn't actually an array.
@@ -90,7 +99,55 @@ export default function AdminControls({ pin, studentId, studentName }: { pin: st
   const clearAttemptsOnDate = useProgressStore((s) => s.clearAttemptsOnDate);
   const clearAttemptsInRange = useProgressStore((s) => s.clearAttemptsInRange);
   const clearWeeklyReportCard = useProgressStore((s) => s.clearWeeklyReportCard);
+  const recordCompletion = useProgressStore((s) => s.recordCompletion);
+  const clearAttempt = useProgressStore((s) => s.clearAttempt);
   const resetStudentLocal = useProgressStore((s) => s.resetStudent);
+
+  const [overrideWeek, setOverrideWeek] = useState(WEEK_META[0]?.week ?? 1);
+  const [overridingLessonId, setOverridingLessonId] = useState<string | null>(null);
+  const [overrideError, setOverrideError] = useState<string | null>(null);
+
+  async function toggleLessonOverride(lesson: { id: string; subject: string; title: string }, isDone: boolean) {
+    setOverridingLessonId(lesson.id);
+    setOverrideError(null);
+    try {
+      const res = await fetch("/api/parent/lesson-override", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pin,
+          studentId,
+          lessonId: lesson.id,
+          subject: lesson.subject,
+          topic: lesson.title,
+          action: isDone ? "undo" : "complete",
+        }),
+      });
+      const data: LessonOverrideResponseBody = await res.json();
+      if (!res.ok || !data.success) {
+        setOverrideError(data.error ?? "Couldn't update that lesson.");
+        return;
+      }
+      if (isDone) {
+        clearAttempt(studentId, lesson.id);
+      } else {
+        recordCompletion(studentId, {
+          lessonId: lesson.id,
+          dateISO: new Date().toISOString(),
+          subject: lesson.subject as LessonAttempt["subject"],
+          topic: lesson.title,
+          quiz: null,
+          flashcardsReviewed: 0,
+          durationMinutes: 0,
+          signedOff: true,
+        });
+      }
+    } catch {
+      setOverrideError("Couldn't reach the server.");
+    } finally {
+      setOverridingLessonId(null);
+    }
+  }
 
   const setStoredLockOverride = useSettingsStore((s) => s.setLessonLockOverride);
   const setStoredThreshold = useSettingsStore((s) => s.setVideoWatchThreshold);
@@ -357,6 +414,64 @@ export default function AdminControls({ pin, studentId, studentName }: { pin: st
               <AlertTriangle className="h-3.5 w-3.5" /> Full Reset
             </button>
           </div>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <p className="mb-1 flex items-center gap-2 font-semibold text-slate-800">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Lesson Completion Override
+        </p>
+        <p className="mb-4 text-xs text-slate-500">
+          Mark a lesson Done if {studentName} finished it but it never synced, or undo one marked by mistake.
+        </p>
+
+        <select
+          value={overrideWeek}
+          onChange={(e) => setOverrideWeek(Number(e.target.value))}
+          className="mb-3 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs sm:w-auto"
+        >
+          {WEEK_META.map((w) => (
+            <option key={w.week} value={w.week}>
+              Week {w.week} — {w.title}
+            </option>
+          ))}
+        </select>
+
+        {overrideError && <p className="mb-3 text-xs font-medium text-rose-600">{overrideError}</p>}
+
+        <div className="flex flex-col gap-1.5">
+          {getLessonsForWeek(overrideWeek).map((lesson) => {
+            const isDone = attempts.some((a) => a.lessonId === lesson.id);
+            const isBusy = overridingLessonId === lesson.id;
+            return (
+              <div
+                key={lesson.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 px-3 py-2"
+              >
+                <span className="flex items-center gap-2 text-sm text-slate-700">
+                  {isDone ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                  ) : (
+                    <Circle className="h-4 w-4 shrink-0 text-slate-300" />
+                  )}
+                  <span className="font-medium text-slate-400">{lesson.day}</span> {lesson.title}
+                </span>
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() => toggleLessonOverride(lesson, isDone)}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50 ${
+                    isDone
+                      ? "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      : "bg-emerald-600 text-white hover:bg-emerald-700"
+                  }`}
+                >
+                  {isBusy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                  {isDone ? "Undo" : "Mark Done"}
+                </button>
+              </div>
+            );
+          })}
         </div>
       </section>
 

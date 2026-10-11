@@ -32,3 +32,6 @@ next-env.d.ts
 
 # Git worktrees (session-local, never commit)
 /.worktrees/
+
+# Playwright MCP scratch output (session-local browser snapshots/logs, never commit)
+/.playwright-mcp/

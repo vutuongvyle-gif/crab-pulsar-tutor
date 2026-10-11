@@ -1,13 +1,17 @@
 "use client";
 
-import type { ComponentType } from "react";
+import { useMemo, type ComponentType } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpenText, Calculator, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, MessageCircleQuestion, ShieldCheck, Trophy } from "lucide-react";
+import { BookOpenText, Calculator, CheckCircle2, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, MessageCircleQuestion, ShieldCheck, Trophy } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
 import { useWeekStore } from "@/store/weekStore";
+import { useActiveStudentStore } from "@/store/activeStudentStore";
+import { useParentViewStore } from "@/store/parentViewStore";
+import { useProgressStore } from "@/store/progressStore";
+import { useSyncRemoteProgress } from "@/lib/useSyncRemoteProgress";
 import type { Subject } from "@/types/curriculum";
 
 const SUBJECT_ICON: Record<Subject, ComponentType<{ className?: string }>> = {
@@ -38,6 +42,23 @@ export default function Sidebar() {
 
   // Parent portal: lesson clicks must stay in-page (no /lesson/[id] navigation).
   const isParentMode = pathname?.startsWith("/parent-dashboard") ?? false;
+
+  // Whose completion ticks to show: the parent portal's dropdown selection (null/"admin" means no
+  // real student, e.g. the "Admin (All Unlocked)" option), otherwise the logged-in student.
+  const parentSelectedStudentId = useParentViewStore((s) => s.selectedStudentId);
+  const activeStudentId = useActiveStudentStore((s) => s.activeStudent?.id);
+  const progressStudentId = isParentMode
+    ? parentSelectedStudentId && parentSelectedStudentId !== "admin"
+      ? parentSelectedStudentId
+      : null
+    : (activeStudentId ?? null);
+
+  // Parent's own browser has no local history for whichever student they're viewing — pull it
+  // from the cloud. No-op for the student's own view (already synced by useRequireActiveStudent).
+  useSyncRemoteProgress(isParentMode ? progressStudentId : null);
+
+  const attempts = useProgressStore((s) => (progressStudentId ? s.attemptsByStudent[progressStudentId] : undefined));
+  const completedLessonIds = useMemo(() => new Set((attempts ?? []).map((a) => a.lessonId)), [attempts]);
 
   // Portal-specific accent palette. Parent = indigo (the active-day highlight for whichever day is
   // selected in-page). Student = sky for hover, but a distinct deep blue for the active day — kept
@@ -227,6 +248,12 @@ export default function Sidebar() {
                     <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
                       {t("sidebarSoon")}
                     </span>
+                  )}
+                  {completedLessonIds.has(lesson.id) && (
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                      aria-label={locale === "vi" ? "Đã hoàn thành" : "Completed"}
+                    />
                   )}
                 </>
               );

@@ -22,6 +22,9 @@ interface ProgressState {
   clearAttemptsOnDate: (studentId: string, dateISO: string) => void;
   clearAttemptsInRange: (studentId: string, startISO: string, endISO: string) => void;
   clearWeeklyReportCard: (studentId: string, week: number) => void;
+  /** Local-fallback counterpart to the Admin Controls' per-lesson override "undo" (see
+   *  /api/parent/lesson-override) — removes every attempt for one lesson, regardless of date. */
+  clearAttempt: (studentId: string, lessonId: string) => void;
   /** Resets only this one student's slice — siblings sharing this device are untouched. */
   resetStudent: (studentId: string) => void;
 }
@@ -114,6 +117,13 @@ export const useProgressStore = create<ProgressState>()(
           delete next[week];
           return { weeklyReportCardsByStudent: { ...state.weeklyReportCardsByStudent, [studentId]: next } };
         }),
+      clearAttempt: (studentId, lessonId) =>
+        set((state) => ({
+          attemptsByStudent: {
+            ...state.attemptsByStudent,
+            [studentId]: (state.attemptsByStudent[studentId] ?? []).filter((a) => a.lessonId !== lessonId),
+          },
+        })),
       resetStudent: (studentId) =>
         set((state) => {
           const attemptsByStudent = { ...state.attemptsByStudent };

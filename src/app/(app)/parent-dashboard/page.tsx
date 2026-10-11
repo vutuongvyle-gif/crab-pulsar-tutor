@@ -8,6 +8,7 @@ import AnalyticsDashboard from "@/components/parent/AnalyticsDashboard";
 import AdminControls from "@/components/parent/AdminControls";
 import StudentManager from "@/components/parent/StudentManager";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import { useParentViewStore } from "@/store/parentViewStore";
 import type { GetStudentsResponseBody, StudentProfile } from "@/types/student";
 
 const PIN_SESSION_KEY = "cpt_parent_pin";
@@ -20,7 +21,10 @@ export default function ParentDashboardPage() {
 
   const [students, setStudents] = useState<StudentProfile[]>([]);
   const [supabaseConfigured, setSupabaseConfigured] = useState(false);
-  const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
+  // Lifted into a shared store (not local state) so the layout's Sidebar — a sibling of this
+  // page, not a child — can read which student is selected and show that student's lesson ticks.
+  const selectedStudentId = useParentViewStore((s) => s.selectedStudentId);
+  const setSelectedStudentId = useParentViewStore((s) => s.setSelectedStudentId);
 
   useEffect(() => {
     // One-time hydration-safe read of sessionStorage; rendering null until this runs avoids a
@@ -43,12 +47,14 @@ export default function ParentDashboardPage() {
         if (cancelled || !data.success) return;
         setStudents(data.students);
         setSupabaseConfigured(data.supabaseConfigured);
-        setSelectedStudentId((prev) => prev ?? data.students[0]?.id ?? null);
+        setSelectedStudentId(useParentViewStore.getState().selectedStudentId ?? data.students[0]?.id ?? null);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
+    // setSelectedStudentId is a stable zustand setter, not re-run-worthy like a changing value.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pin]);
 
   function handleAuthenticated(enteredPin: string) {
@@ -77,7 +83,7 @@ export default function ParentDashboardPage() {
   function handleStudentArchived(studentId: string) {
     const remaining = students.filter((s) => s.id !== studentId);
     setStudents(remaining);
-    setSelectedStudentId((prevSelected) => (prevSelected === studentId ? (remaining[0]?.id ?? null) : prevSelected));
+    if (selectedStudentId === studentId) setSelectedStudentId(remaining[0]?.id ?? null);
   }
 
   if (!hydrated) return null;
