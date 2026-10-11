@@ -34,6 +34,7 @@ import PeelBuilder from "./visuals/PeelBuilder";
 import SetsPlaceValueBuilder from "./visuals/SetsPlaceValueBuilder";
 import BedmasSimulator from "./visuals/BedmasSimulator";
 import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
+import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import { extractYouTubeId } from "@/lib/youtube";
 import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
 import type { DayOfWeek, Lesson } from "@/types/curriculum";
@@ -435,6 +436,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             {displayLesson.visualModel.interactive?.kind === "robot-code-explorer" && (
               <div className="mt-4">
                 <RobotCodeExplorer />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "compound-sentence-model" && (
+              <div className="mt-4">
+                <CompoundSentenceModel />
               </div>
             )}
           </div>

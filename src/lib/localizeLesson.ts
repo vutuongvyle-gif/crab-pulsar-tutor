@@ -36,6 +36,7 @@ function localizeMultipleChoice(item: MultipleChoiceItem, locale: Locale): Multi
     prompt: pick(item.prompt, item.promptVi, locale),
     options: locale === "vi" && item.optionsVi ? item.optionsVi : item.options,
     explanation: pick(item.explanation, item.explanationVi, locale),
+    hint: item.hint ? pick(item.hint, item.hintVi, locale) : item.hint,
   };
 }
 

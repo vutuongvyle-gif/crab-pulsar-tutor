@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, Lightbulb, XCircle } from "lucide-react";
 import MathText from "./MathText";
 import { useT } from "@/lib/i18n";
 import type { MultipleChoiceItem } from "@/types/curriculum";
@@ -18,6 +18,7 @@ export default function MultipleChoiceCard({
   onAnswered: (correct: boolean) => void;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
+  const [hintShown, setHintShown] = useState(false);
   const t = useT();
 
   function choose(optionIndex: number) {
@@ -36,6 +37,24 @@ export default function MultipleChoiceCard({
       <div className="mb-4 text-base font-medium text-slate-800">
         <MathText text={item.prompt} />
       </div>
+      {item.hint && !revealed && (
+        <div className="mb-4">
+          {hintShown ? (
+            <div className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+              <span className="mr-1.5 font-semibold">{t("tutorHintLabel")}:</span>
+              <MathText text={item.hint} />
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setHintShown(true)}
+              className="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-100"
+            >
+              <Lightbulb className="h-3.5 w-3.5" /> {t("tutorHintLabel")}
+            </button>
+          )}
+        </div>
+      )}
       <div className="grid gap-2">
         {item.options.map((option, i) => {
           const isCorrect = i === item.correctIndex;

@@ -427,6 +427,34 @@ const DICTIONARY = {
     en: "Answer the question above to unlock the code stepper.",
     vi: "Trả lời câu hỏi ở trên để mở khóa trình chạy từng bước.",
   },
+
+  // Compound Sentence Structural Model (visuals/CompoundSentenceModel.tsx)
+  compoundModelTitle: { en: "Compound Sentence Structural Model", vi: "Mô Hình Cấu Trúc Câu Ghép" },
+  compoundModelClauseLabel: { en: "Independent Clause", vi: "Mệnh Đề Độc Lập" },
+  compoundModelClauseSub: { en: "(Complete Sentence)", vi: "(Câu Hoàn Chỉnh)" },
+  compoundModelSubjectVerb: { en: "Subject + Verb", vi: "Chủ Ngữ + Động Từ" },
+  compoundModelLinkSub: { en: "Comma & Conjunction", vi: "Dấu Phẩy & Liên Từ" },
+  compoundModelStandAlone: {
+    en: "Can stand entirely alone as a full sentence.",
+    vi: "Có thể đứng độc lập như một câu hoàn chỉnh.",
+  },
+  compoundModelRemoveNote: {
+    en: "If the middle link is removed, both outer clauses remain grammatically complete.",
+    vi: "Nếu bỏ phần liên kết ở giữa, cả hai mệnh đề hai bên vẫn là câu hoàn chỉnh về ngữ pháp.",
+  },
+  compoundModelRulesTitle: { en: "The 3 Rules of the Model", vi: "3 Quy Tắc Của Mô Hình" },
+  compoundModelRule1: {
+    en: "Each side must be a complete independent clause with its own subject and verb.",
+    vi: "Mỗi bên phải là một mệnh đề độc lập hoàn chỉnh, có chủ ngữ và động từ riêng.",
+  },
+  compoundModelRule2: {
+    en: "The comma always goes immediately before the FANBOYS conjunction — never after it.",
+    vi: "Dấu phẩy luôn đứng ngay trước liên từ FANBOYS — không bao giờ đứng sau nó.",
+  },
+  compoundModelRule3: {
+    en: "If you removed the comma and conjunction, both halves would still be complete sentences on their own.",
+    vi: "Nếu bỏ dấu phẩy và liên từ, cả hai nửa vẫn là những câu hoàn chỉnh độc lập.",
+  },
 } as const;
 
 export type DictionaryKey = keyof typeof DICTIONARY;

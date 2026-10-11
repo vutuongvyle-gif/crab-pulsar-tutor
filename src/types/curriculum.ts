@@ -56,6 +56,9 @@ export interface MultipleChoiceItem {
   correctIndex: number;
   explanation: string;
   explanationVi?: string;
+  /** Optional nudge shown on request before the student answers (see MultipleChoiceCard). */
+  hint?: string;
+  hintVi?: string;
 }
 
 /** An interactive Mafs-rendered number line, highlighting a subset of 0..max. */
@@ -126,6 +129,15 @@ export interface RobotCodeExplorerVisual {
   kind: "robot-code-explorer";
 }
 
+/**
+ * The static "Compound Sentence Structural Model" diagram — two independent-clause boxes joined
+ * by a comma-plus-FANBOYS link, with the 3 rules that follow from it. Bilingual via the global
+ * Language Switcher (see src/lib/i18n.ts).
+ */
+export interface CompoundSentenceModelVisual {
+  kind: "compound-sentence-model";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
@@ -133,7 +145,8 @@ export type InteractiveVisual =
   | PeelBuilderVisual
   | SetsPlaceValueVisual
   | BedmasSimulatorVisual
-  | RobotCodeExplorerVisual;
+  | RobotCodeExplorerVisual
+  | CompoundSentenceModelVisual;
 
 export interface FlashcardItem {
   id: string;

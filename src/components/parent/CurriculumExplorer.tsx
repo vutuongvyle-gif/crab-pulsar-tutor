@@ -20,6 +20,7 @@ import PeelBuilder from "@/components/visuals/PeelBuilder";
 import SetsPlaceValueBuilder from "@/components/visuals/SetsPlaceValueBuilder";
 import BedmasSimulator from "@/components/visuals/BedmasSimulator";
 import RobotCodeExplorer from "@/components/visuals/RobotCodeExplorer";
+import CompoundSentenceModel from "@/components/visuals/CompoundSentenceModel";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -522,6 +523,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.interactive?.kind === "robot-code-explorer" && (
           <div className="mt-3">
             <RobotCodeExplorer />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "compound-sentence-model" && (
+          <div className="mt-3">
+            <CompoundSentenceModel />
           </div>
         )}
         {lesson.visualModel.glossary.length > 0 && (

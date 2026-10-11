@@ -1227,59 +1227,90 @@ export const LESSONS: Lesson[] = [
       "Apply the comma-before-the-conjunction rule when joining two independent clauses.",
     ],
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "Compound Sentences & Coordinating Conjunctions (FANBOYS)",
+      videoUrlEn: "vNRidGbfaPg",
       videoUrlVi: "",
-      durationMinutes: 0,
+      durationMinutes: 6,
     },
     visualModel: {
       description:
-        "A compound sentence joins two independent clauses — each one a complete sentence on its own — using a comma plus one of the seven coordinating conjunctions, remembered by the acronym FANBOYS (for, and, nor, but, or, yet, so): \"Steve finished his homework, and he watched a movie.\" Each half could stand alone: \"Steve finished his homework.\" / \"He watched a movie.\" The comma always goes immediately before the conjunction, not after it.",
+        "A compound sentence joins two independent clauses — each one a complete sentence on its own — using a comma plus one of the seven coordinating conjunctions, remembered by the acronym FANBOYS (for, and, nor, but, or, yet, so): \"Steve finished his homework, and he watched a movie.\" Each half could stand alone: \"Steve finished his homework.\" / \"He watched a movie.\" The comma always goes immediately before the conjunction, not after it. Think of the two clauses as independent train cars hooked together by a special coupling link — if you unhook the link, both cars can still roll on their own.",
+      interactive: {
+        kind: "compound-sentence-model",
+      },
       glossary: [
         { en: "coordinating conjunction", vi: "", note: "one of seven words (for, and, nor, but, or, yet, so) that joins two independent clauses of equal weight" },
         { en: "compound sentence", vi: "", note: "two independent clauses joined by a comma and a coordinating conjunction" },
         { en: "FANBOYS", vi: "", note: "an acronym for the seven coordinating conjunctions: for, and, nor, but, or, yet, so" },
+        { en: "independent clause", vi: "", note: "a complete sentence with a subject and a verb that can stand alone" },
       ],
     },
     conceptCheck: {
       multipleChoice: [
         {
           id: "w2-mon-compound-sentences-mc-1",
-          prompt: "Which word is NOT one of the seven coordinating conjunctions (FANBOYS)?",
-          options: ["but", "because", "yet", "nor"],
-          correctIndex: 1,
-          explanation: "FANBOYS stands for for, and, nor, but, or, yet, so. \"Because\" is a subordinating conjunction, not one of the seven.",
+          prompt:
+            "Which of the following groups of words is an independent clause that can stand alone as a complete sentence?",
+          options: [
+            "Because the bell rang for the end of period one",
+            "When the rain finally stopped falling",
+            "The soccer team practiced hard after school",
+            "Although Sarah forgot her science textbook",
+          ],
+          correctIndex: 2,
+          explanation:
+            "This group of words contains a clear subject (\"The soccer team\") and verb (\"practiced\") and forms a complete, independent thought. The other options all start with subordinating words (\"because\", \"when\", \"although\") that turn them into dependent clauses.",
+          hint: "Remember that an independent clause contains a subject and a verb and expresses a complete, standalone thought without needing extra words attached.",
         },
         {
           id: "w2-mon-compound-sentences-mc-2",
-          prompt: "Which sentence is a correctly punctuated compound sentence?",
-          options: [
-            "Steve likes football, but Maya likes basketball.",
-            "Steve likes football but, Maya likes basketball.",
-            "Steve likes football but Maya likes basketball.",
-            "Steve likes football, but, Maya likes basketball.",
-          ],
-          correctIndex: 0,
-          explanation: "A compound sentence needs a comma immediately before the coordinating conjunction, then the second independent clause with no extra comma.",
+          prompt:
+            "Choose the correct FANBOYS coordinating conjunction to show a contrast in this sentence: \"Mason wanted to play outside in the sun, _____ it began to pour with rain.\"",
+          options: ["and", "so", "or", "but"],
+          correctIndex: 3,
+          explanation:
+            "\"But\" is the coordinating conjunction used to show a contrast or unexpected turn of events — wanting sunshine and getting rain are opposite situations.",
+          hint: "You are looking for a word that shows an unexpected change or opposite direction between wanting sunshine and getting rain.",
         },
         {
           id: "w2-mon-compound-sentences-mc-3",
-          prompt: "Which pair of clauses can correctly form a compound sentence?",
-          options: [
-            "Steve finished his homework. / Running quickly to the bus.",
-            "Steve finished his homework. / He watched a movie.",
-            "Because he was tired. / He went to bed early.",
-            "Running quickly. / Jumping high.",
-          ],
-          correctIndex: 1,
-          explanation: "Both parts must be independent clauses — complete sentences with a subject and a verb — to form a compound sentence.",
+          prompt:
+            "Choose the correct coordinating conjunction to show a consequence or result: \"Chloe studied hard for her spelling test, _____ she received an excellent grade.\"",
+          options: ["so", "but", "nor", "for"],
+          correctIndex: 0,
+          explanation:
+            "\"So\" expresses a consequence or result — receiving an excellent grade is the direct result of studying hard.",
+          hint: "Think about cause and effect. Getting a great grade happened as a direct result of studying hard.",
         },
         {
           id: "w2-mon-compound-sentences-mc-4",
-          prompt: "Where should the comma go in: 'Maya wanted to go to the beach so she packed her togs.'",
-          options: ["After 'beach'", "After 'so'", "After 'wanted'", "No comma is needed"],
-          correctIndex: 0,
-          explanation: "The comma goes immediately before the coordinating conjunction \"so\", which comes right after \"beach\".",
+          prompt:
+            "Which of these compound sentences is punctuated correctly with a comma before the coordinating conjunction?",
+          options: [
+            "The wind blew fiercely and the power went out in the suburb",
+            "The wind blew fiercely, and the power went out in the suburb",
+            "The wind, blew fiercely and the power went out in the suburb",
+            "The wind blew fiercely and, the power went out in the suburb",
+          ],
+          correctIndex: 1,
+          explanation:
+            "The comma is correctly placed right before the coordinating conjunction \"and\", separating the two independent clauses.",
+          hint: "In a compound sentence joining two complete thoughts, the comma goes right before the coordinating conjunction.",
+        },
+        {
+          id: "w2-mon-compound-sentences-mc-5",
+          prompt:
+            "Why is a comma required right before the coordinating conjunction in the sentence \"The library was closed, so we went to the bookstore instead\"?",
+          options: [
+            "It is separating items in a long list of nouns",
+            "It comes immediately after a dependent introductory clause",
+            "It joins two complete, independent clauses into a single compound sentence",
+            "It indicates that someone is speaking directly in dialogue",
+          ],
+          correctIndex: 2,
+          explanation:
+            "Both \"The library was closed\" and \"we went to the bookstore instead\" are independent clauses, so they need a comma plus the coordinating conjunction \"so\".",
+          hint: "Look at the text on either side of the word \"so\" — are both sides complete sentences by themselves?",
         },
       ],
       flashcards: [
@@ -1291,32 +1322,29 @@ export const LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 31,
-      exerciseNumber: "Exercise 4B — Coordination",
       description:
-        "Combine each pair of independent clauses into one compound sentence using the coordinating conjunction given, applying the comma rule correctly.",
+        "Your Challenge: for each prompt below, write two compound sentences using two different FANBOYS (For, And, Nor, But, Or, Yet, So) coordinating conjunctions. Don't forget your comma right before the conjunction!",
       items: [
         {
           id: "w2-mon-compound-sentences-ta-1",
-          prompt: "Combine using 'and': 'Steve finished his homework. He watched a movie.'",
-          placeholder: "Type your combined sentence...",
+          prompt:
+            "Prompt 1 — A sudden storm rolls in during the school's outdoor sports day. Write two compound sentences describing what happens, each using a different FANBOYS conjunction.",
+          multiline: true,
+          placeholder: "Sentence 1 (conjunction: ...): ...\nSentence 2 (conjunction: ...): ...",
         },
         {
           id: "w2-mon-compound-sentences-ta-2",
-          prompt: "Combine using 'but': 'Maya wanted to play outside. It started to rain.'",
-          placeholder: "Type your combined sentence, remembering the comma...",
+          prompt:
+            "Prompt 2 — You find a mysterious, locked box your grandmother left behind. Write two compound sentences describing what you do next, each using a different FANBOYS conjunction.",
+          multiline: true,
+          placeholder: "Sentence 1 (conjunction: ...): ...\nSentence 2 (conjunction: ...): ...",
         },
         {
           id: "w2-mon-compound-sentences-ta-3",
-          prompt: "Punctuate this sentence correctly: 'The team practised hard every day so they won the championship.'",
-          placeholder: "Type the corrected sentence...",
-        },
-        {
-          id: "w2-mon-compound-sentences-ta-4",
-          prompt: "Identify the two independent clauses in this sentence: 'Steve likes maths, but Maya prefers English.'",
+          prompt:
+            "Prompt 3 — Two best friends can't agree on which movie to watch on a Friday night. Write two compound sentences describing how it's resolved, each using a different FANBOYS conjunction.",
           multiline: true,
-          placeholder: "Clause 1: ...\nClause 2: ...",
+          placeholder: "Sentence 1 (conjunction: ...): ...\nSentence 2 (conjunction: ...): ...",
         },
       ],
     },
