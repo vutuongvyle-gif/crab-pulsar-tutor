@@ -5,8 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer, Video } from "lucide-react";
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { useLocaleStore } from "@/store/localeStore";
-import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
-import { getBankExercisesForLesson } from "@/lib/bankExercises";
+import { DUAL_CURRICULUM_BANK, type ExerciseItem } from "@/data/curriculum_exercises";
+import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import { formatBookRefLabel } from "@/lib/formatBookRef";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
@@ -451,6 +451,35 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
   );
 }
 
+/** Shared item markup for both the graded-into-Practice and print-only bank exercise lists below
+ *  — `startIndex` continues the numbering on from however many items already precede this list. */
+function BankExerciseList({ items, isVi, startIndex }: { items: ExerciseItem[]; isVi: boolean; startIndex: number }) {
+  return (
+    <ol className="space-y-3">
+      {items.map((item, i) => (
+        <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
+          {item.bookRef && (
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+              {formatBookRefLabel(item.bookRef)}
+            </p>
+          )}
+          {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math, which is invalid
+              inside a <p> and causes a hydration error. */}
+          <div className="leading-relaxed text-slate-800">
+            <span className="font-semibold">{startIndex + i + 1}.</span>{" "}
+            <MathText
+              text={isVi ? item.worksheetData!.questionVi ?? item.worksheetData!.questionEn : item.worksheetData!.questionEn}
+            />
+          </div>
+          <div className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+            <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span> {item.worksheetData!.answerKey}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function LessonDetail({ lesson }: { lesson: Lesson }) {
   const locale = useLocaleStore((s) => s.locale);
   const isVi = locale === "vi";
@@ -463,6 +492,9 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
     ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
     : lesson.visualModel.description;
   const bankExercises = getBankExercisesForLesson(lesson.week, lesson.day);
+  const existingPracticeCount =
+    lesson.practice.kind === "worksheet" ? lesson.practice.worksheet.problems.length : lesson.practice.items.length;
+  const { practiceBankExercises, printBankExercises } = splitBankExercises(bankExercises, existingPracticeCount);
 
   return (
     <div className="space-y-6">
@@ -661,35 +693,29 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         )}
       </section>
 
-      {bankExercises.length > 0 && (
+      {/* Mirrors LessonSession's split exactly: enough auto-gradable bank exercises are pulled
+          into the interactive Practice stage to reach 10 questions total (numbered continuing on
+          from the lesson's own items above); the rest print onto a separate A4 sheet. Both shown
+          here — with answers, since this is the parent-only review panel — so a parent reviewing
+          one lesson sees everything the student actually does for it, not just the lesson's own
+          hand-authored practice. */}
+      {practiceBankExercises.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
             <FileText className="h-4 w-4 text-indigo-600" />
-            {isVi ? "Luyện Tập Thêm" : "More Practice"} ({bankExercises.length})
+            {isVi ? "Thêm Câu Hỏi Luyện Tập" : "More Practice Questions"} ({practiceBankExercises.length})
           </p>
-          <ol className="space-y-3">
-            {bankExercises.map((item, i) => (
-              <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
-                {item.bookRef && (
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                    {formatBookRefLabel(item.bookRef)}
-                  </p>
-                )}
-                {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math, which is
-                    invalid inside a <p> and causes a hydration error. */}
-                <div className="leading-relaxed text-slate-800">
-                  <span className="font-semibold">{i + 1}.</span>{" "}
-                  <MathText
-                    text={isVi ? item.worksheetData!.questionVi ?? item.worksheetData!.questionEn : item.worksheetData!.questionEn}
-                  />
-                </div>
-                <div className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
-                  <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span>{" "}
-                  {item.worksheetData!.answerKey}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <BankExerciseList items={practiceBankExercises} isVi={isVi} startIndex={existingPracticeCount} />
+        </section>
+      )}
+
+      {printBankExercises.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
+            <FileText className="h-4 w-4 text-indigo-600" />
+            {isVi ? "Luyện Tập Thêm Để In" : "More Practice (print-only)"} ({printBankExercises.length})
+          </p>
+          <BankExerciseList items={printBankExercises} isVi={isVi} startIndex={0} />
         </section>
       )}
     </div>

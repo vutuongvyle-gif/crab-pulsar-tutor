@@ -38,8 +38,7 @@ import BedmasSimulator from "./visuals/BedmasSimulator";
 import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import { extractYouTubeId } from "@/lib/youtube";
-import { getBankExercisesForLesson } from "@/lib/bankExercises";
-import { isAutoGradable } from "@/lib/gradedAnswer";
+import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import type { Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
 import type { TutorIntroResponseBody } from "@/types/tutor";
@@ -49,10 +48,6 @@ import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 import { localizeLesson } from "@/lib/localizeLesson";
 import { useLocale, useT, type DictionaryKey } from "@/lib/i18n";
-
-/** The practice stage tops up a lesson's own authored items with auto-gradable bank exercises
- *  until it reaches this many questions (see bankExercises/practiceBankExercises below). */
-const MIN_PRACTICE_QUESTIONS = 10;
 
 const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
 type Stage = (typeof STAGES)[number];
@@ -88,8 +83,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   }, [displayLesson]);
   // Digitized exercises for this lesson's own week/day (see src/data/curriculum_exercises.ts) —
   // these carry real hints/answerKey, unlike lesson.practice's hand-authored items. Enough of the
-  // auto-gradable ones (see isAutoGradable's doc comment) are pulled into the interactive practice
-  // stage below to reach MIN_PRACTICE_QUESTIONS total; the rest stay print-only ("More practice").
+  // auto-gradable ones are pulled into the interactive practice stage below to reach
+  // MIN_PRACTICE_QUESTIONS total (see splitBankExercises); the rest stay print-only.
   const bankExercises = useMemo(
     () => getBankExercisesForLesson(lesson.week, lesson.day),
     [lesson.week, lesson.day]
@@ -98,13 +93,10 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
     displayLesson.practice.kind === "worksheet"
       ? displayLesson.practice.worksheet.problems.length
       : displayLesson.practice.items.length;
-  const neededForMinimum = Math.max(0, MIN_PRACTICE_QUESTIONS - existingPracticeCount);
-  const gradableBankExercises = useMemo(
-    () => bankExercises.filter((item) => isAutoGradable(item.worksheetData!.answerKey)),
-    [bankExercises]
+  const { practiceBankExercises, printBankExercises } = useMemo(
+    () => splitBankExercises(bankExercises, existingPracticeCount),
+    [bankExercises, existingPracticeCount]
   );
-  const practiceBankExercises = gradableBankExercises.slice(0, neededForMinimum);
-  const printBankExercises = bankExercises.filter((item) => !practiceBankExercises.includes(item));
   const [stage, setStage] = useState<Stage>("intro");
   const [modalOpen, setModalOpen] = useState(false);
   const [signedOff, setSignedOff] = useState(false);

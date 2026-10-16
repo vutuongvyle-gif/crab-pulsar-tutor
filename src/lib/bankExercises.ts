@@ -1,5 +1,6 @@
 import { DUAL_CURRICULUM_BANK, type ExerciseItem } from "@/data/curriculum_exercises";
 import type { DayOfWeek } from "@/types/curriculum";
+import { isAutoGradable } from "@/lib/gradedAnswer";
 
 /** Monday-Friday → the 1-5 day index DUAL_CURRICULUM_BANK's `week-N-day-M` keys use. Weekend
  *  lessons have no bank entry, which resolves to `undefined` here and an empty exercise list in
@@ -21,4 +22,23 @@ export function getBankExercisesForLesson(week: number, day: DayOfWeek): Exercis
   return (DUAL_CURRICULUM_BANK[`week-${week}-day-${dayIndex}`] ?? []).filter(
     (item) => item.worksheetData != null
   );
+}
+
+/** The interactive practice stage tops up a lesson's own authored items with auto-gradable bank
+ *  exercises until it reaches this many questions (see splitBankExercises below). Shared so the
+ *  parent dashboard's lesson preview shows the same split the student actually works through. */
+export const MIN_PRACTICE_QUESTIONS = 10;
+
+/** Splits a lesson's bank exercises into the ones that get pulled into the interactive, graded
+ *  Practice stage (enough auto-gradable ones to reach MIN_PRACTICE_QUESTIONS total, combined with
+ *  `existingPracticeCount`) and the rest, which stay in the print-only "More practice" sheet. */
+export function splitBankExercises(
+  bankExercises: ExerciseItem[],
+  existingPracticeCount: number
+): { practiceBankExercises: ExerciseItem[]; printBankExercises: ExerciseItem[] } {
+  const neededForMinimum = Math.max(0, MIN_PRACTICE_QUESTIONS - existingPracticeCount);
+  const gradableBankExercises = bankExercises.filter((item) => isAutoGradable(item.worksheetData!.answerKey));
+  const practiceBankExercises = gradableBankExercises.slice(0, neededForMinimum);
+  const printBankExercises = bankExercises.filter((item) => !practiceBankExercises.includes(item));
+  return { practiceBankExercises, printBankExercises };
 }
