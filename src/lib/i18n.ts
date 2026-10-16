@@ -129,7 +129,18 @@ const DICTIONARY = {
     en: "More practice for today",
     vi: "Luyện tập thêm cho hôm nay",
   },
+  lessonExtraPracticeTitle: {
+    en: "More Practice Questions",
+    vi: "Thêm Câu Hỏi Luyện Tập",
+  },
+  checkAnswer: { en: "Check Answer", vi: "Kiểm Tra Đáp Án" },
+  answerPlaceholder: { en: "Your answer", vi: "Câu trả lời của bạn" },
+  lessonBankExercisesPrintIntro: {
+    en: "extra question(s) for today — print this page to work through them on paper.",
+    vi: "câu hỏi luyện tập thêm cho hôm nay — hãy in trang này ra để làm trên giấy.",
+  },
   printA4Worksheet: { en: "🖨️ Print A4 Worksheet", vi: "🖨️ In Phiếu Bài Tập A4" },
+  printMorePractice: { en: "🖨️ Print More Practice", vi: "🖨️ In Phiếu Luyện Tập Thêm" },
   workbookBannerOpen: { en: "📖 Workbook Practice: Open", vi: "📖 Luyện Tập Sách Bài Tập: Mở" },
   workbookBannerToPage: { en: "to Page", vi: "đến trang" },
   workbookBannerComplete: { en: "and complete", vi: "và hoàn thành" },

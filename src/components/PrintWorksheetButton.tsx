@@ -2,7 +2,7 @@
 
 import { useT } from "@/lib/i18n";
 
-export default function PrintWorksheetButton() {
+export default function PrintWorksheetButton({ label }: { label?: string } = {}) {
   const t = useT();
   return (
     <button
@@ -10,7 +10,7 @@ export default function PrintWorksheetButton() {
       onClick={() => window.print()}
       className="print:hidden flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-900"
     >
-      {t("printA4Worksheet")}
+      {label ?? t("printA4Worksheet")}
     </button>
   );
 }

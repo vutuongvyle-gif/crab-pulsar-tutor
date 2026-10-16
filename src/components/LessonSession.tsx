@@ -21,7 +21,9 @@ import CountdownTimer from "./CountdownTimer";
 import TextAnswerField from "./TextAnswerField";
 import WorksheetA4 from "./WorksheetA4";
 import PrintableWorksheet from "./PrintableWorksheet";
+import PrintableBankExercises from "./PrintableBankExercises";
 import PrintWorksheetButton from "./PrintWorksheetButton";
+import GradedExerciseField from "./GradedExerciseField";
 import ParentSignoffModal from "./ParentSignoffModal";
 import MathText from "./MathText";
 import TutorChat from "./TutorChat";
@@ -37,6 +39,7 @@ import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import { extractYouTubeId } from "@/lib/youtube";
 import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
+import { isAutoGradable } from "@/lib/gradedAnswer";
 import type { DayOfWeek, Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
 import type { TutorIntroResponseBody } from "@/types/tutor";
@@ -57,6 +60,10 @@ const DAY_TO_BANK_INDEX: Partial<Record<DayOfWeek, number>> = {
   Thursday: 4,
   Friday: 5,
 };
+
+/** The practice stage tops up a lesson's own authored items with auto-gradable bank exercises
+ *  until it reaches this many questions (see bankExercises/practiceBankExercises below). */
+const MIN_PRACTICE_QUESTIONS = 10;
 
 const STAGES = ["intro", "concept-check", "break", "practice", "signoff"] as const;
 type Stage = (typeof STAGES)[number];
@@ -91,8 +98,9 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       : practice.worksheet.problems.map((p) => ({ prompt: p.prompt }));
   }, [displayLesson]);
   // Digitized exercises for this lesson's own week/day (see src/data/curriculum_exercises.ts) —
-  // these carry real hints/answerKey, unlike lesson.practice's hand-authored items, so they get
-  // their own per-exercise Socratic chat box (see the practice stage below).
+  // these carry real hints/answerKey, unlike lesson.practice's hand-authored items. Enough of the
+  // auto-gradable ones (see isAutoGradable's doc comment) are pulled into the interactive practice
+  // stage below to reach MIN_PRACTICE_QUESTIONS total; the rest stay print-only ("More practice").
   const bankExercises = useMemo(() => {
     const dayIndex = DAY_TO_BANK_INDEX[lesson.day];
     if (dayIndex == null) return [];
@@ -100,6 +108,17 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
       (item) => item.worksheetData != null
     );
   }, [lesson.week, lesson.day]);
+  const existingPracticeCount =
+    displayLesson.practice.kind === "worksheet"
+      ? displayLesson.practice.worksheet.problems.length
+      : displayLesson.practice.items.length;
+  const neededForMinimum = Math.max(0, MIN_PRACTICE_QUESTIONS - existingPracticeCount);
+  const gradableBankExercises = useMemo(
+    () => bankExercises.filter((item) => isAutoGradable(item.worksheetData!.answerKey)),
+    [bankExercises]
+  );
+  const practiceBankExercises = gradableBankExercises.slice(0, neededForMinimum);
+  const printBankExercises = bankExercises.filter((item) => !practiceBankExercises.includes(item));
   const [stage, setStage] = useState<Stage>("intro");
   const [modalOpen, setModalOpen] = useState(false);
   const [signedOff, setSignedOff] = useState(false);
@@ -604,24 +623,28 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             </div>
           )}
 
-          {bankExercises.length > 0 && (
+          {practiceBankExercises.length > 0 && (
             <div className="print:hidden space-y-3">
-              <p className="font-semibold text-slate-800">{t("lessonBankExercisesTitle")}</p>
-              {bankExercises.map((item, i) => (
-                <div key={item.id} className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
-                  <p className="text-sm font-medium text-slate-800">
-                    <span className="mr-1 font-semibold text-slate-400">{i + 1}.</span>
-                    <MathText text={item.worksheetData!.questionEn} />
-                  </p>
-                  <ExerciseChatBox
-                    exerciseId={item.id}
-                    questionEn={item.worksheetData!.questionEn}
-                    hints={item.worksheetData!.hints}
-                    answerKey={item.worksheetData!.answerKey}
-                  />
-                </div>
-              ))}
+              <p className="font-semibold text-slate-800">{t("lessonExtraPracticeTitle")}</p>
+              <div className="space-y-3">
+                {practiceBankExercises.map((item, i) => (
+                  <GradedExerciseField key={item.id} item={item} index={existingPracticeCount + i} />
+                ))}
+              </div>
             </div>
+          )}
+
+          {printBankExercises.length > 0 && (
+            <>
+              <div className="print:hidden space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
+                <p className="font-semibold text-slate-800">{t("lessonBankExercisesTitle")}</p>
+                <p className="text-sm text-slate-600">
+                  <strong>{printBankExercises.length}</strong> {t("lessonBankExercisesPrintIntro")}
+                </p>
+                <PrintWorksheetButton label={t("printMorePractice")} />
+              </div>
+              <PrintableBankExercises exercises={printBankExercises} studentName={activeStudent.name} />
+            </>
           )}
 
           <Scratchpad ref={scratchpadRef} />
