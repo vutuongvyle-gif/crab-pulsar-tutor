@@ -6,6 +6,7 @@ import { CheckCircle2, Circle, FileText, Languages, ListChecks, Printer, Video }
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { useLocaleStore } from "@/store/localeStore";
 import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
+import { getBankExercisesForLesson } from "@/lib/bankExercises";
 import { formatBookRefLabel } from "@/lib/formatBookRef";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
@@ -461,6 +462,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
   const visualDescription = isVi
     ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
     : lesson.visualModel.description;
+  const bankExercises = getBankExercisesForLesson(lesson.week, lesson.day);
 
   return (
     <div className="space-y-6">
@@ -658,6 +660,38 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
           </div>
         )}
       </section>
+
+      {bankExercises.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="mb-3 flex items-center gap-1.5 font-semibold text-slate-800">
+            <FileText className="h-4 w-4 text-indigo-600" />
+            {isVi ? "Luyện Tập Thêm" : "More Practice"} ({bankExercises.length})
+          </p>
+          <ol className="space-y-3">
+            {bankExercises.map((item, i) => (
+              <li key={item.id} className="rounded-xl border border-slate-100 p-3 text-sm">
+                {item.bookRef && (
+                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                    {formatBookRefLabel(item.bookRef)}
+                  </p>
+                )}
+                {/* Use <div> not <p>: MathText renders a block <div> for $$...$$ math, which is
+                    invalid inside a <p> and causes a hydration error. */}
+                <div className="leading-relaxed text-slate-800">
+                  <span className="font-semibold">{i + 1}.</span>{" "}
+                  <MathText
+                    text={isVi ? item.worksheetData!.questionVi ?? item.worksheetData!.questionEn : item.worksheetData!.questionEn}
+                  />
+                </div>
+                <div className="mt-2 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-emerald-800">
+                  <span className="font-semibold">{isVi ? "Đáp án:" : "Answer:"}</span>{" "}
+                  {item.worksheetData!.answerKey}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </div>
   );
 }

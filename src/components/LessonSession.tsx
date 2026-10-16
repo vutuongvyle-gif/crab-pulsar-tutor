@@ -38,9 +38,9 @@ import BedmasSimulator from "./visuals/BedmasSimulator";
 import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import { extractYouTubeId } from "@/lib/youtube";
-import { DUAL_CURRICULUM_BANK } from "@/data/curriculum_exercises";
+import { getBankExercisesForLesson } from "@/lib/bankExercises";
 import { isAutoGradable } from "@/lib/gradedAnswer";
-import type { DayOfWeek, Lesson } from "@/types/curriculum";
+import type { Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
 import type { TutorIntroResponseBody } from "@/types/tutor";
 import { useProgressStore } from "@/store/progressStore";
@@ -49,17 +49,6 @@ import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 import { localizeLesson } from "@/lib/localizeLesson";
 import { useLocale, useT, type DictionaryKey } from "@/lib/i18n";
-
-/** Monday-Friday → the 1-5 day index DUAL_CURRICULUM_BANK's `week-N-day-M` keys use (see
- *  src/components/CurriculumExplorer.tsx's identical DAYS mapping). Weekend lessons have no
- *  bank entry, which resolves to `undefined` here and an empty exercise list below. */
-const DAY_TO_BANK_INDEX: Partial<Record<DayOfWeek, number>> = {
-  Monday: 1,
-  Tuesday: 2,
-  Wednesday: 3,
-  Thursday: 4,
-  Friday: 5,
-};
 
 /** The practice stage tops up a lesson's own authored items with auto-gradable bank exercises
  *  until it reaches this many questions (see bankExercises/practiceBankExercises below). */
@@ -101,13 +90,10 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   // these carry real hints/answerKey, unlike lesson.practice's hand-authored items. Enough of the
   // auto-gradable ones (see isAutoGradable's doc comment) are pulled into the interactive practice
   // stage below to reach MIN_PRACTICE_QUESTIONS total; the rest stay print-only ("More practice").
-  const bankExercises = useMemo(() => {
-    const dayIndex = DAY_TO_BANK_INDEX[lesson.day];
-    if (dayIndex == null) return [];
-    return (DUAL_CURRICULUM_BANK[`week-${lesson.week}-day-${dayIndex}`] ?? []).filter(
-      (item) => item.worksheetData != null
-    );
-  }, [lesson.week, lesson.day]);
+  const bankExercises = useMemo(
+    () => getBankExercisesForLesson(lesson.week, lesson.day),
+    [lesson.week, lesson.day]
+  );
   const existingPracticeCount =
     displayLesson.practice.kind === "worksheet"
       ? displayLesson.practice.worksheet.problems.length
