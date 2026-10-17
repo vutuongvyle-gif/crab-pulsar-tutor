@@ -22,6 +22,7 @@ import SetsPlaceValueBuilder from "@/components/visuals/SetsPlaceValueBuilder";
 import BedmasSimulator from "@/components/visuals/BedmasSimulator";
 import RobotCodeExplorer from "@/components/visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "@/components/visuals/CompoundSentenceModel";
+import ConditionalsSimulator from "@/components/visuals/ConditionalsSimulator";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -420,7 +421,9 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
           </p>
           <ul className="mb-3 list-inside list-disc space-y-1 text-sm text-slate-600">
             {(isVi ? lesson.learningIntentionsVi ?? lesson.learningIntentions : lesson.learningIntentions).map((li) => (
-              <li key={li}>{li}</li>
+              <li key={li}>
+                  <MathText text={li} />
+                </li>
             ))}
           </ul>
           <div className="mb-3 rounded-lg bg-white p-2.5 text-sm text-slate-700">
@@ -505,7 +508,9 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         <h2 className="mt-1 text-xl font-bold text-slate-900">{title}</h2>
         <ul className="mt-2 list-inside list-disc text-sm text-slate-600">
           {learningIntentions.map((li) => (
-            <li key={li}>{li}</li>
+            <li key={li}>
+                  <MathText text={li} />
+                </li>
           ))}
         </ul>
       </div>
@@ -562,6 +567,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.interactive?.kind === "compound-sentence-model" && (
           <div className="mt-3">
             <CompoundSentenceModel />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "conditionals-simulator" && (
+          <div className="mt-3">
+            <ConditionalsSimulator />
           </div>
         )}
         {lesson.visualModel.glossary.length > 0 && (
@@ -685,6 +695,28 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                     <span className="ml-2 rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
                       {isVi ? "Mẫu:" : "Sample:"} {item.sampleAnswer}
                     </span>
+                  )}
+                  {item.options && (
+                    <div className="mt-1.5 space-y-1">
+                      {(isVi ? item.optionsVi ?? item.options : item.options).map((opt, oi) => (
+                        <div
+                          key={oi}
+                          className={`rounded-lg border px-2.5 py-1.5 text-xs ${
+                            oi === item.correctIndex
+                              ? "border-emerald-300 bg-emerald-50 font-semibold text-emerald-800"
+                              : "border-slate-100 text-slate-600"
+                          }`}
+                        >
+                          <MathText text={opt} />
+                        </div>
+                      ))}
+                      {item.explanation && (
+                        <div className="rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs text-sky-900">
+                          <span className="font-semibold">{isVi ? "Giải thích:" : "Explanation:"}</span>{" "}
+                          <MathText text={isVi ? item.explanationVi ?? item.explanation : item.explanation} />
+                        </div>
+                      )}
+                    </div>
                   )}
                 </li>
               ))}

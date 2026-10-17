@@ -53,7 +53,13 @@ function localizePractice(practice: PracticeExercise, locale: Locale): PracticeE
     return {
       ...practice,
       description: pick(practice.description, practice.descriptionVi, locale),
-      items: practice.items.map((item) => ({ ...item, prompt: pick(item.prompt, item.promptVi, locale) })),
+      items: practice.items.map((item) => ({
+        ...item,
+        prompt: pick(item.prompt, item.promptVi, locale),
+        options: locale === "vi" && item.optionsVi ? item.optionsVi : item.options,
+        explanation: item.explanation ? pick(item.explanation, item.explanationVi, locale) : item.explanation,
+        hint: item.hint ? pick(item.hint, item.hintVi, locale) : item.hint,
+      })),
     };
   }
   return {

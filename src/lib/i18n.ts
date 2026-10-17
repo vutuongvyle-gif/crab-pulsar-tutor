@@ -439,6 +439,28 @@ const DICTIONARY = {
     vi: "Trả lời câu hỏi ở trên để mở khóa trình chạy từng bước.",
   },
 
+  // Conditionals Simulator chrome (visuals/ConditionalsSimulator.tsx) — Python code never translates.
+  condSimScoreLabel: { en: "Set the score:", vi: "Đặt điểm số:" },
+  condSimTryLabel: { en: "Try:", vi: "Thử:" },
+  condSimCodeTitle: { en: "The Grade Code", vi: "Mã Chấm Điểm" },
+  condSimRunFull: { en: "Run Full Code", vi: "Chạy Toàn Bộ Mã" },
+  condSimStepNext: { en: "Next Step", vi: "Bước Tiếp" },
+  condSimReset: { en: "Reset", vi: "Làm Lại" },
+  condSimStep: { en: "Step", vi: "Bước" },
+  condSimOf: { en: "of", vi: "trên" },
+  condSimNotStarted: { en: "Click Next Step to begin!", vi: "Nhấn Bước Tiếp để bắt đầu!" },
+  condSimVariablesTitle: { en: "Variables", vi: "Biến" },
+  condSimChecksTitle: { en: "Condition Ladder", vi: "Thang Điều Kiện" },
+  condSimStatePending: { en: "not checked", vi: "chưa kiểm tra" },
+  condSimStateSkipped: { en: "skipped", vi: "bỏ qua" },
+  condSimStateRan: { en: "runs", vi: "được chạy" },
+  condSimConsoleTitle: { en: "Console Output", vi: "Màn Hình Kết Quả" },
+  condSimConsoleReady: { en: "program ready", vi: "chương trình sẵn sàng" },
+  condSimAllDone: {
+    en: "All done! Change the score and run it again to see a different branch.",
+    vi: "Xong rồi! Đổi điểm số rồi chạy lại để xem một nhánh khác.",
+  },
+
   // Compound Sentence Structural Model (visuals/CompoundSentenceModel.tsx)
   compoundModelTitle: { en: "Compound Sentence Structural Model", vi: "Mô Hình Cấu Trúc Câu Ghép" },
   compoundModelClauseLabel: { en: "Independent Clause", vi: "Mệnh Đề Độc Lập" },

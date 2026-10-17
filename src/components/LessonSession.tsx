@@ -37,6 +37,7 @@ import SetsPlaceValueBuilder from "./visuals/SetsPlaceValueBuilder";
 import BedmasSimulator from "./visuals/BedmasSimulator";
 import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
+import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
 import { extractYouTubeId } from "@/lib/youtube";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import type { Lesson } from "@/types/curriculum";
@@ -363,7 +364,9 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             </p>
             <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
               {displayLesson.learningIntentions.map((li) => (
-                <li key={li}>{li}</li>
+                <li key={li}>
+                  <MathText text={li} />
+                </li>
               ))}
             </ul>
             <p className="mt-2 text-sm leading-relaxed">
@@ -438,6 +441,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             {displayLesson.visualModel.interactive?.kind === "compound-sentence-model" && (
               <div className="mt-4">
                 <CompoundSentenceModel />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "conditionals-simulator" && (
+              <div className="mt-4">
+                <ConditionalsSimulator />
               </div>
             )}
           </div>
@@ -585,15 +593,37 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
                 <div className="space-y-3">
                   {displayLesson.practice.items.map((item, i) => (
                     <div key={item.id} className="space-y-2">
-                      <TextAnswerField
-                        item={item}
-                        index={i}
-                        value={answers[item.id] ?? ""}
-                        onChange={(value) => setAnswers((prev) => ({ ...prev, [item.id]: value }))}
-                      />
+                      {item.options && item.correctIndex != null ? (
+                        <MultipleChoiceCard
+                          item={{
+                            id: item.id,
+                            prompt: item.prompt,
+                            options: item.options,
+                            correctIndex: item.correctIndex,
+                            explanation: item.explanation ?? "",
+                            hint: item.hint,
+                          }}
+                          index={i}
+                          total={displayLesson.practice.kind === "textbook" ? displayLesson.practice.items.length : 0}
+                          onAnswered={(correct) =>
+                            setAnswers((prev) => ({ ...prev, [item.id]: correct ? "✔ Correct" : "✘ Incorrect" }))
+                          }
+                        />
+                      ) : (
+                        <TextAnswerField
+                          item={item}
+                          index={i}
+                          value={answers[item.id] ?? ""}
+                          onChange={(value) => setAnswers((prev) => ({ ...prev, [item.id]: value }))}
+                        />
+                      )}
                       {/* The surrounding div's `key={item.id}` is what gives each exercise its
                           own from-scratch chat on remount — see ExerciseChatBox's doc comment. */}
-                      <ExerciseChatBox exerciseId={item.id} questionEn={item.prompt} answerKey={item.sampleAnswer} />
+                      <ExerciseChatBox
+                        exerciseId={item.id}
+                        questionEn={item.prompt}
+                        answerKey={item.options && item.correctIndex != null ? item.options[item.correctIndex] : item.sampleAnswer}
+                      />
                     </div>
                   ))}
                 </div>

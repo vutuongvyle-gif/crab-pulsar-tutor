@@ -138,6 +138,15 @@ export interface CompoundSentenceModelVisual {
   kind: "compound-sentence-model";
 }
 
+/**
+ * The interactive "Conditionals Simulator" — a line-by-line stepper over an if / elif / else grade
+ * ladder with a variables panel, a condition checklist (shows skipped branches) and a console.
+ * Bilingual via the global Language Switcher (see src/lib/i18n.ts); the Python code never translates.
+ */
+export interface ConditionalsSimulatorVisual {
+  kind: "conditionals-simulator";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
@@ -146,7 +155,8 @@ export type InteractiveVisual =
   | SetsPlaceValueVisual
   | BedmasSimulatorVisual
   | RobotCodeExplorerVisual
-  | CompoundSentenceModelVisual;
+  | CompoundSentenceModelVisual
+  | ConditionalsSimulatorVisual;
 
 export interface FlashcardItem {
   id: string;
@@ -171,6 +181,18 @@ export interface TextAnswerItem {
   multiline?: boolean;
   /** Used only for client-side self-check feedback, not graded against a server. */
   sampleAnswer?: string;
+  /**
+   * When `options` is set the item renders as an interactive multiple-choice card (the same
+   * MultipleChoiceCard the Concept Check uses) instead of a free-text box, and `correctIndex` /
+   * `explanation` are required alongside it.
+   */
+  options?: string[];
+  optionsVi?: string[];
+  correctIndex?: number;
+  explanation?: string;
+  explanationVi?: string;
+  hint?: string;
+  hintVi?: string;
 }
 
 /** Case A: practice referenced from a physical/NZ textbook. */
