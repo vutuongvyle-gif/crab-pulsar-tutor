@@ -152,9 +152,13 @@ const DICTIONARY = {
   workbookBannerComplete: { en: "and complete", vi: "và hoàn thành" },
   lessonFinishSession: { en: "Finish Session", vi: "Hoàn Thành Buổi Học" },
   lessonGreatWork: { en: "Great work,", vi: "Làm tốt lắm," },
-  lessonSignedOffNotified: {
-    en: "This session is signed off and Mum & Dad have been notified on Telegram.",
-    vi: "Buổi học này đã được xác nhận và Ba Mẹ đã nhận được thông báo qua Telegram.",
+  lessonFinishedNotified: {
+    en: "Mum & Dad have been told you finished the lesson.",
+    vi: "Ba Mẹ đã được báo là con đã hoàn thành bài học.",
+  },
+  lessonFinishedNotifyFailed: {
+    en: "Lesson saved — but we couldn't message Mum & Dad. Please tell them you're done!",
+    vi: "Đã lưu bài học — nhưng chưa nhắn được cho Ba Mẹ. Con hãy báo Ba Mẹ là con đã xong nhé!",
   },
 
   // Progress dashboard

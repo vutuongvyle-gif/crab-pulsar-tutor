@@ -1,4 +1,5 @@
 import type { Subject } from "./curriculum";
+import type { ProgressSnapshot } from "./session";
 
 /**
  * Sent by LessonSession on "Finish Session" — mirrors a lesson's completion to Supabase's
@@ -8,6 +9,8 @@ import type { Subject } from "./curriculum";
  */
 export interface CompleteLessonRequestBody {
   studentId: string;
+  /** For the Telegram message only. */
+  studentName?: string;
   lessonId: string;
   dateISO: string;
   subject: Subject;
@@ -20,6 +23,8 @@ export interface CompleteLessonRequestBody {
   onSchedule?: boolean;
   answers?: Record<string, string>;
   scratchpadDataUrl?: string;
+  /** XP / streak / badges at completion — recorded alongside the row now that no parent sign-off follows. */
+  progress?: ProgressSnapshot;
 }
 
 export interface CompleteLessonResponseBody {
@@ -27,6 +32,8 @@ export interface CompleteLessonResponseBody {
   error?: string;
   /** Best-effort — false just means Supabase isn't configured or the mirror write failed. */
   cloudSynced?: boolean;
+  /** Whether the "student finished" Telegram message was delivered to the parents. */
+  parentNotified?: boolean;
 }
 
 /** One `lesson_history` row, shaped for the client's LessonAttempt (see src/types/progress.ts). */

@@ -24,7 +24,6 @@ import PrintableWorksheet from "./PrintableWorksheet";
 import PrintableBankExercises from "./PrintableBankExercises";
 import PrintWorksheetButton from "./PrintWorksheetButton";
 import GradedExerciseField from "./GradedExerciseField";
-import ParentSignoffModal from "./ParentSignoffModal";
 import MathText from "./MathText";
 import TutorChat from "./TutorChat";
 import ExerciseChatBox from "./tutor/ExerciseChatBox";
@@ -43,10 +42,10 @@ import { extractYouTubeId } from "@/lib/youtube";
 import { clearLessonDraft, loadLessonDraft, saveLessonDraft, type LessonDraft } from "@/lib/lessonDraft";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import type { Lesson } from "@/types/curriculum";
-import type { SessionSummary } from "@/types/session";
+import type { LessonAttempt } from "@/types/progress";
 import type { TutorIntroResponseBody } from "@/types/tutor";
 import { useProgressStore } from "@/store/progressStore";
-import { buildPerformanceNotes, computeWeakTopics } from "@/lib/progress";
+import { buildPerformanceNotes, computeBadges, computeStreak, computeWeakTopics, computeXP } from "@/lib/progress";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 import { localizeLesson } from "@/lib/localizeLesson";
@@ -118,8 +117,9 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
     [bankExercises, existingPracticeCount]
   );
   const [stage, setStage] = useState<Stage>(draft?.stage ?? "intro");
-  const [modalOpen, setModalOpen] = useState(false);
-  const [signedOff, setSignedOff] = useState(false);
+  const [finished, setFinished] = useState(false);
+  /** null until the finish request returns; false means the Telegram message to the parents failed. */
+  const [parentNotified, setParentNotified] = useState<boolean | null>(null);
   const [mcCorrect, setMcCorrect] = useState<Record<string, boolean>>(draft?.mcCorrect ?? {});
   const [mcSelected, setMcSelected] = useState<Record<string, number>>(draft?.mcSelected ?? {});
   const [reviewedCards, setReviewedCards] = useState<Set<string>>(new Set(draft?.reviewedCards ?? []));
@@ -131,14 +131,12 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
     watched: draft?.videoWatchedByLang ?? { en: false, vi: false },
   }));
   const videoStateRef = useRef(videoInitial);
-  const [summary, setSummary] = useState<SessionSummary | null>(null);
   const [tutorGreeting, setTutorGreeting] = useState<string | null>(null);
   const [tutorLoading, setTutorLoading] = useState(false);
   const startedAt = useRef<number | null>(null);
   const greetingFetchedForLesson = useRef<string | null>(null);
   const activeStudent = useRequireActiveStudent();
   const recordCompletion = useProgressStore((s) => s.recordCompletion);
-  const markSignedOff = useProgressStore((s) => s.markSignedOff);
   const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
   const attempts = activeStudent ? (attemptsByStudent[activeStudent.id] ?? []) : [];
   const videoWatchPercentRef = useRef(draft?.videoPercent ?? 0);
@@ -235,7 +233,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const finishedRef = useRef(false);
   const latestRef = useRef<() => void>(() => {});
   const persist = () => {
-    if (!activeStudent || finishedRef.current || summary || priorAttempt) return;
+    if (!activeStudent || finishedRef.current || finished || priorAttempt) return;
     saveLessonDraft(activeStudent.id, lesson.id, {
       stage: stage === "signoff" ? "practice" : stage,
       mcSelected,
@@ -257,7 +255,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   });
   useEffect(() => {
     latestRef.current();
-  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, summary, priorAttempt]);
+  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, finished, priorAttempt]);
   useEffect(() => {
     // Also flush when the tab is hidden / closed, so the last few seconds of work aren't lost.
     const flush = () => latestRef.current();
@@ -291,59 +289,61 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
     const now = new Date();
     const onSchedule = now.toLocaleDateString("en-NZ", { weekday: "long" }) === lesson.day;
     const scratchpadDataUrl = scratchpadRef.current?.getSnapshot() ?? undefined;
-    const newSummary: SessionSummary = {
-      dateISO: now.toISOString(),
-      durationMinutes: Math.max(1, Math.round(elapsedMs / 60000)),
-      subject: lesson.subject,
-      topic: lesson.title,
-      quiz,
-      flashcardsReviewed: reviewedCards.size,
-      videoWatchPercent: videoWatchPercentRef.current,
-      visualModelOpened: visualModelOpenedRef.current,
-      onSchedule,
-      answers,
-      scratchpadDataUrl,
-    };
-    setSummary(newSummary);
-    recordCompletion(activeStudent.id, {
+    const newAttempt: LessonAttempt = {
       lessonId: lesson.id,
-      dateISO: newSummary.dateISO,
+      dateISO: now.toISOString(),
       subject: lesson.subject,
       topic: lesson.title,
       moduleId: lesson.moduleId,
-      quiz: newSummary.quiz,
-      flashcardsReviewed: newSummary.flashcardsReviewed,
-      durationMinutes: newSummary.durationMinutes,
-      videoWatchPercent: newSummary.videoWatchPercent,
-      visualModelOpened: newSummary.visualModelOpened,
-      onSchedule: newSummary.onSchedule,
-      answers: newSummary.answers,
-      scratchpadDataUrl: newSummary.scratchpadDataUrl,
-    });
-    // Best-effort cloud mirror so Done status survives a different device/browser logging in,
-    // even if the parent never completes the PIN sign-off below (see /api/progress/complete).
+      quiz,
+      flashcardsReviewed: reviewedCards.size,
+      durationMinutes: Math.max(1, Math.round(elapsedMs / 60000)),
+      videoWatchPercent: videoWatchPercentRef.current,
+      visualModelOpened: visualModelOpenedRef.current,
+      onSchedule,
+      // No parent PIN sign-off any more — finishing is the confirmation.
+      signedOff: true,
+      answers,
+      scratchpadDataUrl,
+    };
+    recordCompletion(activeStudent.id, newAttempt);
+    setFinished(true);
+    setStage("signoff");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    // Tell the parents on Telegram and mirror the completion to the cloud, so Done status
+    // survives a different device/browser logging in (see /api/progress/complete).
+    const allAttempts = [...attempts.filter((a) => a.lessonId !== lesson.id || a.dateISO.slice(0, 10) !== newAttempt.dateISO.slice(0, 10)), newAttempt];
     fetch("/api/progress/complete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         studentId: activeStudent.id,
-        lessonId: lesson.id,
-        dateISO: newSummary.dateISO,
-        subject: lesson.subject,
-        topic: lesson.title,
-        quiz: newSummary.quiz,
-        flashcardsReviewed: newSummary.flashcardsReviewed,
-        durationMinutes: newSummary.durationMinutes,
-        videoWatchPercent: newSummary.videoWatchPercent,
-        visualModelOpened: newSummary.visualModelOpened,
-        onSchedule: newSummary.onSchedule,
-        answers: newSummary.answers,
-        scratchpadDataUrl: newSummary.scratchpadDataUrl,
+        studentName: activeStudent.name,
+        lessonId: newAttempt.lessonId,
+        dateISO: newAttempt.dateISO,
+        subject: newAttempt.subject,
+        topic: newAttempt.topic,
+        quiz: newAttempt.quiz,
+        flashcardsReviewed: newAttempt.flashcardsReviewed,
+        durationMinutes: newAttempt.durationMinutes,
+        videoWatchPercent: newAttempt.videoWatchPercent,
+        visualModelOpened: newAttempt.visualModelOpened,
+        onSchedule: newAttempt.onSchedule,
+        answers: newAttempt.answers,
+        scratchpadDataUrl: newAttempt.scratchpadDataUrl,
+        progress: {
+          xp: computeXP(allAttempts),
+          streak: computeStreak(allAttempts),
+          badges: computeBadges(allAttempts).map((b) => b.id),
+          weakTopics: computeWeakTopics(allAttempts).map((w) => w.topic),
+          performanceNotes: buildPerformanceNotes(allAttempts),
+        },
       }),
-    }).catch(() => {
-      // Silently fall back to localStorage-only — recordCompletion above already saved it there.
-    });
-    setModalOpen(true);
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setParentNotified(Boolean(data?.parentNotified)))
+      .catch(() => setParentNotified(false));
   }
 
   if (!activeStudent) return null;
@@ -772,13 +772,15 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
         </section>
       )}
 
-      {signedOff && (
+      {finished && (
         <section className="print:hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
           <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
           <p className="mt-2 text-lg font-bold text-emerald-900">
             {t("lessonGreatWork")} {activeStudent.name}!
           </p>
-          <p className="text-sm text-emerald-700">{t("lessonSignedOffNotified")}</p>
+          <p className="text-sm text-emerald-700">
+            {parentNotified === false ? t("lessonFinishedNotifyFailed") : t("lessonFinishedNotified")}
+          </p>
           <Link
             href="/student"
             className="mt-4 inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
@@ -786,23 +788,6 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             {t("lessonBackToTimetable")}
           </Link>
         </section>
-      )}
-
-      {summary && (
-        <ParentSignoffModal
-          open={modalOpen}
-          onClose={() => setModalOpen(false)}
-          summary={summary}
-          lessonId={lesson.id}
-          studentId={activeStudent.id}
-          studentName={activeStudent.name}
-          onSuccess={() => {
-            markSignedOff(activeStudent.id, lesson.id, summary.dateISO);
-            setSignedOff(true);
-            setModalOpen(false);
-            setStage("signoff");
-          }}
-        />
       )}
     </div>
   );

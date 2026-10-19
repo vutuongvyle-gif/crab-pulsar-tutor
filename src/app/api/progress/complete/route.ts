@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { syncProgressToSupabase } from "@/lib/supabaseSync";
+import { sendTelegramMessage } from "@/lib/telegram";
 import type { CompleteLessonRequestBody } from "@/types/progressSync";
+
+function escapeMarkdown(text: string): string {
+  return text.replace(/([_*`[\]])/g, "\\$1");
+}
 
 /**
  * Student-initiated, no PIN required (same trust level as /api/tutor-chat — this device is
  * already scoped to one student via the Student Access passcode). Called from
- * LessonSession.handleFinishSession as soon as "Finish Session" is clicked, so a completion is
- * recoverable from a different device/browser even if the parent never does the PIN sign-off
- * flow (see /api/notify, which later updates this same row to parent_signed_off: true).
+ * LessonSession.handleFinishSession when "Finish Session" is clicked. There is no parent PIN
+ * sign-off any more: finishing records the completion (so it's recoverable from a different
+ * device/browser) and sends the parents a "student finished" Telegram message.
  */
 export async function POST(req: NextRequest) {
   let body: CompleteLessonRequestBody;
@@ -35,8 +40,33 @@ export async function POST(req: NextRequest) {
     onSchedule: body.onSchedule,
     answers: body.answers,
     scratchpadDataUrl: body.scratchpadDataUrl,
-    parentSignedOff: false,
+    parentSignedOff: true,
+    xp: body.progress?.xp,
+    streak: body.progress?.streak,
+    badges: body.progress?.badges,
+    performanceNotes: body.progress?.performanceNotes,
+    weakTopics: body.progress?.weakTopics,
   });
 
-  return NextResponse.json({ success: true, cloudSynced: result.synced });
+  const quizLine = body.quiz
+    ? `${body.quiz.correct}/${body.quiz.total} (${Math.round((body.quiz.correct / Math.max(body.quiz.total, 1)) * 100)}%)`
+    : "Not attempted";
+  const message = [
+    "*Crab Pulsar Tutor — Lesson Finished* ✅",
+    "",
+    `🎓 *Student:* ${escapeMarkdown(body.studentName ?? "Your student")} has finished the lesson.`,
+    `📝 *Topic:* ${escapeMarkdown(body.topic)}`,
+    `⏱ *Duration:* ${body.durationMinutes} min`,
+    `🎯 *Quiz:* ${quizLine}`,
+  ].join("\n");
+
+  let parentNotified = true;
+  try {
+    await sendTelegramMessage(message);
+  } catch (err) {
+    parentNotified = false;
+    console.warn("Lesson-finished Telegram notification failed:", err);
+  }
+
+  return NextResponse.json({ success: true, cloudSynced: result.synced, parentNotified });
 }
