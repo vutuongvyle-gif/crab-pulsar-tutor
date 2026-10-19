@@ -3,6 +3,7 @@ import "./globals.css";
 import "katex/dist/katex.min.css";
 import "mafs/core.css";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import RaiseHandButton from "@/components/RaiseHandButton";
 
 export const metadata: Metadata = {
   title: "Crab Pulsar Tutor",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         {children}
+        <RaiseHandButton />
         <LanguageSwitcher />
       </body>
     </html>

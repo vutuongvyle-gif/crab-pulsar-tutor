@@ -8,6 +8,12 @@ import { useLocaleStore, type Locale } from "@/store/localeStore";
  * type-check via `keyof typeof DICTIONARY` and to grep for a given string's call sites.
  */
 const DICTIONARY = {
+  // Raise Hand button (components/RaiseHandButton.tsx)
+  raiseHand: { en: "Raise hand", vi: "Giơ tay" },
+  raiseHandSending: { en: "Calling...", vi: "Đang gọi..." },
+  raiseHandSent: { en: "Mom & Dad notified", vi: "Đã báo Ba Mẹ" },
+  raiseHandError: { en: "Couldn't send — try again", vi: "Chưa gửi được — thử lại" },
+
   // Sidebar
   sidebarMyDashboard: { en: "My Dashboard", vi: "Bảng Điều Khiển" },
   sidebarMyProgress: { en: "My Progress", vi: "Tiến Độ Của Tôi" },
