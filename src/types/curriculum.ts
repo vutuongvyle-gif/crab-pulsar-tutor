@@ -147,6 +147,11 @@ export interface ConditionalsSimulatorVisual {
   kind: "conditionals-simulator";
 }
 
+/** The "dog's owner's house" Apostrophe Simulator — One/Many toggles for dogs, owners and houses. */
+export interface ApostropheSimulatorVisual {
+  kind: "apostrophe-simulator";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
@@ -156,7 +161,8 @@ export type InteractiveVisual =
   | BedmasSimulatorVisual
   | RobotCodeExplorerVisual
   | CompoundSentenceModelVisual
-  | ConditionalsSimulatorVisual;
+  | ConditionalsSimulatorVisual
+  | ApostropheSimulatorVisual;
 
 export interface FlashcardItem {
   id: string;

@@ -38,6 +38,7 @@ import BedmasSimulator from "./visuals/BedmasSimulator";
 import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
+import ApostropheSimulator from "./visuals/ApostropheSimulator";
 import { extractYouTubeId } from "@/lib/youtube";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import type { Lesson } from "@/types/curriculum";
@@ -446,6 +447,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             {displayLesson.visualModel.interactive?.kind === "conditionals-simulator" && (
               <div className="mt-4">
                 <ConditionalsSimulator />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "apostrophe-simulator" && (
+              <div className="mt-4">
+                <ApostropheSimulator />
               </div>
             )}
           </div>

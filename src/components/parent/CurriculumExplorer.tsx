@@ -23,6 +23,7 @@ import BedmasSimulator from "@/components/visuals/BedmasSimulator";
 import RobotCodeExplorer from "@/components/visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "@/components/visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "@/components/visuals/ConditionalsSimulator";
+import ApostropheSimulator from "@/components/visuals/ApostropheSimulator";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -572,6 +573,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.interactive?.kind === "conditionals-simulator" && (
           <div className="mt-3">
             <ConditionalsSimulator />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "apostrophe-simulator" && (
+          <div className="mt-3">
+            <ApostropheSimulator />
           </div>
         )}
         {lesson.visualModel.glossary.length > 0 && (
