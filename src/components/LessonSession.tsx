@@ -40,6 +40,7 @@ import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
 import ApostropheSimulator from "./visuals/ApostropheSimulator";
 import { extractYouTubeId } from "@/lib/youtube";
+import { clearLessonDraft, loadLessonDraft, saveLessonDraft, type LessonDraft } from "@/lib/lessonDraft";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import type { Lesson } from "@/types/curriculum";
 import type { SessionSummary } from "@/types/session";
@@ -71,7 +72,24 @@ const STAGE_LABEL_EN: Record<Stage, string> = {
   signoff: "Sign-off",
 };
 
+/** Loads this student's saved in-progress work for the lesson (after the persisted active student
+ *  hydrates on the client) before mounting the session, so every stage's local state can start
+ *  from the saved values — a disconnect / refresh resumes instead of restarting. */
 export default function LessonSession({ lesson }: { lesson: Lesson }) {
+  const student = useRequireActiveStudent();
+  const key = student ? `${student.id}:${lesson.id}` : null;
+  const [loaded, setLoaded] = useState<{ key: string; draft: LessonDraft | null } | null>(null);
+
+  useEffect(() => {
+    if (!student || !key) return;
+    setLoaded({ key, draft: loadLessonDraft(student.id, lesson.id) }); // eslint-disable-line react-hooks/set-state-in-effect -- client-only localStorage read, can't happen during SSR
+  }, [student, key, lesson.id]);
+
+  if (!key || loaded?.key !== key) return null;
+  return <LessonSessionInner key={key} lesson={lesson} draft={loaded.draft} />;
+}
+
+function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDraft | null }) {
   const locale = useLocale();
   const t = useT();
   const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
@@ -99,12 +117,20 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
     () => splitBankExercises(bankExercises, existingPracticeCount),
     [bankExercises, existingPracticeCount]
   );
-  const [stage, setStage] = useState<Stage>("intro");
+  const [stage, setStage] = useState<Stage>(draft?.stage ?? "intro");
   const [modalOpen, setModalOpen] = useState(false);
   const [signedOff, setSignedOff] = useState(false);
-  const [mcCorrect, setMcCorrect] = useState<Record<string, boolean>>({});
-  const [reviewedCards, setReviewedCards] = useState<Set<string>>(new Set());
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [mcCorrect, setMcCorrect] = useState<Record<string, boolean>>(draft?.mcCorrect ?? {});
+  const [mcSelected, setMcSelected] = useState<Record<string, number>>(draft?.mcSelected ?? {});
+  const [reviewedCards, setReviewedCards] = useState<Set<string>>(new Set(draft?.reviewedCards ?? []));
+  const [flashcardIndex, setFlashcardIndex] = useState(draft?.flashcardIndex ?? 0);
+  const [graded, setGraded] = useState<NonNullable<LessonDraft["graded"]>>(draft?.graded ?? {});
+  const [answers, setAnswers] = useState<Record<string, string>>(draft?.answers ?? {});
+  const [videoInitial] = useState(() => ({
+    maxReached: draft?.videoMax ?? { en: 0, vi: 0 },
+    watched: draft?.videoWatchedByLang ?? { en: false, vi: false },
+  }));
+  const videoStateRef = useRef(videoInitial);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
   const [tutorGreeting, setTutorGreeting] = useState<string | null>(null);
   const [tutorLoading, setTutorLoading] = useState(false);
@@ -115,14 +141,14 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   const markSignedOff = useProgressStore((s) => s.markSignedOff);
   const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
   const attempts = activeStudent ? (attemptsByStudent[activeStudent.id] ?? []) : [];
-  const videoWatchPercentRef = useRef(0);
+  const videoWatchPercentRef = useRef(draft?.videoPercent ?? 0);
   const visualModelOpenedRef = useRef(!lesson.visualModel.interactive);
   const scratchpadRef = useRef<ScratchpadHandle>(null);
   const { videoWatchThreshold } = useEffectiveParentSettings(activeStudent?.id ?? null);
 
   // Lessons with no real video (coming-soon placeholders) never gate progress on watch time.
   const hasVideo = Boolean(extractYouTubeId(lesson.video.videoUrlEn) || extractYouTubeId(lesson.video.videoUrlVi));
-  const [videoWatched, setVideoWatched] = useState(!hasVideo);
+  const [videoWatched, setVideoWatched] = useState(!hasVideo || Boolean(draft?.videoWatched));
 
   // The most recent past attempt at THIS lesson, if any — lets a returning student see their
   // completed progress (and freely revisit every stage) instead of the session resetting to a
@@ -151,7 +177,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
   }, [lesson.visualModel.interactive]);
 
   useEffect(() => {
-    startedAt.current = Date.now();
+    startedAt.current = Date.now() - (draft?.elapsedMs ?? 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -203,6 +230,45 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.id, attempts]);
 
+  // Autosave everything the student has done so far. Skipped once the lesson is finished (the
+  // completed attempt takes over) or when revisiting an already-completed lesson.
+  const finishedRef = useRef(false);
+  const latestRef = useRef<() => void>(() => {});
+  const persist = () => {
+    if (!activeStudent || finishedRef.current || summary || priorAttempt) return;
+    saveLessonDraft(activeStudent.id, lesson.id, {
+      stage: stage === "signoff" ? "practice" : stage,
+      mcSelected,
+      mcCorrect,
+      reviewedCards: [...reviewedCards],
+      flashcardIndex,
+      answers,
+      graded,
+      videoWatched,
+      videoPercent: videoWatchPercentRef.current,
+      videoMax: videoStateRef.current.maxReached,
+      videoWatchedByLang: videoStateRef.current.watched,
+      elapsedMs: Date.now() - (startedAt.current ?? Date.now()),
+      savedAt: Date.now(),
+    });
+  };
+  useEffect(() => {
+    latestRef.current = persist; // always the closure over the latest state
+  });
+  useEffect(() => {
+    latestRef.current();
+  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, summary, priorAttempt]);
+  useEffect(() => {
+    // Also flush when the tab is hidden / closed, so the last few seconds of work aren't lost.
+    const flush = () => latestRef.current();
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", flush);
+    };
+  }, []);
+
   const stageIndex = STAGES.indexOf(stage);
 
   function goTo(next: Stage) {
@@ -219,6 +285,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
 
   function handleFinishSession() {
     if (!activeStudent) return;
+    finishedRef.current = true;
+    clearLessonDraft(activeStudent.id, lesson.id);
     const elapsedMs = Date.now() - (startedAt.current ?? Date.now());
     const now = new Date();
     const onSchedule = now.toLocaleDateString("en-NZ", { weekday: "long" }) === lesson.day;
@@ -391,6 +459,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
             onProgressPercent={(percent) => {
               videoWatchPercentRef.current = Math.max(videoWatchPercentRef.current, percent);
             }}
+            initialState={videoInitial}
+            onStateChange={(state) => {
+              videoStateRef.current = state;
+              latestRef.current();
+            }}
             watchThresholdPercent={videoWatchThreshold}
             preferredLang={locale}
           />
@@ -519,7 +592,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
                   item={item}
                   index={i}
                   total={displayLesson.conceptCheck.multipleChoice.length}
-                  onAnswered={(correct) => setMcCorrect((prev) => ({ ...prev, [item.id]: correct }))}
+                  initialSelected={mcSelected[item.id]}
+                  onAnswered={(correct, optionIndex) => {
+                    setMcCorrect((prev) => ({ ...prev, [item.id]: correct }));
+                    setMcSelected((prev) => ({ ...prev, [item.id]: optionIndex }));
+                  }}
                 />
               ))}
             </div>
@@ -531,6 +608,8 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
               <FlashcardDeck
                 cards={displayLesson.conceptCheck.flashcards}
                 onReviewed={(id) => setReviewedCards((prev) => new Set(prev).add(id))}
+                initialIndex={flashcardIndex}
+                onIndexChange={setFlashcardIndex}
               />
             </div>
           )}
@@ -611,9 +690,11 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
                           }}
                           index={i}
                           total={displayLesson.practice.kind === "textbook" ? displayLesson.practice.items.length : 0}
-                          onAnswered={(correct) =>
-                            setAnswers((prev) => ({ ...prev, [item.id]: correct ? "✔ Correct" : "✘ Incorrect" }))
-                          }
+                          initialSelected={mcSelected[item.id]}
+                          onAnswered={(correct, optionIndex) => {
+                            setMcSelected((prev) => ({ ...prev, [item.id]: optionIndex }));
+                            setAnswers((prev) => ({ ...prev, [item.id]: correct ? "✔ Correct" : "✘ Incorrect" }));
+                          }}
                         />
                       ) : (
                         <TextAnswerField
@@ -642,7 +723,13 @@ export default function LessonSession({ lesson }: { lesson: Lesson }) {
               <p className="font-semibold text-slate-800">{t("lessonExtraPracticeTitle")}</p>
               <div className="space-y-3">
                 {practiceBankExercises.map((item, i) => (
-                  <GradedExerciseField key={item.id} item={item} index={existingPracticeCount + i} />
+                  <GradedExerciseField
+                    key={item.id}
+                    item={item}
+                    index={existingPracticeCount + i}
+                    initial={graded[item.id]}
+                    onChange={(state) => setGraded((prev) => ({ ...prev, [item.id]: state }))}
+                  />
                 ))}
               </div>
             </div>

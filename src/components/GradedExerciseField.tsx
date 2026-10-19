@@ -10,11 +10,22 @@ import type { ExerciseItem } from "@/data/curriculum_exercises";
 /** A bank exercise moved into the interactive Practice stage (see LessonSession.tsx) — same
  *  answer-box style as TextAnswerField, plus a Check Answer button that grades against the
  *  exercise's answerKey and reveals the explanation only when the answer is wrong. */
-export default function GradedExerciseField({ item, index }: { item: ExerciseItem; index: number }) {
+export default function GradedExerciseField({
+  item,
+  index,
+  initial,
+  onChange,
+}: {
+  item: ExerciseItem;
+  index: number;
+  /** Restored typed value / check result (resume after a disconnect). */
+  initial?: { value: string; result: "correct" | "incorrect" | null };
+  onChange?: (state: { value: string; result: "correct" | "incorrect" | null }) => void;
+}) {
   const t = useT();
   const data = item.worksheetData!;
-  const [value, setValue] = useState("");
-  const [result, setResult] = useState<"correct" | "incorrect" | null>(null);
+  const [value, setValue] = useState(initial?.value ?? "");
+  const [result, setResult] = useState<"correct" | "incorrect" | null>(initial?.result ?? null);
   const inputId = `graded-answer-${item.id}`;
 
   return (
@@ -31,13 +42,18 @@ export default function GradedExerciseField({ item, index }: { item: ExerciseIte
           onChange={(e) => {
             setValue(e.target.value);
             setResult(null);
+            onChange?.({ value: e.target.value, result: null });
           }}
           placeholder={t("answerPlaceholder")}
           className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
         />
         <button
           type="button"
-          onClick={() => setResult(answersMatch(data.answerKey, value) ? "correct" : "incorrect")}
+          onClick={() => {
+            const next = answersMatch(data.answerKey, value) ? "correct" : "incorrect";
+            setResult(next);
+            onChange?.({ value, result: next });
+          }}
           disabled={value.trim().length === 0}
           className="shrink-0 rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900 disabled:opacity-40"
         >

@@ -26,6 +26,8 @@ export default function VideoEmbed({
   onProgressPercent,
   watchThresholdPercent = DEFAULT_WATCH_THRESHOLD_PERCENT,
   preferredLang = "en",
+  initialState,
+  onStateChange,
 }: {
   video: VideoResource;
   onWatchedChange?: (watched: boolean) => void;
@@ -35,6 +37,10 @@ export default function VideoEmbed({
   watchThresholdPercent?: number;
   /** The global Language Switcher's locale — auto-selects the matching video tab (see src/lib/i18n.ts). */
   preferredLang?: Lang;
+  /** Furthest position / watched flags to resume from after a disconnect. */
+  initialState?: { maxReached: { en: number; vi: number }; watched: { en: boolean; vi: boolean } };
+  /** Called every few seconds of playback (and when a language counts as watched) so the parent can persist it. */
+  onStateChange?: (state: { maxReached: { en: number; vi: number }; watched: { en: boolean; vi: boolean } }) => void;
 }) {
   const watchThreshold = Math.min(1, Math.max(0.01, watchThresholdPercent / 100));
   const idFor = (lang: Lang) => extractYouTubeId(lang === "en" ? video.videoUrlEn : video.videoUrlVi);
@@ -49,8 +55,11 @@ export default function VideoEmbed({
   const playerRef = useRef<YT.Player | null>(null);
   const playerCreatedRef = useRef(false);
   const langRef = useRef<Lang>(initialLang);
-  const maxReachedRef = useRef<{ en: number; vi: number }>({ en: 0, vi: 0 });
-  const watchedRef = useRef<{ en: boolean; vi: boolean }>({ en: false, vi: false });
+  const maxReachedRef = useRef<{ en: number; vi: number }>({ ...(initialState?.maxReached ?? { en: 0, vi: 0 }) });
+  const watchedRef = useRef<{ en: boolean; vi: boolean }>({ ...(initialState?.watched ?? { en: false, vi: false }) });
+  const lastReportedAtRef = useRef(0);
+  const onStateChangeRef = useRef(onStateChange);
+  onStateChangeRef.current = onStateChange;
   // The video id actually loaded per language — starts as the primary id, but can be swapped to
   // a curated fallback if the primary one fails to embed (see handlePlaybackError).
   const activeIdRef = useRef<{ en: string | null; vi: string | null }>({ en: idEn, vi: idVi });
@@ -63,8 +72,8 @@ export default function VideoEmbed({
     activeIdRef.current[initialLang] ?? activeIdRef.current.en ?? activeIdRef.current.vi
   );
   const [duration, setDuration] = useState(0);
-  const [progressSeconds, setProgressSeconds] = useState(0);
-  const [watched, setWatched] = useState<{ en: boolean; vi: boolean }>({ en: false, vi: false });
+  const [progressSeconds, setProgressSeconds] = useState(maxReachedRef.current[initialLang]);
+  const [watched, setWatched] = useState<{ en: boolean; vi: boolean }>({ ...watchedRef.current });
   const [curation, setCuration] = useState<Partial<Record<Lang, VideoCurationResult>>>({});
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
   // Set when the current source fails to load (bad embed, 404, network error). Drives the
@@ -166,6 +175,8 @@ export default function VideoEmbed({
         disablekb: 1, // arrow-key seeking would bypass the anti-skip clamp below
         rel: 0,
         modestbranding: 1,
+        // Resume at the furthest point already watched (0 for a fresh start).
+        start: Math.floor(maxReachedRef.current[initialLang]),
       },
       events: {
         onReady: (e: YT.PlayerEvent) => {
@@ -215,6 +226,16 @@ export default function VideoEmbed({
       if (fraction >= watchThreshold && !watchedRef.current[activeLang]) {
         watchedRef.current = { ...watchedRef.current, [activeLang]: true };
         setWatched((prev) => ({ ...prev, [activeLang]: true }));
+        lastReportedAtRef.current = 0; // report the watched flip immediately
+      }
+
+      const nowMs = Date.now();
+      if (nowMs - lastReportedAtRef.current >= 3000) {
+        lastReportedAtRef.current = nowMs;
+        onStateChangeRef.current?.({
+          maxReached: { ...maxReachedRef.current },
+          watched: { ...watchedRef.current },
+        });
       }
     }, POLL_MS);
 

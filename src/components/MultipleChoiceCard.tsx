@@ -11,20 +11,23 @@ export default function MultipleChoiceCard({
   index,
   total,
   onAnswered,
+  initialSelected,
 }: {
   item: MultipleChoiceItem;
   index: number;
   total: number;
-  onAnswered: (correct: boolean) => void;
+  onAnswered: (correct: boolean, optionIndex: number) => void;
+  /** Restores a previously chosen answer (resume after a disconnect) — shown revealed, without re-firing onAnswered. */
+  initialSelected?: number;
 }) {
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(initialSelected ?? null);
   const [hintShown, setHintShown] = useState(false);
   const t = useT();
 
   function choose(optionIndex: number) {
     if (selected !== null) return;
     setSelected(optionIndex);
-    onAnswered(optionIndex === item.correctIndex);
+    onAnswered(optionIndex === item.correctIndex, optionIndex);
   }
 
   const revealed = selected !== null;

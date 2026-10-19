@@ -59,11 +59,16 @@ function FlashCard({
 export default function FlashcardDeck({
   cards,
   onReviewed,
+  initialIndex = 0,
+  onIndexChange,
 }: {
   cards: FlashcardItem[];
   onReviewed?: (id: string) => void;
+  /** Card to resume on after a disconnect. */
+  initialIndex?: number;
+  onIndexChange?: (index: number) => void;
 }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex < cards.length ? initialIndex : 0);
   const [flipped, setFlipped] = useState(false);
   const t = useT();
 
@@ -72,8 +77,10 @@ export default function FlashcardDeck({
   }
 
   function go(delta: number) {
+    const next = (index + delta + cards.length) % cards.length;
     setFlipped(false);
-    setIndex((i) => (i + delta + cards.length) % cards.length);
+    setIndex(next);
+    onIndexChange?.(next);
   }
 
   function toggle() {
