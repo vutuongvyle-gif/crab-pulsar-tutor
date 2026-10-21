@@ -152,6 +152,11 @@ export interface ApostropheSimulatorVisual {
   kind: "apostrophe-simulator";
 }
 
+/** The "Python Function Simulator" — print vs return for a greeting function with one parameter. */
+export interface FunctionSimulatorVisual {
+  kind: "function-simulator";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
@@ -162,7 +167,8 @@ export type InteractiveVisual =
   | RobotCodeExplorerVisual
   | CompoundSentenceModelVisual
   | ConditionalsSimulatorVisual
-  | ApostropheSimulatorVisual;
+  | ApostropheSimulatorVisual
+  | FunctionSimulatorVisual;
 
 export interface FlashcardItem {
   id: string;

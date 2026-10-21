@@ -2652,12 +2652,14 @@ const WEEK3_LESSONS: Lesson[] = [
       "Phân biệt hàm chỉ `print` giá trị với hàm `return` giá trị.",
     ],
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "Functions & Parameters in Python",
+      titleVi: "Hàm & Tham số trong Python",
+      videoUrlEn: "https://www.youtube.com/watch?v=89cGQjB5R4M",
       videoUrlVi: "",
       durationMinutes: 0,
     },
     visualModel: {
+      interactive: { kind: "function-simulator" },
       description:
         "A function is a named, reusable block of code defined with `def function_name(parameter):`. The parameter is a placeholder; when you call the function with an argument, e.g. `greet(\"Alex\")`, that value is substituted in. A function that uses `print(...)` displays a value but gives the caller nothing back; a function that uses `return ...` sends a value back to the caller, which can then be stored in a variable, e.g. `result = add(2, 3)`.",
       descriptionVi:

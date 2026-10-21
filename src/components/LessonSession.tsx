@@ -38,6 +38,7 @@ import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
 import ApostropheSimulator from "./visuals/ApostropheSimulator";
+import FunctionSimulator from "./visuals/FunctionSimulator";
 import SimulatorCard from "./lesson/SimulatorCard";
 import MediaLinks from "./lesson/MediaLinks";
 import OpenCheckCard from "./lesson/OpenCheckCard";
@@ -532,6 +533,11 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             {displayLesson.visualModel.interactive?.kind === "apostrophe-simulator" && (
               <div className="mt-4">
                 <ApostropheSimulator />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "function-simulator" && (
+              <div className="mt-4">
+                <FunctionSimulator />
               </div>
             )}
           </div>
