@@ -8,7 +8,7 @@ import { useLocaleStore } from "@/store/localeStore";
 import { DUAL_CURRICULUM_BANK, type ExerciseItem } from "@/data/curriculum_exercises";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import { formatBookRefLabel } from "@/lib/formatBookRef";
-import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
+import { getWeekDateRange, lessonDayKey, resolveCurrentWeek } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
 import WeekSelector from "@/components/WeekSelector";
 import { extractYouTubeId } from "@/lib/youtube";
@@ -45,7 +45,7 @@ const DAY_LABELS_VI: Record<number, string> = {
 
 /**
  * Parent-facing unified week view. Renders a full-width detail pane for the selected week.
- * Works for every week (1-9): weeks with hand-written Lesson objects show the full lesson view,
+ * Works for every week: weeks with hand-written Lesson objects show the full lesson view,
  * while weeks that only have DUAL_CURRICULUM_BANK entries show the seeded NZ Start Up Maths
  * references and SGK Vietnam exercises for that day.
  */
@@ -770,8 +770,8 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
   );
   const currentWeek = useMemo(() => resolveCurrentWeek(weekRanges), [weekRanges]);
   const minWeek = WEEK_META[0]?.week ?? 1;
-  // Parents/teachers can inspect every seeded week (1-9), not just the student's current week.
-  const maxWeek = Math.max(9, ...WEEK_META.map((w) => w.week));
+  // Parents/teachers can inspect every seeded week, not just the student's current week.
+  const maxWeek = Math.max(...WEEK_META.map((w) => w.week));
 
   // Shared with the left Sidebar so both panes stay in lockstep.
   const selectedWeek = useWeekStore((s) => s.selectedWeek);
@@ -828,7 +828,7 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
 
   // Parent-mode day selection: render the full lesson preview in-place (never route to /lesson/[id]).
   const dayLesson = selectedDay
-    ? weekLessons.find((l) => l.day.toLowerCase() === selectedDay)
+    ? weekLessons.find((l) => lessonDayKey(l) === selectedDay)
     : undefined;
 
   const locale = useLocaleStore((s) => s.locale);

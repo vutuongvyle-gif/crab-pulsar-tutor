@@ -16,6 +16,15 @@ export function dayIndex(day: DayOfWeek): number {
   return DAY_ORDER.indexOf(day);
 }
 
+/**
+ * Stable per-day key for a lesson: "friday" for a normal lesson, "friday-s2" for a day's second
+ * session. Used by the parent portal's day selection so both sessions stay individually reachable.
+ */
+export function lessonDayKey(lesson: Lesson): string {
+  const day = lesson.day.toLowerCase();
+  return (lesson.session ?? 1) === 2 ? `${day}-s2` : day;
+}
+
 /** Today's DayOfWeek name, e.g. "Monday" — used to line up "today" against a lesson's `day`. */
 export function todayDayName(today = new Date()): DayOfWeek {
   return DAY_ORDER[(today.getDay() + 6) % 7];

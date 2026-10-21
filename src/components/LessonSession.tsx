@@ -38,6 +38,9 @@ import RobotCodeExplorer from "./visuals/RobotCodeExplorer";
 import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
 import ApostropheSimulator from "./visuals/ApostropheSimulator";
+import SimulatorCard from "./lesson/SimulatorCard";
+import MediaLinks from "./lesson/MediaLinks";
+import OpenCheckCard from "./lesson/OpenCheckCard";
 import { extractYouTubeId } from "@/lib/youtube";
 import { clearLessonDraft, loadLessonDraft, saveLessonDraft, type LessonDraft } from "@/lib/lessonDraft";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
@@ -105,8 +108,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   // auto-gradable ones are pulled into the interactive practice stage below to reach
   // MIN_PRACTICE_QUESTIONS total (see splitBankExercises); the rest stay print-only.
   const bankExercises = useMemo(
-    () => getBankExercisesForLesson(lesson.week, lesson.day),
-    [lesson.week, lesson.day]
+    () => getBankExercisesForLesson(lesson.week, lesson.day, lesson.session),
+    [lesson.week, lesson.day, lesson.session]
   );
   const existingPracticeCount =
     displayLesson.practice.kind === "worksheet"
@@ -422,26 +425,30 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
               {locale === "vi" ? (
                 <>
                   Con đã sẵn sàng học chưa, {activeStudent.name}? Hôm nay chúng ta học về{" "}
-                  <strong>{displayLesson.title}</strong>. Chúng ta sẽ cùng tìm hiểu:
+                  <strong>{displayLesson.title}</strong>.{displayLesson.learningIntentions.length > 0 && " Chúng ta sẽ cùng tìm hiểu:"}
                 </>
               ) : (
                 <>
                   Are you ready to start learning today, {activeStudent.name}? Today is about{" "}
-                  <strong>{displayLesson.title}</strong>. We are going to walk through:
+                  <strong>{displayLesson.title}</strong>.{displayLesson.learningIntentions.length > 0 && " We are going to walk through:"}
                 </>
               )}
             </p>
-            <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
-              {displayLesson.learningIntentions.map((li) => (
-                <li key={li}>
-                  <MathText text={li} />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-sm leading-relaxed">
-              {t("lessonVideoIntroPrefix")} {lesson.video.durationMinutes} {t("lessonVideoIntroSuffix")}{" "}
-              {t("lessonVideoHint")}
-            </p>
+            {displayLesson.learningIntentions.length > 0 && (
+              <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
+                {displayLesson.learningIntentions.map((li) => (
+                  <li key={li}>
+                    <MathText text={li} />
+                  </li>
+                ))}
+              </ul>
+            )}
+            {lesson.video.durationMinutes > 0 && (
+              <p className="mt-2 text-sm leading-relaxed">
+                {t("lessonVideoIntroPrefix")} {lesson.video.durationMinutes} {t("lessonVideoIntroSuffix")}{" "}
+                {t("lessonVideoHint")}
+              </p>
+            )}
 
             {tutorLoading && (
               <p className="mt-3 text-xs italic text-sky-700/70">{t("lessonTutorThinking")}</p>
@@ -529,6 +536,10 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             )}
           </div>
 
+          {lesson.media && <MediaLinks media={lesson.media} locale={locale} />}
+
+          {lesson.simulator && <SimulatorCard simulator={lesson.simulator} locale={locale} />}
+
           {lesson.visualModel.glossary.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
@@ -614,7 +625,18 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             </div>
           )}
 
-          {displayLesson.conceptCheck.multipleChoice.length === 0 && displayLesson.conceptCheck.flashcards.length === 0 && (
+          {(displayLesson.conceptCheck.openChecks?.length ?? 0) > 0 && (
+            <div className="space-y-3">
+              <p className="font-semibold text-slate-800">{locale === "vi" ? "Tự kiểm tra" : "Think it through"}</p>
+              {displayLesson.conceptCheck.openChecks!.map((item) => (
+                <OpenCheckCard key={item.id} item={item} locale={locale} />
+              ))}
+            </div>
+          )}
+
+          {displayLesson.conceptCheck.multipleChoice.length === 0 &&
+            displayLesson.conceptCheck.flashcards.length === 0 &&
+            (displayLesson.conceptCheck.openChecks?.length ?? 0) === 0 && (
             <p className="text-sm text-slate-500">{t("lessonConceptCheckMissing")}</p>
           )}
 
@@ -660,6 +682,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             </>
           ) : (
             <div className="print:hidden space-y-4">
+              {(displayLesson.practice.textbookName || displayLesson.practice.description) && (
               <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
                 {displayLesson.practice.textbookName && (
                   <p className="font-semibold leading-relaxed">
@@ -668,10 +691,13 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                     {t("workbookBannerComplete")} <strong>{displayLesson.practice.exerciseNumber}</strong>.
                   </p>
                 )}
-                <p className={displayLesson.practice.textbookName ? "mt-2 text-sm text-amber-800" : "text-sm text-amber-800"}>
-                  <MathText text={displayLesson.practice.description} />
-                </p>
+                {displayLesson.practice.description && (
+                  <p className={displayLesson.practice.textbookName ? "mt-2 text-sm text-amber-800" : "text-sm text-amber-800"}>
+                    <MathText text={displayLesson.practice.description} />
+                  </p>
+                )}
               </div>
+              )}
               {displayLesson.practice.items.length === 0 ? (
                 <p className="text-sm text-slate-500">{t("lessonPracticeMissing")}</p>
               ) : (

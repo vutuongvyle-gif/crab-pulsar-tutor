@@ -172,9 +172,47 @@ export interface FlashcardItem {
   backVi?: string;
 }
 
+/** An ungraded "think, then reveal" check (no options to auto-grade). */
+export interface OpenCheckItem {
+  id: string;
+  question: string;
+  answer: string;
+  /** What the check diagnoses — shown to the student after they reveal the answer. */
+  insight?: string;
+}
+
 export interface ConceptCheck {
   multipleChoice: MultipleChoiceItem[];
   flashcards: FlashcardItem[];
+  /** Optional ungraded reveal-style checks (e.g. Modules 5–7 scenario questions). */
+  openChecks?: OpenCheckItem[];
+}
+
+/** A curated media suggestion. `url` stays null until a person finds and verifies one. */
+export interface CuratedMedia {
+  language: "en" | "vi";
+  platform: string;
+  title: string;
+  url: string | null;
+  searchQuery: string;
+  timestampRange?: string;
+  verified: boolean;
+  visualFocus?: string;
+}
+
+/** A simulator for a lesson: an external site, or a custom in-app one that is still to be built. */
+export interface Simulator {
+  kind: "external" | "custom";
+  name: string;
+  platform: string;
+  url: string | null;
+  /** Vietnamese-locale URL (PhET only), used when the UI language is Vietnamese. */
+  urlVi?: string;
+  verified: boolean;
+  tasks: string[];
+  note?: string;
+  /** Build spec for a custom simulator (not yet implemented). */
+  spec?: Record<string, unknown>;
 }
 
 /** A single free-text practice question (Case A, textbook-referenced practice). */
@@ -285,4 +323,17 @@ export interface Lesson {
   conceptCheck: ConceptCheck;
   breakMinutes: number;
   practice: PracticeExercise;
+  /** 1 (default) or 2 — a second session on the same day (Modules 5–7, Weeks 3–9 Fri/Sat/Sun). */
+  session?: 1 | 2;
+  /** concept | lab | application | capstone */
+  role?: "concept" | "lab" | "application" | "capstone";
+  roleVi?: string;
+  /** Free-text module / topic labels (Modules 5–7 are not Maths `moduleId`s). */
+  moduleName?: string;
+  topic?: string;
+  yearLevel?: number;
+  subjectLabel?: string;
+  /** All curated media suggestions, including ones with no URL yet (see `video` for the playable slot). */
+  media?: CuratedMedia[];
+  simulator?: Simulator;
 }

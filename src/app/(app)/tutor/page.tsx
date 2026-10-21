@@ -87,7 +87,7 @@ export default function TutorPage() {
               weeks={WEEK_META}
               selectedWeek={selectedWeek}
               currentWeek={selectedWeek}
-              maxWeek={9}
+              maxWeek={Math.max(...WEEK_META.map((w) => w.week))}
               previewMode
               onChange={(w) => {
                 setSelectedWeek(w);

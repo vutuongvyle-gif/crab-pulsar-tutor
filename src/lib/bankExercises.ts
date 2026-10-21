@@ -16,7 +16,9 @@ export const DAY_TO_BANK_INDEX: Partial<Record<DayOfWeek, number>> = {
 
 /** This lesson's digitized bank exercises (see src/data/curriculum_exercises.ts) — these carry
  *  real hints/answerKey, unlike a lesson's own hand-authored practice items. */
-export function getBankExercisesForLesson(week: number, day: DayOfWeek): ExerciseItem[] {
+export function getBankExercisesForLesson(week: number, day: DayOfWeek, session: 1 | 2 = 1): ExerciseItem[] {
+  // A day's second session (Modules 5–7) is a different lesson and has no bank of its own.
+  if (session === 2) return [];
   const dayIndex = DAY_TO_BANK_INDEX[day];
   if (dayIndex == null) return [];
   return (DUAL_CURRICULUM_BANK[`week-${week}-day-${dayIndex}`] ?? []).filter(

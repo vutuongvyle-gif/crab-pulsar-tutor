@@ -28,7 +28,7 @@ interface WeekState {
 
 export const useWeekStore = create<WeekState>((set) => ({
   selectedWeek: 1,
-  maxWeek: 9,
+  maxWeek: 10,
   selectedDay: null,
   setSelectedWeek: (week) => set({ selectedWeek: week }),
   setMaxWeek: (week) => set({ maxWeek: week }),

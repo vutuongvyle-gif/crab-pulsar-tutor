@@ -14,7 +14,7 @@ const DAYS = [
   { dayIndex: 5, label: "Friday", nameVi: "Thứ Sáu" },
 ];
 
-const WEEKS = Array.from({ length: 9 }, (_, i) => i + 1);
+const WEEKS = WEEK_META.map((w) => w.week);
 
 export default function CurriculumExplorer() {
   const [selectedWeek, setSelectedWeek] = useState<number>(1);
@@ -24,7 +24,7 @@ export default function CurriculumExplorer() {
 
   return (
     <div className="space-y-6">
-      {/* 1. Week Selector Bar (Weeks 1 to 9) */}
+      {/* 1. Week Selector Bar (all weeks) */}
       <div className="flex items-center gap-2 overflow-x-auto border-b border-slate-200 pb-2">
         {WEEKS.map((w) => {
           const isActive = selectedWeek === w;

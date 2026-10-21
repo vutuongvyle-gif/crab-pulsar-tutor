@@ -7,6 +7,7 @@ import { BookOpenText, Calculator, CheckCircle2, ChevronLeft, ChevronRight, Flas
 import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
+import { lessonDayKey } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
 import { useActiveStudentStore } from "@/store/activeStudentStore";
 import { useParentViewStore } from "@/store/parentViewStore";
@@ -222,7 +223,7 @@ export default function Sidebar() {
               const Icon = SUBJECT_ICON[lesson.subject];
               const title = localizeLesson(lesson, locale).title;
               const isActive = isParentMode
-                ? selectedDay === lesson.day.toLowerCase()
+                ? selectedDay === lessonDayKey(lesson)
                 : pathname === `/lesson/${lesson.id}`;
 
               const inner = (
@@ -233,7 +234,10 @@ export default function Sidebar() {
                     }`}
                   />
                   <span className="flex-1">
-                    <span className="block text-xs font-semibold text-slate-400">{lesson.day}</span>
+                    <span className="block text-xs font-semibold text-slate-400">
+                      {lesson.day}
+                      {lesson.session === 2 && " · S2"}
+                    </span>
                     <span
                       className={`block leading-snug ${
                         isActive
@@ -264,7 +268,7 @@ export default function Sidebar() {
                   <button
                     key={lesson.id}
                     type="button"
-                    onClick={() => selectDay(lesson.day)}
+                    onClick={() => selectDay(lessonDayKey(lesson))}
                     aria-current={isActive ? "true" : undefined}
                     className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
                       isActive

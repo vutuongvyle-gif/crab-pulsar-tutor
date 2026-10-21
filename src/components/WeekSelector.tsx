@@ -33,7 +33,7 @@ export default function WeekSelector({
   onChange: (week: number) => void;
   /**
    * Optional upper bound for navigation. Defaults to `currentWeek` (the student-facing lock).
-   * The parent/teacher portal passes 9 so every seeded week can be inspected.
+   * The parent/teacher portal passes the last seeded week so every seeded week can be inspected.
    */
   maxWeek?: number;
   /**

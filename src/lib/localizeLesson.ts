@@ -93,6 +93,7 @@ export function localizeLesson(lesson: Lesson, locale: Locale): Lesson {
       interactive: localizeInteractive(lesson.visualModel.interactive, locale),
     },
     conceptCheck: {
+      ...lesson.conceptCheck,
       multipleChoice: lesson.conceptCheck.multipleChoice.map((item) => localizeMultipleChoice(item, locale)),
       flashcards: lesson.conceptCheck.flashcards.map((card) => localizeFlashcard(card, locale)),
     },

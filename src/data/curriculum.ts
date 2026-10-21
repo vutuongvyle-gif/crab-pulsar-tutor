@@ -1,4 +1,6 @@
 import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types/curriculum";
+import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
+import { DAY_ORDER } from "@/lib/weeks";
 
 /**
  * Theme metadata for each seeded week — see the Weekly Progress Hub (src/components/
@@ -81,6 +83,13 @@ export const WEEK_META: WeekMeta[] = [
     // No verified English-language video specific to this topic — falls back to the Concept
     // Summary instead of reusing Week 3's unrelated "Order of Operations" video.
     videos: { en: "", vi: "ffsPzLahVzQ" },
+  },
+  {
+    week: 10,
+    title: "Energy Systems & Capstone Mission",
+    titleVi: "Hệ thống năng lượng & Nhiệm vụ tổng hợp",
+    theme: "Modules 5–7 wrap-up: renewables, microgrids, space power and a capstone mission.",
+    themeVi: "Tổng kết Module 5–7: năng lượng tái tạo, lưới điện nhỏ, nguồn điện không gian và nhiệm vụ tổng hợp.",
   },
 ];
 
@@ -2329,10 +2338,10 @@ const WEEK3_LESSONS: Lesson[] = [
       "Strengthen a persuasive paragraph by addressing a counterargument before restating your own position.",
     ],
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "Incorporating opposing viewpoints",
+      videoUrlEn: "msHjgIsYOkU",
       videoUrlVi: "",
-      durationMinutes: 0,
+      durationMinutes: 6,
     },
     visualModel: {
       description:
@@ -7330,6 +7339,15 @@ const WEEK9_LESSONS: Lesson[] = [
 ];
 
 LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESSONS, ...WEEK7_LESSONS, ...WEEK8_LESSONS, ...WEEK9_LESSONS);
+
+// Modules 5–7: second sessions (Weeks 3–9 Fri/Sat/Sun) and Week 10. Sorted so every week stays in
+// Monday–Sunday order with session 2 right after session 1 (Array.sort is stable, so existing
+// lessons keep their relative order).
+LESSONS.push(...MODULES_5_7_LESSONS);
+LESSONS.sort(
+  (a, b) =>
+    a.week - b.week || DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day) || (a.session ?? 1) - (b.session ?? 1)
+);
 
 export function getLessonById(id: string): Lesson | undefined {
   return LESSONS.find((lesson) => lesson.id === id);
