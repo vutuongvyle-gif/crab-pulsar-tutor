@@ -10,6 +10,8 @@ import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercis
 import { formatBookRefLabel } from "@/lib/formatBookRef";
 import { getWeekDateRange, lessonDayKey, resolveCurrentWeek } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
+import { useParentViewStore } from "@/store/parentViewStore";
+import { useProgressStore } from "@/store/progressStore";
 import WeekSelector from "@/components/WeekSelector";
 import { extractYouTubeId } from "@/lib/youtube";
 import MathText from "@/components/MathText";
@@ -495,10 +497,19 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
   const visualDescription = isVi
     ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
     : lesson.visualModel.description;
-  const bankExercises = getBankExercisesForLesson(lesson.week, lesson.day);
+  const bankExercises = getBankExercisesForLesson(lesson.week, lesson.day, lesson.session);
   const existingPracticeCount =
     lesson.practice.kind === "worksheet" ? lesson.practice.worksheet.problems.length : lesson.practice.items.length;
   const { practiceBankExercises, printBankExercises } = splitBankExercises(bankExercises, existingPracticeCount);
+
+  // The student's saved practice answers (synced from the cloud by the Sidebar in parent mode) —
+  // only when a real student is picked in the portal's dropdown, not the "Admin" option.
+  const selectedStudentId = useParentViewStore((s) => s.selectedStudentId);
+  const studentAnswers = useProgressStore((s) => {
+    if (!selectedStudentId || selectedStudentId === "admin") return undefined;
+    const attempts = s.attemptsByStudent[selectedStudentId] ?? [];
+    return [...attempts].reverse().find((a) => a.lessonId === lesson.id);
+  });
 
   return (
     <div className="space-y-6">
@@ -697,6 +708,16 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                 <li key={item.id} className="text-sm text-slate-700">
                   <span className="font-semibold">{i + 1}.</span>{" "}
                   <MathText text={isVi ? item.promptVi ?? item.prompt : item.prompt} />
+                  {studentAnswers && (
+                    <div className="mt-1 rounded-lg border border-sky-100 bg-sky-50 px-2.5 py-1.5 text-xs text-sky-900">
+                      <span className="font-semibold">{isVi ? "Bài làm của học sinh:" : "Student's answer:"}</span>{" "}
+                      {studentAnswers.answers?.[item.id]?.trim() ? (
+                        <span className="whitespace-pre-wrap">{studentAnswers.answers[item.id]}</span>
+                      ) : (
+                        <em className="text-slate-400">{isVi ? "Chưa lưu bài làm." : "No answer saved."}</em>
+                      )}
+                    </div>
+                  )}
                   {item.sampleAnswer && (
                     <span className="ml-2 rounded bg-emerald-50 px-1.5 py-0.5 text-xs text-emerald-700">
                       {isVi ? "Mẫu:" : "Sample:"} {item.sampleAnswer}

@@ -2392,9 +2392,6 @@ const WEEK3_LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 36,
-      exerciseNumber: "Exercise 4C — Counterarguments & Rebuttals",
       description:
         "Read each opposing viewpoint, then write a rebuttal that responds to it using a signal phrase.",
       items: [
@@ -2443,7 +2440,13 @@ const WEEK3_LESSONS: Lesson[] = [
       "Giải tìm số chưa biết $x$ trong biểu thức nhiều bước.",
       "Dùng phép tính ngược để tách $x$.",
     ],
-    video: weekVideo(3, "Solving for x with Order of Operations", "Tìm x với thứ tự phép tính", 12),
+    video: {
+      title: "Solving for x with Order of Operations",
+      titleVi: "Tìm x với thứ tự phép tính",
+      videoUrlEn: "https://www.youtube.com/watch?v=a9npgVG85pY",
+      videoUrlVi: "https://www.youtube.com/watch?v=oKDYNYjQYYY&list=PL3yjsAgvkjdTZI-IF513yHVV30YQamFNC",
+      durationMinutes: 12,
+    },
     visualModel: {
       description:
         "To find $x$, undo operations in reverse order. Example: $2x + 3 = 11 \\Rightarrow 2x = 8 \\Rightarrow x = 4$.",
@@ -2542,7 +2545,13 @@ const WEEK3_LESSONS: Lesson[] = [
       "Chuyển tình huống thực tế thành biểu thức nhiều bước.",
       "Áp dụng BEDMAS để giải và diễn giải đáp số theo ngữ cảnh.",
     ],
-    video: weekVideo(3, "Order of Operations Word Problems", "Bài toán thực tế về thứ tự phép tính", 11),
+    video: {
+      title: "Order of Operations Word Problems",
+      titleVi: "Bài toán thực tế về thứ tự phép tính",
+      videoUrlEn: "https://www.youtube.com/watch?v=xjsDTPJcgVc",
+      videoUrlVi: "https://www.youtube.com/watch?v=VVbfWzRmbZg&list=PLqcCOZrA1NA24sbMddKb_VjS6djO3vreY",
+      durationMinutes: 11,
+    },
     visualModel: {
       description:
         "Model the situation with an expression, then evaluate. Example: 3 tickets at \\$8 each plus a \\$5 booking fee is $3 \\times 8 + 5 = 29$.",
