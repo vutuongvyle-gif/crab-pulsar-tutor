@@ -4,8 +4,8 @@ import type { Lesson } from "@/types/curriculum";
  * Modules 5–7 (Aerospace, Space Weather, Energy): a second session on every Fri/Sat/Sun of Weeks
  * 3–9 plus a new Week 10 (Mon–Sun). Converted from data-import/modules_5_7_curriculum.json.
  *
- * Content is Vietnamese-only for now (English translations pending), so it sits in the main text
- * fields. `video` only holds YouTube URLs (the player embeds those); every curated suggestion —
+ * Lesson titles are bilingual (`title` EN, `titleVi` VI); all other text is Vietnamese-only for now
+ * (English translations pending) and sits in the main text fields. `video` only holds YouTube URLs (the player embeds those); every curated suggestion —
  * including ones with no URL yet — lives in `media`, with `verified: false` marking those still
  * to be sourced. No URL here was invented.
  */
@@ -18,7 +18,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 3 · Term 4",
     "date": "2026-10-23",
     "subject": "stem",
-    "title": "Các dạng năng lượng & định luật bảo toàn năng lượng",
+    "title": "Forms of Energy & the Law of Conservation of Energy",
+    "titleVi": "Các dạng năng lượng & định luật bảo toàn năng lượng",
     "learningIntentions": [],
     "video": {
       "title": "OpenStax Physics Concept Trailer – Potential and Kinetic Energy",
@@ -258,7 +259,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 3 · Term 4",
     "date": "2026-10-24",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Ván trượt năng lượng",
+    "title": "Virtual Lab: Energy Skate Park",
+    "titleVi": "Phòng thí nghiệm ảo: Ván trượt năng lượng",
     "learningIntentions": [],
     "video": {
       "title": "OpenStax Physics Concept Trailer – Potential and Kinetic Energy",
@@ -489,7 +491,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 3 · Term 4",
     "date": "2026-10-25",
     "subject": "stem",
-    "title": "Kỹ sư năng lượng: Chuỗi chuyển hóa & hiệu suất",
+    "title": "Energy Engineer: Transformation Chains & Efficiency",
+    "titleVi": "Kỹ sư năng lượng: Chuỗi chuyển hóa & hiệu suất",
     "learningIntentions": [],
     "video": {
       "title": "OpenStax Physics Concept Trailer – Potential and Kinetic Energy",
@@ -720,7 +723,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 4 · Term 4",
     "date": "2026-10-30",
     "subject": "stem",
-    "title": "Lực đẩy tên lửa & định luật III Newton",
+    "title": "Rocket Thrust & Newton's Third Law",
+    "titleVi": "Lực đẩy tên lửa & định luật III Newton",
     "learningIntentions": [],
     "video": {
       "title": "Lực đẩy tên lửa & định luật III Newton",
@@ -950,7 +954,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 4 · Term 4",
     "date": "2026-10-31",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Trọng lực & quỹ đạo",
+    "title": "Virtual Lab: Gravity & Orbits",
+    "titleVi": "Phòng thí nghiệm ảo: Trọng lực & quỹ đạo",
     "learningIntentions": [],
     "video": {
       "title": "Why Don't Satellites Fall out of the Sky?",
@@ -1181,7 +1186,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 4 · Term 4",
     "date": "2026-11-01",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Phóng vệ tinh lên quỹ đạo",
+    "title": "Hands-on Engineer: Launching a Satellite into Orbit",
+    "titleVi": "Kỹ sư thực chiến: Phóng vệ tinh lên quỹ đạo",
     "learningIntentions": [],
     "video": {
       "title": "Why Don't Satellites Fall out of the Sky?",
@@ -1411,7 +1417,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 5 · Term 4",
     "date": "2026-11-06",
     "subject": "stem",
-    "title": "Vật liệu chịu nhiệt & tấm chắn nhiệt của tàu vũ trụ",
+    "title": "Heat-Resistant Materials & Spacecraft Heat Shields",
+    "titleVi": "Vật liệu chịu nhiệt & tấm chắn nhiệt của tàu vũ trụ",
     "learningIntentions": [],
     "video": {
       "title": "Vật liệu chịu nhiệt & tấm chắn nhiệt của tàu vũ trụ",
@@ -1641,7 +1648,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 5 · Term 4",
     "date": "2026-11-07",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Thiết kế rover thăm dò Sao Hỏa",
+    "title": "Virtual Lab: Designing a Mars Rover",
+    "titleVi": "Phòng thí nghiệm ảo: Thiết kế rover thăm dò Sao Hỏa",
     "learningIntentions": [],
     "video": {
       "title": "Phòng thí nghiệm ảo: Thiết kế rover thăm dò Sao Hỏa",
@@ -1871,7 +1879,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 5 · Term 4",
     "date": "2026-11-08",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Rác vũ trụ & ESA Clean Space",
+    "title": "Hands-on Engineer: Space Debris & ESA Clean Space",
+    "titleVi": "Kỹ sư thực chiến: Rác vũ trụ & ESA Clean Space",
     "learningIntentions": [],
     "video": {
       "title": "Clean Space: the challenge of space debris",
@@ -2109,7 +2118,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 6 · Term 4",
     "date": "2026-11-13",
     "subject": "stem",
-    "title": "Trạm ISS & hệ thống hỗ trợ sự sống ECLSS",
+    "title": "The ISS & the ECLSS Life-Support System",
+    "titleVi": "Trạm ISS & hệ thống hỗ trợ sự sống ECLSS",
     "learningIntentions": [],
     "video": {
       "title": "Trạm ISS & hệ thống hỗ trợ sự sống ECLSS",
@@ -2366,7 +2376,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 6 · Term 4",
     "date": "2026-11-14",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Cân bằng oxy – nước – CO₂",
+    "title": "Virtual Lab: Balancing Oxygen, Water & CO₂",
+    "titleVi": "Phòng thí nghiệm ảo: Cân bằng oxy – nước – CO₂",
     "learningIntentions": [],
     "video": {
       "title": "Phòng thí nghiệm ảo: Cân bằng oxy – nước – CO₂",
@@ -2613,7 +2624,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 6 · Term 4",
     "date": "2026-11-15",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Thiết kế trạm cho sứ mệnh dài ngày",
+    "title": "Hands-on Engineer: Designing a Habitat for a Long Mission",
+    "titleVi": "Kỹ sư thực chiến: Thiết kế trạm cho sứ mệnh dài ngày",
     "learningIntentions": [],
     "video": {
       "title": "Kỹ sư thực chiến: Thiết kế trạm cho sứ mệnh dài ngày",
@@ -2865,7 +2877,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 7 · Term 4",
     "date": "2026-11-20",
     "subject": "stem",
-    "title": "Khí tượng không gian: Gió Mặt Trời, bão Mặt Trời & CME",
+    "title": "Space Weather: Solar Wind, Solar Storms & CMEs",
+    "titleVi": "Khí tượng không gian: Gió Mặt Trời, bão Mặt Trời & CME",
     "learningIntentions": [],
     "video": {
       "title": "Khí tượng không gian: Gió Mặt Trời, bão Mặt Trời & CME",
@@ -3093,7 +3106,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 7 · Term 4",
     "date": "2026-11-21",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Theo dõi Mặt Trời như nhà dự báo",
+    "title": "Virtual Lab: Watching the Sun Like a Forecaster",
+    "titleVi": "Phòng thí nghiệm ảo: Theo dõi Mặt Trời như nhà dự báo",
     "learningIntentions": [],
     "video": {
       "title": "Phòng thí nghiệm ảo: Theo dõi Mặt Trời như nhà dự báo",
@@ -3322,7 +3336,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 7 · Term 4",
     "date": "2026-11-22",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Bảo vệ lưới điện & vệ tinh khỏi bão Mặt Trời",
+    "title": "Hands-on Engineer: Protecting Power Grids & Satellites from Solar Storms",
+    "titleVi": "Kỹ sư thực chiến: Bảo vệ lưới điện & vệ tinh khỏi bão Mặt Trời",
     "learningIntentions": [],
     "video": {
       "title": "Kỹ sư thực chiến: Bảo vệ lưới điện & vệ tinh khỏi bão Mặt Trời",
@@ -3553,7 +3568,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 8 · Term 4",
     "date": "2026-11-27",
     "subject": "stem",
-    "title": "Từ trường Trái Đất – tấm khiên vô hình",
+    "title": "Earth's Magnetic Field: the Invisible Shield",
+    "titleVi": "Từ trường Trái Đất – tấm khiên vô hình",
     "learningIntentions": [],
     "video": {
       "title": "Từ trường Trái Đất – tấm khiên vô hình",
@@ -3793,7 +3809,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 8 · Term 4",
     "date": "2026-11-28",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Nam châm, la bàn & đường sức từ",
+    "title": "Virtual Lab: Magnets, Compasses & Field Lines",
+    "titleVi": "Phòng thí nghiệm ảo: Nam châm, la bàn & đường sức từ",
     "learningIntentions": [],
     "video": {
       "title": "Phòng thí nghiệm ảo: Nam châm, la bàn & đường sức từ",
@@ -4034,7 +4051,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 8 · Term 4",
     "date": "2026-11-29",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Giải mã & dự báo cực quang",
+    "title": "Hands-on Engineer: Decoding & Forecasting Auroras",
+    "titleVi": "Kỹ sư thực chiến: Giải mã & dự báo cực quang",
     "learningIntentions": [],
     "video": {
       "title": "Kỹ sư thực chiến: Giải mã & dự báo cực quang",
@@ -4273,7 +4291,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 9 · Term 4",
     "date": "2026-12-04",
     "subject": "stem",
-    "title": "Các tầng khí quyển & tầng đối lưu",
+    "title": "Layers of the Atmosphere & the Troposphere",
+    "titleVi": "Các tầng khí quyển & tầng đối lưu",
     "learningIntentions": [],
     "video": {
       "title": "Các tầng khí quyển & tầng đối lưu",
@@ -4501,7 +4520,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 9 · Term 4",
     "date": "2026-12-05",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Hiệu ứng nhà kính",
+    "title": "Virtual Lab: The Greenhouse Effect",
+    "titleVi": "Phòng thí nghiệm ảo: Hiệu ứng nhà kính",
     "learningIntentions": [],
     "video": {
       "title": "Phòng thí nghiệm ảo: Hiệu ứng nhà kính",
@@ -4732,7 +4752,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 9 · Term 4",
     "date": "2026-12-06",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Vệ tinh quan sát Trái Đất & dự báo thời tiết",
+    "title": "Hands-on Engineer: Earth-Observation Satellites & Weather Forecasting",
+    "titleVi": "Kỹ sư thực chiến: Vệ tinh quan sát Trái Đất & dự báo thời tiết",
     "learningIntentions": [],
     "video": {
       "title": "Why Don't Satellites Fall out of the Sky?",
@@ -4970,7 +4991,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-07",
     "subject": "stem",
-    "title": "Năng lượng tái tạo trên Trái Đất",
+    "title": "Renewable Energy on Earth",
+    "titleVi": "Năng lượng tái tạo trên Trái Đất",
     "learningIntentions": [],
     "video": {
       "title": "How do solar panels work? – Richard Komp",
@@ -5210,7 +5232,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-08",
     "subject": "stem",
-    "title": "Phòng thí nghiệm ảo: Xây hệ thống năng lượng",
+    "title": "Virtual Lab: Building an Energy System",
+    "titleVi": "Phòng thí nghiệm ảo: Xây hệ thống năng lượng",
     "learningIntentions": [],
     "video": {
       "title": "How do solar panels work? – Richard Komp",
@@ -5441,7 +5464,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-09",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Thiết kế lưới điện mini cho trường học",
+    "title": "Hands-on Engineer: Designing a School Microgrid",
+    "titleVi": "Kỹ sư thực chiến: Thiết kế lưới điện mini cho trường học",
     "learningIntentions": [],
     "video": {
       "title": "How do solar panels work? – Richard Komp",
@@ -5683,7 +5707,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-10",
     "subject": "stem",
-    "title": "Pin mặt trời trên trạm vũ trụ & vệ tinh",
+    "title": "Solar Panels on Space Stations & Satellites",
+    "titleVi": "Pin mặt trời trên trạm vũ trụ & vệ tinh",
     "learningIntentions": [],
     "video": {
       "title": "How do solar panels work? – Richard Komp",
@@ -5928,7 +5953,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-11",
     "subject": "stem",
-    "title": "RTG – nguồn điện cho tàu thăm dò xa Mặt Trời",
+    "title": "RTGs: Power for Probes Far from the Sun",
+    "titleVi": "RTG – nguồn điện cho tàu thăm dò xa Mặt Trời",
     "learningIntentions": [],
     "video": {
       "title": "RTG – nguồn điện cho tàu thăm dò xa Mặt Trời",
@@ -6173,7 +6199,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-12",
     "subject": "stem",
-    "title": "Kỹ sư thực chiến: Ngân sách năng lượng & bảo vệ vệ tinh khi bão Mặt Trời",
+    "title": "Hands-on Engineer: Power Budgets & Protecting Satellites in a Solar Storm",
+    "titleVi": "Kỹ sư thực chiến: Ngân sách năng lượng & bảo vệ vệ tinh khi bão Mặt Trời",
     "learningIntentions": [],
     "video": {
       "title": "How do solar panels work? – Richard Komp",
@@ -6404,7 +6431,8 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "weekLabel": "Week 10 · Term 4",
     "date": "2026-12-13",
     "subject": "stem",
-    "title": "Dự án tổng hợp: Thiết kế sứ mệnh của em",
+    "title": "Capstone Project: Design Your Own Mission",
+    "titleVi": "Dự án tổng hợp: Thiết kế sứ mệnh của em",
     "learningIntentions": [],
     "video": {
       "title": "Why Don't Satellites Fall out of the Sky?",

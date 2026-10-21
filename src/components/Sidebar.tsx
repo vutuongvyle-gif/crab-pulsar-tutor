@@ -133,7 +133,7 @@ export default function Sidebar() {
         <span className="font-semibold text-slate-700 group-hover:text-violet-700">{t("sidebarAiMathTutor")}</span>
       </Link>
 
-      <nav className="flex flex-col gap-3">
+      <nav className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
         <div className="flex items-center justify-between gap-1 px-2">
           <button
             type="button"
