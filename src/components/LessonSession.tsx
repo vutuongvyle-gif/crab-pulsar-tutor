@@ -480,7 +480,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
               <BookMarked className="h-4 w-4 text-sky-600" /> {t("lessonVisualModel")}
             </p>
-            <p className="text-sm leading-relaxed text-slate-600">{displayLesson.visualModel.description}</p>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{displayLesson.visualModel.description}</p>
             {displayLesson.visualModel.interactive?.kind === "number-line" && (
               <div className="mt-4">
                 <NaturalNumberLine
@@ -545,6 +545,18 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           {lesson.media && <MediaLinks media={lesson.media} locale={locale} />}
 
           {lesson.simulator && <SimulatorCard simulator={lesson.simulator} locale={locale} />}
+
+          {lesson.links?.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex w-fit items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700"
+            >
+              {locale === "vi" && link.labelVi ? link.labelVi : link.label}
+            </a>
+          ))}
 
           {lesson.visualModel.glossary.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">

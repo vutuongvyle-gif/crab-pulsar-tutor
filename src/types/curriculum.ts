@@ -342,4 +342,6 @@ export interface Lesson {
   /** All curated media suggestions, including ones with no URL yet (see `video` for the playable slot). */
   media?: CuratedMedia[];
   simulator?: Simulator;
+  /** Extra links that open in a new tab (e.g. a standalone page under /public). */
+  links?: { label: string; labelVi?: string; href: string }[];
 }
