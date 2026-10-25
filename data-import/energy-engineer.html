@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energy Engineer: Transformation Chains &amp; Efficiency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EEF3F5; --surface:#FFFFFF; --surface2:#E3ECEF; --ink:#10242B; --muted:#445D67; --line:#C4D2D8;
+  --brand:#2438C7; --brand-ink:#FFFFFF; --in:#F0A202; --useful:#00806D; --waste:#E4572E; --waste-ink:#B3360F;
+  --ke:#2C6BBF; --good:#0B7A3E; --bad:#B3261E; --good-bg:#E3F4EA; --bad-bg:#FBE7E4;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0D1A1F; --surface:#142830; --surface2:#1B343D; --ink:#E6F0F3; --muted:#9DB4BC; --line:#2B4650;
+    --brand:#8EA0FF; --brand-ink:#0B1230; --in:#FFC24B; --useful:#2DD4B5; --waste:#FF7A59; --waste-ink:#FF8F72;
+    --ke:#6FA8F0; --good:#58D68D; --bad:#FF8A80; --good-bg:#12361F; --bad-bg:#40201C;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1A1F; --surface:#142830; --surface2:#1B343D; --ink:#E6F0F3; --muted:#9DB4BC; --line:#2B4650;
+  --brand:#8EA0FF; --brand-ink:#0B1230; --in:#FFC24B; --useful:#2DD4B5; --waste:#FF7A59; --waste-ink:#FF8F72;
+  --ke:#6FA8F0; --good:#58D68D; --bad:#FF8A80; --good-bg:#12361F; --bad-bg:#40201C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-weight:700;font-size:clamp(34px,6.2vw,64px)}
+h2{font-weight:700;font-size:clamp(26px,4vw,38px)}
+h3{font-weight:700;font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px;overflow-x:auto}
+header.top strong{font:700 17px var(--display);white-space:nowrap}
+header.top nav{display:flex;gap:4px;margin-left:auto}
+header.top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+header.top nav a:hover{background:var(--surface2)}
+
+.hero{padding:44px 0 8px}
+.hero p.lead{font-size:20px;margin-top:18px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.hero .panel{margin-top:28px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.seg legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;font-size:15px;background:var(--surface);cursor:pointer}
+.seg input:checked+span{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.seg input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+.caption{margin:14px 0 0;font-size:17px}
+.scroll{overflow-x:auto;margin:16px -4px 0;padding:0 4px}
+.scroll svg{display:block;min-width:620px;width:100%;height:auto}
+
+section.block{padding:64px 0 0}
+section.block>.wrap>p.intro{margin-top:12px;color:var(--muted);font-size:18px}
+
+/* sankey svg text */
+.t-name{font:700 13px var(--display);fill:var(--ink)}
+.t-sub{font:12px var(--body);fill:var(--muted)}
+.t-val{font:700 14px var(--body);fill:var(--ink)}
+.t-waste{font:700 13px var(--body);fill:var(--waste-ink)}
+.t-use{font:700 14px var(--body);fill:var(--useful)}
+.node{fill:var(--ink)}
+.sh{animation:sweep 3.4s linear infinite}
+@keyframes sweep{from{transform:translateX(-220px)}to{transform:translateX(var(--sw,900px))}}
+@media (prefers-reduced-motion:reduce){.sh{animation:none;opacity:0}html{scroll-behavior:auto}}
+
+/* lecture */
+.chapters{display:grid;gap:18px;margin-top:28px}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.chapter header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chapter .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 16px var(--display)}
+.chapter .dur{margin-left:auto;color:var(--muted);font-size:15px}
+.key{border-left:5px solid var(--in);background:var(--surface2);padding:12px 16px;border-radius:0 10px 10px 0;font-weight:700;margin:0;max-width:none}
+.btn{font:700 15px var(--body);background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{padding:6px 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);font-size:15px}
+.chips li b{display:block;font-size:15px}
+.chips li i{font-style:normal;color:var(--muted);font-size:14px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.chain .lab{width:100%;font-weight:700;font-size:15px;margin-top:6px}
+.chain .nd{background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 12px;font-weight:700;font-size:15px}
+.chain .ar{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted);min-width:70px}
+.chain .ar::after{content:"";display:block;width:100%;height:2px;background:var(--in);margin-top:2px;position:relative}
+.eq{font:700 clamp(18px,3vw,24px)/1.3 var(--display);background:var(--surface2);border-radius:10px;padding:14px 18px}
+.fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.fixes li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.fixes b{display:block}
+details.gloss{margin-top:22px}
+details.gloss summary{cursor:pointer;font-weight:700}
+dl.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 22px;margin:14px 0 0}
+dl.g dt{font-weight:700}
+dl.g dt i{font-style:normal;font-weight:400;color:var(--muted)}
+dl.g dd{margin:2px 0 0;color:var(--muted);font-size:16px}
+
+/* checks and quiz */
+.check{border:1.5px dashed var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.check h3{font-size:17px;margin-bottom:8px}
+.opts{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;font:400 17px/1.4 var(--body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--surface2);font-size:16px}
+.fb p{margin:0 0 .6em;max-width:none}
+.fb p:last-child{margin:0}
+.fb .v-right{color:var(--good);font-weight:700}
+.fb .v-wrong{color:var(--bad);font-weight:700}
+.qmeta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:15px;color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-weight:700;color:var(--ink);font-size:14px}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+.dots i.cur{outline:2px solid var(--brand);outline-offset:2px}
+.dots i.ok{background:var(--good)}
+.dots i.no{background:var(--bad)}
+.qtext{font:700 21px/1.35 var(--display);margin:0 0 4px;max-width:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.score{font:700 clamp(40px,8vw,64px)/1 var(--display)}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tiers div{border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.review{display:grid;gap:12px;margin-top:14px}
+.review article{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.review article p{max-width:none;margin:0 0 .4em;font-size:16px}
+
+/* sims */
+.sim{margin-top:22px}
+.sim h3{font-size:24px}
+.sim .try{color:var(--muted);margin:6px 0 16px;max-width:70ch}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 24px;margin-bottom:6px}
+.ctrl label.t{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:4px}
+.ctrl label.t output{color:var(--brand);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--brand);height:28px}
+.stat{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:14px}
+.stat div{min-width:120px}
+.stat b{display:block;font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.lamp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;align-items:center;margin:12px 0}
+.lamp .nm{font-weight:700;font-size:16px;line-height:1.25}
+.lamp .nm small{display:block;font-weight:400;color:var(--muted)}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--surface2)}
+.bar i{display:block;height:100%}
+.bar .u{background:var(--useful)}
+.bar .w{background:var(--waste)}
+.lamp .num{grid-column:2;font-size:16px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:560px){.lamp{grid-template-columns:1fr}.lamp .num{grid-column:1}}
+.pend svg{display:block;width:100%;height:auto;max-height:320px}
+.pend .g{fill:none;stroke:var(--line)}
+.ax{font:12px var(--body);fill:var(--muted)}
+
+/* project */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.cols ul,.cols ol{margin:8px 0 0;padding-left:22px}
+.cols li{margin-bottom:6px}
+.safety{border-left:5px solid var(--waste);background:var(--surface2);border-radius:0 12px 12px 0;padding:16px 18px}
+.steps{margin:10px 0 0;padding-left:24px}
+.steps li{margin-bottom:8px;padding-left:4px;max-width:70ch}
+.tbl{overflow-x:auto;margin-top:14px;position:relative}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td input[type=text],td input[type=number]{width:100%;font:400 16px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:6px 8px}
+td input[type=number]{max-width:84px}
+td.calc{font-weight:700;font-variant-numeric:tabular-nums}
+.cmp{display:grid;gap:6px;margin-top:14px}
+.cmp div{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px}
+.cmp .trk{height:20px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.cmp .trk i{display:block;height:100%;background:var(--useful)}
+.cmp .best .trk i{background:var(--in)}
+footer{padding:56px 0 48px;color:var(--muted);font-size:15px}
+footer p{max-width:80ch}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <strong>Energy Engineer</strong>
+  <nav aria-label="Sections">
+    <a href="#lecture">Lecture</a><a href="#simulators">Simulators</a><a href="#practice">Practice quiz</a><a href="#project">Project</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1>Where does the energy go?</h1>
+  <p class="lead">Year 8 · Transformation chains and efficiency. Pick a lamp and see how much of 100 joules becomes light.</p>
+  <div class="panel">
+    <fieldset class="seg" id="heroSeg"><legend>Lamp type</legend></fieldset>
+    <div class="scroll"><div id="heroSankey"></div></div>
+    <p class="caption" id="heroCap" aria-live="polite"></p>
+  </div>
+</div>
+
+<section class="block" id="lecture"><div class="wrap">
+  <h2>Lecture</h2>
+  <p class="intro" id="lecIntro"></p>
+  <div class="chapters" id="chapters"></div>
+  <details class="gloss"><summary>Key terms (English · Tiếng Việt)</summary><dl class="g" id="gloss"></dl></details>
+</div></section>
+
+<section class="block" id="simulators"><div class="wrap">
+  <h2>Simulators</h2>
+  <p class="intro">Change one thing at a time and watch what happens to the useful and wasted energy.</p>
+
+  <div class="panel sim" id="simA">
+    <h3>Chain builder</h3>
+    <p class="try">Choose where the energy comes from and what it powers. The arrows are drawn to scale, so thin arrows mean most of the energy was wasted. Try coal with a filament lamp, then swap in an LED.</p>
+    <div class="ctrls">
+      <fieldset class="seg" id="srcSeg"><legend>Energy source</legend></fieldset>
+      <fieldset class="seg" id="appSeg"><legend>Appliance</legend></fieldset>
+      <div class="ctrl"><label class="t" for="inJ">Energy at the source <output id="inJout"></output></label><input type="range" id="inJ" min="200" max="2000" step="100" value="1000"></div>
+    </div>
+    <div class="scroll"><div id="chainSankey"></div></div>
+    <div class="stat" aria-live="polite">
+      <div><b id="aEff"></b><span>overall efficiency</span></div>
+      <div><b id="aUse"></b><span>useful energy</span></div>
+      <div><b id="aWaste"></b><span>wasted energy</span></div>
+    </div>
+    <p class="caption" id="aNote"></p>
+  </div>
+
+  <div class="panel sim" id="simB">
+    <h3>Lamp running costs</h3>
+    <p class="try">All three lamps give the same 3 W of light. Move the sliders and compare the energy each one needs. The teal part of each bar is the light you wanted; the orange-red part is heat.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label class="t" for="hrs">Hours switched on <output id="hrsOut"></output></label><input type="range" id="hrs" min="0" max="5000" step="100" value="1000"></div>
+      <div class="ctrl"><label class="t" for="price">Electricity price <output id="priceOut"></output></label><input type="range" id="price" min="20" max="50" step="1" value="30"></div>
+    </div>
+    <div id="lamps" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:var(--useful)"></i>Useful: light</span><span><i style="background:var(--waste)"></i>Wasted: heat</span></div>
+    <p class="caption" id="bNote"></p>
+  </div>
+
+  <div class="panel sim pend" id="simC">
+    <h3>Pendulum: where does the energy go?</h3>
+    <p class="try">Press Start with no friction: the stack never shrinks. Then add friction and watch thermal energy (red) grow while the total stays level.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label class="t" for="ang">Release angle <output id="angOut"></output></label><input type="range" id="ang" min="20" max="80" step="5" value="60"></div>
+      <div class="ctrl"><label class="t" for="fric">Friction and air resistance <output id="fricOut"></output></label><input type="range" id="fric" min="0" max="0.5" step="0.01" value="0.12"></div>
+    </div>
+    <div class="row" style="margin:0 0 8px"><button class="btn" id="pStart" type="button">Start</button><button class="btn ghost" id="pReset" type="button">Reset</button></div>
+    <svg id="pSvg" viewBox="0 0 700 300" role="img" aria-label="A pendulum on the left and a stacked graph over time on the right showing gravitational potential, kinetic and thermal energy."></svg>
+    <div class="stat" aria-live="off">
+      <div><b id="eG">0</b><span>gravitational potential (J)</span></div>
+      <div><b id="eK">0</b><span>kinetic (J)</span></div>
+      <div><b id="eT">0</b><span>thermal (J)</span></div>
+      <div><b id="eS">0</b><span>total (J)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="practice"><div class="wrap">
+  <h2>Practice quiz</h2>
+  <p class="intro">Ten questions: three to warm up, four to apply, three to stretch. Use the hint if you’re stuck.</p>
+  <div class="panel" id="quiz" style="margin-top:22px"></div>
+</div></section>
+
+<section class="block" id="project"><div class="wrap">
+  <h2 id="pTitle"></h2>
+  <p class="intro" id="pDrive"></p>
+  <div class="cols">
+    <div class="panel"><h3>You will need</h3><ul id="pMat"></ul><p style="margin:12px 0 0;color:var(--muted)" id="pTime"></p></div>
+    <div class="safety"><h3>Stay safe</h3><ul id="pSafe" style="margin:8px 0 0;padding-left:22px"></ul></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>Method</h3><ol class="steps" id="pSteps"></ol></div>
+
+  <div class="panel" style="margin-top:18px" id="lab">
+    <h3>Data Lab</h3>
+    <p class="try" style="color:var(--muted);margin:6px 0 0">Enter heights in centimetres. Efficiency = average rebound ÷ drop height × 100%, because gravitational potential energy is proportional to height.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Show</th><th>Ball</th><th>Surface</th><th>Drop (cm)</th><th>Rebound 1</th><th>Rebound 2</th><th>Rebound 3</th><th>Average</th><th>Efficiency</th><th>Wasted</th><th><span class="sr">Remove</span></th></tr></thead>
+      <tbody id="labBody"></tbody>
+    </table></div>
+    <div class="row"><button class="btn" id="addRow" type="button">Add a surface</button><button class="btn ghost" id="loadEx" type="button">Load example numbers</button><button class="btn ghost" id="clearAll" type="button">Clear all</button></div>
+    <div class="cmp" id="cmp" aria-live="polite"></div>
+    <h3 style="margin-top:22px;font-size:18px" id="labSankeyTitle">Sankey for the selected surface</h3>
+    <div class="scroll"><div id="labSankey"></div></div>
+    <p class="caption" id="labCap" aria-live="polite"></p>
+  </div>
+
+  <div class="cols">
+    <div class="panel"><h3>Analyse it</h3><ol id="pAna"></ol></div>
+    <div class="panel"><h3>Success criteria</h3><ul id="pCrit"></ul></div>
+    <div class="panel"><h3>Engineer’s report</h3><ol id="pRep"></ol></div>
+    <div class="panel"><h3>Stretch</h3><ul id="pExt"></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Efficiency values are rounded teaching figures; real devices vary. The running-cost simulator uses a made-up price you can change. Lamp comparison assumes equal light output of 3 W.</p>
+</div></footer>
+
+<script>
+const DATA = {"subject": "Energy & Engineering", "topic_name": "Energy Engineer: Transformation Chains & Efficiency", "year_level": 8, "concept_brief": "Energy is never created or destroyed; it is transformed from one form to another, often through a chain of several devices. In every step some energy ends up in a form we did not want, usually thermal energy spreading into the surroundings. Engineers measure how well a device does its job with efficiency (useful energy out ÷ total energy in × 100%), draw the energy story as a Sankey diagram, and multiply stage efficiencies to judge a whole chain. Then they redesign the chain to waste less.", "glossary": [{"term": "Energy", "vi": "Năng lượng", "meaning": "The ability to make things change or move. Measured in joules (J)."}, {"term": "Conservation of energy", "vi": "Định luật bảo toàn năng lượng", "meaning": "Energy cannot be created or destroyed, only transferred or transformed."}, {"term": "Transformation chain", "vi": "Chuỗi chuyển hoá năng lượng", "meaning": "The ordered list of energy forms (and devices) from the source to the final output."}, {"term": "Useful energy", "vi": "Năng lượng có ích", "meaning": "The energy output we actually wanted from a device."}, {"term": "Wasted energy", "vi": "Năng lượng hao phí", "meaning": "Energy transformed into forms we did not want, usually heat or sound."}, {"term": "Dissipate", "vi": "Tản mát", "meaning": "To spread out into the surroundings so it is too thin to use again."}, {"term": "Efficiency", "vi": "Hiệu suất", "meaning": "Useful energy out ÷ total energy in × 100%."}, {"term": "Sankey diagram", "vi": "Biểu đồ Sankey", "meaning": "An energy diagram where the width of each arrow is proportional to the amount of energy."}, {"term": "Thermal energy", "vi": "Nhiệt năng", "meaning": "Energy of the random motion of particles; what we feel as heat."}, {"term": "Kinetic energy", "vi": "Động năng", "meaning": "Energy of movement."}, {"term": "Gravitational potential energy", "vi": "Thế năng trọng trường", "meaning": "Energy stored because of height above the ground."}, {"term": "Chemical energy", "vi": "Hoá năng", "meaning": "Energy stored in fuels, food and batteries."}, {"term": "Joule (J) and kilowatt-hour (kWh)", "vi": "Jun và kilô-oát giờ", "meaning": "Two units of energy. 1 kWh = 3 600 000 J. A 1 kW device running for 1 hour uses 1 kWh."}], "video_lecture": [{"id": "L1", "title": "Energy never disappears", "duration_s": 40, "narration": "Every time something moves, glows, heats up or makes a sound, energy is involved. Here is the big rule engineers build everything on: energy cannot be created or destroyed. It can only be transferred from one place to another, or transformed from one form to another. A rolling ball slows down and stops, but its energy has not vanished. It has become thermal energy in the floor and the air.", "key_point": "Conservation of energy: the total stays the same, only the form changes.", "visual": "A ball bounces; a stacked energy bar shifts between gravitational potential, kinetic and thermal while its total height stays level.", "diagram": {"type": "forms", "items": [{"name": "Chemical", "vi": "Hoá năng", "example": "battery, fuel, food"}, {"name": "Gravitational potential", "vi": "Thế năng trọng trường", "example": "water behind a dam"}, {"name": "Kinetic", "vi": "Động năng", "example": "a moving car"}, {"name": "Elastic potential", "vi": "Thế năng đàn hồi", "example": "a stretched spring"}, {"name": "Thermal", "vi": "Nhiệt năng", "example": "a hot kettle"}, {"name": "Electrical", "vi": "Điện năng", "example": "current in a wire"}, {"name": "Light", "vi": "Quang năng", "example": "a lamp, the Sun"}, {"name": "Sound", "vi": "Âm năng", "example": "a speaker"}]}}, {"id": "L2", "title": "Transformation chains", "duration_s": 55, "narration": "Energy often changes form more than once. We show this as a transformation chain. In a torch, chemical energy stored in the battery becomes electrical energy, and the bulb turns that into light, plus some heat. A coal power station has a longer chain: chemical energy in coal becomes thermal energy in steam, then kinetic energy in a spinning turbine, then electrical energy in the generator. To write a chain, name the energy form at each stage, and the device that does the changing.", "key_point": "Write a chain as form → device → form, and always include the waste.", "visual": "Two chains build left to right, each device lighting up as its arrow draws in; small heat shimmers drift off every device.", "diagram": {"type": "chains", "chains": [{"label": "Torch", "nodes": ["Chemical", "Electrical", "Light + heat"], "devices": ["Battery", "Bulb"]}, {"label": "Coal power station", "nodes": ["Chemical", "Thermal", "Kinetic", "Electrical"], "devices": ["Boiler", "Turbine", "Generator"]}]}}, {"id": "L3", "title": "Useful or wasted?", "duration_s": 45, "narration": "In every step, some energy ends up in a form we did not want, usually thermal energy that spreads into the surroundings. We call the energy we wanted useful, and the rest wasted. Wasted energy is not destroyed. It is just spread so thinly, as warm air or a warm engine, that we cannot easily use it again. Touch a phone charger after an hour and you can feel the waste.", "key_point": "Useful energy out + wasted energy out = total energy in.", "visual": "A lamp glows while red heat particles drift out into the room and fade; a balance shows both outputs adding up to the input.", "diagram": {"type": "formula", "lines": ["Useful energy out + Wasted energy out = Total energy in", "Example: 100 J in = 5 J light + 95 J heat"]}}, {"id": "L4", "title": "Efficiency", "duration_s": 60, "narration": "Efficiency tells us how good a device is at turning input energy into useful output energy. Efficiency equals useful energy out, divided by total energy in, times one hundred percent. A motor takes in 500 joules of electrical energy and delivers 350 joules of useful kinetic energy. Efficiency is 350 divided by 500, which is 0.7, or 70 percent. The other 150 joules is wasted as heat and sound. Almost every real machine wastes some energy, and an engineer’s job is to waste less.", "key_point": "Efficiency (%) = useful energy out ÷ total energy in × 100", "visual": "The formula types itself out; the motor example fills in number by number and a gauge needle swings to 70 percent.", "diagram": {"type": "sankey", "config": {"input": 500, "unit": "J", "inputForm": "electrical", "finalForm": "kinetic", "stages": [{"name": "Motor", "eff": 0.7, "waste": "heat & sound"}]}}}, {"id": "L5", "title": "Reading a Sankey diagram", "duration_s": 50, "narration": "A Sankey diagram draws the energy story as arrows. The width of each arrow is proportional to the amount of energy. The arrow coming in is the total energy in. It splits into one arrow that carries on as useful energy, and another that bends away as wasted energy. The widths must add up: the wide arrow in equals useful plus wasted out. If the useful arrow is thin, the device is inefficient.", "key_point": "Arrow width = amount of energy. Width in = useful width + wasted width.", "visual": "A filament lamp Sankey draws in; the arrow splits, and a ruler overlay shows the two outputs adding up to the input.", "diagram": {"type": "sankey", "config": {"input": 100, "unit": "J", "inputForm": "electrical", "finalForm": "light", "stages": [{"name": "Filament lamp", "eff": 0.05, "waste": "heat"}]}}}, {"id": "L6", "title": "Chains multiply", "duration_s": 65, "narration": "When energy passes through several devices, each one wastes a share. To find the overall efficiency, multiply the efficiency of every step. Take a hydroelectric station: the turbine and generator together are 90 percent efficient, and the power lines are 90 percent. Multiply 0.9 by 0.9 and you get 0.81, so only 81 percent of the falling water’s energy reaches the town. Now follow coal all the way to a filament bulb. After the boiler, turbine, generator, power lines and the bulb itself, less than two percent of the energy in the coal becomes light.", "key_point": "Overall efficiency = stage 1 × stage 2 × stage 3 × …", "visual": "The coal-to-filament Sankey draws in stage by stage while the running product counts down on screen to 1.6 percent.", "diagram": {"type": "sankey", "config": {"input": 1000, "unit": "J", "inputForm": "chemical", "finalForm": "light", "stages": [{"name": "Boiler", "eff": 0.9, "waste": "heat"}, {"name": "Turbine", "eff": 0.4, "waste": "heat & sound"}, {"name": "Generator", "eff": 0.95, "waste": "heat"}, {"name": "Power lines", "eff": 0.92, "waste": "heat"}, {"name": "Filament lamp", "eff": 0.05, "waste": "heat"}]}}}, {"id": "L7", "title": "Engineers fight waste", "duration_s": 55, "narration": "Engineers raise efficiency by attacking the waste. Oil on moving parts cuts friction heat. Insulation stops heat escaping from kettles and houses. Streamlined shapes reduce air resistance. LED lamps make far more light from the same electricity. Regenerative braking in electric cars turns kinetic energy back into electrical energy instead of heat in the brakes. Choosing a better energy source matters too: in Aotearoa New Zealand, hydro, geothermal and wind generate a large share of our electricity. Your mission is to measure the waste, then design it down.", "key_point": "Find where the energy leaks, then plug the biggest leak first.", "visual": "Five before-and-after Sankeys flick past, each with a thinner waste arrow; the last frame points to the hands-on project.", "diagram": {"type": "list", "items": [{"fix": "Lubrication", "cuts": "friction heat in moving parts"}, {"fix": "Insulation", "cuts": "heat escaping from kettles and buildings"}, {"fix": "Streamlining", "cuts": "air resistance on cars, bikes and planes"}, {"fix": "LED lighting", "cuts": "heat from lamps"}, {"fix": "Regenerative braking", "cuts": "kinetic energy lost as brake heat"}]}}], "concept_checks": [{"id": "CC_1", "type": "mcq", "question": "Which transformation chain correctly describes a torch (flashlight)?", "options": ["Electrical → chemical → light", "Chemical → electrical → light + heat", "Light → electrical → chemical", "Kinetic → electrical → light"], "correct_answer": "Chemical → electrical → light + heat", "diagnostic_insight": "Students often start the chain at the wrong end (the switch or the bulb) or forget that the bulb also gives off thermal energy. The source is the stored chemical energy in the battery."}, {"id": "CC_2", "type": "true_false", "question": "A machine is 80% efficient, so the other 20% of the energy disappears. True or false?", "options": ["True", "False"], "correct_answer": "False", "diagnostic_insight": "Confuses ‘lost’ with ‘destroyed’. The 20% is transformed into wasted forms such as heat and sound. Total energy out always equals total energy in."}, {"id": "CC_3", "type": "scenario", "question": "A drone engineer compares two motors. Motor A: 400 J in, 300 J useful. Motor B: 200 J in, 160 J useful. To get the longest battery life, which should she choose?", "options": ["Motor A, because it gives more useful energy (300 J)", "Motor B, because it is 80% efficient and A is only 75%", "Either, because both waste about the same amount", "Motor A, because it takes in more energy"], "correct_answer": "Motor B, because it is 80% efficient and A is only 75%", "diagnostic_insight": "Tests whether the student compares the ratio (efficiency) instead of the raw useful output. A: 300 ÷ 400 = 75%. B: 160 ÷ 200 = 80%."}], "practice_questions": [{"id": "PQ_01", "difficulty": "foundation", "type": "multiple_choice", "question": "Which statement best describes the law of conservation of energy?", "options": ["A. Power stations create new energy from fuel.", "B. Friction destroys energy.", "C. Energy cannot be created or destroyed, only transformed or transferred.", "D. Energy runs out when a machine stops."], "correct_answer": "C", "distractor_analysis": {"why_wrong_answers_fail": "Power stations transform stored energy; they do not create it. Friction transforms kinetic energy into thermal energy; it does not destroy it. A machine that stops has turned its energy into forms we can’t easily use, not erased it."}, "socratic_hint": "A skateboard rolls to a stop. If its kinetic energy is not destroyed, where could it have gone?", "step_by_step_solution": "1. The total amount of energy in a closed system stays constant. 2. Energy can only change form or move somewhere else. 3. So the answer is C."}, {"id": "PQ_02", "difficulty": "foundation", "type": "multiple_choice", "question": "Wood burns in a campfire. What is the main energy transformation?", "options": ["A. Thermal → chemical", "B. Chemical → thermal + light", "C. Kinetic → thermal", "D. Elastic → light"], "correct_answer": "B", "distractor_analysis": {"why_wrong_answers_fail": "A runs the chain backwards. C and D name energy forms that a campfire does not start with: the wood is not moving or stretched."}, "socratic_hint": "What kind of energy is stored in wood before it burns, and what do you feel standing next to the fire?", "step_by_step_solution": "1. Wood stores chemical energy. 2. Burning releases it as thermal energy (heat) and light. 3. So the chain is chemical → thermal + light: B."}, {"id": "PQ_03", "difficulty": "foundation", "type": "multiple_choice", "question": "Which formula gives the efficiency of a device?", "options": ["A. useful energy out ÷ total energy in × 100%", "B. total energy in ÷ useful energy out × 100%", "C. wasted energy ÷ useful energy out × 100%", "D. useful energy out × total energy in"], "correct_answer": "A", "distractor_analysis": {"why_wrong_answers_fail": "B is upside down and would give more than 100%. C compares waste with useful output, which is not a share of the input. D multiplies instead of dividing."}, "socratic_hint": "Efficiency is ‘how much of what went in came out as the thing I wanted?’. Which quantity goes on the bottom of that fraction?", "step_by_step_solution": "1. Efficiency is a fraction of the input. 2. The part we want is useful energy out; the whole is total energy in. 3. Efficiency = useful out ÷ total in × 100%: A."}, {"id": "PQ_04", "difficulty": "application", "type": "numerical", "question": "A motor takes in 500 J of electrical energy and delivers 350 J of useful kinetic energy. What is its efficiency?", "options": ["A. 30%", "B. 70%", "C. 143%", "D. 35%"], "correct_answer": "B", "distractor_analysis": {"why_wrong_answers_fail": "30% is the wasted share (150 ÷ 500). 143% comes from dividing the wrong way round (500 ÷ 350); a real machine can never be above 100% efficient. 35% drops a zero from 350."}, "socratic_hint": "Put the useful number on top and the total input on the bottom. Is your answer below 100%?", "step_by_step_solution": "1. Useful out = 350 J, total in = 500 J. 2. Efficiency = 350 ÷ 500 × 100% = 0.70 × 100% = 70%. 3. Answer: B."}, {"id": "PQ_05", "difficulty": "application", "type": "multiple_choice", "question": "A Sankey diagram for an electric kettle shows 2000 J going in and 1800 J ending up as thermal energy in the water. How much energy is wasted, and how efficient is the kettle?", "options": ["A. 200 J wasted, 90% efficient", "B. 200 J wasted, 10% efficient", "C. 1800 J wasted, 90% efficient", "D. 3800 J wasted, 10% efficient"], "correct_answer": "A", "distractor_analysis": {"why_wrong_answers_fail": "B swaps the useful and wasted shares. C calls the useful energy ‘wasted’. D adds the numbers together, but useful + wasted must equal the 2000 J input."}, "socratic_hint": "Useful + wasted = total in. If 1800 J is useful, what is left of the 2000 J?", "step_by_step_solution": "1. Wasted = 2000 − 1800 = 200 J. 2. Efficiency = 1800 ÷ 2000 × 100% = 90%. 3. Answer: A."}, {"id": "PQ_06", "difficulty": "application", "type": "numerical", "question": "In a hydro station, the turbine and generator together are 90% efficient and the power lines are 90% efficient. How much of 1000 J of falling-water energy reaches the town as electrical energy?", "options": ["A. 900 J", "B. 810 J", "C. 800 J", "D. 1000 J"], "correct_answer": "B", "distractor_analysis": {"why_wrong_answers_fail": "900 J counts only one stage. 800 J subtracts 10% twice from the original, but the second 10% loss applies to what is left after the first stage. 1000 J ignores the waste entirely."}, "socratic_hint": "After the first stage you have 900 J. The power lines then waste 10% of that 900 J, not of 1000 J.", "step_by_step_solution": "1. Stage 1: 1000 × 0.90 = 900 J. 2. Stage 2: 900 × 0.90 = 810 J. 3. Overall efficiency 0.9 × 0.9 = 81%, so 810 J. Answer: B."}, {"id": "PQ_07", "difficulty": "application", "type": "numerical", "question": "A 60 W filament lamp (5% efficient) and a 7.5 W LED lamp (40% efficient) both give the same 3 W of light. Each runs for 100 hours. How much more energy does the filament lamp use? (1 kWh = 1 kW running for 1 hour.)", "options": ["A. 52.5 kWh", "B. 5.25 kWh", "C. 0.525 kWh", "D. 6 kWh"], "correct_answer": "B", "distractor_analysis": {"why_wrong_answers_fail": "52.5 and 0.525 are decimal-place slips from converting watts to kilowatts. 6 kWh is only the filament lamp’s total, without subtracting the LED’s 0.75 kWh."}, "socratic_hint": "Convert watts to kilowatts first (divide by 1000), then multiply by hours for each lamp, then subtract.", "step_by_step_solution": "1. Filament: 0.060 kW × 100 h = 6.0 kWh. 2. LED: 0.0075 kW × 100 h = 0.75 kWh. 3. Difference: 6.0 − 0.75 = 5.25 kWh. Answer: B. Check: 5% of 60 W = 3 W and 40% of 7.5 W = 3 W, so the light is equal."}, {"id": "PQ_08", "difficulty": "challenge", "type": "multiple_choice", "question": "A ball dropped from 1.00 m rebounds to 0.64 m. Treating gravitational potential energy as the useful output of the bounce, what is the efficiency and where did the rest of the energy go?", "options": ["A. 64%; the rest stays stored in the ball for ever", "B. 64%; the rest became thermal energy and sound (and a little heat in the air)", "C. 36%; the rest was destroyed on impact", "D. 80%; the rest became kinetic energy"], "correct_answer": "B", "distractor_analysis": {"why_wrong_answers_fail": "A ball that has stopped deforming stores nothing extra. Energy is never destroyed (C). 80% is the square root of 0.64, which is the speed ratio, not the energy ratio (D)."}, "socratic_hint": "Gravitational potential energy is proportional to height. If the height drops to 64% of the start, what happens to the energy?", "step_by_step_solution": "1. GPE ∝ height, so useful ÷ total = 0.64 ÷ 1.00 = 64%. 2. The other 36% is wasted. 3. It becomes thermal energy in the ball and floor, plus sound. Answer: B."}, {"id": "PQ_09", "difficulty": "challenge", "type": "multiple_choice", "question": "A petrol car turns about 25% of its fuel’s energy into motion. An electric car’s chain after the power station is: power lines 92%, charger and battery 90%, motor 90%. The power station is 90% efficient if hydro, or 35% if coal. Which statement do these numbers support?", "options": ["A. Hydro-powered: about 67% overall; coal-powered: about 26%. The energy source matters a lot.", "B. Both are about 90% because the motor is 90% efficient.", "C. Both are about 67% because the car is the same.", "D. Hydro-powered: about 26%; coal-powered: about 67%."], "correct_answer": "A", "distractor_analysis": {"why_wrong_answers_fail": "B and C ignore that every stage in the chain wastes energy, including the power station. D swaps the two power stations."}, "socratic_hint": "Multiply every stage from the energy source to the wheels. Which stage is different between the two cars?", "step_by_step_solution": "1. Hydro: 0.90 × 0.92 × 0.90 × 0.90 = 0.67, about 67%. 2. Coal: 0.35 × 0.92 × 0.90 × 0.90 = 0.26, about 26%. 3. A coal-charged electric car is only about as efficient overall as a petrol car (25%), while a hydro-charged one is far better. Answer: A."}, {"id": "PQ_10", "difficulty": "challenge", "type": "multiple_choice", "question": "A pendulum swings a little lower on each swing until it stops. Which statement is correct?", "options": ["A. The total energy decreases because energy is destroyed by air resistance.", "B. Gravitational potential + kinetic energy decreases, but the total including thermal energy in the air and pivot stays constant.", "C. The total energy increases because heat is added.", "D. The kinetic energy at the bottom of the swing gets bigger each swing."], "correct_answer": "B", "distractor_analysis": {"why_wrong_answers_fail": "Energy is never destroyed (A) or created (C). If the swing gets lower, the kinetic energy at the bottom gets smaller, not bigger (D)."}, "socratic_hint": "Open the pendulum simulator and raise the friction. Watch the red area at the bottom of the graph. What happens to the total height of the stack?", "step_by_step_solution": "1. Each swing, a little energy is transformed into thermal energy in the air and pivot. 2. So GPE + KE shrinks. 3. But GPE + KE + thermal stays equal to the starting energy. Answer: B."}], "hands_on_project": {"title": "Bounce Lab: Engineer the Landing Pad", "driving_question": "Which surface wastes the least energy when a ball bounces, and can you design a surface that wastes more, or less, on purpose?", "estimated_time": "Two sessions of about 40 minutes", "materials": ["One or two balls (tennis ball, rubber ball, football)", "Metre ruler or tape measure, and masking tape", "A wall or door frame to stick the ruler on", "Phone with slow-motion video (optional but helpful)", "Test surfaces: hard floor or tiles, carpet, wooden board, folded towel or foam", "Building scraps for your own pad: cardboard, bubble wrap, sponge, cloth"], "safety": ["Drop the ball; do not throw it. Keep drop height at 1 m or below.", "Stay on the ground. Never stand on a chair or table to drop from higher.", "Keep feet and other people clear of the landing area, and tidy up stray balls.", "Only drop the ball, never a phone or anything breakable."], "steps": ["Predict. Write which surface you think will give the highest bounce and why, using the words ‘energy’ and ‘transformed’.", "Set up. Tape the ruler upright on a wall. Mark the 100 cm line. The bottom of the ball starts level with that mark.", "Record. Prop your phone side-on at the ball’s height with the ruler in frame, or ask a partner to watch at eye level.", "Test. Drop the ball onto the first surface and record the height of the first rebound. Do 3 trials per surface.", "Enter your numbers in the Data Lab below. It works out the average rebound and the efficiency (rebound ÷ drop × 100%).", "Engineer. Choose a goal: a spring pad that wastes the least energy, or a safe-landing pad that absorbs the most. Build it from the scraps, predict its efficiency, then test it.", "Draw the Sankey diagram for your best and worst surfaces (the Data Lab can draw one for you to copy).", "Write your one-page engineer’s report using the headings below."], "analysis_questions": ["Which surface had the highest efficiency, and by how many percentage points did it beat the lowest?", "Name at least two forms the ‘missing’ energy was transformed into when the ball hit the surface.", "Even on a perfect surface the rebound is lower than the drop height. Give two reasons.", "How consistent were your three trials? What would you change to make the test fairer?", "Write the full transformation chain for one bounce, from the held ball to the rebound peak."], "success_criteria": ["Prediction explained using energy ideas", "Fair test: same ball, same drop height, three trials per surface", "Efficiency calculated correctly for every surface", "Sankey diagram with widths drawn to scale and labels on useful and wasted energy", "Conclusion that names where the wasted energy went", "Evaluation with at least one improvement to the method or the pad"], "extension": ["Square-root check: speed ratio e = √(rebound ÷ drop). Why is it bigger than the energy efficiency?", "Repeat from 50 cm and 100 cm. Does efficiency change with drop height?", "Find the pad design that gives the lowest rebound, and explain how it turns kinetic energy into thermal energy."], "engineer_report_headings": ["Question", "Prediction and why", "Method (with a labelled photo or sketch)", "Results table and efficiency", "Sankey diagram", "Conclusion: where did the energy go?", "Improve it: what would you change next?"]}};
+</script>
+<script>
+(function(){
+'use strict';
+const D = DATA;
+const $ = (s,r)=> (r||document).querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let uid = 0;
+
+function num(v){
+  const a = Math.abs(v);
+  let s;
+  if(a >= 100) s = String(Math.round(v));
+  else if(a >= 10) s = (Math.round(v*10)/10).toFixed(1).replace(/\.0$/,'');
+  else s = (Math.round(v*100)/100).toFixed(2).replace(/0$/,'').replace(/\.0$/,'');
+  return s;
+}
+function fmt(v,unit){ return num(v) + (unit === '%' ? '%' : ' ' + unit); }
+function pct(x){ const p = x*100; return (p >= 10 ? Math.round(p) : Math.round(p*10)/10) + '%'; }
+
+/* ---------- Sankey ---------- */
+function sankey(host, cfg){
+  const id = ++uid;
+  const unit = cfg.unit || 'J';
+  const stages = cfg.stages;
+  const n = stages.length;
+  const L = Math.min(300, Math.max(130, Math.round(600/n)));
+  const x0 = 34, y0 = 72, H = 150, yEnd = y0 + H + 80;
+  const W = x0 + n*L + 190, HT = yEnd + 66;
+  const E = [cfg.input];
+  stages.forEach(s => E.push(E[E.length-1]*s.eff));
+  const th = E.map(e => Math.max(1.6, H*e/cfg.input));
+  let main = '', waste = '', texts = '', clip = '';
+  const xs = i => x0 + i*L;
+  for(let i=0;i<n;i++){
+    const a = xs(i), b = xs(i+1), st = a + 0.3*L;
+    const top = y0, bot0 = y0 + th[i], bot1 = y0 + th[i+1];
+    const d = `M${a},${top} L${b},${top} L${b},${bot1} C${b-0.35*L},${bot1} ${st+0.35*L},${bot0} ${st},${bot0} L${a},${bot0} Z`;
+    main += `<path d="${d}" fill="url(#gm${id})"/>`; clip += `<path d="${d}"/>`;
+    const w = th[i] - th[i+1];
+    if(w > 0.6){
+      const xe = st + 0.38*L, aa = bot1, bb = bot0;
+      const r = `M${st},${aa} C${xe+w},${aa} ${xe+w},${aa+(yEnd-aa)*.5} ${xe+w},${yEnd} L${xe},${yEnd} C${xe},${bb+(yEnd-bb)*.5} ${xe},${bb} ${st},${bb} Z`;
+      waste += `<path d="${r}" fill="var(--waste)" opacity=".9"/>`; clip += `<path d="${r}"/>`;
+      const wv = E[i] - E[i+1];
+      texts += `<text class="t-waste" x="${xe+w/2}" y="${yEnd+18}" text-anchor="middle">${esc(fmt(wv,unit))}</text>`
+             + `<text class="t-sub" x="${xe+w/2}" y="${yEnd+34}" text-anchor="middle">${esc(s_(stages[i].waste||'heat'))}</text>`;
+    }
+    texts += `<text class="t-name" x="${a+L*0.5-(L<160?0:0)}" y="16" text-anchor="middle">${esc(stages[i].name)}</text>`
+           + `<text class="t-sub" x="${a+L*0.5}" y="32" text-anchor="middle">${pct(stages[i].eff)} efficient</text>`;
+  }
+  function s_(t){ return t; }
+  let nodes = '';
+  for(let i=0;i<=n;i++){
+    nodes += `<rect class="node" x="${xs(i)-2}" y="${y0-5}" width="4" height="${th[i]+10}" rx="1"/>`;
+    const form = i===0 ? (cfg.inputForm||'') : (stages[i-1].to || (i===n ? (cfg.finalForm||'') : ''));
+    if(i<n){
+      texts += `<text class="t-val" x="${xs(i)+8}" y="${y0-24}">${esc(fmt(E[i],unit))}</text>`;
+      if(form) texts += `<text class="t-sub" x="${xs(i)+8}" y="${y0-8}">${esc(form)}</text>`;
+    }
+  }
+  const xN = xs(n), tN = th[n];
+  const stub = `<path d="M${xN},${y0} L${xN+34},${y0} L${xN+34},${y0+tN} L${xN},${y0+tN} Z" fill="var(--useful)"/>`
+    + `<path d="M${xN+34},${y0+tN/2-Math.max(10,tN/2+6)} L${xN+54},${y0+tN/2} L${xN+34},${y0+tN/2+Math.max(10,tN/2+6)} Z" fill="var(--useful)"/>`;
+  texts += `<text class="t-use" x="${xN+62}" y="${y0+tN/2-2}">${esc(fmt(E[n],unit))}</text>`
+         + `<text class="t-sub" x="${xN+62}" y="${y0+tN/2+14}">useful ${esc(cfg.finalForm||'')}</text>`;
+  const gx2 = xN;
+  const svg = `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="${esc(cfg.label||'Sankey diagram')}" style="--sw:${W}px">
+    <defs>
+      <linearGradient id="gm${id}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${gx2}" y2="0"><stop offset="0" stop-color="var(--in)"/><stop offset="1" stop-color="var(--useful)"/></linearGradient>
+      <linearGradient id="gs${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="cp${id}">${clip}</clipPath>
+    </defs>
+    ${waste}${main}${stub}
+    <g clip-path="url(#cp${id})"><rect class="sh" x="0" y="0" width="200" height="${HT}" fill="url(#gs${id})"/></g>
+    ${nodes}${texts}</svg>`;
+  host.innerHTML = svg;
+  return {E, input:cfg.input, out:E[n], eff:E[n]/cfg.input, waste:cfg.input-E[n]};
+}
+
+/* ---------- hero ---------- */
+const BULBS = [
+  {id:'fil', name:'Filament', eff:.05, label:'Filament lamp'},
+  {id:'cfl', name:'CFL', eff:.20, label:'CFL lamp'},
+  {id:'led', name:'LED', eff:.40, label:'LED lamp'}
+];
+function radios(host, name, items, checked, onChange){
+  items.forEach(it=>{
+    const l = document.createElement('label');
+    l.innerHTML = `<input type="radio" name="${name}" value="${it.id}"${it.id===checked?' checked':''}><span>${esc(it.name)}</span>`;
+    l.querySelector('input').addEventListener('change', ()=>onChange(it.id));
+    host.appendChild(l);
+  });
+}
+function drawHero(id){
+  const b = BULBS.find(x=>x.id===id);
+  const r = sankey($('#heroSankey'),{input:100,unit:'J',inputForm:'electrical',finalForm:'light',label:`${b.label}: 100 joules in, ${num(100*b.eff)} joules of light out, ${num(100-100*b.eff)} joules of heat.`,stages:[{name:b.label,eff:b.eff,waste:'heat'}]});
+  $('#heroCap').textContent = `Of every 100 J of electricity, the ${b.label.toLowerCase()} turns ${num(r.out)} J into light. The other ${num(r.waste)} J warms the room.`;
+}
+radios($('#heroSeg'),'bulb',BULBS,'fil',drawHero);
+drawHero('fil');
+
+/* ---------- lecture ---------- */
+const mins = Math.round(D.video_lecture.reduce((a,c)=>a+c.duration_s,0)/60);
+$('#lecIntro').textContent = `${D.video_lecture.length} short chapters, about ${mins} minutes to read or listen to. ${D.concept_brief}`;
+function renderDiagram(dg){
+  const box = document.createElement('div');
+  if(dg.type==='forms'){
+    box.innerHTML = '<ul class="chips">' + dg.items.map(i=>`<li><b>${esc(i.name)}</b><i>${esc(i.vi)} · ${esc(i.example)}</i></li>`).join('') + '</ul>';
+  } else if(dg.type==='chains'){
+    box.innerHTML = dg.chains.map(c=>{
+      let h = `<div class="chain"><div class="lab">${esc(c.label)}</div>`;
+      c.nodes.forEach((nd,i)=>{ h += `<span class="nd">${esc(nd)}</span>`; if(i<c.devices.length) h += `<span class="ar">${esc(c.devices[i])}</span>`; });
+      return h + '</div>';
+    }).join('');
+  } else if(dg.type==='formula'){
+    box.innerHTML = dg.lines.map(l=>`<div class="eq" style="margin-top:8px">${esc(l)}</div>`).join('');
+  } else if(dg.type==='list'){
+    box.innerHTML = '<ul class="fixes">' + dg.items.map(i=>`<li><b>${esc(i.fix)}</b>cuts ${esc(i.cuts)}</li>`).join('') + '</ul>';
+  } else if(dg.type==='sankey'){
+    box.className = 'scroll';
+    const h = document.createElement('div'); box.appendChild(h);
+    const cfg = Object.assign({}, dg.config);
+    cfg.label = 'Sankey diagram of ' + cfg.stages.map(s=>s.name).join(', ');
+    sankey(h, cfg);
+  }
+  return box;
+}
+function makeCheck(c){
+  const w = document.createElement('div'); w.className = 'check';
+  w.innerHTML = `<h3>Concept check</h3><p style="margin:0;max-width:none">${esc(c.question)}</p><div class="opts"></div><div class="fb" hidden></div>`;
+  const opts = w.querySelector('.opts'), fb = w.querySelector('.fb');
+  c.options.forEach(o=>{
+    const b = document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o;
+    b.addEventListener('click', ()=>{
+      const ok = o === c.correct_answer;
+      opts.querySelectorAll('.opt').forEach(x=>{ x.disabled = true; if(x.textContent===c.correct_answer) x.classList.add('right'); });
+      if(!ok) b.classList.add('wrong');
+      fb.hidden = false;
+      fb.innerHTML = `<p><span class="${ok?'v-right':'v-wrong'}">${ok?'Correct.':'Not quite.'}</span> ${esc(c.diagnostic_insight)}</p>`;
+    });
+    opts.appendChild(b);
+  });
+  return w;
+}
+const checksAfter = {1:0, 2:1, 3:2};
+const chapHost = $('#chapters');
+D.video_lecture.forEach((ch,i)=>{
+  const art = document.createElement('article'); art.className='panel chapter'; art.id = 'ch-'+ch.id;
+  art.innerHTML = `<header><span class="n">${i+1}</span><h3>${esc(ch.title)}</h3><span class="dur">${ch.duration_s} s</span></header><p style="margin:0">${esc(ch.narration)}</p><p class="key">${esc(ch.key_point)}</p>`;
+  art.appendChild(renderDiagram(ch.diagram));
+  if('speechSynthesis' in window){
+    const row = document.createElement('div'); row.className='row'; row.style.marginTop='0';
+    const b = document.createElement('button'); b.type='button'; b.className='btn ghost small'; b.textContent='Listen';
+    b.addEventListener('click', ()=>{
+      try{
+        const s = window.speechSynthesis;
+        if(s.speaking){ s.cancel(); document.querySelectorAll('.chapter .btn.small').forEach(x=>x.textContent='Listen'); return; }
+        const u = new SpeechSynthesisUtterance(ch.title + '. ' + ch.narration); u.lang='en-NZ'; u.rate=.95;
+        u.onend = u.onerror = ()=>{ b.textContent='Listen'; };
+        b.textContent='Stop'; s.speak(u);
+      }catch(e){}
+    });
+    row.appendChild(b); art.appendChild(row);
+  }
+  if(i in checksAfter) art.appendChild(makeCheck(D.concept_checks[checksAfter[i]]));
+  chapHost.appendChild(art);
+});
+$('#gloss').innerHTML = D.glossary.map(g=>`<div><dt>${esc(g.term)} <i>· ${esc(g.vi)}</i></dt><dd>${esc(g.meaning)}</dd></div>`).join('');
+
+/* ---------- Sim A: chain builder ---------- */
+const SOURCES = [
+  {id:'hydro', name:'Hydro dam', form:'gravitational potential', stages:[
+    {name:'Turbine',eff:.90,to:'kinetic',waste:'heat & sound'},{name:'Generator',eff:.95,to:'electrical',waste:'heat'},{name:'Power lines',eff:.92,to:'electrical',waste:'heat'}]},
+  {id:'wind', name:'Wind farm', form:'wind kinetic', stages:[
+    {name:'Rotor blades',eff:.40,to:'kinetic',waste:'heat & sound'},{name:'Generator',eff:.95,to:'electrical',waste:'heat'},{name:'Power lines',eff:.92,to:'electrical',waste:'heat'}]},
+  {id:'coal', name:'Coal station', form:'chemical', stages:[
+    {name:'Boiler',eff:.90,to:'thermal',waste:'heat'},{name:'Turbine',eff:.40,to:'kinetic',waste:'heat & sound'},{name:'Generator',eff:.95,to:'electrical',waste:'heat'},{name:'Power lines',eff:.92,to:'electrical',waste:'heat'}]},
+  {id:'solar', name:'Solar panels', form:'light', stages:[
+    {name:'Solar panel',eff:.20,to:'electrical',waste:'heat'},{name:'Inverter',eff:.96,to:'electrical',waste:'heat'},{name:'House wiring',eff:.98,to:'electrical',waste:'heat'}]}
+];
+const APPS = [
+  {id:'fil', name:'Filament lamp', eff:.05, to:'light', fin:'light', waste:'heat'},
+  {id:'cfl', name:'CFL lamp', eff:.20, to:'light', fin:'light', waste:'heat'},
+  {id:'led', name:'LED lamp', eff:.40, to:'light', fin:'light', waste:'heat'},
+  {id:'heat', name:'Electric heater', eff:1, to:'thermal', fin:'heat', waste:'none'}
+];
+const A = {src:'coal', app:'fil'};
+function drawA(){
+  const s = SOURCES.find(x=>x.id===A.src), a = APPS.find(x=>x.id===A.app);
+  const J = +$('#inJ').value; $('#inJout').textContent = J + ' J';
+  const stages = s.stages.map(x=>Object.assign({},x)).concat([{name:a.name,eff:a.eff,to:a.to,waste:a.waste}]);
+  const r = sankey($('#chainSankey'),{input:J,unit:'J',inputForm:s.form,finalForm:a.fin,label:`${s.name} powering a ${a.name}: ${num(r_(J,stages))} joules useful out of ${J}.`,stages});
+  function r_(j,st){ return st.reduce((p,x)=>p*x.eff,j); }
+  $('#aEff').textContent = pct(r.eff); $('#aUse').textContent = fmt(r.out,'J'); $('#aWaste').textContent = fmt(r.waste,'J');
+  const prod = stages.map(x=>x.eff<1? (x.eff).toString() : '1').join(' × ');
+  $('#aNote').textContent = a.id==='heat'
+    ? `A heater is the odd one out: heat is exactly what we want, so its last step wastes nothing. The losses happen earlier in the chain: ${pct(r.eff)} overall.`
+    : `Multiply every stage: ${prod} = ${(r.eff).toPrecision(2)}, so ${pct(r.eff)} of the source energy ends up as useful ${a.fin}.`;
+}
+radios($('#srcSeg'),'src',SOURCES,'coal',v=>{A.src=v;drawA();});
+radios($('#appSeg'),'app',APPS,'fil',v=>{A.app=v;drawA();});
+$('#inJ').addEventListener('input',drawA);
+drawA();
+
+/* ---------- Sim B: lamp costs ---------- */
+const LAMPS = [
+  {name:'Filament lamp', w:60, eff:.05},
+  {name:'CFL lamp', w:15, eff:.20},
+  {name:'LED lamp', w:7.5, eff:.40}
+];
+function drawB(){
+  const h = +$('#hrs').value, p = +$('#price').value;
+  $('#hrsOut').textContent = h.toLocaleString('en-NZ') + ' h'; $('#priceOut').textContent = p + ' c per kWh';
+  const maxW = LAMPS[0].w;
+  $('#lamps').innerHTML = LAMPS.map(l=>{
+    const kwh = l.w*h/1000, cost = kwh*p/100, useful = kwh*l.eff, wasted = kwh-useful;
+    return `<div class="lamp"><div class="nm">${l.name}<small>${num(l.w)} W · ${pct(l.eff)} efficient</small></div>
+      <div class="bar" style="width:${l.w/maxW*100}%"><i class="u" style="width:${l.eff*100}%"></i><i class="w" style="width:${(1-l.eff)*100}%"></i></div>
+      <div class="num"><b>${num(kwh)} kWh</b> · <b>$${cost.toFixed(2)}</b> · ${num(wasted)} kWh wasted as heat</div></div>`;
+  }).join('');
+  const f = LAMPS[0], e = LAMPS[2];
+  const saveK = (f.w-e.w)*h/1000, saveC = saveK*p/100;
+  $('#bNote').textContent = h===0 ? 'Drag the hours slider to see the running cost.' : `Over ${h.toLocaleString('en-NZ')} hours, swapping the filament lamp for an LED saves ${num(saveK)} kWh and $${saveC.toFixed(2)}, and stops ${num(saveK)} kWh of heat being made.`;
+}
+$('#hrs').addEventListener('input',drawB); $('#price').addEventListener('input',drawB); drawB();
+
+/* ---------- Sim C: pendulum ---------- */
+(function(){
+  const svg = $('#pSvg'), g = 9.8, Lm = 1, m = 0.5;
+  const P = {th:0,om:0,t:0,run:false,E0:0,hist:[],raf:0,last:0,acc:0};
+  const px = {cx:130, cy:30, len:190};
+  const GX = 300, GY = 24, GW = 370, GH = 220, WIN = 30;
+  function E0(){ return m*g*Lm*(1-Math.cos(+$('#ang').value*Math.PI/180)); }
+  function reset(){
+    cancelAnimationFrame(P.raf); P.run=false; $('#pStart').textContent='Start';
+    P.th = +$('#ang').value*Math.PI/180; P.om=0; P.t=0; P.E0=E0(); P.hist=[{t:0,g:P.E0,k:0,h:0}]; P.acc=0;
+    draw();
+  }
+  function energies(){
+    const gp = m*g*Lm*(1-Math.cos(P.th)), ke = 0.5*m*Lm*Lm*P.om*P.om;
+    let th = Math.max(0, P.E0-gp-ke); if(+$('#fric').value===0) th = 0;
+    return {g:gp,k:ke,h:th};
+  }
+  function step(dt){
+    const c = +$('#fric').value;
+    const sub = 8, h = dt/sub;
+    for(let i=0;i<sub;i++){
+      P.om += (-(g/Lm)*Math.sin(P.th) - c*P.om)*h;
+      P.th += P.om*h;
+    }
+    P.t += dt;
+  }
+  function draw(){
+    const e = energies();
+    const bx = px.cx + px.len*Math.sin(P.th), by = px.cy + px.len*Math.cos(P.th);
+    const T = P.t, t0 = Math.max(0, T-WIN);
+    const X = t => GX + (t-t0)/WIN*GW;
+    const Y = v => GY + GH - v/P.E0*GH;
+    const hs = P.hist;
+    const line = (f)=> hs.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)},${Y(f(p)).toFixed(1)}`).join(' ');
+    const area = (lo,hi)=> hs.length<2 ? '' : hs.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)},${Y(hi(p)).toFixed(1)}`).join(' ') + ' ' + hs.slice().reverse().map(p=>`L${X(p.t).toFixed(1)},${Y(lo(p)).toFixed(1)}`).join(' ') + ' Z';
+    svg.innerHTML = `
+      <line x1="${px.cx-60}" y1="${px.cy}" x2="${px.cx+60}" y2="${px.cy}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${px.cx},${px.cy} L${px.cx+px.len*Math.sin(P.th0||0)},${px.cy}" stroke="none"/>
+      <line x1="${px.cx}" y1="${px.cy}" x2="${bx}" y2="${by}" stroke="var(--muted)" stroke-width="2"/>
+      <circle cx="${bx}" cy="${by}" r="16" fill="var(--in)" stroke="var(--ink)" stroke-width="2"/>
+      <text class="ax" x="${px.cx}" y="${px.cy+px.len+44}" text-anchor="middle">time ${P.t.toFixed(1)} s</text>
+      <rect class="g" x="${GX}" y="${GY}" width="${GW}" height="${GH}"/>
+      <path d="${area(()=>0,p=>p.h)}" fill="var(--waste)"/>
+      <path d="${area(p=>p.h,p=>p.h+p.g)}" fill="var(--in)"/>
+      <path d="${area(p=>p.h+p.g,p=>p.h+p.g+p.k)}" fill="var(--ke)"/>
+      <line x1="${GX}" y1="${GY}" x2="${GX+GW}" y2="${GY}" stroke="var(--ink)" stroke-dasharray="5 4"/>
+      <text class="ax" x="${GX+GW}" y="${GY-6}" text-anchor="end">total energy: always ${num(P.E0)} J</text>
+      <text class="ax" x="${GX}" y="${GY+GH+18}">${t0.toFixed(0)} s</text><text class="ax" x="${GX+GW}" y="${GY+GH+18}" text-anchor="end">${(t0+WIN).toFixed(0)} s</text>
+      <g class="ax"><rect x="${GX+8}" y="${GY+GH+30}" width="12" height="12" fill="var(--waste)"/><text x="${GX+26}" y="${GY+GH+41}">thermal</text>
+      <rect x="${GX+98}" y="${GY+GH+30}" width="12" height="12" fill="var(--in)"/><text x="${GX+116}" y="${GY+GH+41}">gravitational potential</text>
+      <rect x="${GX+272}" y="${GY+GH+30}" width="12" height="12" fill="var(--ke)"/><text x="${GX+290}" y="${GY+GH+41}">kinetic</text></g>`;
+    $('#eG').textContent = e.g.toFixed(2); $('#eK').textContent = e.k.toFixed(2); $('#eT').textContent = e.h.toFixed(2); $('#eS').textContent = (e.g+e.k+e.h).toFixed(2);
+  }
+  function loop(ts){
+    if(!P.run) return;
+    const dt = Math.min(0.05, (ts-P.last)/1000); P.last = ts;
+    step(dt); P.acc += dt;
+    const e = energies();
+    if(P.acc >= 1/30){ P.acc = 0; P.hist.push({t:P.t,g:e.g,k:e.k,h:e.h}); if(P.hist.length>1500) P.hist.shift(); }
+    draw(); P.raf = requestAnimationFrame(loop);
+  }
+  $('#pStart').addEventListener('click',()=>{
+    if(P.run){ P.run=false; $('#pStart').textContent='Start'; cancelAnimationFrame(P.raf); return; }
+    P.run=true; $('#pStart').textContent='Pause'; P.last=performance.now(); P.raf=requestAnimationFrame(loop);
+  });
+  $('#pReset').addEventListener('click',reset);
+  $('#ang').addEventListener('input',()=>{ $('#angOut').textContent=$('#ang').value+'°'; reset(); });
+  $('#fric').addEventListener('input',()=>{ const v=+$('#fric').value; $('#fricOut').textContent = v===0?'none':v<.15?'low':v<.3?'medium':'high'; });
+  $('#angOut').textContent = $('#ang').value+'°'; $('#fricOut').textContent='low';
+  reset();
+})();
+
+/* ---------- Quiz ---------- */
+(function(){
+  const Q = D.practice_questions, host = $('#quiz');
+  const S = {i:0, ans:Array(Q.length).fill(null), hint:Array(Q.length).fill(false), done:false};
+  function dots(){ return '<div class="dots" aria-hidden="true">' + Q.map((q,i)=>`<i class="${i===S.i&&!S.done?'cur ':''}${S.ans[i]===null?'':(S.ans[i]===q.correct_answer?'ok':'no')}"></i>`).join('') + '</div>'; }
+  function render(){
+    if(S.done) return summary();
+    const q = Q[S.i], a = S.ans[S.i];
+    const label = {foundation:'Warm-up',application:'Apply it',challenge:'Stretch'}[q.difficulty];
+    host.innerHTML = `<div class="qmeta"><span>Question ${S.i+1} of ${Q.length}</span><span class="tag">${label}</span>${dots()}</div>
+      <p class="qtext">${esc(q.question)}</p><div class="opts" role="group" aria-label="Answer choices"></div>
+      <div class="row"><button class="btn ghost small" id="qHint" type="button">${S.hint[S.i]?'Hint:':'Show hint'}</button></div>
+      <div class="fb" id="qHintBox" ${S.hint[S.i]?'':'hidden'}><p>${esc(q.socratic_hint)}</p></div>
+      <div id="qFb"></div><div class="row" id="qNext"></div>`;
+    const opts = host.querySelector('.opts');
+    q.options.forEach(o=>{
+      const L = o.charAt(0), b = document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o;
+      if(a!==null){ b.disabled=true; if(L===q.correct_answer) b.classList.add('right'); else if(L===a) b.classList.add('wrong'); }
+      b.addEventListener('click',()=>{ S.ans[S.i]=L; render(); const f = host.querySelector('#qFb'); if(f) f.scrollIntoView({block:'nearest'}); });
+      opts.appendChild(b);
+    });
+    host.querySelector('#qHint').addEventListener('click',()=>{ S.hint[S.i]=true; host.querySelector('#qHintBox').hidden=false; host.querySelector('#qHint').textContent='Hint:'; });
+    if(a!==null){
+      const ok = a===q.correct_answer;
+      host.querySelector('#qFb').innerHTML = `<div class="fb" role="status"><p><span class="${ok?'v-right':'v-wrong'}">${ok?'Correct.':'Not quite. The answer is '+q.correct_answer+'.'}</span></p><p>${esc(q.step_by_step_solution)}</p>${ok?'':`<p><b>Why the other choices fail:</b> ${esc(q.distractor_analysis.why_wrong_answers_fail)}</p>`}</div>`;
+      const nx = host.querySelector('#qNext'), b = document.createElement('button'); b.type='button'; b.className='btn';
+      b.textContent = S.i<Q.length-1 ? 'Next question' : 'See my score';
+      b.addEventListener('click',()=>{ if(S.i<Q.length-1){ S.i++; render(); host.scrollIntoView({block:'start'}); } else { S.done=true; render(); host.scrollIntoView({block:'start'}); } });
+      nx.appendChild(b);
+    }
+  }
+  function summary(){
+    const right = Q.filter((q,i)=>S.ans[i]===q.correct_answer);
+    const tier = d => { const qs = Q.filter(q=>q.difficulty===d); return qs.filter(q=>S.ans[Q.indexOf(q)]===q.correct_answer).length+' / '+qs.length; };
+    const missed = Q.filter((q,i)=>S.ans[i]!==q.correct_answer);
+    host.innerHTML = `<div class="qmeta"><span>Finished</span>${dots()}</div><div class="score">${right.length} / ${Q.length}</div>
+      <div class="tiers"><div>Warm-up <b>${tier('foundation')}</b></div><div>Apply it <b>${tier('application')}</b></div><div>Stretch <b>${tier('challenge')}</b></div></div>
+      <p>${missed.length===0?'Full marks. Take the stretch: try the Bounce Lab project.':'Review the ones you missed, then retry. The simulators above show most of these ideas in action.'}</p>
+      <div class="review">${missed.map(q=>`<article><p><b>${esc(q.id.replace('PQ_','Q'))}. ${esc(q.question)}</b></p><p>Answer ${q.correct_answer}. ${esc(q.step_by_step_solution)}</p></article>`).join('')}</div>
+      <div class="row"><button class="btn" id="qRetry" type="button">Try again</button></div>`;
+    host.querySelector('#qRetry').addEventListener('click',()=>{ S.i=0; S.ans.fill(null); S.hint.fill(false); S.done=false; render(); host.scrollIntoView({block:'start'}); });
+  }
+  render();
+})();
+
+/* ---------- Project ---------- */
+(function(){
+  const p = D.hands_on_project;
+  $('#pTitle').textContent = p.title;
+  $('#pDrive').textContent = p.driving_question;
+  const li = a => a.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#pMat').innerHTML = li(p.materials); $('#pSafe').innerHTML = li(p.safety); $('#pSteps').innerHTML = li(p.steps);
+  $('#pTime').textContent = 'Time: ' + p.estimated_time + '.';
+  $('#pAna').innerHTML = li(p.analysis_questions); $('#pCrit').innerHTML = li(p.success_criteria);
+  $('#pRep').innerHTML = li(p.engineer_report_headings); $('#pExt').innerHTML = li(p.extension);
+
+  const KEY = 'energy-bounce-lab-v1';
+  let rows = [], sel = 0;
+  try{ const s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s && Array.isArray(s.rows)){ rows = s.rows; sel = s.sel||0; } }catch(e){}
+  if(!rows.length) rows = [blank()];
+  function blank(){ return {ball:'',surf:'',drop:100,r:['','','']}; }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({rows,sel})); }catch(e){} }
+  function calc(r){
+    const v = r.r.map(Number).filter((x,i)=>r.r[i]!=='' && isFinite(x) && x>=0);
+    const d = Number(r.drop);
+    if(!v.length || !(d>0)) return null;
+    const avg = v.reduce((a,b)=>a+b,0)/v.length;
+    return {avg, eff:Math.min(1,avg/d)};
+  }
+  const body = $('#labBody');
+  function build(){
+    body.innerHTML = '';
+    rows.forEach((r,i)=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><input type="radio" name="labsel" aria-label="Show Sankey for row ${i+1}" ${i===sel?'checked':''}></td>
+        <td><input type="text" data-k="ball" value="${esc(r.ball)}" placeholder="e.g. tennis ball" aria-label="Ball"></td>
+        <td><input type="text" data-k="surf" value="${esc(r.surf)}" placeholder="e.g. carpet" aria-label="Surface"></td>
+        <td><input type="number" data-k="drop" value="${esc(r.drop)}" min="1" max="150" aria-label="Drop height in centimetres"></td>
+        ${[0,1,2].map(j=>`<td><input type="number" data-k="r${j}" value="${esc(r.r[j])}" min="0" max="150" aria-label="Rebound ${j+1} in centimetres"></td>`).join('')}
+        <td class="calc" data-c="avg"></td><td class="calc" data-c="eff"></td><td class="calc" data-c="w"></td>
+        <td><button class="btn ghost small" type="button" aria-label="Remove row ${i+1}">✕</button></td>`;
+      tr.querySelectorAll('input[type=text],input[type=number]').forEach(inp=>inp.addEventListener('input',()=>{
+        const k = inp.dataset.k;
+        if(k==='ball') r.ball = inp.value; else if(k==='surf') r.surf = inp.value; else if(k==='drop') r.drop = inp.value; else r.r[+k.slice(1)] = inp.value;
+        update(); save();
+      }));
+      tr.querySelector('input[type=radio]').addEventListener('change',()=>{ sel=i; update(); save(); });
+      tr.querySelector('button').addEventListener('click',()=>{ rows.splice(i,1); if(!rows.length) rows.push(blank()); sel=Math.min(sel,rows.length-1); build(); save(); });
+      body.appendChild(tr);
+    });
+    update();
+  }
+  function update(){
+    [...body.children].forEach((tr,i)=>{
+      const c = calc(rows[i]);
+      tr.querySelector('[data-c=avg]').textContent = c ? num(c.avg)+' cm' : '–';
+      tr.querySelector('[data-c=eff]').textContent = c ? pct(c.eff) : '–';
+      tr.querySelector('[data-c=w]').textContent = c ? pct(1-c.eff) : '–';
+    });
+    const done = rows.map((r,i)=>({r,i,c:calc(r)})).filter(x=>x.c).sort((a,b)=>b.c.eff-a.c.eff);
+    $('#cmp').innerHTML = done.length ? '<h3 style="font-size:18px">Ranking, highest efficiency first</h3>' + done.map((x,k)=>`<div class="${k===0?'best':''}"><span>${esc(x.r.surf||'Surface '+(x.i+1))}${x.r.ball?' · '+esc(x.r.ball):''}</span><span class="trk"><i style="width:${x.c.eff*100}%"></i></span><b>${pct(x.c.eff)}</b></div>`).join('')
+      : '<p style="color:var(--muted);margin:0">Enter a drop height and at least one rebound to see your ranking.</p>';
+    const r = rows[sel], c = r && calc(r);
+    if(c){
+      const nm = (r.surf||'Surface '+(sel+1)) + (r.ball?' ('+r.ball+')':'');
+      $('#labSankeyTitle').textContent = 'Sankey for: ' + nm;
+      sankey($('#labSankey'),{input:100,unit:'%',inputForm:'gravitational potential at drop height',finalForm:'gravitational potential at rebound',label:`${nm}: ${num(c.eff*100)} percent returned as rebound height, ${num(100-c.eff*100)} percent wasted.`,stages:[{name:nm.length>26?nm.slice(0,24)+'…':nm,eff:c.eff,to:'',waste:'heat & sound'}]});
+      $('#labCap').textContent = `On this surface ${pct(c.eff)} of the ball’s energy came back as height. The other ${pct(1-c.eff)} was transformed into thermal energy and sound. Copy this diagram into your report.`;
+    } else {
+      $('#labSankey').innerHTML = ''; $('#labSankeyTitle').textContent = 'Sankey for the selected surface';
+      $('#labCap').textContent = 'Pick a row that has a drop height and at least one rebound, and its Sankey diagram appears here.';
+    }
+  }
+  $('#addRow').addEventListener('click',()=>{ rows.push(blank()); build(); save(); });
+  $('#clearAll').addEventListener('click',()=>{ rows=[blank()]; sel=0; build(); save(); });
+  $('#loadEx').addEventListener('click',()=>{
+    rows = [
+      {ball:'Example ball',surf:'Example: tiles',drop:100,r:['62','60','61']},
+      {ball:'Example ball',surf:'Example: carpet',drop:100,r:['30','28','31']},
+      {ball:'Example ball',surf:'Example: foam pad',drop:100,r:['12','14','13']}
+    ]; sel=0; build(); save();
+  });
+  build();
+})();
+})();
+</script>
+</body>
+</html>
