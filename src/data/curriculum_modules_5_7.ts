@@ -770,6 +770,9 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "topic": "Chủ đề 1: Chuyển hóa và bảo toàn năng lượng",
     "yearLevel": 8,
     "subjectLabel": "STEM Science – Aerospace, Space Weather & Energy",
+    "links": [
+      { "label": "Open the simulators and quiz", "href": "/sims/energy-engineer.html" }
+    ],
     "media": [
       {
         "language": "en",
