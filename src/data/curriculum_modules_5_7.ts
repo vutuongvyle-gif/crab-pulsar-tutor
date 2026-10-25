@@ -496,40 +496,133 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "learningIntentions": [],
     "video": {
       "title": "OpenStax Physics Concept Trailer – Potential and Kinetic Energy",
-      "videoUrlEn": "https://youtu.be/8_TjOq5BNo8",
+      "videoUrlEn": "",
       "videoUrlVi": "",
       "durationMinutes": 0
     },
     "visualModel": {
-      "description": "Mọi thiết bị là một chuỗi chuyển hóa năng lượng. Hiệu suất H = (năng lượng có ích ÷ năng lượng toàn phần) × 100% cho biết bao nhiêu phần trăm năng lượng được dùng đúng mục đích. Trên tàu vũ trụ, mỗi oát điện đều đắt vì phải mang theo tấm pin và pin nặng, và nhiệt hao phí khó thải ra trong chân không. Vì thế kỹ sư hàng không vũ trụ luôn chọn thiết bị hiệu suất cao.",
-      "glossary": []
+      "description": "Energy is never created or destroyed; it is transformed from one form to another, often through a chain of several devices. In every step some energy ends up in a form we did not want, usually thermal energy spreading into the surroundings. Engineers measure how well a device does its job with efficiency (useful energy out ÷ total energy in × 100%), draw the energy story as a Sankey diagram, and multiply stage efficiencies to judge a whole chain. Then they redesign the chain to waste less.\n\n1. Energy never disappears\nEvery time something moves, glows, heats up or makes a sound, energy is involved. Here is the big rule engineers build everything on: energy cannot be created or destroyed. It can only be transferred from one place to another, or transformed from one form to another. A rolling ball slows down and stops, but its energy has not vanished. It has become thermal energy in the floor and the air.\nKey point: Conservation of energy: the total stays the same, only the form changes.\n\n2. Transformation chains\nEnergy often changes form more than once. We show this as a transformation chain. In a torch, chemical energy stored in the battery becomes electrical energy, and the bulb turns that into light, plus some heat. A coal power station has a longer chain: chemical energy in coal becomes thermal energy in steam, then kinetic energy in a spinning turbine, then electrical energy in the generator. To write a chain, name the energy form at each stage, and the device that does the changing.\nKey point: Write a chain as form → device → form, and always include the waste.\n\n3. Useful or wasted?\nIn every step, some energy ends up in a form we did not want, usually thermal energy that spreads into the surroundings. We call the energy we wanted useful, and the rest wasted. Wasted energy is not destroyed. It is just spread so thinly, as warm air or a warm engine, that we cannot easily use it again. Touch a phone charger after an hour and you can feel the waste.\nKey point: Useful energy out + wasted energy out = total energy in.\n\n4. Efficiency\nEfficiency tells us how good a device is at turning input energy into useful output energy. Efficiency equals useful energy out, divided by total energy in, times one hundred percent. A motor takes in 500 joules of electrical energy and delivers 350 joules of useful kinetic energy. Efficiency is 350 divided by 500, which is 0.7, or 70 percent. The other 150 joules is wasted as heat and sound. Almost every real machine wastes some energy, and an engineer’s job is to waste less.\nKey point: Efficiency (%) = useful energy out ÷ total energy in × 100\n\n5. Reading a Sankey diagram\nA Sankey diagram draws the energy story as arrows. The width of each arrow is proportional to the amount of energy. The arrow coming in is the total energy in. It splits into one arrow that carries on as useful energy, and another that bends away as wasted energy. The widths must add up: the wide arrow in equals useful plus wasted out. If the useful arrow is thin, the device is inefficient.\nKey point: Arrow width = amount of energy. Width in = useful width + wasted width.\n\n6. Chains multiply\nWhen energy passes through several devices, each one wastes a share. To find the overall efficiency, multiply the efficiency of every step. Take a hydroelectric station: the turbine and generator together are 90 percent efficient, and the power lines are 90 percent. Multiply 0.9 by 0.9 and you get 0.81, so only 81 percent of the falling water’s energy reaches the town. Now follow coal all the way to a filament bulb. After the boiler, turbine, generator, power lines and the bulb itself, less than two percent of the energy in the coal becomes light.\nKey point: Overall efficiency = stage 1 × stage 2 × stage 3 × …\n\n7. Engineers fight waste\nEngineers raise efficiency by attacking the waste. Oil on moving parts cuts friction heat. Insulation stops heat escaping from kettles and houses. Streamlined shapes reduce air resistance. LED lamps make far more light from the same electricity. Regenerative braking in electric cars turns kinetic energy back into electrical energy instead of heat in the brakes. Choosing a better energy source matters too: in Aotearoa New Zealand, hydro, geothermal and wind generate a large share of our electricity. Your mission is to measure the waste, then design it down.\nKey point: Find where the energy leaks, then plug the biggest leak first.",
+      "glossary": [
+        {
+          "en": "Energy",
+          "vi": "Năng lượng",
+          "note": "The ability to make things change or move. Measured in joules (J)."
+        },
+        {
+          "en": "Conservation of energy",
+          "vi": "Định luật bảo toàn năng lượng",
+          "note": "Energy cannot be created or destroyed, only transferred or transformed."
+        },
+        {
+          "en": "Transformation chain",
+          "vi": "Chuỗi chuyển hoá năng lượng",
+          "note": "The ordered list of energy forms (and devices) from the source to the final output."
+        },
+        {
+          "en": "Useful energy",
+          "vi": "Năng lượng có ích",
+          "note": "The energy output we actually wanted from a device."
+        },
+        {
+          "en": "Wasted energy",
+          "vi": "Năng lượng hao phí",
+          "note": "Energy transformed into forms we did not want, usually heat or sound."
+        },
+        {
+          "en": "Dissipate",
+          "vi": "Tản mát",
+          "note": "To spread out into the surroundings so it is too thin to use again."
+        },
+        {
+          "en": "Efficiency",
+          "vi": "Hiệu suất",
+          "note": "Useful energy out ÷ total energy in × 100%."
+        },
+        {
+          "en": "Sankey diagram",
+          "vi": "Biểu đồ Sankey",
+          "note": "An energy diagram where the width of each arrow is proportional to the amount of energy."
+        },
+        {
+          "en": "Thermal energy",
+          "vi": "Nhiệt năng",
+          "note": "Energy of the random motion of particles; what we feel as heat."
+        },
+        {
+          "en": "Kinetic energy",
+          "vi": "Động năng",
+          "note": "Energy of movement."
+        },
+        {
+          "en": "Gravitational potential energy",
+          "vi": "Thế năng trọng trường",
+          "note": "Energy stored because of height above the ground."
+        },
+        {
+          "en": "Chemical energy",
+          "vi": "Hoá năng",
+          "note": "Energy stored in fuels, food and batteries."
+        },
+        {
+          "en": "Joule (J) and kilowatt-hour (kWh)",
+          "vi": "Jun và kilô-oát giờ",
+          "note": "Two units of energy. 1 kWh = 3 600 000 J. A 1 kW device running for 1 hour uses 1 kWh."
+        }
+      ],
+      "descriptionVi": "Mọi thiết bị là một chuỗi chuyển hóa năng lượng. Hiệu suất H = (năng lượng có ích ÷ năng lượng toàn phần) × 100% cho biết bao nhiêu phần trăm năng lượng được dùng đúng mục đích. Trên tàu vũ trụ, mỗi oát điện đều đắt vì phải mang theo tấm pin và pin nặng, và nhiệt hao phí khó thải ra trong chân không. Vì thế kỹ sư hàng không vũ trụ luôn chọn thiết bị hiệu suất cao."
     },
     "conceptCheck": {
       "multipleChoice": [
         {
-          "id": "w3-sun-s2-energy-chains-cc-2",
-          "prompt": "Một máy được thiết kế tốt có thể đạt hiệu suất 120%. Đúng hay Sai?",
+          "id": "w3-sun-s2-energy-chains-cc-1",
+          "prompt": "Which transformation chain correctly describes a torch (flashlight)?",
           "options": [
-            "Đúng",
-            "Sai"
+            "Electrical → chemical → light",
+            "Chemical → electrical → light + heat",
+            "Light → electrical → chemical",
+            "Kinetic → electrical → light"
           ],
           "correctIndex": 1,
-          "explanation": "Bảo toàn năng lượng: đầu ra không thể vượt đầu vào."
-        }
-      ],
-      "flashcards": [],
-      "openChecks": [
+          "explanation": "Students often start the chain at the wrong end (the switch or the bulb) or forget that the bulb also gives off thermal energy. The source is the stored chemical energy in the battery."
+        },
         {
-          "id": "w3-sun-s2-energy-chains-cc-1",
-          "question": "Công thức tính hiệu suất là gì?",
-          "answer": "H = (năng lượng có ích ÷ năng lượng toàn phần) × 100%",
-          "insight": "Nhận biết tử số là phần có ích, mẫu số là toàn phần."
+          "id": "w3-sun-s2-energy-chains-cc-2",
+          "prompt": "A machine is 80% efficient, so the other 20% of the energy disappears. True or false?",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctIndex": 1,
+          "explanation": "Confuses ‘lost’ with ‘destroyed’. The 20% is transformed into wasted forms such as heat and sound. Total energy out always equals total energy in."
         },
         {
           "id": "w3-sun-s2-energy-chains-cc-3",
-          "question": "Trong mô phỏng, chuỗi vòi nước → máy phát → bóng đèn chuyển hóa năng lượng thế nào?",
-          "answer": "Động năng dòng nước → động năng quay của máy phát → điện năng → quang năng (kèm nhiệt năng hao phí).",
-          "insight": "Kiểm tra lập chuỗi nhiều bước từ mô phỏng."
+          "prompt": "A drone engineer compares two motors. Motor A: 400 J in, 300 J useful. Motor B: 200 J in, 160 J useful. To get the longest battery life, which should she choose?",
+          "options": [
+            "Motor A, because it gives more useful energy (300 J)",
+            "Motor B, because it is 80% efficient and A is only 75%",
+            "Either, because both waste about the same amount",
+            "Motor A, because it takes in more energy"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tests whether the student compares the ratio (efficiency) instead of the raw useful output. A: 300 ÷ 400 = 75%. B: 160 ÷ 200 = 80%."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "w3-sun-s2-energy-chains-fc-1",
+          "front": "Efficiency formula?",
+          "back": "Useful energy out ÷ total energy in × 100%."
+        },
+        {
+          "id": "w3-sun-s2-energy-chains-fc-2",
+          "front": "Where does ‘lost’ energy go?",
+          "back": "It is transformed into wasted forms, mostly heat and sound. It is never destroyed."
+        },
+        {
+          "id": "w3-sun-s2-energy-chains-fc-3",
+          "front": "Overall efficiency of a chain?",
+          "back": "Multiply the efficiency of every stage."
         }
       ]
     },
@@ -540,133 +633,133 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
       "items": [
         {
           "id": "w3-sun-s2-energy-chains-pq-01",
-          "prompt": "Máy sấy tóc chuyển điện năng chủ yếu thành gì?",
+          "prompt": "Which statement best describes the law of conservation of energy?",
           "options": [
-            "Hóa năng",
-            "Thế năng hấp dẫn",
-            "Nhiệt năng, động năng (quạt) và âm năng",
-            "Chỉ quang năng"
+            "A. Power stations create new energy from fuel.",
+            "B. Friction destroys energy.",
+            "C. Energy cannot be created or destroyed, only transformed or transferred.",
+            "D. Energy runs out when a machine stops."
           ],
           "correctIndex": 2,
-          "explanation": "Dây điện trở nóng lên (nhiệt), quạt quay (động năng), và có tiếng ồn (âm năng).\n\nMáy sấy không chủ yếu phát sáng, không tạo phản ứng hóa học, không nâng vật lên cao.",
-          "hint": "Máy sấy làm gì với tóc của em?"
+          "explanation": "1. The total amount of energy in a closed system stays constant. 2. Energy can only change form or move somewhere else. 3. So the answer is C.\n\nPower stations transform stored energy; they do not create it. Friction transforms kinetic energy into thermal energy; it does not destroy it. A machine that stops has turned its energy into forms we can’t easily use, not erased it.",
+          "hint": "A skateboard rolls to a stop. If its kinetic energy is not destroyed, where could it have gone?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-02",
-          "prompt": "Thức ăn chứa dạng năng lượng nào?",
+          "prompt": "Wood burns in a campfire. What is the main energy transformation?",
           "options": [
-            "Hóa năng",
-            "Âm năng",
-            "Thế năng hấp dẫn",
-            "Điện năng"
+            "A. Thermal → chemical",
+            "B. Chemical → thermal + light",
+            "C. Kinetic → thermal",
+            "D. Elastic → light"
           ],
-          "correctIndex": 0,
-          "explanation": "Năng lượng dự trữ trong liên kết hóa học: hóa năng.\n\nNăng lượng trong thức ăn được giải phóng nhờ phản ứng hóa học trong cơ thể.",
-          "hint": "Cơ thể 'đốt' thức ăn bằng quá trình gì?"
+          "correctIndex": 1,
+          "explanation": "1. Wood stores chemical energy. 2. Burning releases it as thermal energy (heat) and light. 3. So the chain is chemical → thermal + light: B.\n\nA runs the chain backwards. C and D name energy forms that a campfire does not start with: the wood is not moving or stretched.",
+          "hint": "What kind of energy is stored in wood before it burns, and what do you feel standing next to the fire?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-03",
-          "prompt": "Hơi nước từ ấm đun sôi làm quay tua-bin. Đây là chuyển hóa từ dạng nào sang dạng nào?",
+          "prompt": "Which formula gives the efficiency of a device?",
           "options": [
-            "Hóa năng → nhiệt năng",
-            "Nhiệt năng → động năng",
-            "Động năng → thế năng",
-            "Quang năng → điện năng"
+            "A. useful energy out ÷ total energy in × 100%",
+            "B. total energy in ÷ useful energy out × 100%",
+            "C. wasted energy ÷ useful energy out × 100%",
+            "D. useful energy out × total energy in"
           ],
-          "correctIndex": 1,
-          "explanation": "Hơi nước nóng (nhiệt năng) đẩy cánh quạt quay (động năng).\n\nĐây là bước sau khi nước đã được đun nóng; không có ánh sáng hay nâng vật lên cao.",
-          "hint": "Hơi nóng làm cánh tua-bin làm gì?"
+          "correctIndex": 0,
+          "explanation": "1. Efficiency is a fraction of the input. 2. The part we want is useful energy out; the whole is total energy in. 3. Efficiency = useful out ÷ total in × 100%: A.\n\nB is upside down and would give more than 100%. C compares waste with useful output, which is not a share of the input. D multiplies instead of dividing.",
+          "hint": "Efficiency is ‘how much of what went in came out as the thing I wanted?’. Which quantity goes on the bottom of that fraction?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-04",
-          "prompt": "Bóng đèn sợi đốt nhận 100 J điện năng, phát ra 5 J quang năng. Hiệu suất là bao nhiêu?",
+          "prompt": "A motor takes in 500 J of electrical energy and delivers 350 J of useful kinetic energy. What is its efficiency?",
           "options": [
-            "95%",
-            "5%",
-            "50%",
-            "20%"
+            "A. 30%",
+            "B. 70%",
+            "C. 143%",
+            "D. 35%"
           ],
           "correctIndex": 1,
-          "explanation": "H = 5 ÷ 100 × 100% = 5%. Bóng sợi đốt chủ yếu tạo nhiệt.\n\n95% là phần hao phí thành nhiệt; 50% và 20% là tính sai tỉ lệ.",
-          "hint": "Có ích ÷ toàn phần."
+          "explanation": "1. Useful out = 350 J, total in = 500 J. 2. Efficiency = 350 ÷ 500 × 100% = 0.70 × 100% = 70%. 3. Answer: B.\n\n30% is the wasted share (150 ÷ 500). 143% comes from dividing the wrong way round (500 ÷ 350); a real machine can never be above 100% efficient. 35% drops a zero from 350.",
+          "hint": "Put the useful number on top and the total input on the bottom. Is your answer below 100%?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-05",
-          "prompt": "Đèn LED nhận 100 J điện năng, phát ra 40 J quang năng. Cùng điện năng, LED cho ánh sáng gấp mấy lần bóng sợi đốt (5 J)?",
+          "prompt": "A Sankey diagram for an electric kettle shows 2000 J going in and 1800 J ending up as thermal energy in the water. How much energy is wasted, and how efficient is the kettle?",
           "options": [
-            "4 lần",
-            "40 lần",
-            "2 lần",
-            "8 lần"
+            "A. 200 J wasted, 90% efficient",
+            "B. 200 J wasted, 10% efficient",
+            "C. 1800 J wasted, 90% efficient",
+            "D. 3800 J wasted, 10% efficient"
           ],
-          "correctIndex": 3,
-          "explanation": "40 J ÷ 5 J = 8 lần.\n\n40 lần là lấy 40 ÷ 1; 2 hay 4 lần là chia sai.",
-          "hint": "Chia ánh sáng của LED cho ánh sáng của bóng sợi đốt."
+          "correctIndex": 0,
+          "explanation": "1. Wasted = 2000 − 1800 = 200 J. 2. Efficiency = 1800 ÷ 2000 × 100% = 90%. 3. Answer: A.\n\nB swaps the useful and wasted shares. C calls the useful energy ‘wasted’. D adds the numbers together, but useful + wasted must equal the 2000 J input.",
+          "hint": "Useful + wasted = total in. If 1800 J is useful, what is left of the 2000 J?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-06",
-          "prompt": "Pin mặt trời hiệu suất 20% nhận 500 J ánh sáng. Điện năng tạo ra là bao nhiêu?",
+          "prompt": "In a hydro station, the turbine and generator together are 90% efficient and the power lines are 90% efficient. How much of 1000 J of falling-water energy reaches the town as electrical energy?",
           "options": [
-            "520 J",
-            "400 J",
-            "100 J",
-            "25 J"
+            "A. 900 J",
+            "B. 810 J",
+            "C. 800 J",
+            "D. 1000 J"
           ],
-          "correctIndex": 2,
-          "explanation": "500 × 0,20 = 100 J.\n\n400 J là phần hao phí; 25 J là chia thay vì nhân; 520 J là cộng sai.",
-          "hint": "Lấy 20% của 500."
+          "correctIndex": 1,
+          "explanation": "1. Stage 1: 1000 × 0.90 = 900 J. 2. Stage 2: 900 × 0.90 = 810 J. 3. Overall efficiency 0.9 × 0.9 = 81%, so 810 J. Answer: B.\n\n900 J counts only one stage. 800 J subtracts 10% twice from the original, but the second 10% loss applies to what is left after the first stage. 1000 J ignores the waste entirely.",
+          "hint": "After the first stage you have 900 J. The power lines then waste 10% of that 900 J, not of 1000 J."
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-07",
-          "prompt": "Một động cơ hiệu suất 80% cần tạo 400 J cơ năng. Phải cung cấp bao nhiêu điện năng?",
+          "prompt": "A 60 W filament lamp (5% efficient) and a 7.5 W LED lamp (40% efficient) both give the same 3 W of light. Each runs for 100 hours. How much more energy does the filament lamp use? (1 kWh = 1 kW running for 1 hour.)",
           "options": [
-            "320 J",
-            "500 J",
-            "480 J",
-            "400 J"
+            "A. 52.5 kWh",
+            "B. 5.25 kWh",
+            "C. 0.525 kWh",
+            "D. 6 kWh"
           ],
           "correctIndex": 1,
-          "explanation": "400 ÷ 0,8 = 500 J.\n\n320 J là nhân 400 × 0,8 (đi ngược); động cơ luôn cần nhiều hơn 400 J vì có hao phí.",
-          "hint": "Năng lượng toàn phần = có ích ÷ hiệu suất."
+          "explanation": "1. Filament: 0.060 kW × 100 h = 6.0 kWh. 2. LED: 0.0075 kW × 100 h = 0.75 kWh. 3. Difference: 6.0 − 0.75 = 5.25 kWh. Answer: B. Check: 5% of 60 W = 3 W and 40% of 7.5 W = 3 W, so the light is equal.\n\n52.5 and 0.525 are decimal-place slips from converting watts to kilowatts. 6 kWh is only the filament lamp’s total, without subtracting the LED’s 0.75 kWh.",
+          "hint": "Convert watts to kilowatts first (divide by 1000), then multiply by hours for each lamp, then subtract."
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-08",
-          "prompt": "Vì sao trên vệ tinh, kỹ sư đặc biệt lo lắng về nhiệt hao phí?",
+          "prompt": "A ball dropped from 1.00 m rebounds to 0.64 m. Treating gravitational potential energy as the useful output of the bounce, what is the efficiency and where did the rest of the energy go?",
           "options": [
-            "Nhiệt không gây vấn đề gì",
-            "Nhiệt làm vệ tinh nặng hơn",
-            "Chân không không có không khí để tản nhiệt bằng đối lưu, nhiệt tích tụ làm nóng linh kiện",
-            "Nhiệt tạo ra gió đẩy vệ tinh lệch quỹ đạo"
+            "A. 64%; the rest stays stored in the ball for ever",
+            "B. 64%; the rest became thermal energy and sound (and a little heat in the air)",
+            "C. 36%; the rest was destroyed on impact",
+            "D. 80%; the rest became kinetic energy"
           ],
-          "correctIndex": 2,
-          "explanation": "Không có không khí nên chỉ thải nhiệt được bằng bức xạ qua các tấm tản nhiệt; nhiệt hao phí lớn dễ làm hỏng thiết bị.\n\nNhiệt không làm tăng khối lượng đáng kể và không tạo gió trong chân không.",
-          "hint": "Trên Trái Đất, quạt máy tính làm mát linh kiện bằng gì?"
+          "correctIndex": 1,
+          "explanation": "1. GPE ∝ height, so useful ÷ total = 0.64 ÷ 1.00 = 64%. 2. The other 36% is wasted. 3. It becomes thermal energy in the ball and floor, plus sound. Answer: B.\n\nA ball that has stopped deforming stores nothing extra. Energy is never destroyed (C). 80% is the square root of 0.64, which is the speed ratio, not the energy ratio (D).",
+          "hint": "Gravitational potential energy is proportional to height. If the height drops to 64% of the start, what happens to the energy?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-09",
-          "prompt": "Tên lửa đưa vệ tinh lên quỹ đạo. Hóa năng ban đầu của nhiên liệu cuối cùng đã thành những gì?",
+          "prompt": "A petrol car turns about 25% of its fuel’s energy into motion. An electric car’s chain after the power station is: power lines 92%, charger and battery 90%, motor 90%. The power station is 90% efficient if hydro, or 35% if coal. Which statement do these numbers support?",
           "options": [
-            "Động năng và thế năng của vệ tinh và các tầng tên lửa, cùng rất nhiều nhiệt năng hao phí",
-            "Chỉ thế năng của vệ tinh",
-            "Quay lại thành nhiên liệu",
-            "Điện năng trong pin vệ tinh"
+            "A. Hydro-powered: about 67% overall; coal-powered: about 26%. The energy source matters a lot.",
+            "B. Both are about 90% because the motor is 90% efficient.",
+            "C. Both are about 67% because the car is the same.",
+            "D. Hydro-powered: about 26%; coal-powered: about 67%."
           ],
           "correctIndex": 0,
-          "explanation": "Bảo toàn năng lượng: hóa năng → động năng + thế năng + phần lớn thành nhiệt năng của khí thải.\n\nVệ tinh vừa ở cao (thế năng) vừa bay rất nhanh (động năng); điện năng của vệ tinh đến từ pin mặt trời.",
-          "hint": "Vệ tinh trên quỹ đạo vừa cao vừa ...?"
+          "explanation": "1. Hydro: 0.90 × 0.92 × 0.90 × 0.90 = 0.67, about 67%. 2. Coal: 0.35 × 0.92 × 0.90 × 0.90 = 0.26, about 26%. 3. A coal-charged electric car is only about as efficient overall as a petrol car (25%), while a hydro-charged one is far better. Answer: A.\n\nB and C ignore that every stage in the chain wastes energy, including the power station. D swaps the two power stations.",
+          "hint": "Multiply every stage from the energy source to the wheels. Which stage is different between the two cars?"
         },
         {
           "id": "w3-sun-s2-energy-chains-pq-10",
-          "prompt": "Hai bóng đèn cùng phát 10 J ánh sáng mỗi giây. Đèn X hiệu suất 10%, đèn Y hiệu suất 50%. Mỗi giây X tiêu thụ nhiều hơn Y bao nhiêu điện năng?",
+          "prompt": "A pendulum swings a little lower on each swing until it stops. Which statement is correct?",
           "options": [
-            "50 J",
-            "90 J",
-            "80 J",
-            "40 J"
+            "A. The total energy decreases because energy is destroyed by air resistance.",
+            "B. Gravitational potential + kinetic energy decreases, but the total including thermal energy in the air and pivot stays constant.",
+            "C. The total energy increases because heat is added.",
+            "D. The kinetic energy at the bottom of the swing gets bigger each swing."
           ],
-          "correctIndex": 2,
-          "explanation": "X cần 10 ÷ 0,1 = 100 J; Y cần 10 ÷ 0,5 = 20 J; chênh lệch 80 J.\n\n90 J là phần hao phí của X; 40 J và 50 J là trừ sai.",
-          "hint": "Tính điện năng mỗi đèn cần: 10 ÷ hiệu suất."
+          "correctIndex": 1,
+          "explanation": "1. Each swing, a little energy is transformed into thermal energy in the air and pivot. 2. So GPE + KE shrinks. 3. But GPE + KE + thermal stays equal to the starting energy. Answer: B.\n\nEnergy is never destroyed (A) or created (C). If the swing gets lower, the kinetic energy at the bottom gets smaller, not bigger (D).",
+          "hint": "Open the pendulum simulator and raise the friction. Watch the red area at the bottom of the graph. What happens to the total height of the stack?"
         }
       ]
     },
@@ -675,7 +768,7 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "roleVi": "Kỹ sư thực chiến",
     "moduleName": "Module 7: Energy, Power & Propulsion",
     "topic": "Chủ đề 1: Chuyển hóa và bảo toàn năng lượng",
-    "yearLevel": 7,
+    "yearLevel": 8,
     "subjectLabel": "STEM Science – Aerospace, Space Weather & Energy",
     "media": [
       {
