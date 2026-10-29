@@ -14,7 +14,7 @@ export type LessonStatus = "ready" | "coming-soon";
 /** A bilingual (English / Vietnamese) glossary entry. */
 export interface GlossaryTerm {
   en: string;
-  vi: string;
+  vi?: string;
   note?: string;
 }
 
@@ -344,4 +344,6 @@ export interface Lesson {
   simulator?: Simulator;
   /** Extra links that open in a new tab (e.g. a standalone page under /public). */
   links?: { label: string; labelVi?: string; href: string }[];
+  /** Optional external practice/reading links shown in a "Practice on Khan Academy" card. */
+  externalResources?: { label: string; url: string; description?: string }[];
 }

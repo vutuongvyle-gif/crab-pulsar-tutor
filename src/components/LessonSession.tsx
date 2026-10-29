@@ -558,6 +558,27 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             </a>
           ))}
 
+          {lesson.externalResources && lesson.externalResources.length > 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="mb-3 font-semibold text-slate-800">Practice on Khan Academy</p>
+              <ul className="space-y-2">
+                {lesson.externalResources.map((res) => (
+                  <li key={res.url}>
+                    <a
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-sky-700 hover:underline"
+                    >
+                      {res.label}
+                    </a>
+                    {res.description && <p className="text-sm text-slate-500">{res.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {lesson.visualModel.glossary.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
