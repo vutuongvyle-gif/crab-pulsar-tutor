@@ -3390,33 +3390,30 @@ const WEEK4_LESSONS: Lesson[] = [
     date: "2026-10-30",
     subject: "stem",
     title: "Lists & Indexing in Python",
-    titleVi: "Danh sách & Chỉ số trong Python",
     learningIntentions: [
       "Create a Python list to store a collection of values, e.g. `fruits = [\"apple\", \"banana\", \"cherry\"]`.",
       "Access an item in a list using its index, remembering that indexing starts at $0$.",
       "Use negative indices (e.g. `fruits[-1]`) and `len()` to access and measure a list.",
     ],
-    learningIntentionsVi: [
-      "Tạo một danh sách (list) trong Python để lưu một tập hợp giá trị, ví dụ `fruits = [\"apple\", \"banana\", \"cherry\"]`.",
-      "Truy cập một phần tử trong danh sách bằng chỉ số (index), nhớ rằng chỉ số bắt đầu từ $0$.",
-      "Dùng chỉ số âm (ví dụ `fruits[-1]`) và `len()` để truy cập và đo độ dài danh sách.",
-    ],
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "Lists | Intro to CS - Python | Khan Academy",
+      videoUrlEn: "IaEcrHxjoCM",
       videoUrlVi: "",
-      durationMinutes: 0,
+      durationMinutes: 4,
     },
+    externalResources: [
+      { label: "Watch: Lists (Khan Academy)", url: "https://www.khanacademy.org/computing/intro-to-python-fundamentals/x5279a44ae0ab15d6:automating-tasks-with-lists/x5279a44ae0ab15d6:list-indices/v/lists" },
+      { label: "Read: List indexing", url: "https://www.khanacademy.org/computing/intro-to-python-fundamentals/x5279a44ae0ab15d6:automating-tasks-with-lists/x5279a44ae0ab15d6:list-indices/a/list-indexing" },
+      { label: "Practice: Trace list indices", url: "https://www.khanacademy.org/computing/intro-to-python-fundamentals/x5279a44ae0ab15d6:automating-tasks-with-lists/x5279a44ae0ab15d6:list-indices/e/trace-list-indices" },
+    ],
     visualModel: {
       description:
         "A list is an ordered collection of values stored in one variable, e.g. `fruits = [\"apple\", \"banana\", \"cherry\"]`. Each item has an index — a position number — starting at $0$: `fruits[0]` is `\"apple\"`, `fruits[1]` is `\"banana\"`, `fruits[2]` is `\"cherry\"`. Negative indices count from the end: `fruits[-1]` is the last item, `\"cherry\"`. `len(fruits)` returns the number of items in the list, here $3$.",
-      descriptionVi:
-        "Danh sách (list) là một tập hợp giá trị có thứ tự được lưu trong một biến, ví dụ `fruits = [\"apple\", \"banana\", \"cherry\"]`. Mỗi phần tử có một chỉ số (index) — một số vị trí — bắt đầu từ $0$: `fruits[0]` là `\"apple\"`, `fruits[1]` là `\"banana\"`, `fruits[2]` là `\"cherry\"`. Chỉ số âm đếm từ cuối danh sách: `fruits[-1]` là phần tử cuối cùng, `\"cherry\"`. `len(fruits)` trả về số phần tử trong danh sách, ở đây là $3$.",
       glossary: [
-        { en: "list", vi: "danh sách", note: "an ordered collection of values stored in one variable, written with square brackets []" },
-        { en: "index", vi: "chỉ số", note: "the position of an item in a list, starting at 0" },
-        { en: "negative index", vi: "chỉ số âm", note: "counts positions from the end of the list; -1 is the last item" },
-        { en: "`len()`", vi: "`len()`", note: "a function that returns the number of items in a list" },
+        { en: "list", note: "an ordered collection of values stored in one variable, written with square brackets []" },
+        { en: "index", note: "the position of an item in a list, starting at 0" },
+        { en: "negative index", note: "counts positions from the end of the list; -1 is the last item" },
+        { en: "`len()`", note: "a function that returns the number of items in a list" },
       ],
     },
     conceptCheck: {
@@ -3424,35 +3421,29 @@ const WEEK4_LESSONS: Lesson[] = [
         {
           id: "w4-fri-mc-1",
           prompt: "Given `fruits = [\"apple\", \"banana\", \"cherry\"]`, what is `fruits[0]`?",
-          promptVi: "Với `fruits = [\"apple\", \"banana\", \"cherry\"]`, `fruits[0]` là gì?",
           options: ["`\"apple\"`", "`\"banana\"`", "`\"cherry\"`", "Error — there is no index 0"],
           correctIndex: 0,
           explanation: "Indexing starts at 0, so `fruits[0]` is the first item, `\"apple\"`.",
-          explanationVi: "Chỉ số bắt đầu từ 0, nên `fruits[0]` là phần tử đầu tiên, `\"apple\"`.",
         },
         {
           id: "w4-fri-mc-2",
           prompt: "Given `fruits = [\"apple\", \"banana\", \"cherry\"]`, what is `fruits[-1]`?",
-          promptVi: "Với `fruits = [\"apple\", \"banana\", \"cherry\"]`, `fruits[-1]` là gì?",
           options: ["`\"apple\"`", "`\"banana\"`", "`\"cherry\"`", "Error — negative indices are not allowed"],
           correctIndex: 2,
           explanation: "A negative index counts from the end: -1 is the last item, `\"cherry\"`.",
-          explanationVi: "Chỉ số âm đếm từ cuối danh sách: -1 là phần tử cuối cùng, `\"cherry\"`.",
         },
         {
           id: "w4-fri-mc-3",
           prompt: "What does `len(fruits)` return for `fruits = [\"apple\", \"banana\", \"cherry\"]`?",
-          promptVi: "`len(fruits)` trả về gì với `fruits = [\"apple\", \"banana\", \"cherry\"]`?",
           options: ["$2$", "$3$", "$4$", "`\"cherry\"`"],
           correctIndex: 1,
           explanation: "`len()` returns the number of items in the list — there are 3 fruits.",
-          explanationVi: "`len()` trả về số phần tử trong danh sách — có 3 loại trái cây.",
         },
       ],
       flashcards: [
-        { id: "w4-fri-fc-1", front: "`fruits = [\"apple\", \"banana\", \"cherry\"]`", frontVi: "`fruits = [\"apple\", \"banana\", \"cherry\"]`", back: "Creates a list with 3 items.", backVi: "Tạo một danh sách với 3 phần tử." },
-        { id: "w4-fri-fc-2", front: "First index in a list", frontVi: "Chỉ số đầu tiên trong danh sách", back: "$0$", backVi: "$0$" },
-        { id: "w4-fri-fc-3", front: "`fruits[-1]`", frontVi: "`fruits[-1]`", back: "The last item in the list.", backVi: "Phần tử cuối cùng trong danh sách." },
+        { id: "w4-fri-fc-1", front: "`fruits = [\"apple\", \"banana\", \"cherry\"]`", back: "Creates a list with 3 items." },
+        { id: "w4-fri-fc-2", front: "First index in a list", back: "$0$" },
+        { id: "w4-fri-fc-3", front: "`fruits[-1]`", back: "The last item in the list." },
       ],
     },
     breakMinutes: 5,
@@ -3463,15 +3454,11 @@ const WEEK4_LESSONS: Lesson[] = [
       exerciseNumber: "Exercise 1B — Lists & Indexing",
       description:
         "Trace each piece of code by hand and state what is stored, printed, or returned.",
-      descriptionVi:
-        "Theo dõi từng đoạn mã bằng tay và nêu giá trị được lưu, in ra, hoặc trả về.",
       items: [
         {
           id: "w4-fri-ta-1",
           prompt:
             "Given this list, state the value of `colours[1]` and `colours[2]`:\n```\ncolours = [\"red\", \"green\", \"blue\", \"yellow\"]\n```",
-          promptVi:
-            "Với danh sách sau, nêu giá trị của `colours[1]` và `colours[2]`:\n```\ncolours = [\"red\", \"green\", \"blue\", \"yellow\"]\n```",
           multiline: true,
           placeholder: "colours[1] = ...\ncolours[2] = ...",
         },
@@ -3479,8 +3466,6 @@ const WEEK4_LESSONS: Lesson[] = [
           id: "w4-fri-ta-2",
           prompt:
             "Trace this code and state what is printed:\n```\nanimals = [\"cat\", \"dog\", \"bird\"]\nprint(animals[-1])\nprint(len(animals))\n```",
-          promptVi:
-            "Theo dõi đoạn mã sau và nêu kết quả in ra:\n```\nanimals = [\"cat\", \"dog\", \"bird\"]\nprint(animals[-1])\nprint(len(animals))\n```",
           multiline: true,
           placeholder: "First print: ...\nSecond print: ...",
         },
@@ -3488,8 +3473,6 @@ const WEEK4_LESSONS: Lesson[] = [
           id: "w4-fri-ta-3",
           prompt:
             "Trace this code and state the final value of `first` and `last`:\n```\nnumbers = [10, 20, 30, 40, 50]\nfirst = numbers[0]\nlast = numbers[-1]\n```",
-          promptVi:
-            "Theo dõi đoạn mã sau và nêu giá trị cuối cùng của `first` và `last`:\n```\nnumbers = [10, 20, 30, 40, 50]\nfirst = numbers[0]\nlast = numbers[-1]\n```",
           multiline: true,
           placeholder: "first = ...\nlast = ...",
         },
