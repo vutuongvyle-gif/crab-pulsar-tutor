@@ -360,6 +360,27 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
     };
   }, [activeId]);
 
+  if (!idEn && !idVi && lesson.video.externalUrl) {
+    return (
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+        <p className="font-semibold text-slate-800">{lesson.video.title}</p>
+        <a
+          href={lesson.video.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+        >
+          {isVi ? "Xem trên Khan Academy ↗" : "Watch on Khan Academy ↗"}
+        </a>
+        <p className="mt-2 text-xs text-slate-400">
+          {isVi
+            ? "Video ngoài (không nhúng được) — không theo dõi thời gian xem."
+            : "External video (can't be embedded) — watch time isn't tracked for it."}
+        </p>
+      </div>
+    );
+  }
+
   if (!idEn && !idVi) {
     return (
       <p className="text-sm text-slate-500">
@@ -532,6 +553,34 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         <p className="mb-2 font-semibold text-slate-800">{isVi ? "Video" : "Video"}</p>
         <VideoPreview lesson={lesson} />
       </section>
+
+      {lesson.externalResources && lesson.externalResources.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="mb-1 font-semibold text-slate-800">Go further (free resources)</p>
+          {lesson.requireResources && (
+            <p className="mb-2 text-xs text-slate-500">
+              {isVi
+                ? "Học sinh phải tick từng mục trước khi mở phần Kiểm Tra Khái Niệm."
+                : "The student must tick every item before the Concept Check unlocks."}
+            </p>
+          )}
+          <ul className="space-y-1.5">
+            {lesson.externalResources.map((res) => (
+              <li key={res.url} className="text-sm">
+                <a
+                  href={res.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-indigo-700 hover:underline"
+                >
+                  {res.label} ↗
+                </a>
+                {res.description && <span className="text-slate-500"> — {res.description}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <p className="mb-2 font-semibold text-slate-800">{isVi ? "Mô Hình Trực Quan" : "Visual Model"}</p>

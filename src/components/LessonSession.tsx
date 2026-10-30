@@ -43,6 +43,7 @@ import SimulatorCard from "./lesson/SimulatorCard";
 import MediaLinks from "./lesson/MediaLinks";
 import OpenCheckCard from "./lesson/OpenCheckCard";
 import { extractYouTubeId } from "@/lib/youtube";
+import { clipAnswer, clipPrompt, type LessonReport, type ReportItem } from "@/lib/lessonReport";
 import { clearLessonDraft, loadLessonDraft, saveLessonDraft, type LessonDraft } from "@/lib/lessonDraft";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
 import type { Lesson } from "@/types/curriculum";
@@ -302,6 +303,76 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
     return { correct, total };
   }, [mcCorrect, lesson.conceptCheck.multipleChoice.length]);
 
+  // Step-by-step breakdown for the parent's Telegram message (see src/lib/lessonReport.ts).
+  // Built from the English lesson data so the message reads the same whatever the UI language.
+  function buildReport(durationMinutes: number): LessonReport {
+    const mcItems: ReportItem[] = lesson.conceptCheck.multipleChoice.map((q, i) => ({
+      n: i + 1,
+      prompt: clipPrompt(q.prompt),
+      status: q.id in mcCorrect ? (mcCorrect[q.id] ? "correct" : "incorrect") : "skipped",
+    }));
+    const practiceItems: ReportItem[] = [];
+    let gradable = 0;
+    let practiceCorrect = 0;
+    if (lesson.practice.kind === "textbook") {
+      for (const item of lesson.practice.items) {
+        const n = practiceItems.length + 1;
+        if (item.options && item.correctIndex != null) {
+          gradable++;
+          const answered = item.id in mcSelected;
+          const ok = answers[item.id] === "✔ Correct";
+          if (ok) practiceCorrect++;
+          practiceItems.push({ n, prompt: clipPrompt(item.prompt), status: !answered ? "skipped" : ok ? "correct" : "incorrect" });
+        } else {
+          const text = (answers[item.id] ?? "").trim();
+          practiceItems.push({
+            n,
+            prompt: clipPrompt(item.prompt),
+            status: text ? "answered" : "skipped",
+            answer: text ? clipAnswer(text) : undefined,
+          });
+        }
+      }
+    }
+    for (const item of practiceBankExercises) {
+      const g = graded[item.id];
+      gradable++;
+      if (g?.result === "correct") practiceCorrect++;
+      practiceItems.push({
+        n: practiceItems.length + 1,
+        prompt: clipPrompt(item.worksheetData?.questionEn ?? ""),
+        status:
+          g?.result === "correct" ? "correct" : g?.result === "incorrect" ? "incorrect" : g?.value?.trim() ? "answered" : "skipped",
+        answer: g?.value?.trim() ? clipAnswer(g.value) : undefined,
+      });
+    }
+    return {
+      weekLabel: lesson.weekLabel,
+      day: lesson.day,
+      durationMinutes,
+      videoPercent: hasVideo ? Math.round(videoWatchPercentRef.current) : null,
+      flashcards: { reviewed: reviewedCards.size, total: lesson.conceptCheck.flashcards.length },
+      quiz: mcItems.length
+        ? {
+            correct: mcItems.filter((i) => i.status === "correct").length,
+            answered: mcItems.filter((i) => i.status !== "skipped").length,
+            total: mcItems.length,
+            items: mcItems,
+          }
+        : null,
+      resources: gateResources ? { done: resources.filter((r) => resourcesDone.has(r.url)).length, total: resources.length } : null,
+      practice: practiceItems.length
+        ? {
+            done: practiceItems.filter((i) => i.status !== "skipped").length,
+            correct: practiceCorrect,
+            gradable,
+            total: practiceItems.length,
+            items: practiceItems,
+          }
+        : null,
+    };
+  }
+
   function handleFinishSession() {
     if (!activeStudent) return;
     finishedRef.current = true;
@@ -310,6 +381,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
     const now = new Date();
     const onSchedule = now.toLocaleDateString("en-NZ", { weekday: "long" }) === lesson.day;
     const scratchpadDataUrl = scratchpadRef.current?.getSnapshot() ?? undefined;
+    const report = buildReport(Math.max(1, Math.round(elapsedMs / 60000)));
     const newAttempt: LessonAttempt = {
       lessonId: lesson.id,
       dateISO: now.toISOString(),
@@ -319,7 +391,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
       quiz,
       flashcardsReviewed: reviewedCards.size,
       durationMinutes: Math.max(1, Math.round(elapsedMs / 60000)),
-      videoWatchPercent: videoWatchPercentRef.current,
+      // undefined (not 0) when there is no trackable video, so dashboards skip it in watch averages.
+      videoWatchPercent: hasVideo ? videoWatchPercentRef.current : undefined,
       visualModelOpened: visualModelOpenedRef.current,
       onSchedule,
       // No parent PIN sign-off any more — finishing is the confirmation.
@@ -353,6 +426,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
         onSchedule: newAttempt.onSchedule,
         answers: newAttempt.answers,
         scratchpadDataUrl: newAttempt.scratchpadDataUrl,
+        report,
         progress: {
           xp: computeXP(allAttempts),
           streak: computeStreak(allAttempts),

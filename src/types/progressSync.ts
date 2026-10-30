@@ -1,5 +1,6 @@
 import type { Subject } from "./curriculum";
 import type { ProgressSnapshot } from "./session";
+import type { LessonReport } from "@/lib/lessonReport";
 
 /**
  * Sent by LessonSession on "Finish Session" — mirrors a lesson's completion to Supabase's
@@ -23,6 +24,8 @@ export interface CompleteLessonRequestBody {
   onSchedule?: boolean;
   answers?: Record<string, string>;
   scratchpadDataUrl?: string;
+  /** Full step-by-step breakdown for the parent Telegram message (see src/lib/lessonReport.ts). */
+  report?: LessonReport;
   /** XP / streak / badges at completion — recorded alongside the row now that no parent sign-off follows. */
   progress?: ProgressSnapshot;
 }
