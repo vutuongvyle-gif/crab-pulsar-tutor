@@ -15,6 +15,8 @@ export interface LessonDraft {
   answers: Record<string, string>;
   /** Extra-practice bank exercises: typed value + last check result. */
   graded: Record<string, { value: string; result: "correct" | "incorrect" | null }>;
+  /** URLs of "Go further" resources the student has ticked off (lessons with requireResources). */
+  resourcesDone?: string[];
   videoWatched: boolean;
   videoPercent: number;
   /** Furthest second reached per language, and whether each language counted as "watched". */
