@@ -344,6 +344,6 @@ export interface Lesson {
   simulator?: Simulator;
   /** Extra links that open in a new tab (e.g. a standalone page under /public). */
   links?: { label: string; labelVi?: string; href: string }[];
-  /** Optional external practice/reading links shown in a "Practice on Khan Academy" card. */
+  /** Optional external practice/reading links shown in a "Go further (free resources)" card. */
   externalResources?: { label: string; url: string; description?: string }[];
 }

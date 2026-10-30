@@ -560,7 +560,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {lesson.externalResources && lesson.externalResources.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="mb-3 font-semibold text-slate-800">Practice on Khan Academy</p>
+              <p className="mb-3 font-semibold text-slate-800">Go further (free resources)</p>
               <ul className="space-y-2">
                 {lesson.externalResources.map((res) => (
                   <li key={res.url}>
