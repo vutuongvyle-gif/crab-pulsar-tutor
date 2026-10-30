@@ -823,13 +823,14 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "titleVi": "Lực đẩy tên lửa & định luật III Newton",
     "learningIntentions": [],
     "video": {
-      "title": "Lực đẩy tên lửa & định luật III Newton",
+      "title": "Newton's third law (Khan Academy)",
       "videoUrlEn": "",
       "videoUrlVi": "",
-      "durationMinutes": 0
+      "durationMinutes": 0,
+      "externalUrl": "https://www.khanacademy.org/science/cambridge-o-level-physics-cie/x0e04e0cb682fb793:forces/x0e04e0cb682fb793:action-and-reaction-force/v/newtons-third-law"
     },
+    "requireResources": true,
     "externalResources": [
-      { "label": "Watch: Newton's third law (Khan Academy)", "url": "https://www.khanacademy.org/science/cambridge-o-level-physics-cie/x0e04e0cb682fb793:forces/x0e04e0cb682fb793:action-and-reaction-force/v/newtons-third-law" },
       { "label": "Read: Forces and Newton's third law (Khan Academy)", "url": "https://www.khanacademy.org/science/cambridge-o-level-physics-cie/x0e04e0cb682fb793:forces/x0e04e0cb682fb793:action-and-reaction-force/a/forces-and-newtons-third-law" },
       { "label": "Read: Newton's third law and rockets (NASA)", "url": "https://www.grc.nasa.gov/www/k-12/BGP/newton3.html" },
       { "label": "Try: Rocket Research 101, thrust (NASA)", "url": "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/journey101thrust.htm" },

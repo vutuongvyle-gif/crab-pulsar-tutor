@@ -130,6 +130,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const [flashcardIndex, setFlashcardIndex] = useState(draft?.flashcardIndex ?? 0);
   const [graded, setGraded] = useState<NonNullable<LessonDraft["graded"]>>(draft?.graded ?? {});
   const [answers, setAnswers] = useState<Record<string, string>>(draft?.answers ?? {});
+  const [resourcesDone, setResourcesDone] = useState<Set<string>>(new Set(draft?.resourcesDone ?? []));
   const [videoInitial] = useState(() => ({
     maxReached: draft?.videoMax ?? { en: 0, vi: 0 },
     watched: draft?.videoWatchedByLang ?? { en: false, vi: false },
@@ -246,6 +247,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
       flashcardIndex,
       answers,
       graded,
+      resourcesDone: [...resourcesDone],
       videoWatched,
       videoPercent: videoWatchPercentRef.current,
       videoMax: videoStateRef.current.maxReached,
@@ -259,7 +261,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   });
   useEffect(() => {
     latestRef.current();
-  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, finished, priorAttempt]);
+  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, resourcesDone, finished, priorAttempt]);
   useEffect(() => {
     // Also flush when the tab is hidden / closed, so the last few seconds of work aren't lost.
     const flush = () => latestRef.current();
@@ -272,6 +274,21 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   }, []);
 
   const stageIndex = STAGES.indexOf(stage);
+
+  // Lessons flagged requireResources keep the Concept Check locked until every "Go further" item
+  // is ticked; a lesson already completed once is never re-locked.
+  const resources = lesson.externalResources ?? [];
+  const gateResources = Boolean(lesson.requireResources) && resources.length > 0;
+  const resourcesComplete =
+    !gateResources || Boolean(priorAttempt) || resources.every((r) => resourcesDone.has(r.url));
+  function toggleResource(url: string) {
+    setResourcesDone((prev) => {
+      const next = new Set(prev);
+      if (next.has(url)) next.delete(url);
+      else next.add(url);
+      return next;
+    });
+  }
 
   function goTo(next: Stage) {
     setStage(next);
@@ -560,19 +577,36 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {lesson.externalResources && lesson.externalResources.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="mb-3 font-semibold text-slate-800">Go further (free resources)</p>
+              <p className="mb-1 font-semibold text-slate-800">Go further (free resources)</p>
+              {gateResources && (
+                <p className="mb-3 text-sm text-slate-500">
+                  Open each one, then tick it when you&apos;re done ({resources.filter((r) => resourcesDone.has(r.url)).length}/
+                  {resources.length}). The Concept Check unlocks when all are ticked.
+                </p>
+              )}
               <ul className="space-y-2">
                 {lesson.externalResources.map((res) => (
-                  <li key={res.url}>
-                    <a
-                      href={res.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-semibold text-sky-700 hover:underline"
-                    >
-                      {res.label}
-                    </a>
-                    {res.description && <p className="text-sm text-slate-500">{res.description}</p>}
+                  <li key={res.url} className="flex items-start gap-3">
+                    {gateResources && (
+                      <input
+                        type="checkbox"
+                        checked={resourcesDone.has(res.url)}
+                        onChange={() => toggleResource(res.url)}
+                        aria-label={`Done: ${res.label}`}
+                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-sky-600"
+                      />
+                    )}
+                    <div>
+                      <a
+                        href={res.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-semibold text-sky-700 hover:underline"
+                      >
+                        {res.label}
+                      </a>
+                      {res.description && <p className="text-sm text-slate-500">{res.description}</p>}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -612,17 +646,24 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           <button
             type="button"
             onClick={() => goTo("concept-check")}
-            disabled={!videoWatched}
-            title={videoWatched ? undefined : `Watch at least ${videoWatchThreshold}% of the video above to unlock this step`}
+            disabled={!videoWatched || !resourcesComplete}
+            title={
+              !videoWatched
+                ? `Watch at least ${videoWatchThreshold}% of the video above to unlock this step`
+                : !resourcesComplete
+                  ? "Tick every item in Go further (free resources) to unlock this step"
+                  : undefined
+            }
             className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300"
           >
-            {videoWatched ? (
+            {videoWatched && resourcesComplete ? (
               <>
                 {t("lessonReadyForQuiz")} <ArrowRight className="h-4 w-4" />
               </>
             ) : (
               <>
-                <Lock className="h-4 w-4" /> {t("lessonWatchVideoFirst")}
+                <Lock className="h-4 w-4" />{" "}
+                {videoWatched ? "Tick every Go further item to continue" : t("lessonWatchVideoFirst")}
               </>
             )}
           </button>

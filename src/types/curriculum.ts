@@ -44,6 +44,8 @@ export interface VideoResource {
   /** Full YouTube URL (or bare video id) for the Vietnamese-language video. */
   videoUrlVi: string;
   durationMinutes: number;
+  /** Page to open in a new tab when the video cannot be embedded (not a YouTube URL). */
+  externalUrl?: string;
 }
 
 export interface MultipleChoiceItem {
@@ -346,4 +348,6 @@ export interface Lesson {
   links?: { label: string; labelVi?: string; href: string }[];
   /** Optional external practice/reading links shown in a "Go further (free resources)" card. */
   externalResources?: { label: string; url: string; description?: string }[];
+  /** When true, each externalResources item gets a tick box and the Concept Check stays locked until all are ticked. */
+  requireResources?: boolean;
 }

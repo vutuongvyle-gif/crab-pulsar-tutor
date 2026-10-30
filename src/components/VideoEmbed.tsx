@@ -275,6 +275,23 @@ export default function VideoEmbed({
     }
   }
 
+  if (!idEn && !idVi && video.externalUrl) {
+    return (
+      <div className="print:hidden flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center">
+        <Film className="h-8 w-8 text-sky-600" />
+        <p className="font-semibold text-slate-800">{video.title}</p>
+        <a
+          href={video.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
+        >
+          Watch on Khan Academy
+        </a>
+      </div>
+    );
+  }
+
   if (!idEn && !idVi) {
     return (
       <div className="print:hidden flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-slate-400">
