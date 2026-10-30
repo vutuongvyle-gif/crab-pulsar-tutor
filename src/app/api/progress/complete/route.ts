@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { syncProgressToSupabase } from "@/lib/supabaseSync";
 import { sendTelegramMessage } from "@/lib/telegram";
+import { formatParentReport } from "@/lib/lessonReport";
 import type { CompleteLessonRequestBody } from "@/types/progressSync";
 
 function escapeMarkdown(text: string): string {
@@ -48,21 +49,29 @@ export async function POST(req: NextRequest) {
     weakTopics: body.progress?.weakTopics,
   });
 
-  const quizLine = body.quiz
-    ? `${body.quiz.correct}/${body.quiz.total} (${Math.round((body.quiz.correct / Math.max(body.quiz.total, 1)) * 100)}%)`
-    : "Not attempted";
-  const message = [
-    "*Crab Pulsar Tutor — Lesson Finished* ✅",
-    "",
-    `🎓 *Student:* ${escapeMarkdown(body.studentName ?? "Your student")} has finished the lesson.`,
-    `📝 *Topic:* ${escapeMarkdown(body.topic)}`,
-    `⏱ *Duration:* ${body.durationMinutes} min`,
-    `🎯 *Quiz:* ${quizLine}`,
-  ].join("\n");
+  const studentName = body.studentName ?? "Your student";
+  const message = body.report
+    ? [
+        "*Crab Pulsar Tutor — Lesson Report* ✅",
+        "",
+        ...formatParentReport(studentName, body.topic, body.report).map(escapeMarkdown),
+      ].join("\n")
+    : [
+        "*Crab Pulsar Tutor — Lesson Finished* ✅",
+        "",
+        `🎓 *Student:* ${escapeMarkdown(studentName)} has finished the lesson.`,
+        `📝 *Topic:* ${escapeMarkdown(body.topic)}`,
+        `⏱ *Duration:* ${body.durationMinutes} min`,
+        `🎯 *Quiz:* ${
+          body.quiz
+            ? `${body.quiz.correct}/${body.quiz.total} (${Math.round((body.quiz.correct / Math.max(body.quiz.total, 1)) * 100)}%)`
+            : "Not attempted"
+        }`,
+      ].join("\n");
 
   let parentNotified = true;
   try {
-    await sendTelegramMessage(message);
+    await sendTelegramMessage(message.length > 3900 ? `${message.slice(0, 3890)}…` : message);
   } catch (err) {
     parentNotified = false;
     console.warn("Lesson-finished Telegram notification failed:", err);
