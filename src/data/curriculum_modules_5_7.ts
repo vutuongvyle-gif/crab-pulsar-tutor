@@ -828,6 +828,14 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
       "videoUrlVi": "",
       "durationMinutes": 0
     },
+    "externalResources": [
+      { "label": "Watch: Newton's third law (Khan Academy)", "url": "https://www.khanacademy.org/science/cambridge-o-level-physics-cie/x0e04e0cb682fb793:forces/x0e04e0cb682fb793:action-and-reaction-force/v/newtons-third-law" },
+      { "label": "Read: Forces and Newton's third law (Khan Academy)", "url": "https://www.khanacademy.org/science/cambridge-o-level-physics-cie/x0e04e0cb682fb793:forces/x0e04e0cb682fb793:action-and-reaction-force/a/forces-and-newtons-third-law" },
+      { "label": "Read: Newton's third law and rockets (NASA)", "url": "https://www.grc.nasa.gov/www/k-12/BGP/newton3.html" },
+      { "label": "Try: Rocket Research 101, thrust (NASA)", "url": "https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/journey101thrust.htm" },
+      { "label": "Explore: Investigating rockets (Science Learning Hub NZ)", "url": "https://www.sciencelearn.org.nz/resources/385-investigating-rockets-introduction" },
+      { "label": "Make: Action-Reaction balloon rocket (TeachEngineering)", "url": "https://www.teachengineering.org/activities/cub_mechanics_lesson04_activity2" },
+    ],
     "visualModel": {
       "description": "Tên lửa phụt khí nóng ra phía sau với tốc độ rất lớn; theo định luật III Newton, khí đẩy ngược tên lửa về phía trước. Vì vậy tên lửa bay được cả trong chân không, nó không cần không khí để 'đẩy vào'. Muốn cất cánh, lực đẩy phải lớn hơn trọng lượng P = m·g. Các tên lửa lớn như Ariane 6 (ESA) và SLS (NASA) gắn thêm tầng đẩy phụ để có đủ lực đẩy lúc nặng nhất, và bỏ dần các tầng đã hết nhiên liệu để nhẹ hơn.",
       "glossary": []
