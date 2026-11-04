@@ -27,6 +27,7 @@ import CompoundSentenceModel from "@/components/visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "@/components/visuals/ConditionalsSimulator";
 import ApostropheSimulator from "@/components/visuals/ApostropheSimulator";
 import FunctionSimulator from "@/components/visuals/FunctionSimulator";
+import VoiceSimulator from "@/components/visuals/VoiceSimulator";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -644,6 +645,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         {lesson.visualModel.interactive?.kind === "function-simulator" && (
           <div className="mt-3">
             <FunctionSimulator />
+          </div>
+        )}
+        {lesson.visualModel.interactive?.kind === "voice-simulator" && (
+          <div className="mt-3">
+            <VoiceSimulator />
           </div>
         )}
         {lesson.visualModel.glossary.length > 0 && (

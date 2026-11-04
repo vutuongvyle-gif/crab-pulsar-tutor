@@ -159,6 +159,11 @@ export interface FunctionSimulatorVisual {
   kind: "function-simulator";
 }
 
+/** The "Active vs. Passive Voice Simulator" — voice toggle, passive→active wizard and sentence sandbox. */
+export interface VoiceSimulatorVisual {
+  kind: "voice-simulator";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
@@ -170,7 +175,8 @@ export type InteractiveVisual =
   | CompoundSentenceModelVisual
   | ConditionalsSimulatorVisual
   | ApostropheSimulatorVisual
-  | FunctionSimulatorVisual;
+  | FunctionSimulatorVisual
+  | VoiceSimulatorVisual;
 
 export interface FlashcardItem {
   id: string;

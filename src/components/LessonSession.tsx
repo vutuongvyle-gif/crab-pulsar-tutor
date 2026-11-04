@@ -39,6 +39,7 @@ import CompoundSentenceModel from "./visuals/CompoundSentenceModel";
 import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
 import ApostropheSimulator from "./visuals/ApostropheSimulator";
 import FunctionSimulator from "./visuals/FunctionSimulator";
+import VoiceSimulator from "./visuals/VoiceSimulator";
 import SimulatorCard from "./lesson/SimulatorCard";
 import MediaLinks from "./lesson/MediaLinks";
 import OpenCheckCard from "./lesson/OpenCheckCard";
@@ -629,6 +630,11 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             {displayLesson.visualModel.interactive?.kind === "function-simulator" && (
               <div className="mt-4">
                 <FunctionSimulator />
+              </div>
+            )}
+            {displayLesson.visualModel.interactive?.kind === "voice-simulator" && (
+              <div className="mt-4">
+                <VoiceSimulator />
               </div>
             )}
           </div>

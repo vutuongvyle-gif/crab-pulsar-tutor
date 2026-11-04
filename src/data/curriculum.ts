@@ -3693,12 +3693,13 @@ const WEEK5_LESSONS: Lesson[] = [
       "Decide when active voice is the stronger choice and when passive voice is actually useful.",
     ],
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "Active vs. Passive Voice",
+      videoUrlEn: "W1_IRU6zx9g",
       videoUrlVi: "",
-      durationMinutes: 0,
+      durationMinutes: 4,
     },
     visualModel: {
+      interactive: { kind: "voice-simulator" },
       description:
         "In the active voice, the subject performs the action: \"The dog chased the ball.\" In the passive voice, the subject receives the action, and the doer moves into a \"by ...\" phrase or disappears entirely: \"The ball was chased by the dog.\" To convert active to passive, the object of the active sentence becomes the new subject, and the verb changes to a form of \"to be\" plus the past participle. Active voice is usually clearer and more direct, but passive voice is useful when the doer is unknown, unimportant, or deliberately left out, e.g. \"The window was broken.\"",
       glossary: [
