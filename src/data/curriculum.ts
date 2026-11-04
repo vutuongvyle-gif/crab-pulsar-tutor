@@ -3800,7 +3800,7 @@ const WEEK5_LESSONS: Lesson[] = [
     ],
     video: {
       title: "How to Transition Between Paragraphs and Sentences",
-      videoUrlEn: "",
+      videoUrlEn: "aTmCWLIA0K8",
       videoUrlVi: "",
       durationMinutes: 0,
     },
