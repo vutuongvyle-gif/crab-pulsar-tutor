@@ -311,6 +311,25 @@ export interface PracticeLink {
   noteVi?: string;
 }
 
+/** A downloadable/printable file (e.g. a PDF worksheet under /public/worksheets). */
+export interface PrintableResource {
+  title: string;
+  /** Public path to the file, e.g. "/worksheets/week5/saturday/Worksheet.pdf". */
+  href: string;
+  /** Descriptive link text, e.g. "Download student worksheet (PDF, A4, 2 pages)". */
+  linkText: string;
+  pages: number;
+  fileSizeKb: number;
+  /** "teacher" files (answer keys) are only shown in the parent/teacher view. */
+  audience: "student" | "teacher";
+  /** Adds a Print button that opens the file in a new tab for the browser's print dialog. */
+  printable?: boolean;
+  /** One-line summary, e.g. marks · time · curriculum level. */
+  summary?: string;
+  /** Short list shown under the summary, e.g. the worksheet's parts. */
+  contents?: string[];
+}
+
 /** Case A: practice referenced from a physical/NZ textbook. */
 export interface TextbookPractice {
   kind: "textbook";
@@ -330,6 +349,8 @@ export interface TextbookPractice {
   onlineLinks?: PracticeLink[];
   /** Show a progress bar and final score over the multiple-choice `items`. */
   showScore?: boolean;
+  /** Downloadable worksheets / answer keys, shown in a "Printable practice" section. */
+  printables?: PrintableResource[];
 }
 
 /** One problem on a printable A4 worksheet. */
@@ -393,7 +414,8 @@ export interface Lesson {
   conceptBrief?: string;
   conceptBriefVi?: string;
   video: VideoResource;
-  visualModel: {
+  /** Absent for lessons with no Visual Model card (e.g. a worksheet-based English lesson). */
+  visualModel?: {
     description: string;
     descriptionVi?: string;
     glossary: GlossaryTerm[];

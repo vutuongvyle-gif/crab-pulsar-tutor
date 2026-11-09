@@ -125,7 +125,7 @@ export function localizeLesson(lesson: Lesson, locale: Locale): Lesson {
     learningIntentions:
       locale === "vi" && lesson.learningIntentionsVi ? lesson.learningIntentionsVi : lesson.learningIntentions,
     conceptBrief: lesson.conceptBrief ? pick(lesson.conceptBrief, lesson.conceptBriefVi, locale) : lesson.conceptBrief,
-    visualModel: {
+    visualModel: lesson.visualModel && {
       ...lesson.visualModel,
       description: pick(lesson.visualModel.description, lesson.visualModel.descriptionVi, locale),
       interactive: localizeInteractive(lesson.visualModel.interactive, locale),

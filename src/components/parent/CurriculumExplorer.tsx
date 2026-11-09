@@ -31,6 +31,7 @@ import VoiceSimulator from "@/components/visuals/VoiceSimulator";
 import LoopTracerSimulator from "@/components/visuals/LoopTracerSimulator";
 import PracticeOnlineCard from "@/components/lesson/PracticeOnlineCard";
 import LessonFigure from "@/components/lesson/LessonFigure";
+import PrintableResources from "@/components/lesson/PrintableResources";
 import { localizeLesson } from "@/lib/localizeLesson";
 import type { Lesson } from "@/types/curriculum";
 
@@ -456,15 +457,17 @@ function VideoPreview({ lesson }: { lesson: Lesson }) {
                 </li>
             ))}
           </ul>
-          <div className="mb-3 rounded-lg bg-white p-2.5 text-sm text-slate-700">
-            <MathText
-              text={
-                isVi
-                  ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
-                  : lesson.visualModel.description
-              }
-            />
-          </div>
+          {lesson.visualModel && (
+            <div className="mb-3 rounded-lg bg-white p-2.5 text-sm text-slate-700">
+              <MathText
+                text={
+                  isVi
+                    ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
+                    : lesson.visualModel.description
+                }
+              />
+            </div>
+          )}
           <a
             href={`https://www.youtube.com/watch?v=${activeId}`}
             target="_blank"
@@ -530,9 +533,9 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
   const learningIntentions = isVi
     ? lesson.learningIntentionsVi ?? lesson.learningIntentions
     : lesson.learningIntentions;
-  const visualDescription = isVi
-    ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
-    : lesson.visualModel.description;
+  // Absent for lessons without a Visual Model card — the section is then skipped.
+  const visualModel = lesson.visualModel;
+  const visualDescription = visualModel ? (isVi ? visualModel.descriptionVi ?? visualModel.description : visualModel.description) : "";
   const localized = localizeLesson(lesson, locale);
   const teacherOpenChecks = (localized.conceptCheck.openChecks ?? []).filter((c) => c.teacherNote);
   const verifiedMedia = (localized.media ?? []).filter((m) => m.verification !== undefined);
@@ -599,94 +602,95 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         </section>
       )}
 
+      {visualModel && (
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <p className="mb-2 font-semibold text-slate-800">{isVi ? "Mô Hình Trực Quan" : "Visual Model"}</p>
         <p className="text-sm text-slate-600">
           <MathText text={visualDescription} />
         </p>
-        {localized.visualModel.images && localized.visualModel.images.length > 0 && (
+        {localized.visualModel?.images && localized.visualModel?.images.length > 0 && (
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {localized.visualModel.images.map((image) => (
+            {localized.visualModel?.images.map((image) => (
               <LessonFigure key={image.src} image={image} />
             ))}
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "number-line" && (
+        {visualModel.interactive?.kind === "number-line" && (
           <div className="mt-3">
             <NaturalNumberLine
-              max={lesson.visualModel.interactive.max}
-              highlighted={lesson.visualModel.interactive.highlighted}
-              caption={lesson.visualModel.interactive.caption}
+              max={visualModel.interactive.max}
+              highlighted={visualModel.interactive.highlighted}
+              caption={visualModel.interactive.caption}
             />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "sentence-diagram" && (
+        {visualModel.interactive?.kind === "sentence-diagram" && (
           <div className="mt-3">
-            <SentenceDiagram visual={lesson.visualModel.interactive} glossary={lesson.visualModel.glossary} />
+            <SentenceDiagram visual={visualModel.interactive} glossary={visualModel.glossary} />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "bedmas-staircase" && (
+        {visualModel.interactive?.kind === "bedmas-staircase" && (
           <div className="mt-3">
-            <OperationsStaircase visual={lesson.visualModel.interactive} />
+            <OperationsStaircase visual={visualModel.interactive} />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "peel-builder" && (
+        {visualModel.interactive?.kind === "peel-builder" && (
           <div className="mt-3">
             <PeelBuilder />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "sets-place-value-builder" && (
+        {visualModel.interactive?.kind === "sets-place-value-builder" && (
           <div className="mt-3">
             <SetsPlaceValueBuilder />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "bedmas-simulator" && (
+        {visualModel.interactive?.kind === "bedmas-simulator" && (
           <div className="mt-3">
             <BedmasSimulator />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "robot-code-explorer" && (
+        {visualModel.interactive?.kind === "robot-code-explorer" && (
           <div className="mt-3">
             <RobotCodeExplorer />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "compound-sentence-model" && (
+        {visualModel.interactive?.kind === "compound-sentence-model" && (
           <div className="mt-3">
             <CompoundSentenceModel />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "conditionals-simulator" && (
+        {visualModel.interactive?.kind === "conditionals-simulator" && (
           <div className="mt-3">
             <ConditionalsSimulator />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "apostrophe-simulator" && (
+        {visualModel.interactive?.kind === "apostrophe-simulator" && (
           <div className="mt-3">
             <ApostropheSimulator />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "function-simulator" && (
+        {visualModel.interactive?.kind === "function-simulator" && (
           <div className="mt-3">
             <FunctionSimulator />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "voice-simulator" && (
+        {visualModel.interactive?.kind === "voice-simulator" && (
           <div className="mt-3">
             <VoiceSimulator />
           </div>
         )}
-        {lesson.visualModel.interactive?.kind === "loop-tracer" && (
+        {visualModel.interactive?.kind === "loop-tracer" && (
           <div className="mt-3">
             <LoopTracerSimulator />
           </div>
         )}
-        {lesson.visualModel.glossary.length > 0 && (
+        {visualModel.glossary.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-3">
             <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
               <Languages className="h-3.5 w-3.5" /> {isVi ? "Thuật Ngữ Song Ngữ" : "Bilingual Glossary"}
             </p>
             <div className="grid gap-1.5 sm:grid-cols-2">
-              {lesson.visualModel.glossary.map((term) => (
+              {visualModel.glossary.map((term) => (
                 <p key={term.en} className="text-xs text-slate-600">
                   <span className="font-semibold">{term.en}</span>
                   {term.vi && <> / {term.vi}</>}
@@ -697,6 +701,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
           </div>
         )}
       </section>
+      )}
 
       {lesson.conceptCheck.flashcards.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -839,6 +844,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                 }
               />
             </p>
+            {lesson.practice.printables && lesson.practice.printables.length > 0 && (
+              <div className="mt-3">
+                <PrintableResources resources={lesson.practice.printables} locale={isVi ? "vi" : "en"} showTeacher />
+              </div>
+            )}
             {lesson.practice.onlineLinks && lesson.practice.onlineLinks.length > 0 && (
               <div className="mt-3">
                 <PracticeOnlineCard links={lesson.practice.onlineLinks} locale={isVi ? "vi" : "en"} />

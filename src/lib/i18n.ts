@@ -534,6 +534,22 @@ const DICTIONARY = {
   mediaSearchFor: { en: "Search for this video", vi: "Tìm video này" },
   mediaWatch: { en: "Watch", vi: "Xem" },
 
+  // Printable practice (lesson/PrintableResources.tsx)
+  printablesTitle: { en: "Printable practice", vi: "Phiếu luyện tập in được" },
+  printablesIntro: {
+    en: "Print the worksheet (or open it on a tablet) and work through every part. Ask a grown-up to check it with you.",
+    vi: "In phiếu bài tập (hoặc mở trên máy tính bảng) và làm hết các phần. Nhờ người lớn kiểm tra cùng em.",
+  },
+  printablesDownload: { en: "Download", vi: "Tải về" },
+  printablesPrint: { en: "Print", vi: "In" },
+  printablesPrintHint: {
+    en: "opens the PDF in a new tab — then use your browser's Print",
+    vi: "mở tệp PDF trong thẻ mới — sau đó dùng lệnh In của trình duyệt",
+  },
+  printablesTeacherOnly: { en: "Teacher use only", vi: "Chỉ dành cho giáo viên" },
+  printablesPages: { en: "pages", vi: "trang" },
+  printablesPage: { en: "page", vi: "trang" },
+
   // Practice online card (lesson/PracticeOnlineCard.tsx)
   practiceOnlineTitle: { en: "Practice online", vi: "Luyện tập trực tuyến" },
   practiceOnlineIntro: {
