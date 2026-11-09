@@ -532,7 +532,16 @@ const DICTIONARY = {
   practiceScoreFinal: { en: "Final score", vi: "Điểm cuối cùng" },
   mediaVideosTitle: { en: "Videos to watch", vi: "Video nên xem" },
   mediaSearchFor: { en: "Search for this video", vi: "Tìm video này" },
-  mediaWatch: { en: "Watch", vi: "Xem" },
+  mediaVideoTab: { en: "Video", vi: "Video" },
+  mediaOpenOn: { en: "Open on", vi: "Mở trên" },
+  mediaCannotEmbed: {
+    en: "This video can't play inside the app. Open it in a new tab, then come back here.",
+    vi: "Video này không phát được trong ứng dụng. Hãy mở trong thẻ mới rồi quay lại đây.",
+  },
+  mediaNoLinkYet: {
+    en: "This video hasn't been checked yet. Search for it in a new tab.",
+    vi: "Video này chưa được kiểm tra. Hãy tìm trong thẻ mới.",
+  },
 
   // Printable practice (lesson/PrintableResources.tsx)
   printablesTitle: { en: "Printable practice", vi: "Phiếu luyện tập in được" },
