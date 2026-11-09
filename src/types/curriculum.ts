@@ -16,6 +16,15 @@ export interface GlossaryTerm {
   en: string;
   vi?: string;
   note?: string;
+  noteVi?: string;
+}
+
+/** A static diagram. `srcVi`/`altVi` swap in when the UI language is Vietnamese. */
+export interface LessonImage {
+  src: string;
+  srcVi?: string;
+  alt: string;
+  altVi?: string;
 }
 
 /** One weekly row of the overall timetable (Section 2 of the spec). */
@@ -61,6 +70,10 @@ export interface MultipleChoiceItem {
   /** Optional nudge shown on request before the student answers (see MultipleChoiceCard). */
   hint?: string;
   hintVi?: string;
+  image?: LessonImage;
+  /** Teacher-only diagnostic note — shown in the parent/teacher view, never to the student. */
+  teacherNote?: string;
+  teacherNoteVi?: string;
 }
 
 /** An interactive Mafs-rendered number line, highlighting a subset of 0..max. */
@@ -164,6 +177,15 @@ export interface VoiceSimulatorVisual {
   kind: "voice-simulator";
 }
 
+/**
+ * The "Loop Tracer" — steps through a for-loop over a list with an accumulator (sum / count /
+ * biggest presets), showing the running-total table and a "forgot to initialise" NameError mode.
+ * Driven by the deterministic generator in src/lib/loopTracer.ts; no student code is executed.
+ */
+export interface LoopTracerVisual {
+  kind: "loop-tracer";
+}
+
 export type InteractiveVisual =
   | NumberLineVisual
   | SentenceDiagramVisual
@@ -176,7 +198,8 @@ export type InteractiveVisual =
   | ConditionalsSimulatorVisual
   | ApostropheSimulatorVisual
   | FunctionSimulatorVisual
-  | VoiceSimulatorVisual;
+  | VoiceSimulatorVisual
+  | LoopTracerVisual;
 
 export interface FlashcardItem {
   id: string;
@@ -190,9 +213,17 @@ export interface FlashcardItem {
 export interface OpenCheckItem {
   id: string;
   question: string;
+  questionVi?: string;
   answer: string;
+  answerVi?: string;
   /** What the check diagnoses — shown to the student after they reveal the answer. */
   insight?: string;
+  image?: LessonImage;
+  /** Give the student a box to write their own answer before revealing the model answer. */
+  freeText?: boolean;
+  /** Teacher-only diagnostic note — shown in the parent/teacher view, never to the student. */
+  teacherNote?: string;
+  teacherNoteVi?: string;
 }
 
 export interface ConceptCheck {
@@ -212,6 +243,11 @@ export interface CuratedMedia {
   timestampRange?: string;
   verified: boolean;
   visualFocus?: string;
+  titleVi?: string;
+  visualFocusVi?: string;
+  /** Teacher/dev-only note on what was checked. When present, the student view shows every item as a card. */
+  verification?: string;
+  verificationVi?: string;
 }
 
 /** A simulator for a lesson: an external site, or a custom in-app one that is still to be built. */
@@ -251,6 +287,28 @@ export interface TextAnswerItem {
   explanationVi?: string;
   hint?: string;
   hintVi?: string;
+  image?: LessonImage;
+  /** Worked solution, offered behind a "Show solution" button once the student has answered. */
+  solution?: string;
+  solutionVi?: string;
+  /** Why the wrong options fail — shown only after a wrong answer. */
+  wrongAnswerNote?: string;
+  wrongAnswerNoteVi?: string;
+}
+
+/** A free, external practice site shown in the Practice stage's "Practice online" card. */
+export interface PracticeLink {
+  name: string;
+  url: string;
+  /** What to do there, e.g. "Do all 5 For Loops exercises". */
+  task: string;
+  taskVi?: string;
+  minutes: number;
+  /** True only when basic use was checked to need no account or sign-up. */
+  noLogin: boolean;
+  /** Caveat for the student/parent, e.g. "Shows ads". */
+  note?: string;
+  noteVi?: string;
 }
 
 /** Case A: practice referenced from a physical/NZ textbook. */
@@ -268,6 +326,10 @@ export interface TextbookPractice {
   description: string;
   descriptionVi?: string;
   items: TextAnswerItem[];
+  /** External practice sites, shown instead of (or as well as) `items`. */
+  onlineLinks?: PracticeLink[];
+  /** Show a progress bar and final score over the multiple-choice `items`. */
+  showScore?: boolean;
 }
 
 /** One problem on a printable A4 worksheet. */
@@ -327,12 +389,16 @@ export interface Lesson {
   titleVi?: string;
   learningIntentions: string[];
   learningIntentionsVi?: string[];
+  /** A short "big picture" explanation shown at the start of the lesson. */
+  conceptBrief?: string;
+  conceptBriefVi?: string;
   video: VideoResource;
   visualModel: {
     description: string;
     descriptionVi?: string;
     glossary: GlossaryTerm[];
     interactive?: InteractiveVisual;
+    images?: LessonImage[];
   };
   conceptCheck: ConceptCheck;
   breakMinutes: number;

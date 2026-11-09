@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Inside an ablative heat shield (cross-section)">
+<rect width="800" height="460" rx="14" fill="#f8fafc"/>
+<text x="400.0" y="34" font-size="22" text-anchor="middle" font-weight="bold" fill="#0f172a" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Inside an ablative heat shield (cross-section)</text>
+<defs><linearGradient id="gas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff7a3a"/></linearGradient>
+<linearGradient id="temp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+<rect x="150" y="60" width="380" height="75" fill="url(#gas)"/>
+<rect x="150" y="135" width="380" height="65" fill="#292524"/>
+<rect x="150" y="200" width="380" height="95" fill="#d6a86b"/>
+<rect x="150" y="295" width="380" height="45" fill="#94a3b8"/>
+<rect x="150" y="340" width="380" height="70" fill="#7dd3fc"/>
+<g fill="#78716c"><polygon points="200,140 212,126 224,140"/><polygon points="300,138 312,120 324,138"/><polygon points="400,140 410,128 420,140"/><polygon points="470,138 482,122 494,138"/></g>
+<g stroke="#b91c1c" stroke-width="4" fill="none"><path d="M185 128 L185 82"/><path d="M495 128 L495 82"/></g>
+<g fill="#b91c1c"><polygon points="177,88 185,72 193,88"/><polygon points="487,88 495,72 503,88"/></g>
+<rect x="70" y="60" width="30" height="350" rx="6" fill="url(#temp)"/><text x="85" y="52" font-size="15" text-anchor="middle" font-weight="bold" fill="#b91c1c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">HOT</text><text x="85" y="430" font-size="15" text-anchor="middle" font-weight="bold" fill="#0369a1" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">COOL</text><text x="340" y="92.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#7c2d12" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Hot gas / plasma</text>
+<text x="340" y="114.1" font-size="17" text-anchor="middle" font-weight="bold" fill="#7c2d12" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">≈ 2,700 °C</text><text x="545" y="165.0" font-size="16" text-anchor="start" font-weight="bold" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">1  Char layer</text>
+<text x="545" y="185.8" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">burns, cracks, flakes away</text><text x="545" y="240.0" font-size="15" text-anchor="start" font-weight="bold" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">2  Fresh ablative material</text>
+<text x="545" y="259.5" font-size="15" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">still protecting</text><text x="545" y="322.0" font-size="16" text-anchor="start" font-weight="bold" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">3  Glue + metal structure</text><text x="545" y="372.0" font-size="16" text-anchor="start" font-weight="bold" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">4  Crew cabin</text>
+<text x="545" y="392.8" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">≈ 20 °C</text><text x="545" y="92.0" font-size="16" text-anchor="start" font-weight="bold" fill="#b91c1c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Flakes and gas</text>
+<text x="545" y="112.8" font-size="16" text-anchor="start" font-weight="bold" fill="#b91c1c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">carry heat away</text>
+</svg>

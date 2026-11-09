@@ -28,6 +28,10 @@ import ConditionalsSimulator from "@/components/visuals/ConditionalsSimulator";
 import ApostropheSimulator from "@/components/visuals/ApostropheSimulator";
 import FunctionSimulator from "@/components/visuals/FunctionSimulator";
 import VoiceSimulator from "@/components/visuals/VoiceSimulator";
+import LoopTracerSimulator from "@/components/visuals/LoopTracerSimulator";
+import PracticeOnlineCard from "@/components/lesson/PracticeOnlineCard";
+import LessonFigure from "@/components/lesson/LessonFigure";
+import { localizeLesson } from "@/lib/localizeLesson";
 import type { Lesson } from "@/types/curriculum";
 
 /** The 5 weekday slots the DUAL_CURRICULUM_BANK is keyed by (week-N-day-M). */
@@ -509,6 +513,15 @@ function BankExerciseList({ items, isVi, startIndex }: { items: ExerciseItem[]; 
   );
 }
 
+/** A teacher-only diagnostic note (from a lesson's `diagnostic_insight`). */
+function TeacherNote({ text, isVi }: { text: string; isVi: boolean }) {
+  return (
+    <p className="mt-2 rounded-lg bg-violet-50 p-2.5 text-xs text-violet-900">
+      <span className="font-semibold">{isVi ? "Chẩn đoán (giáo viên):" : "Diagnostic (teacher):"}</span> {text}
+    </p>
+  );
+}
+
 function LessonDetail({ lesson }: { lesson: Lesson }) {
   const locale = useLocaleStore((s) => s.locale);
   const isVi = locale === "vi";
@@ -520,6 +533,9 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
   const visualDescription = isVi
     ? lesson.visualModel.descriptionVi ?? lesson.visualModel.description
     : lesson.visualModel.description;
+  const localized = localizeLesson(lesson, locale);
+  const teacherOpenChecks = (localized.conceptCheck.openChecks ?? []).filter((c) => c.teacherNote);
+  const verifiedMedia = (localized.media ?? []).filter((m) => m.verification !== undefined);
   const bankExercises = getBankExercisesForLesson(lesson.week, lesson.day, lesson.session);
   const existingPracticeCount =
     lesson.practice.kind === "worksheet" ? lesson.practice.worksheet.problems.length : lesson.practice.items.length;
@@ -588,6 +604,13 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         <p className="text-sm text-slate-600">
           <MathText text={visualDescription} />
         </p>
+        {localized.visualModel.images && localized.visualModel.images.length > 0 && (
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {localized.visualModel.images.map((image) => (
+              <LessonFigure key={image.src} image={image} />
+            ))}
+          </div>
+        )}
         {lesson.visualModel.interactive?.kind === "number-line" && (
           <div className="mt-3">
             <NaturalNumberLine
@@ -652,6 +675,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
             <VoiceSimulator />
           </div>
         )}
+        {lesson.visualModel.interactive?.kind === "loop-tracer" && (
+          <div className="mt-3">
+            <LoopTracerSimulator />
+          </div>
+        )}
         {lesson.visualModel.glossary.length > 0 && (
           <div className="mt-4 border-t border-slate-100 pt-3">
             <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
@@ -662,7 +690,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                 <p key={term.en} className="text-xs text-slate-600">
                   <span className="font-semibold">{term.en}</span>
                   {term.vi && <> / {term.vi}</>}
-                  {term.note && <span className="text-slate-400"> — {term.note}</span>}
+                  {term.note && <span className="text-slate-400"> — {isVi ? term.noteVi ?? term.note : term.note}</span>}
                 </p>
               ))}
             </div>
@@ -718,15 +746,62 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                     </p>
                   ))}
                 </div>
-                <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-sm text-emerald-800">
-                  <span className="shrink-0 font-semibold text-emerald-900">
-                    {isVi ? "Giải thích:" : "Explanation:"}
-                  </span>
-                  <MathText text={isVi ? item.explanationVi ?? item.explanation : item.explanation} />
-                </div>
+                {item.explanation && (
+                  <div className="mt-2 flex items-start gap-1.5 rounded-lg bg-emerald-50 p-2.5 text-sm text-emerald-800">
+                    <span className="shrink-0 font-semibold text-emerald-900">
+                      {isVi ? "Giải thích:" : "Explanation:"}
+                    </span>
+                    <MathText text={isVi ? item.explanationVi ?? item.explanation : item.explanation} />
+                  </div>
+                )}
+                {item.teacherNote && <TeacherNote text={isVi ? item.teacherNoteVi ?? item.teacherNote : item.teacherNote} isVi={isVi} />}
               </div>
             ))}
           </div>
+        </section>
+      )}
+
+      {(teacherOpenChecks.length > 0 || verifiedMedia.length > 0) && (
+        <section className="rounded-2xl border border-violet-200 bg-violet-50/50 p-4">
+          <p className="mb-3 font-semibold text-violet-900">
+            {isVi ? "Ghi chú cho giáo viên (học sinh không thấy)" : "Teacher notes (hidden from students)"}
+          </p>
+          {teacherOpenChecks.length > 0 && (
+            <div className="space-y-3">
+              {teacherOpenChecks.map((item) => (
+                <div key={item.id} className="rounded-xl border border-violet-100 bg-white p-3 text-sm">
+                  <p className="font-medium text-slate-800">{item.question}</p>
+                  <p className="mt-1 text-emerald-800">
+                    <span className="font-semibold">{isVi ? "Đáp án mẫu:" : "Model answer:"}</span> {item.answer}
+                  </p>
+                  <TeacherNote text={isVi ? item.teacherNoteVi ?? item.teacherNote! : item.teacherNote!} isVi={isVi} />
+                </div>
+              ))}
+            </div>
+          )}
+          {verifiedMedia.length > 0 && (
+            <div className="mt-3 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+                {isVi ? "Kiểm chứng video" : "Video verification"}
+              </p>
+              {verifiedMedia.map((m) => (
+                <div key={m.searchQuery} className="rounded-xl border border-violet-100 bg-white p-3 text-sm">
+                  <p className="font-semibold text-slate-800">
+                    {m.platform}: {m.title}
+                  </p>
+                  {m.url ? (
+                    <a href={m.url} target="_blank" rel="noopener noreferrer" className="break-all text-indigo-700 hover:underline">
+                      {m.url}
+                    </a>
+                  ) : (
+                    <p className="text-slate-500">{isVi ? "Chưa có URL — tìm:" : "No URL yet — search:"} {m.searchQuery}</p>
+                  )}
+                  {m.timestampRange && <p className="text-slate-600">⏱ {m.timestampRange}</p>}
+                  <p className="mt-1 text-xs text-slate-600">{m.verification}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -764,6 +839,11 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                 }
               />
             </p>
+            {lesson.practice.onlineLinks && lesson.practice.onlineLinks.length > 0 && (
+              <div className="mt-3">
+                <PracticeOnlineCard links={lesson.practice.onlineLinks} locale={isVi ? "vi" : "en"} />
+              </div>
+            )}
             <ol className="mt-3 space-y-2">
               {lesson.practice.items.map((item, i) => (
                 <li key={item.id} className="text-sm text-slate-700">
@@ -802,6 +882,18 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                         <div className="rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs text-sky-900">
                           <span className="font-semibold">{isVi ? "Giải thích:" : "Explanation:"}</span>{" "}
                           <MathText text={isVi ? item.explanationVi ?? item.explanation : item.explanation} />
+                        </div>
+                      )}
+                      {item.solution && (
+                        <div className="rounded-lg bg-sky-50 px-2.5 py-1.5 text-xs text-sky-900">
+                          <span className="font-semibold">{isVi ? "Lời giải:" : "Solution:"}</span>{" "}
+                          <MathText text={isVi ? item.solutionVi ?? item.solution : item.solution} />
+                        </div>
+                      )}
+                      {item.wrongAnswerNote && (
+                        <div className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900">
+                          <span className="font-semibold">{isVi ? "Phân tích phương án nhiễu:" : "Distractor analysis:"}</span>{" "}
+                          <MathText text={isVi ? item.wrongAnswerNoteVi ?? item.wrongAnswerNote : item.wrongAnswerNote} />
                         </div>
                       )}
                     </div>

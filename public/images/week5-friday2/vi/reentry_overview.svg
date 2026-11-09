@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Quay về Trái Đất: vì sao phần đầu tàu cần tấm chắn nhiệt">
+<rect width="800" height="460" rx="14" fill="#f8fafc"/>
+<text x="400.0" y="34" font-size="22" text-anchor="middle" font-weight="bold" fill="#0f172a" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Quay về Trái Đất: vì sao phần đầu tàu cần tấm chắn nhiệt</text>
+<defs>
+<radialGradient id="glow" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.35" stop-color="#ffb347"/><stop offset="0.7" stop-color="#ff5e3a" stop-opacity="0.7"/><stop offset="1" stop-color="#ff5e3a" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b3a"/><stop offset="1" stop-color="#27457a"/></linearGradient></defs>
+<rect x="250" y="50" width="300" height="330" rx="10" fill="url(#sky)"/>
+<path d="M290 215 Q400 395 510 215 Z" fill="url(#glow)"/>
+<path d="M300 225 Q400 350 500 225" fill="none" stroke="#ffd27a" stroke-width="3" opacity=".9"/>
+<path d="M312 232 Q400 322 488 232" fill="none" stroke="#fff3b0" stroke-width="3" opacity=".9"/>
+<path d="M360 80 L440 80 L478 205 L322 205 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+<rect x="385" y="110" width="30" height="30" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+<path d="M322 205 Q400 250 478 205 Z" fill="#7c4a24" stroke="#4a2a10" stroke-width="3"/>
+<g stroke="#ffffff" stroke-width="2" opacity=".6"><line x1="290" y1="60" x2="290" y2="130"/><line x1="330" y1="70" x2="330" y2="110"/><line x1="470" y1="70" x2="470" y2="110"/><line x1="510" y1="60" x2="510" y2="130"/></g>
+<line x1="150" y1="140" x2="150" y2="250" stroke="#0ea5e9" stroke-width="6"/><polygon points="136,245 164,245 150,275" fill="#0ea5e9"/><text x="150" y="300.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#0369a1" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Hướng</text>
+<text x="150" y="322.1" font-size="17" text-anchor="middle" font-weight="bold" fill="#0369a1" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">bay</text><text x="30" y="75.0" font-size="17" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Tốc độ lên tới</text>
+<text x="30" y="97.1" font-size="17" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">khoảng 40.000 km/h</text><line x1="480" y1="125" x2="560" y2="105" stroke="#334155" stroke-width="2"/><text x="565" y="100.0" font-size="17" text-anchor="start" font-weight="bold" fill="#0369a1" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Khoang phi hành đoàn</text>
+<text x="565" y="122.1" font-size="17" text-anchor="start" font-weight="bold" fill="#0369a1" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">vẫn mát (~20 °C)</text><line x1="480" y1="215" x2="560" y2="235" stroke="#334155" stroke-width="2"/><text x="565" y="240.0" font-size="15" text-anchor="start" font-weight="bold" fill="#7c4a24" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">TẤM CHẮN NHIỆT</text>
+<text x="565" y="259.5" font-size="15" text-anchor="start" font-weight="bold" fill="#7c4a24" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">(hướng về không khí nóng)</text><text x="400" y="420" font-size="19" text-anchor="middle" font-weight="bold" fill="#c2410c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Không khí bị nén phía trước → plasma phát sáng ≈ 2.700 °C</text>
+</svg>

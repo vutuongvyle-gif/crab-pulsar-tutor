@@ -1,0 +1,384 @@
+{
+  "subject": "Aerospace",
+  "topic_name": "Heat-Resistant Materials & Spacecraft Heat Shields",
+  "year_level": 7,
+  "language": "en",
+  "lesson_ref": "Week 5 - Friday (Lesson 2)",
+  "learning_goals": [
+    "Explain why a returning spacecraft gets extremely hot.",
+    "Name the properties of a good heat-shield material (high melting point, low thermal conductivity, low density).",
+    "Compare reusable tiles with ablative shields and justify a design trade-off."
+  ],
+  "concept_brief": "When a spacecraft comes back from space it hits the air at up to about 40,000 km/h. The air in front of it cannot get out of the way fast enough, so it is squashed and heats up to thousands of degrees, hotter than the melting point of steel! Engineers protect the crew with a heat shield on the front of the capsule. A great heat-shield material has three superpowers: a very high melting point, so it does not turn to liquid; low thermal conductivity, so heat creeps through it very slowly (it is a great insulator); and low density, so it is light enough to launch. There are two main designs. Reusable tiles, like on the Space Shuttle, are mostly trapped air, so they insulate the metal body underneath. Ablative shields, like on Apollo and Orion capsules, are built to wear away on purpose: the outer layer chars, flakes off and carries heat away with it, like a sacrificial coat. Which one is better? It is a trade-off between cost, weight and how many times you need it. Let's trace the heat and find out!",
+  "visual_model": {
+    "title": "Visual Model",
+    "text": "A spacecraft returning from space squashes the air in front of it. That air becomes glowing plasma hotter than 2,500 °C. The heat shield sits between the plasma and the crew. Reusable tiles INSULATE: heat moves through them very slowly. Ablative shields CHAR and FLAKE AWAY, carrying heat with them. Either way the goal is the same: keep heat from reaching the crew cabin.",
+    "images": [
+      {
+        "file": "/images/week5-friday2/en/reentry_overview.svg",
+        "alt": "Diagram of a capsule re-entering the atmosphere: squashed air glows in front of the heat shield while the crew cabin stays cool."
+      },
+      {
+        "file": "/images/week5-friday2/en/ablative_layers.svg",
+        "alt": "Cross-section of an ablative heat shield: hot gas, char layer, fresh ablative material, structure, crew cabin."
+      },
+      {
+        "file": "/images/week5-friday2/en/melting_points.svg",
+        "alt": "Bar chart of melting points of aluminium, copper, steel, titanium and silica ceramic with the re-entry air temperature of about 2,760 °C marked."
+      },
+      {
+        "file": "/images/week5-friday2/en/tile_vs_ablator.svg",
+        "alt": "Side-by-side comparison of a reusable Shuttle tile and a single-use ablative shield."
+      }
+    ],
+    "bilingual_glossary": [
+      {
+        "term_en": "heat shield",
+        "term_vi": "tấm chắn nhiệt",
+        "definition": "the protective layer on the front of a spacecraft that keeps heat away from the crew"
+      },
+      {
+        "term_en": "re-entry",
+        "term_vi": "quay về khí quyển (tái nhập)",
+        "definition": "the fast, hot trip back through Earth's atmosphere"
+      },
+      {
+        "term_en": "thermal conductivity",
+        "term_vi": "độ dẫn nhiệt",
+        "definition": "how easily heat flows through a material"
+      },
+      {
+        "term_en": "insulator",
+        "term_vi": "chất cách nhiệt",
+        "definition": "a material with LOW thermal conductivity; heat moves through it slowly"
+      },
+      {
+        "term_en": "melting point",
+        "term_vi": "nhiệt độ nóng chảy",
+        "definition": "the temperature at which a solid turns into a liquid"
+      },
+      {
+        "term_en": "density",
+        "term_vi": "khối lượng riêng",
+        "definition": "how much mass fits in a given volume; low density = light"
+      },
+      {
+        "term_en": "ablative",
+        "term_vi": "ablative (mài mòn, tiêu hao có chủ ý)",
+        "definition": "a shield that chars and wears away on purpose, carrying heat away"
+      },
+      {
+        "term_en": "char",
+        "term_vi": "than hóa",
+        "definition": "to burn into a black, crusty layer"
+      },
+      {
+        "term_en": "plasma",
+        "term_vi": "plasma",
+        "definition": "super-hot glowing gas in front of a re-entering capsule"
+      },
+      {
+        "term_en": "trade-off",
+        "term_vi": "sự đánh đổi",
+        "definition": "giving up something good to get something else (e.g. reuse vs. heat resistance)"
+      }
+    ]
+  },
+  "curated_media": [
+    {
+      "platform": "Khan Academy",
+      "search_query_exact": "Khan Academy Thermal conduction, convection, and radiation",
+      "url": "https://www.youtube.com/watch?v=8GQvMt-ow4w",
+      "timestamp_range": "00:00 - 09:09",
+      "verification": "Verified 2026-11-09: official Khan Academy YouTube upload, 9:09 long, embeddable, marked family-safe. No chapters, so only the full range is verified. Aimed at older students: teacher should preview.",
+      "title": "Thermal conduction, convection, and radiation (Physics)",
+      "visual_focus": "Watch how heat moves through a solid (conduction); stop before convection/radiation if time is short."
+    },
+    {
+      "platform": "ESA (Teach with Space)",
+      "search_query_exact": "ESA Teach with Space Spacecraft materials kit classroom demonstration video VPR07a",
+      "url": "https://www.esa.int/media/spacecraft-materials-kit-classroom-demonstration-video-vpr07a",
+      "timestamp_range": null,
+      "verification": "Verified 2026-11-09: the original esatv.esa.int link no longer resolves; this www.esa.int page is the same video (title matches). The page offers download links rather than an inline player. Duration and timestamps NOT verified.",
+      "title": "Spacecraft materials kit - classroom demonstration video (VPR07a)",
+      "visual_focus": "Pupils test different material properties; connect this to choosing materials for a heat shield."
+    },
+    {
+      "platform": "NASA",
+      "search_query_exact": "NASA Orion heat shield Artemis re-entry explained",
+      "url": "https://www.youtube.com/watch?v=XH4VVpfr9Bs",
+      "timestamp_range": "00:00 - 01:52",
+      "verification": "Verified 2026-11-09: official NASA Johnson YouTube upload, 1:52 long, embeddable, marked family-safe; NASA engineer Molly White explains how Orion's heat shield works. YouTube's auto-chapters include one called \"Friction\" (0:24): teacher should preview so it does not undo CC_2 (compression, not mainly friction). Pre-flight explainer (2014), so it does not show post-splashdown char.",
+      "title": "Orion: Heat Shield (NASA Johnson)",
+      "visual_focus": "Look for the glowing plasma and the char on the shield after splashdown."
+    }
+  ],
+  "concept_checks": [
+    {
+      "id": "CC_1",
+      "type": "mcq",
+      "image": {
+        "file": "/images/week5-friday2/en/heat_flow.svg",
+        "alt": "Two rods heated at one end: the metal rod passes heat quickly and burns a hand; the ceramic/wood rod passes heat slowly and is safe."
+      },
+      "question": "Which list shows the three properties of a great heat-shield material?",
+      "options": [
+        "A) High melting point, low thermal conductivity, low density",
+        "B) Low melting point, high thermal conductivity, high density",
+        "C) High melting point, high thermal conductivity, high density",
+        "D) Low melting point, low thermal conductivity, low density"
+      ],
+      "correct_answer": "A) High melting point, low thermal conductivity, low density",
+      "diagnostic_insight": "Choosing C means the student knows the material must survive heat but forgot that heat must not flow through it. Choosing B or D means melting point is being confused with 'how heat-proof' a material is."
+    },
+    {
+      "id": "CC_2",
+      "type": "true_false",
+      "image": {
+        "file": "/images/week5-friday2/en/reentry_overview.svg",
+        "alt": "Diagram of a capsule re-entering the atmosphere: squashed air glows in front of the heat shield while the crew cabin stays cool."
+      },
+      "question": "True or False: A spacecraft gets hot on re-entry mainly because its metal skin rubs against the air, like rubbing your hands together. Explain your answer.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "model_justification": "False. The air in front of the capsule is squashed (compressed) so fast that it heats up to thousands of degrees. Friction plays only a small part. (Think of a bike pump getting warm when you compress air.)",
+      "diagnostic_insight": "Students who answer True hold the 'friction only' misconception. Follow up with the bike-pump example."
+    },
+    {
+      "id": "CC_3",
+      "type": "scenario",
+      "image": {
+        "file": "/images/week5-friday2/en/heat_flow.svg",
+        "alt": "Two rods heated at one end: the metal rod passes heat quickly and burns a hand; the ceramic/wood rod passes heat slowly and is safe."
+      },
+      "question": "You are designing a handle for a hot cooking pot. You can choose a metal handle or a wooden handle. Which would you choose, and which property of the material explains why?",
+      "correct_answer": "A wooden handle. Wood has LOW thermal conductivity, so heat moves through it slowly and your hand stays safe. A heat shield uses the same idea.",
+      "diagnostic_insight": "A student who says 'metal because it is stronger' is mixing up strength with insulation; ask which property keeps your hand safe."
+    }
+  ],
+  "practice_questions": [
+    {
+      "id": "PQ_01",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/ablative_layers.svg",
+        "alt": "Cross-section of an ablative heat shield: hot gas, char layer, fresh ablative material, structure, crew cabin."
+      },
+      "question": "An 'ablative' heat shield is designed to...",
+      "options": [
+        "A) reflect all the heat back into space like a mirror",
+        "B) char and wear away on purpose, carrying heat away with it",
+        "C) stay perfectly unchanged so it can be used again and again",
+        "D) cool itself using a tank of water"
+      ],
+      "correct_answer": "B) char and wear away on purpose, carrying heat away with it",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A: the shield does not work like a mirror; the heat is carried by super-hot gas. C: that describes reusable tiles. D: no water tank is used."
+      },
+      "socratic_hint": "Look at the black layer on top in the picture. Is it staying, or leaving?",
+      "step_by_step_solution": "Step 1: Look at the picture: layer 1 is a char layer that cracks and flakes away. Step 2: The label says flakes and gas carry heat away. Step 3: So ablative means wearing away on purpose to take heat with it. Answer: B."
+    },
+    {
+      "id": "PQ_02",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/heat_flow.svg",
+        "alt": "Two rods heated at one end: the metal rod passes heat quickly and burns a hand; the ceramic/wood rod passes heat slowly and is safe."
+      },
+      "question": "Which term describes how easily heat flows through a material?",
+      "options": [
+        "A) Melting point",
+        "B) Density",
+        "C) Thermal conductivity",
+        "D) Brittleness"
+      ],
+      "correct_answer": "C) Thermal conductivity",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A is the temperature where a solid melts. B is how heavy something is for its size. D is how easily it snaps."
+      },
+      "socratic_hint": "In the picture, which rod lets heat travel along it fastest? What do we call that property?",
+      "step_by_step_solution": "Step 1: Heat flowing along the rod is about conduction. Step 2: How easily heat flows is called thermal conductivity. Answer: C."
+    },
+    {
+      "id": "PQ_03",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/tile_vs_ablator.svg",
+        "alt": "Side-by-side comparison of a reusable Shuttle tile and a single-use ablative shield."
+      },
+      "question": "Why do engineers want heat-shield materials with LOW density?",
+      "options": [
+        "A) Light materials glow brighter",
+        "B) Every extra kilogram costs a lot of fuel to launch, so lighter is cheaper and easier",
+        "C) Heavy materials always melt at lower temperatures",
+        "D) Low density means a higher melting point"
+      ],
+      "correct_answer": "B) Every extra kilogram costs a lot of fuel to launch, so lighter is cheaper and easier",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A is not true. C and D mix up density with melting point; they are separate properties."
+      },
+      "socratic_hint": "The Shuttle tile is about 90% trapped air. What does that do to its weight? Why would a rocket care?",
+      "step_by_step_solution": "Step 1: The shield rides up on the rocket. Step 2: More mass needs more fuel. Step 3: So light materials save money and fuel. Answer: B."
+    },
+    {
+      "id": "PQ_04",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-friday2/en/melting_points.svg",
+        "alt": "Bar chart of melting points of aluminium, copper, steel, titanium and silica ceramic with the re-entry air temperature of about 2,760 °C marked."
+      },
+      "question": "The chart shows steel melts at about 1,400 °C. The air in front of a returning Orion capsule reaches about 2,760 °C. By how many degrees is that air hotter than steel's melting point?",
+      "options": [
+        "A) 1,360 °C",
+        "B) 2,760 °C",
+        "C) 4,160 °C",
+        "D) 1,400 °C"
+      ],
+      "correct_answer": "A) 1,360 °C",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B: this is just the air temperature (no subtraction). C: you added instead of subtracting. D: this is just steel's melting point."
+      },
+      "socratic_hint": "'How much hotter' means a difference. Which operation finds a difference?",
+      "step_by_step_solution": "Step 1: Hotter air = 2,760 °C. Step 2: Steel melts at 1,400 °C. Step 3: 2,760 − 1,400 = 1,360 °C. Answer: A."
+    },
+    {
+      "id": "PQ_05",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-friday2/en/ablative_layers.svg",
+        "alt": "Cross-section of an ablative heat shield: hot gas, char layer, fresh ablative material, structure, crew cabin."
+      },
+      "question": "A shield has 4 cm of ablative material. It wears away at 0.5 cm every minute. The heating lasts 6 minutes. How much material is left?",
+      "options": [
+        "A) 1 cm",
+        "B) 3 cm",
+        "C) 0.5 cm",
+        "D) 7 cm"
+      ],
+      "correct_answer": "A) 1 cm",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B: 3 cm is how much wore AWAY, not how much is left. C: that is the loss per minute. D: you added 4 and 3."
+      },
+      "socratic_hint": "First find how much wears away in 6 minutes, then take it from the 4 cm.",
+      "step_by_step_solution": "Step 1: Worn away = 0.5 cm × 6 = 3 cm. Step 2: Left = 4 cm − 3 cm = 1 cm. Step 3: Engineers check there is still enough left to protect the crew. Answer: A."
+    },
+    {
+      "id": "PQ_06",
+      "difficulty": "application",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/melting_points.svg",
+        "alt": "Bar chart of melting points of aluminium, copper, steel, titanium and silica ceramic with the re-entry air temperature of about 2,760 °C marked."
+      },
+      "question": "Engineers test four materials for the OUTER layer of a shield. Which is best?\nW: melts at 660 °C, conducts heat very well, light.\nX: melts at 1,085 °C, conducts heat extremely well, heavy.\nY: melts at 1,400 °C, conducts heat well, heavy.\nZ: melts at 1,700 °C, conducts heat very poorly, very light.",
+      "options": [
+        "A) W",
+        "B) X",
+        "C) Y",
+        "D) Z"
+      ],
+      "correct_answer": "D) Z",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "W melts too easily and passes heat quickly. X and Y are heavy and conduct heat well, so heat would reach the crew. Z has all three superpowers."
+      },
+      "socratic_hint": "Make a tick-list: high melting point? low conductivity? low density. Which material ticks all three?",
+      "step_by_step_solution": "Step 1: Need high melting point: Z (1,700 °C) is highest. Step 2: Need low conductivity: Z conducts very poorly. Step 3: Need low density: Z is very light. Answer: D."
+    },
+    {
+      "id": "PQ_07",
+      "difficulty": "application",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/ablative_layers.svg",
+        "alt": "Cross-section of an ablative heat shield: hot gas, char layer, fresh ablative material, structure, crew cabin."
+      },
+      "question": "After splashdown, a capsule's heat shield is black, cracked and thinner than before. What does this tell engineers?",
+      "options": [
+        "A) The shield failed and the crew was in danger",
+        "B) This is expected: the outer layer charred and wore away, carrying heat with it, as long as enough material is left",
+        "C) The shield was made from the wrong material",
+        "D) The shield never got hot"
+      ],
+      "correct_answer": "B) This is expected: the outer layer charred and wore away, carrying heat with it, as long as enough material is left",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A and C assume damage always means failure; for an ablative shield, charring is the plan. D contradicts the black, cracked surface."
+      },
+      "socratic_hint": "Look at layer 1 in the picture. Is a char layer a sign of trouble or of the design working?",
+      "step_by_step_solution": "Step 1: Ablative shields are built to char and flake. Step 2: Engineers measure how much material remains. Step 3: Enough left = shield did its job. Answer: B."
+    },
+    {
+      "id": "PQ_08",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/heat_flow.svg",
+        "alt": "Two rods heated at one end: the metal rod passes heat quickly and burns a hand; the ceramic/wood rod passes heat slowly and is safe."
+      },
+      "question": "Sam says: \"Steel is the best heat-shield material because it is so strong.\" What is the best reply?",
+      "options": [
+        "A) Right, strength is the most important property",
+        "B) Not quite: steel conducts heat well so heat would flow to the crew, and it is heavy. Strength matters, but insulating and low weight matter more here",
+        "C) Wrong, steel melts at about 100 °C",
+        "D) Right, all metals have low thermal conductivity"
+      ],
+      "correct_answer": "B) Not quite: steel conducts heat well so heat would flow to the crew, and it is heavy. Strength matters, but insulating and low weight matter more here",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A ignores heat flow and weight. C is false: steel melts at about 1,400 °C. D is false: metals usually conduct heat well."
+      },
+      "socratic_hint": "Remember the metal rod and the hand in the picture. What happened to the hand?",
+      "step_by_step_solution": "Step 1: Check heat flow: steel conducts heat well, so the crew side warms up. Step 2: Check mass: steel is heavy. Step 3: Strength alone is not enough. Answer: B."
+    },
+    {
+      "id": "PQ_09",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/tile_vs_ablator.svg",
+        "alt": "Side-by-side comparison of a reusable Shuttle tile and a single-use ablative shield."
+      },
+      "question": "A capsule must bring a crew back from the Moon at about 40,000 km/h, faster and hotter than a return from low Earth orbit. Which shield should it use, and why?",
+      "options": [
+        "A) Reusable tiles, because reuse saves money no matter how hot it gets",
+        "B) An ablative shield, because it can handle the extreme heat by wearing away and a capsule only needs to return once",
+        "C) Reusable tiles, because heavier is always safer",
+        "D) No shield, because space is cold"
+      ],
+      "correct_answer": "B) An ablative shield, because it can handle the extreme heat by wearing away and a capsule only needs to return once",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A ignores how extreme the heat is. C is wrong: heavier costs more fuel. D is wrong: it is the squashed air, not space, that heats the capsule."
+      },
+      "socratic_hint": "Which design is built for a single, very hot trip? Which design is built to fly again?",
+      "step_by_step_solution": "Step 1: Hotter return means more heat to deal with. Step 2: Ablative shields remove heat by wearing away. Step 3: A capsule is one-trip, so reuse matters less. Trade-off accepted: single-use for higher heat protection. Answer: B."
+    },
+    {
+      "id": "PQ_10",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/en/design_challenge.svg",
+        "alt": "Three shield options: A 1 cm steel plate (400 kg), B 3 cm ablative layer (120 kg), C no shield with a parachute only (0 kg)."
+      },
+      "question": "A school team designs a mini-probe that must survive a hot descent. Look at the three options. Which best protects the cargo at a reasonable weight, and what trade-off do you accept?",
+      "options": [
+        "A) A: strongest, ignore the weight",
+        "B) B: it is light and protects by charring; the trade-off is that it can only be used once",
+        "C) C: it is the lightest, so it is best",
+        "D) A: metal never conducts heat"
+      ],
+      "correct_answer": "B) B: it is light and protects by charring; the trade-off is that it can only be used once",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A: 400 kg is more than three times the weight of B and steel conducts heat. C: no shield means nothing stops the heat. D is false: metals conduct heat well."
+      },
+      "socratic_hint": "For each option write one good point and one bad point. Which option has the best balance?",
+      "step_by_step_solution": "Step 1: A is heavy (400 kg) and conducts heat. Step 2: C is weightless but gives no protection. Step 3: B is much lighter (120 kg) and protects by charring. Step 4: Trade-off: one use only. Answer: B."
+    }
+  ]
+}
