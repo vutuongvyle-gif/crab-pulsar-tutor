@@ -4315,16 +4315,42 @@ const WEEK5_LESSONS: Lesson[] = [
       videoUrlVi: "",
       durationMinutes: 0,
     },
-    visualModel: {
-      description:
-        "In the active voice, the subject performs the action: \"The dog chased the ball.\" In the passive voice, the subject receives the action: \"The ball was chased by the dog.\" Active voice is usually more direct and concise. Collective nouns (team, family, group) and compound subjects joined by \"and\" need careful subject-verb agreement.",
-      glossary: [
-        { en: "active voice", vi: "", note: "the subject performs the action of the verb" },
-        { en: "passive voice", vi: "", note: "the subject receives the action of the verb" },
-        { en: "collective noun", vi: "", note: "a singular word naming a group, e.g. team, family, class" },
-        { en: "subject-verb agreement", vi: "", note: "the verb must match the subject in number (singular/plural)" },
-      ],
-    },
+    // No Visual Model card for this lesson: it is worksheet-based (see practice.printables).
+    media: [
+      {
+        language: "en",
+        platform: "Khan Academy (YouTube)",
+        title: "Subject-verb agreement | Syntax | Khan Academy",
+        url: "https://www.youtube.com/watch?v=4fMipjAnlRk",
+        searchQuery: "Subject-verb agreement | Syntax | Khan Academy",
+        timestampRange: "00:00 - 04:53",
+        verified: true,
+        visualFocus: "Singular and plural subjects, and indefinite pronouns. It does NOT cover collective or compound subjects: use the Key ideas box on the worksheet for those.",
+        verification: "Verified 2026-11-09: official Khan Academy YouTube upload (title and channel match), 4:53 long, embeddable, marked family-safe. No chapters, so only the full range is given. Its description links the Khan practice page https://www.khanacademy.org/humanities/grammar/syntax-conventions-of-standard-english/subject-verb-agreement-and-pronoun-antecedent-agreement/e/subject-verb-agreement (not opened: khanacademy.org blocks automated fetches).",
+      },
+      {
+        language: "en",
+        platform: "Khan Academy (YouTube)",
+        title: "Introduction to agreement | The parts of speech | Grammar | Khan Academy",
+        url: "https://www.youtube.com/watch?v=KEdI0-xIUFc",
+        searchQuery: "Introduction to agreement | The parts of speech | Khan Academy",
+        timestampRange: "00:00 - 03:33",
+        verified: true,
+        visualFocus: "A short warm-up: what it means for a subject and its verb to \"agree\".",
+        verification: "Verified 2026-11-09: official Khan Academy YouTube upload, 3:33 long (YouTube reports 213-214 s), embeddable, marked family-safe. No chapters. Its description links https://www.khanacademy.org/humanities/grammar/parts-of-speech-the-verb/introduction-to-verbs/v/introduction-to-agreement-verbs-the-parts-of-speech (not opened: khanacademy.org blocks automated fetches).",
+      },
+      {
+        language: "en",
+        platform: "Oak National Academy (UK)",
+        title: "Identifying the active and passive voice",
+        url: "https://www.thenational.academy/pupils/lessons/identifying-the-active-and-passive-voice/video",
+        searchQuery: "Oak National Academy Identifying the active and passive voice",
+        timestampRange: "00:00 - 26:22",
+        verified: true,
+        visualFocus: "A full lesson with an Oak teacher: find the subject, object and verb, then decide whether each sentence is active or passive. Pause and answer when the teacher asks.",
+        verification: "Verified 2026-11-09 in a browser: pupil video page loads and plays with no login (Mux player, duration 26:22); transcript opens with the lesson goal of identifying active vs passive sentences. UK Year 6 (KS2) lesson, roughly NZ Year 7 age. Not Khan Academy: no Khan active/passive voice video was found (YouTube search of Khan's channel and a khanacademy.org web search). Classroom Secrets Kids needs a login; no BBC Bitesize video was found.",
+      },
+    ],
     conceptCheck: {
       multipleChoice: [
         {
@@ -4365,32 +4391,34 @@ const WEEK5_LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 54,
-      exerciseNumber: "Exercise 7A — Active Voice",
-      description:
-        "Rewrite each passive, wordy sentence in punchy active voice, and correct the subject-verb agreement errors.",
-      items: [
-      {
-        id: "w5-sat-precision-and-voice-ta-1",
-        prompt: "Rewrite in active voice: 'The ball was kicked by the striker.'",
-        placeholder: "Type your active sentence...",
-      },
-      {
-        id: "w5-sat-precision-and-voice-ta-2",
-        prompt: "Trim the wordiness from this sentence: 'Due to the fact that it was raining, the match was cancelled.'",
-        placeholder: "Type your concise sentence...",
-      },
-      {
-        id: "w5-sat-precision-and-voice-ta-3",
-        prompt: "Correct the subject-verb agreement error: 'The group of students were arguing about the project.'",
-        placeholder: "Type the corrected sentence...",
-      },
-      {
-        id: "w5-sat-precision-and-voice-ta-4",
-        prompt: "Rewrite in active voice: 'Mistakes were made during the experiment.'",
-        placeholder: "Type your active sentence...",
-      },
+      description: "",
+      items: [],
+      printables: [
+        {
+          title: "Student worksheet (A4, 2 pages)",
+          href: "/worksheets/week5/saturday/Week5_Saturday_Active_Voice_Worksheet_A4.pdf",
+          linkText: "Download student worksheet (PDF, A4, 2 pages)",
+          pages: 2,
+          fileSizeKb: 53,
+          audience: "student",
+          printable: true,
+          summary: "30 marks · About 30-40 minutes · NZC English Level 4 (Years 7-8)",
+          contents: [
+            "Part A: Active or passive? (6 marks)",
+            "Part B: Make it active (6 marks)",
+            "Part C: Cut the clutter (5 marks)",
+            "Part D: Make the verb agree (8 marks)",
+            "Part E: Edit the paragraph (5 marks)",
+          ],
+        },
+        {
+          title: "Answer key (teacher)",
+          href: "/worksheets/week5/saturday/Week5_Saturday_Answer_Key_A4.pdf",
+          linkText: "Download teacher answer key (PDF, A4, 1 page)",
+          pages: 1,
+          fileSizeKb: 37,
+          audience: "teacher",
+        },
       ],
     },
   },

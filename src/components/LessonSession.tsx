@@ -47,6 +47,7 @@ import MediaLinks from "./lesson/MediaLinks";
 import PracticeOnlineCard from "./lesson/PracticeOnlineCard";
 import LessonFigure from "./lesson/LessonFigure";
 import PracticeScore from "./lesson/PracticeScore";
+import PrintableResources from "./lesson/PrintableResources";
 import OpenCheckCard from "./lesson/OpenCheckCard";
 import { extractYouTubeId } from "@/lib/youtube";
 import { clipAnswer, clipPrompt, type LessonReport, type ReportItem } from "@/lib/lessonReport";
@@ -103,6 +104,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const locale = useLocale();
   const t = useT();
   const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
+  // Absent for lessons without a Visual Model card — the card and glossary are then skipped.
+  const visualModel = displayLesson.visualModel;
   // Today's practice questions, for the Socratic AI chat's context — prompts/options only, never
   // the data that would hand over an answer (correctIndex, explanation, sampleAnswer).
   const exercisesForChat = useMemo(() => {
@@ -152,7 +155,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const attemptsByStudent = useProgressStore((s) => s.attemptsByStudent);
   const attempts = activeStudent ? (attemptsByStudent[activeStudent.id] ?? []) : [];
   const videoWatchPercentRef = useRef(draft?.videoPercent ?? 0);
-  const visualModelOpenedRef = useRef(!lesson.visualModel.interactive);
+  const visualModelOpenedRef = useRef(!lesson.visualModel?.interactive);
   const scratchpadRef = useRef<ScratchpadHandle>(null);
   const { videoWatchThreshold } = useEffectiveParentSettings(activeStudent?.id ?? null);
 
@@ -183,8 +186,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   useEffect(() => {
     // The intro stage (where the visual model renders) is always shown first, so reaching it at
     // all counts as "opened" for this telemetry — this is a presence signal, not a dwell-time one.
-    if (lesson.visualModel.interactive) visualModelOpenedRef.current = true;
-  }, [lesson.visualModel.interactive]);
+    if (lesson.visualModel?.interactive) visualModelOpenedRef.current = true;
+  }, [lesson.visualModel?.interactive]);
 
   useEffect(() => {
     startedAt.current = Date.now() - (draft?.elapsedMs ?? 0);
@@ -588,88 +591,90 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           />
           )}
 
+          {visualModel && (
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
               <BookMarked className="h-4 w-4 text-sky-600" /> {t("lessonVisualModel")}
             </p>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{displayLesson.visualModel.description}</p>
-            {displayLesson.visualModel.images && displayLesson.visualModel.images.length > 0 && (
+            <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{visualModel.description}</p>
+            {visualModel.images && visualModel.images.length > 0 && (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {displayLesson.visualModel.images.map((image) => (
+                {visualModel.images.map((image) => (
                   <LessonFigure key={image.src} image={image} />
                 ))}
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "number-line" && (
+            {visualModel.interactive?.kind === "number-line" && (
               <div className="mt-4">
                 <NaturalNumberLine
-                  max={displayLesson.visualModel.interactive.max}
-                  highlighted={displayLesson.visualModel.interactive.highlighted}
-                  caption={displayLesson.visualModel.interactive.caption}
+                  max={visualModel.interactive.max}
+                  highlighted={visualModel.interactive.highlighted}
+                  caption={visualModel.interactive.caption}
                 />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "sentence-diagram" && (
+            {visualModel.interactive?.kind === "sentence-diagram" && (
               <div className="mt-4">
-                <SentenceDiagram visual={displayLesson.visualModel.interactive} glossary={displayLesson.visualModel.glossary} />
+                <SentenceDiagram visual={visualModel.interactive} glossary={visualModel.glossary} />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "bedmas-staircase" && (
+            {visualModel.interactive?.kind === "bedmas-staircase" && (
               <div className="mt-4">
-                <OperationsStaircase visual={displayLesson.visualModel.interactive} />
+                <OperationsStaircase visual={visualModel.interactive} />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "peel-builder" && (
+            {visualModel.interactive?.kind === "peel-builder" && (
               <div className="mt-4">
                 <PeelBuilder />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "sets-place-value-builder" && (
+            {visualModel.interactive?.kind === "sets-place-value-builder" && (
               <div className="mt-4">
                 <SetsPlaceValueBuilder />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "bedmas-simulator" && (
+            {visualModel.interactive?.kind === "bedmas-simulator" && (
               <div className="mt-4">
                 <BedmasSimulator />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "robot-code-explorer" && (
+            {visualModel.interactive?.kind === "robot-code-explorer" && (
               <div className="mt-4">
                 <RobotCodeExplorer />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "compound-sentence-model" && (
+            {visualModel.interactive?.kind === "compound-sentence-model" && (
               <div className="mt-4">
                 <CompoundSentenceModel />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "conditionals-simulator" && (
+            {visualModel.interactive?.kind === "conditionals-simulator" && (
               <div className="mt-4">
                 <ConditionalsSimulator />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "apostrophe-simulator" && (
+            {visualModel.interactive?.kind === "apostrophe-simulator" && (
               <div className="mt-4">
                 <ApostropheSimulator />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "function-simulator" && (
+            {visualModel.interactive?.kind === "function-simulator" && (
               <div className="mt-4">
                 <FunctionSimulator />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "voice-simulator" && (
+            {visualModel.interactive?.kind === "voice-simulator" && (
               <div className="mt-4">
                 <VoiceSimulator />
               </div>
             )}
-            {displayLesson.visualModel.interactive?.kind === "loop-tracer" && (
+            {visualModel.interactive?.kind === "loop-tracer" && (
               <div className="mt-4">
                 <LoopTracerSimulator />
               </div>
             )}
           </div>
+          )}
 
           {displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
 
@@ -725,13 +730,13 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             </div>
           )}
 
-          {displayLesson.visualModel.glossary.length > 0 && (
+          {visualModel && visualModel.glossary.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
                 <Languages className="h-4 w-4 text-sky-600" /> {t("lessonGlossary")}
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
-                {displayLesson.visualModel.glossary.map((term) => (
+                {visualModel.glossary.map((term) => (
                   <div key={term.en} className="rounded-lg bg-slate-50 p-3 text-sm">
                     <p className="font-semibold text-slate-800">
                       {term.en}
@@ -890,6 +895,9 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                 )}
               </div>
               )}
+              {displayLesson.practice.printables && displayLesson.practice.printables.length > 0 && (
+                <PrintableResources resources={displayLesson.practice.printables} locale={locale} />
+              )}
               {displayLesson.practice.onlineLinks && displayLesson.practice.onlineLinks.length > 0 && (
                 <PracticeOnlineCard links={displayLesson.practice.onlineLinks} locale={locale} />
               )}
@@ -899,7 +907,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                 </div>
               )}
               {displayLesson.practice.items.length === 0 ? (
-                !displayLesson.practice.onlineLinks?.length && (
+                !displayLesson.practice.onlineLinks?.length &&
+                !displayLesson.practice.printables?.length && (
                   <p className="text-sm text-slate-500">{t("lessonPracticeMissing")}</p>
                 )
               ) : (

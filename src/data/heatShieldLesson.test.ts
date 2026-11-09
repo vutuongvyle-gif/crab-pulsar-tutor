@@ -85,10 +85,10 @@ describe("Week 5 Friday Lesson 2 — app lesson", () => {
   it("swaps every text and image to Vietnamese, keeping the same ids", () => {
     const viLesson = localizeLesson(HEAT_SHIELD_LESSON, "vi");
     expect(viLesson.title).toBe(vi.topic_name);
-    expect(viLesson.visualModel.images?.every((img) => img.src.includes("/vi/"))).toBe(true);
+    expect(viLesson.visualModel?.images?.every((img) => img.src.includes("/vi/"))).toBe(true);
     expect(viLesson.conceptCheck.multipleChoice[0].image?.alt).toBe(vi.concept_checks[0].image.alt);
     expect(viLesson.conceptCheck.openChecks?.[0].answer).toBe(vi.concept_checks[2].correct_answer);
-    expect(viLesson.visualModel.glossary[0].note).toBe(vi.visual_model.bilingual_glossary[0].definition);
+    expect(viLesson.visualModel?.glossary[0].note).toBe(vi.visual_model.bilingual_glossary[0].definition);
     if (viLesson.practice.kind !== "textbook") throw new Error("expected textbook practice");
     expect(viLesson.practice.items.map((i) => i.id)).toEqual(en.practice_questions.map((q) => q.id));
     expect(viLesson.practice.items[0].options).toEqual(vi.practice_questions[0].options);
