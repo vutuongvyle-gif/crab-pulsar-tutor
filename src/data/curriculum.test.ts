@@ -73,6 +73,17 @@ describe("curriculum data integrity (Weeks 1–10)", () => {
     }
   });
 
+  it("gives every online practice link an https URL, a task and a time estimate", () => {
+    for (const l of LESSONS) {
+      if (l.practice.kind !== "textbook") continue;
+      for (const link of l.practice.onlineLinks ?? []) {
+        expect(link.url, l.id).toMatch(/^https:\/\//);
+        expect(link.task.length, `${l.id}/${link.name}`).toBeGreaterThan(0);
+        expect(link.minutes, `${l.id}/${link.name}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("does not look up a bank for second sessions", () => {
     for (const l of LESSONS.filter((x) => x.session === 2)) {
       expect(getBankExercisesForLesson(l.week, l.day, l.session)).toEqual([]);

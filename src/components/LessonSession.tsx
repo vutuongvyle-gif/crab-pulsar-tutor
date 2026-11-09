@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Coffee,
   Languages,
+  Lightbulb,
   ListChecks,
   Lock,
   NotebookPen,
@@ -40,8 +41,12 @@ import ConditionalsSimulator from "./visuals/ConditionalsSimulator";
 import ApostropheSimulator from "./visuals/ApostropheSimulator";
 import FunctionSimulator from "./visuals/FunctionSimulator";
 import VoiceSimulator from "./visuals/VoiceSimulator";
+import LoopTracerSimulator from "./visuals/LoopTracerSimulator";
 import SimulatorCard from "./lesson/SimulatorCard";
 import MediaLinks from "./lesson/MediaLinks";
+import PracticeOnlineCard from "./lesson/PracticeOnlineCard";
+import LessonFigure from "./lesson/LessonFigure";
+import PracticeScore from "./lesson/PracticeScore";
 import OpenCheckCard from "./lesson/OpenCheckCard";
 import { extractYouTubeId } from "@/lib/youtube";
 import { clipAnswer, clipPrompt, type LessonReport, type ReportItem } from "@/lib/lessonReport";
@@ -445,7 +450,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   if (!activeStudent) return null;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl" lang={locale}>
       <div className="print:hidden mb-6">
         <Link href="/student" className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700">
           <ArrowLeft className="h-4 w-4" /> {t("lessonBackToTimetable")}
@@ -553,6 +558,20 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             )}
           </div>
 
+          {displayLesson.conceptBrief && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
+                <Lightbulb className="h-4 w-4 text-amber-500" aria-hidden /> {t("lessonConceptBrief")}
+              </p>
+              <p className="text-sm leading-relaxed text-slate-700">
+                <MathText text={displayLesson.conceptBrief} />
+              </p>
+            </div>
+          )}
+
+          {/* A lesson with no embedded video but curated video cards (see MediaLinks) skips the
+              "Video coming soon" placeholder — its videos are listed further down. */}
+          {(hasVideo || lesson.video.externalUrl || !lesson.media?.some((m) => m.verification !== undefined)) && (
           <VideoEmbed
             video={lesson.video}
             onWatchedChange={setVideoWatched}
@@ -567,12 +586,20 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             watchThresholdPercent={videoWatchThreshold}
             preferredLang={locale}
           />
+          )}
 
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
               <BookMarked className="h-4 w-4 text-sky-600" /> {t("lessonVisualModel")}
             </p>
             <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{displayLesson.visualModel.description}</p>
+            {displayLesson.visualModel.images && displayLesson.visualModel.images.length > 0 && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {displayLesson.visualModel.images.map((image) => (
+                  <LessonFigure key={image.src} image={image} />
+                ))}
+              </div>
+            )}
             {displayLesson.visualModel.interactive?.kind === "number-line" && (
               <div className="mt-4">
                 <NaturalNumberLine
@@ -637,9 +664,14 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                 <VoiceSimulator />
               </div>
             )}
+            {displayLesson.visualModel.interactive?.kind === "loop-tracer" && (
+              <div className="mt-4">
+                <LoopTracerSimulator />
+              </div>
+            )}
           </div>
 
-          {lesson.media && <MediaLinks media={lesson.media} locale={locale} />}
+          {displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
 
           {lesson.simulator && <SimulatorCard simulator={lesson.simulator} locale={locale} />}
 
@@ -693,13 +725,13 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             </div>
           )}
 
-          {lesson.visualModel.glossary.length > 0 && (
+          {displayLesson.visualModel.glossary.length > 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
                 <Languages className="h-4 w-4 text-sky-600" /> {t("lessonGlossary")}
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
-                {lesson.visualModel.glossary.map((term) => (
+                {displayLesson.visualModel.glossary.map((term) => (
                   <div key={term.en} className="rounded-lg bg-slate-50 p-3 text-sm">
                     <p className="font-semibold text-slate-800">
                       {term.en}
@@ -858,8 +890,18 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                 )}
               </div>
               )}
+              {displayLesson.practice.onlineLinks && displayLesson.practice.onlineLinks.length > 0 && (
+                <PracticeOnlineCard links={displayLesson.practice.onlineLinks} locale={locale} />
+              )}
+              {displayLesson.practice.showScore && displayLesson.practice.items.length > 0 && (
+                <div className="sticky top-2 z-10">
+                  <PracticeScore items={displayLesson.practice.items} selected={mcSelected} />
+                </div>
+              )}
               {displayLesson.practice.items.length === 0 ? (
-                <p className="text-sm text-slate-500">{t("lessonPracticeMissing")}</p>
+                !displayLesson.practice.onlineLinks?.length && (
+                  <p className="text-sm text-slate-500">{t("lessonPracticeMissing")}</p>
+                )
               ) : (
                 <div className="space-y-3">
                   {displayLesson.practice.items.map((item, i) => (
@@ -873,7 +915,10 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                             correctIndex: item.correctIndex,
                             explanation: item.explanation ?? "",
                             hint: item.hint,
+                            image: item.image,
                           }}
+                          solution={item.solution}
+                          wrongAnswerNote={item.wrongAnswerNote}
                           index={i}
                           total={displayLesson.practice.kind === "textbook" ? displayLesson.practice.items.length : 0}
                           initialSelected={mcSelected[item.id]}

@@ -1,0 +1,384 @@
+{
+  "subject": "Aerospace",
+  "topic_name": "Vật liệu chịu nhiệt & Tấm chắn nhiệt của tàu vũ trụ",
+  "year_level": 7,
+  "language": "vi",
+  "lesson_ref": "Week 5 - Friday (Lesson 2)",
+  "learning_goals": [
+    "Giải thích vì sao tàu vũ trụ quay về lại nóng đến cực độ.",
+    "Nêu các tính chất của vật liệu làm tấm chắn nhiệt tốt (nhiệt độ nóng chảy cao, độ dẫn nhiệt thấp, khối lượng riêng thấp).",
+    "So sánh gạch tái sử dụng với tấm chắn ablative và giải thích một sự đánh đổi trong thiết kế."
+  ],
+  "concept_brief": "Khi tàu vũ trụ quay về từ không gian, nó lao vào không khí với tốc độ lên tới khoảng 40.000 km/h. Không khí phía trước không kịp tránh ra, nên bị nén lại và nóng lên tới hàng nghìn độ, còn nóng hơn nhiệt độ nóng chảy của thép! Các kỹ sư bảo vệ phi hành đoàn bằng tấm chắn nhiệt gắn ở phía trước khoang tàu. Một vật liệu làm tấm chắn nhiệt tốt có ba siêu năng lực: nhiệt độ nóng chảy rất cao để không bị chảy lỏng; độ dẫn nhiệt thấp để nhiệt truyền qua rất chậm (chất cách nhiệt tuyệt vời); và khối lượng riêng thấp để đủ nhẹ khi phóng lên. Có hai thiết kế chính. Gạch chịu nhiệt tái sử dụng, như trên tàu con thoi, phần lớn là không khí bị giữ lại nên cách nhiệt cho thân kim loại bên dưới. Tấm chắn ablative, như trên tàu Apollo và Orion, được thiết kế để cố ý mòn dần: lớp ngoài hóa than, bong ra và mang nhiệt đi theo, giống như một lớp áo hy sinh. Loại nào tốt hơn? Đó là sự đánh đổi giữa chi phí, khối lượng và số lần cần dùng. Hãy cùng lần theo dòng nhiệt để tìm ra!",
+  "visual_model": {
+    "title": "Mô hình trực quan",
+    "text": "Tàu vũ trụ quay về nén không khí phía trước nó. Không khí đó trở thành plasma phát sáng nóng hơn 2.500 °C. Tấm chắn nhiệt nằm giữa plasma và phi hành đoàn. Gạch tái sử dụng CÁCH NHIỆT: nhiệt truyền qua rất chậm. Tấm chắn ablative HÓA THAN và BONG RA, mang nhiệt đi theo. Dù theo cách nào, mục tiêu vẫn như nhau: không để nhiệt đến khoang phi hành đoàn.",
+    "images": [
+      {
+        "file": "/images/week5-friday2/vi/reentry_overview.svg",
+        "alt": "Sơ đồ tàu quay về khí quyển: không khí bị nén phát sáng phía trước tấm chắn nhiệt, còn khoang phi hành đoàn vẫn mát."
+      },
+      {
+        "file": "/images/week5-friday2/vi/ablative_layers.svg",
+        "alt": "Mặt cắt tấm chắn nhiệt ablative: khí nóng, lớp than hóa, vật liệu ablative còn nguyên, khung, khoang phi hành đoàn."
+      },
+      {
+        "file": "/images/week5-friday2/vi/melting_points.svg",
+        "alt": "Biểu đồ cột nhiệt độ nóng chảy của nhôm, đồng, thép, titan và gốm silica, có đánh dấu nhiệt độ không khí lúc quay về khoảng 2.760 °C."
+      },
+      {
+        "file": "/images/week5-friday2/vi/tile_vs_ablator.svg",
+        "alt": "So sánh song song gạch chịu nhiệt tái sử dụng của tàu con thoi và tấm chắn ablative dùng một lần."
+      }
+    ],
+    "bilingual_glossary": [
+      {
+        "term_en": "heat shield",
+        "term_vi": "tấm chắn nhiệt",
+        "definition": "lớp bảo vệ ở phía trước tàu vũ trụ giúp ngăn nhiệt đến phi hành đoàn"
+      },
+      {
+        "term_en": "re-entry",
+        "term_vi": "quay về khí quyển (tái nhập)",
+        "definition": "chặng bay nhanh và nóng khi tàu quay lại xuyên qua khí quyển Trái Đất"
+      },
+      {
+        "term_en": "thermal conductivity",
+        "term_vi": "độ dẫn nhiệt",
+        "definition": "mức độ dễ dàng mà nhiệt truyền qua một vật liệu"
+      },
+      {
+        "term_en": "insulator",
+        "term_vi": "chất cách nhiệt",
+        "definition": "vật liệu có độ dẫn nhiệt THẤP; nhiệt truyền qua rất chậm"
+      },
+      {
+        "term_en": "melting point",
+        "term_vi": "nhiệt độ nóng chảy",
+        "definition": "nhiệt độ tại đó chất rắn chuyển thành chất lỏng"
+      },
+      {
+        "term_en": "density",
+        "term_vi": "khối lượng riêng",
+        "definition": "lượng khối lượng trong một thể tích nhất định; khối lượng riêng thấp = nhẹ"
+      },
+      {
+        "term_en": "ablative",
+        "term_vi": "ablative (mài mòn, tiêu hao có chủ ý)",
+        "definition": "tấm chắn cố ý hóa than và mòn dần, mang nhiệt đi theo"
+      },
+      {
+        "term_en": "char",
+        "term_vi": "than hóa",
+        "definition": "cháy thành lớp than đen, giòn"
+      },
+      {
+        "term_en": "plasma",
+        "term_vi": "plasma",
+        "definition": "khí siêu nóng phát sáng phía trước tàu khi quay về"
+      },
+      {
+        "term_en": "trade-off",
+        "term_vi": "sự đánh đổi",
+        "definition": "từ bỏ điều tốt này để có điều tốt khác (ví dụ: dùng lại và chịu nhiệt)"
+      }
+    ]
+  },
+  "curated_media": [
+    {
+      "platform": "Khan Academy",
+      "search_query_exact": "Khan Academy Thermal conduction, convection, and radiation",
+      "url": "https://www.youtube.com/watch?v=8GQvMt-ow4w",
+      "timestamp_range": "00:00 - 09:09",
+      "verification": "Verified 2026-11-09: official Khan Academy YouTube upload, 9:09 long, embeddable, marked family-safe. No chapters, so only the full range is verified. Aimed at older students: teacher should preview.",
+      "title": "Dẫn nhiệt, đối lưu và bức xạ nhiệt (Vật lý)",
+      "visual_focus": "Quan sát nhiệt truyền qua vật rắn (dẫn nhiệt); có thể dừng trước phần đối lưu/bức xạ nếu thiếu thời gian."
+    },
+    {
+      "platform": "ESA (Teach with Space)",
+      "search_query_exact": "ESA Teach with Space Spacecraft materials kit classroom demonstration video VPR07a",
+      "url": "https://www.esa.int/media/spacecraft-materials-kit-classroom-demonstration-video-vpr07a",
+      "timestamp_range": null,
+      "verification": "Verified 2026-11-09: the original esatv.esa.int link no longer resolves; this www.esa.int page is the same video (title matches). The page offers download links rather than an inline player. Duration and timestamps NOT verified.",
+      "title": "Bộ vật liệu tàu vũ trụ - video thực hành trong lớp (VPR07a)",
+      "visual_focus": "Học sinh kiểm tra các tính chất khác nhau của vật liệu; liên hệ với việc chọn vật liệu cho tấm chắn nhiệt."
+    },
+    {
+      "platform": "NASA",
+      "search_query_exact": "NASA Orion heat shield Artemis re-entry explained",
+      "url": "https://www.youtube.com/watch?v=XH4VVpfr9Bs",
+      "timestamp_range": "00:00 - 01:52",
+      "verification": "Verified 2026-11-09: official NASA Johnson YouTube upload, 1:52 long, embeddable, marked family-safe; NASA engineer Molly White explains how Orion's heat shield works. YouTube's auto-chapters include one called \"Friction\" (0:24): teacher should preview so it does not undo CC_2 (compression, not mainly friction). Pre-flight explainer (2014), so it does not show post-splashdown char.",
+      "title": "Orion: Tấm chắn nhiệt (NASA Johnson, tiếng Anh)",
+      "visual_focus": "Tìm hình ảnh plasma phát sáng và lớp than trên tấm chắn sau khi hạ cánh."
+    }
+  ],
+  "concept_checks": [
+    {
+      "id": "CC_1",
+      "type": "mcq",
+      "image": {
+        "file": "/images/week5-friday2/vi/heat_flow.svg",
+        "alt": "Hai thanh bị đốt nóng ở một đầu: thanh kim loại truyền nhiệt nhanh làm nóng tay; thanh gốm/gỗ truyền nhiệt chậm nên an toàn."
+      },
+      "question": "Danh sách nào nêu đúng ba tính chất của một vật liệu làm tấm chắn nhiệt tốt?",
+      "options": [
+        "A) Nhiệt độ nóng chảy cao, độ dẫn nhiệt thấp, khối lượng riêng thấp",
+        "B) Nhiệt độ nóng chảy thấp, độ dẫn nhiệt cao, khối lượng riêng cao",
+        "C) Nhiệt độ nóng chảy cao, độ dẫn nhiệt cao, khối lượng riêng cao",
+        "D) Nhiệt độ nóng chảy thấp, độ dẫn nhiệt thấp, khối lượng riêng thấp"
+      ],
+      "correct_answer": "A) Nhiệt độ nóng chảy cao, độ dẫn nhiệt thấp, khối lượng riêng thấp",
+      "diagnostic_insight": "Chọn C nghĩa là học sinh biết vật liệu phải chịu được nhiệt nhưng quên rằng nhiệt không được truyền qua nó. Chọn B hoặc D nghĩa là đang nhầm nhiệt độ nóng chảy với khả năng chịu nhiệt."
+    },
+    {
+      "id": "CC_2",
+      "type": "true_false",
+      "image": {
+        "file": "/images/week5-friday2/vi/reentry_overview.svg",
+        "alt": "Sơ đồ tàu quay về khí quyển: không khí bị nén phát sáng phía trước tấm chắn nhiệt, còn khoang phi hành đoàn vẫn mát."
+      },
+      "question": "Đúng hay Sai: Tàu vũ trụ nóng lên khi quay về chủ yếu vì lớp vỏ kim loại cọ xát với không khí, giống như em xoa hai bàn tay vào nhau. Hãy giải thích.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correct_answer": "Sai",
+      "model_justification": "Sai. Không khí phía trước tàu bị nén lại quá nhanh nên nóng lên tới hàng nghìn độ. Ma sát chỉ đóng góp một phần nhỏ. (Hãy nghĩ đến bơm xe đạp nóng lên khi nén không khí.)",
+      "diagnostic_insight": "Học sinh trả lời Đúng đang mắc quan niệm sai 'chỉ do ma sát'. Hỏi tiếp bằng ví dụ bơm xe đạp."
+    },
+    {
+      "id": "CC_3",
+      "type": "scenario",
+      "image": {
+        "file": "/images/week5-friday2/vi/heat_flow.svg",
+        "alt": "Hai thanh bị đốt nóng ở một đầu: thanh kim loại truyền nhiệt nhanh làm nóng tay; thanh gốm/gỗ truyền nhiệt chậm nên an toàn."
+      },
+      "question": "Em đang thiết kế tay cầm cho một chiếc nồi nóng. Em có thể chọn tay cầm bằng kim loại hoặc bằng gỗ. Em chọn loại nào, và tính chất nào của vật liệu giải thích lựa chọn đó?",
+      "correct_answer": "Tay cầm bằng gỗ. Gỗ có độ dẫn nhiệt THẤP nên nhiệt truyền qua rất chậm và tay em an toàn. Tấm chắn nhiệt cũng dùng đúng ý tưởng này.",
+      "diagnostic_insight": "Học sinh nói 'kim loại vì chắc hơn' đang nhầm độ bền với khả năng cách nhiệt; hãy hỏi tính chất nào giữ cho tay an toàn."
+    }
+  ],
+  "practice_questions": [
+    {
+      "id": "PQ_01",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/ablative_layers.svg",
+        "alt": "Mặt cắt tấm chắn nhiệt ablative: khí nóng, lớp than hóa, vật liệu ablative còn nguyên, khung, khoang phi hành đoàn."
+      },
+      "question": "Tấm chắn nhiệt 'ablative' được thiết kế để...",
+      "options": [
+        "A) phản xạ toàn bộ nhiệt trở lại không gian như một chiếc gương",
+        "B) cố ý hóa than và mòn dần, mang nhiệt đi theo",
+        "C) giữ nguyên hoàn toàn để dùng đi dùng lại",
+        "D) tự làm mát bằng một bình nước"
+      ],
+      "correct_answer": "B) cố ý hóa than và mòn dần, mang nhiệt đi theo",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A: tấm chắn không hoạt động như gương; nhiệt do khí siêu nóng mang đến. C: đó là gạch tái sử dụng. D: không dùng bình nước."
+      },
+      "socratic_hint": "Hãy nhìn lớp đen phía trên trong hình. Nó ở lại hay đang bong ra?",
+      "step_by_step_solution": "Bước 1: Nhìn hình: lớp 1 là lớp than hóa, nứt và bong ra. Bước 2: Nhãn ghi mảnh vụn và khí mang nhiệt đi. Bước 3: Vậy ablative nghĩa là cố ý mòn dần để mang nhiệt đi. Đáp án: B."
+    },
+    {
+      "id": "PQ_02",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/heat_flow.svg",
+        "alt": "Hai thanh bị đốt nóng ở một đầu: thanh kim loại truyền nhiệt nhanh làm nóng tay; thanh gốm/gỗ truyền nhiệt chậm nên an toàn."
+      },
+      "question": "Thuật ngữ nào mô tả mức độ dễ dàng mà nhiệt truyền qua một vật liệu?",
+      "options": [
+        "A) Nhiệt độ nóng chảy",
+        "B) Khối lượng riêng",
+        "C) Độ dẫn nhiệt",
+        "D) Độ giòn"
+      ],
+      "correct_answer": "C) Độ dẫn nhiệt",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A là nhiệt độ tại đó chất rắn nóng chảy. B là độ nặng so với kích thước. D là mức độ dễ gãy."
+      },
+      "socratic_hint": "Trong hình, thanh nào cho nhiệt đi dọc nhanh nhất? Ta gọi tính chất đó là gì?",
+      "step_by_step_solution": "Bước 1: Nhiệt chạy dọc thanh là sự dẫn nhiệt. Bước 2: Mức độ dễ dàng truyền nhiệt gọi là độ dẫn nhiệt. Đáp án: C."
+    },
+    {
+      "id": "PQ_03",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/tile_vs_ablator.svg",
+        "alt": "So sánh song song gạch chịu nhiệt tái sử dụng của tàu con thoi và tấm chắn ablative dùng một lần."
+      },
+      "question": "Vì sao các kỹ sư muốn vật liệu làm tấm chắn nhiệt có khối lượng riêng THẤP?",
+      "options": [
+        "A) Vật liệu nhẹ phát sáng hơn",
+        "B) Mỗi kilôgam thêm vào tốn rất nhiều nhiên liệu để phóng, nên nhẹ hơn thì rẻ hơn và dễ hơn",
+        "C) Vật liệu nặng luôn nóng chảy ở nhiệt độ thấp hơn",
+        "D) Khối lượng riêng thấp nghĩa là nhiệt độ nóng chảy cao hơn"
+      ],
+      "correct_answer": "B) Mỗi kilôgam thêm vào tốn rất nhiều nhiên liệu để phóng, nên nhẹ hơn thì rẻ hơn và dễ hơn",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A không đúng. C và D nhầm khối lượng riêng với nhiệt độ nóng chảy; đó là hai tính chất riêng."
+      },
+      "socratic_hint": "Gạch tàu con thoi có khoảng 90% là không khí. Điều đó ảnh hưởng gì đến khối lượng? Vì sao tên lửa quan tâm?",
+      "step_by_step_solution": "Bước 1: Tấm chắn được tên lửa mang lên. Bước 2: Khối lượng lớn hơn cần nhiều nhiên liệu hơn. Bước 3: Vì vậy vật liệu nhẹ tiết kiệm tiền và nhiên liệu. Đáp án: B."
+    },
+    {
+      "id": "PQ_04",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-friday2/vi/melting_points.svg",
+        "alt": "Biểu đồ cột nhiệt độ nóng chảy của nhôm, đồng, thép, titan và gốm silica, có đánh dấu nhiệt độ không khí lúc quay về khoảng 2.760 °C."
+      },
+      "question": "Biểu đồ cho thấy thép nóng chảy ở khoảng 1.400 °C. Không khí phía trước tàu Orion quay về đạt khoảng 2.760 °C. Không khí đó nóng hơn nhiệt độ nóng chảy của thép bao nhiêu độ?",
+      "options": [
+        "A) 1.360 °C",
+        "B) 2.760 °C",
+        "C) 4.160 °C",
+        "D) 1.400 °C"
+      ],
+      "correct_answer": "A) 1.360 °C",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B: đây chỉ là nhiệt độ không khí (chưa trừ). C: em đã cộng thay vì trừ. D: đây chỉ là nhiệt độ nóng chảy của thép."
+      },
+      "socratic_hint": "'Nóng hơn bao nhiêu' nghĩa là tìm hiệu số. Phép tính nào cho ta hiệu số?",
+      "step_by_step_solution": "Bước 1: Không khí nóng = 2.760 °C. Bước 2: Thép nóng chảy ở 1.400 °C. Bước 3: 2.760 − 1.400 = 1.360 °C. Đáp án: A."
+    },
+    {
+      "id": "PQ_05",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-friday2/vi/ablative_layers.svg",
+        "alt": "Mặt cắt tấm chắn nhiệt ablative: khí nóng, lớp than hóa, vật liệu ablative còn nguyên, khung, khoang phi hành đoàn."
+      },
+      "question": "Một tấm chắn có 4 cm vật liệu ablative. Nó mòn đi 0,5 cm mỗi phút. Quá trình nóng kéo dài 6 phút. Còn lại bao nhiêu vật liệu?",
+      "options": [
+        "A) 1 cm",
+        "B) 3 cm",
+        "C) 0,5 cm",
+        "D) 7 cm"
+      ],
+      "correct_answer": "A) 1 cm",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B: 3 cm là lượng đã mòn ĐI, không phải lượng còn lại. C: đó là lượng mòn mỗi phút. D: em đã cộng 4 và 3."
+      },
+      "socratic_hint": "Trước hết tìm lượng mòn đi trong 6 phút, rồi lấy 4 cm trừ đi.",
+      "step_by_step_solution": "Bước 1: Lượng mòn = 0,5 cm × 6 = 3 cm. Bước 2: Còn lại = 4 cm − 3 cm = 1 cm. Bước 3: Kỹ sư kiểm tra xem còn đủ để bảo vệ phi hành đoàn không. Đáp án: A."
+    },
+    {
+      "id": "PQ_06",
+      "difficulty": "application",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/melting_points.svg",
+        "alt": "Biểu đồ cột nhiệt độ nóng chảy của nhôm, đồng, thép, titan và gốm silica, có đánh dấu nhiệt độ không khí lúc quay về khoảng 2.760 °C."
+      },
+      "question": "Các kỹ sư thử bốn vật liệu cho lớp NGOÀI của tấm chắn. Vật liệu nào tốt nhất?\nW: nóng chảy ở 660 °C, dẫn nhiệt rất tốt, nhẹ.\nX: nóng chảy ở 1.085 °C, dẫn nhiệt cực tốt, nặng.\nY: nóng chảy ở 1.400 °C, dẫn nhiệt tốt, nặng.\nZ: nóng chảy ở 1.700 °C, dẫn nhiệt rất kém, rất nhẹ.",
+      "options": [
+        "A) W",
+        "B) X",
+        "C) Y",
+        "D) Z"
+      ],
+      "correct_answer": "D) Z",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "W nóng chảy quá dễ và truyền nhiệt nhanh. X và Y nặng và dẫn nhiệt tốt nên nhiệt sẽ đến phi hành đoàn. Z có đủ cả ba siêu năng lực."
+      },
+      "socratic_hint": "Hãy lập bảng dấu tích: nóng chảy cao? dẫn nhiệt thấp? khối lượng riêng thấp? Vật liệu nào đạt cả ba?",
+      "step_by_step_solution": "Bước 1: Cần nhiệt độ nóng chảy cao: Z (1.700 °C) cao nhất. Bước 2: Cần dẫn nhiệt thấp: Z dẫn nhiệt rất kém. Bước 3: Cần khối lượng riêng thấp: Z rất nhẹ. Đáp án: D."
+    },
+    {
+      "id": "PQ_07",
+      "difficulty": "application",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/ablative_layers.svg",
+        "alt": "Mặt cắt tấm chắn nhiệt ablative: khí nóng, lớp than hóa, vật liệu ablative còn nguyên, khung, khoang phi hành đoàn."
+      },
+      "question": "Sau khi hạ cánh xuống biển, tấm chắn nhiệt của khoang tàu bị đen, nứt và mỏng hơn trước. Điều này cho kỹ sư biết gì?",
+      "options": [
+        "A) Tấm chắn đã hỏng và phi hành đoàn gặp nguy hiểm",
+        "B) Đây là điều được dự kiến: lớp ngoài đã hóa than và mòn đi, mang nhiệt theo, miễn là còn đủ vật liệu",
+        "C) Tấm chắn làm từ sai vật liệu",
+        "D) Tấm chắn không hề nóng lên"
+      ],
+      "correct_answer": "B) Đây là điều được dự kiến: lớp ngoài đã hóa than và mòn đi, mang nhiệt theo, miễn là còn đủ vật liệu",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A và C cho rằng hư hại luôn là thất bại; với tấm chắn ablative, hóa than là kế hoạch. D mâu thuẫn với bề mặt đen và nứt."
+      },
+      "socratic_hint": "Nhìn lớp 1 trong hình. Lớp than là dấu hiệu rắc rối hay thiết kế đang hoạt động đúng?",
+      "step_by_step_solution": "Bước 1: Tấm chắn ablative được chế tạo để hóa than và bong ra. Bước 2: Kỹ sư đo lượng vật liệu còn lại. Bước 3: Còn đủ = tấm chắn đã làm tốt việc của nó. Đáp án: B."
+    },
+    {
+      "id": "PQ_08",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/heat_flow.svg",
+        "alt": "Hai thanh bị đốt nóng ở một đầu: thanh kim loại truyền nhiệt nhanh làm nóng tay; thanh gốm/gỗ truyền nhiệt chậm nên an toàn."
+      },
+      "question": "Sam nói: \"Thép là vật liệu làm tấm chắn nhiệt tốt nhất vì nó rất chắc.\" Câu trả lời tốt nhất là gì?",
+      "options": [
+        "A) Đúng, độ bền là tính chất quan trọng nhất",
+        "B) Chưa đúng: thép dẫn nhiệt tốt nên nhiệt sẽ truyền đến phi hành đoàn, và nó nặng. Độ bền có quan trọng, nhưng cách nhiệt và nhẹ quan trọng hơn ở đây",
+        "C) Sai, thép nóng chảy ở khoảng 100 °C",
+        "D) Đúng, mọi kim loại đều có độ dẫn nhiệt thấp"
+      ],
+      "correct_answer": "B) Chưa đúng: thép dẫn nhiệt tốt nên nhiệt sẽ truyền đến phi hành đoàn, và nó nặng. Độ bền có quan trọng, nhưng cách nhiệt và nhẹ quan trọng hơn ở đây",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A bỏ qua sự truyền nhiệt và khối lượng. C sai: thép nóng chảy ở khoảng 1.400 °C. D sai: kim loại thường dẫn nhiệt tốt."
+      },
+      "socratic_hint": "Hãy nhớ thanh kim loại và bàn tay trong hình. Điều gì xảy ra với bàn tay?",
+      "step_by_step_solution": "Bước 1: Xét dòng nhiệt: thép dẫn nhiệt tốt nên phía phi hành đoàn nóng lên. Bước 2: Xét khối lượng: thép nặng. Bước 3: Chỉ có độ bền là chưa đủ. Đáp án: B."
+    },
+    {
+      "id": "PQ_09",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/tile_vs_ablator.svg",
+        "alt": "So sánh song song gạch chịu nhiệt tái sử dụng của tàu con thoi và tấm chắn ablative dùng một lần."
+      },
+      "question": "Một khoang tàu phải đưa phi hành đoàn từ Mặt Trăng về với tốc độ khoảng 40.000 km/h, nhanh và nóng hơn khi quay về từ quỹ đạo thấp. Nên dùng tấm chắn nào, vì sao?",
+      "options": [
+        "A) Gạch tái sử dụng, vì dùng lại tiết kiệm tiền dù nóng đến đâu",
+        "B) Tấm chắn ablative, vì nó chịu được nhiệt cực đại bằng cách mòn dần và khoang tàu chỉ cần quay về một lần",
+        "C) Gạch tái sử dụng, vì nặng hơn luôn an toàn hơn",
+        "D) Không cần tấm chắn, vì không gian lạnh"
+      ],
+      "correct_answer": "B) Tấm chắn ablative, vì nó chịu được nhiệt cực đại bằng cách mòn dần và khoang tàu chỉ cần quay về một lần",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A bỏ qua mức nhiệt cực đại. C sai: nặng hơn tốn nhiên liệu hơn. D sai: chính không khí bị nén, không phải không gian, làm nóng khoang tàu."
+      },
+      "socratic_hint": "Thiết kế nào được tạo ra cho một chuyến rất nóng? Thiết kế nào được tạo ra để bay lại?",
+      "step_by_step_solution": "Bước 1: Quay về nóng hơn nghĩa là nhiều nhiệt hơn cần xử lý. Bước 2: Tấm chắn ablative loại bỏ nhiệt bằng cách mòn dần. Bước 3: Khoang tàu chỉ đi một chuyến nên khả năng tái sử dụng ít quan trọng hơn. Sự đánh đổi chấp nhận: dùng một lần để bảo vệ tốt hơn trước nhiệt cao. Đáp án: B."
+    },
+    {
+      "id": "PQ_10",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-friday2/vi/design_challenge.svg",
+        "alt": "Ba phương án tấm chắn: A tấm thép dày 1 cm (400 kg), B lớp ablative dày 3 cm (120 kg), C không có tấm chắn, chỉ có dù (0 kg)."
+      },
+      "question": "Một nhóm học sinh thiết kế tàu thăm dò mini phải sống sót qua chặng hạ cánh nóng. Hãy xem ba phương án. Phương án nào bảo vệ hàng hóa tốt nhất với khối lượng hợp lý, và em chấp nhận sự đánh đổi nào?",
+      "options": [
+        "A) A: chắc nhất, bỏ qua khối lượng",
+        "B) B: nhẹ và bảo vệ bằng cách hóa than; sự đánh đổi là chỉ dùng được một lần",
+        "C) C: nhẹ nhất nên tốt nhất",
+        "D) A: kim loại không bao giờ dẫn nhiệt"
+      ],
+      "correct_answer": "B) B: nhẹ và bảo vệ bằng cách hóa than; sự đánh đổi là chỉ dùng được một lần",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A: 400 kg nặng hơn B hơn ba lần và thép dẫn nhiệt. C: không có tấm chắn thì không gì ngăn nhiệt. D sai: kim loại dẫn nhiệt tốt."
+      },
+      "socratic_hint": "Với mỗi phương án, viết một điểm tốt và một điểm xấu. Phương án nào cân bằng tốt nhất?",
+      "step_by_step_solution": "Bước 1: A nặng (400 kg) và dẫn nhiệt. Bước 2: C nhẹ nhưng không bảo vệ. Bước 3: B nhẹ hơn nhiều (120 kg) và bảo vệ bằng cách hóa than. Bước 4: Sự đánh đổi: chỉ dùng một lần. Đáp án: B."
+    }
+  ]
+}

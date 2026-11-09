@@ -1,4 +1,14 @@
-import type { Lesson, MultipleChoiceItem, FlashcardItem, PracticeExercise, InteractiveVisual, WeekMeta } from "@/types/curriculum";
+import type {
+  Lesson,
+  LessonImage,
+  MultipleChoiceItem,
+  FlashcardItem,
+  PracticeExercise,
+  InteractiveVisual,
+  WeekMeta,
+  OpenCheckItem,
+  CuratedMedia,
+} from "@/types/curriculum";
 import type { Locale } from "@/store/localeStore";
 
 function pick(en: string, vi: string | undefined, locale: Locale): string {
@@ -30,6 +40,29 @@ function localizeInteractive(visual: InteractiveVisual | undefined, locale: Loca
   return visual;
 }
 
+function localizeImage(image: LessonImage | undefined, locale: Locale): LessonImage | undefined {
+  if (!image) return image;
+  return { ...image, src: pick(image.src, image.srcVi, locale), alt: pick(image.alt, image.altVi, locale) };
+}
+
+function localizeOpenCheck(item: OpenCheckItem, locale: Locale): OpenCheckItem {
+  return {
+    ...item,
+    question: pick(item.question, item.questionVi, locale),
+    answer: pick(item.answer, item.answerVi, locale),
+    image: localizeImage(item.image, locale),
+  };
+}
+
+function localizeMedia(item: CuratedMedia, locale: Locale): CuratedMedia {
+  return {
+    ...item,
+    title: pick(item.title, item.titleVi, locale),
+    visualFocus: item.visualFocus ? pick(item.visualFocus, item.visualFocusVi, locale) : item.visualFocus,
+    verification: item.verification ? pick(item.verification, item.verificationVi, locale) : item.verification,
+  };
+}
+
 function localizeMultipleChoice(item: MultipleChoiceItem, locale: Locale): MultipleChoiceItem {
   return {
     ...item,
@@ -37,6 +70,7 @@ function localizeMultipleChoice(item: MultipleChoiceItem, locale: Locale): Multi
     options: locale === "vi" && item.optionsVi ? item.optionsVi : item.options,
     explanation: pick(item.explanation, item.explanationVi, locale),
     hint: item.hint ? pick(item.hint, item.hintVi, locale) : item.hint,
+    image: localizeImage(item.image, locale),
   };
 }
 
@@ -59,6 +93,9 @@ function localizePractice(practice: PracticeExercise, locale: Locale): PracticeE
         options: locale === "vi" && item.optionsVi ? item.optionsVi : item.options,
         explanation: item.explanation ? pick(item.explanation, item.explanationVi, locale) : item.explanation,
         hint: item.hint ? pick(item.hint, item.hintVi, locale) : item.hint,
+        image: localizeImage(item.image, locale),
+        solution: item.solution ? pick(item.solution, item.solutionVi, locale) : item.solution,
+        wrongAnswerNote: item.wrongAnswerNote ? pick(item.wrongAnswerNote, item.wrongAnswerNoteVi, locale) : item.wrongAnswerNote,
       })),
     };
   }
@@ -87,15 +124,22 @@ export function localizeLesson(lesson: Lesson, locale: Locale): Lesson {
     title: pick(lesson.title, lesson.titleVi, locale),
     learningIntentions:
       locale === "vi" && lesson.learningIntentionsVi ? lesson.learningIntentionsVi : lesson.learningIntentions,
+    conceptBrief: lesson.conceptBrief ? pick(lesson.conceptBrief, lesson.conceptBriefVi, locale) : lesson.conceptBrief,
     visualModel: {
       ...lesson.visualModel,
       description: pick(lesson.visualModel.description, lesson.visualModel.descriptionVi, locale),
       interactive: localizeInteractive(lesson.visualModel.interactive, locale),
+      images: lesson.visualModel.images?.map((img) => localizeImage(img, locale)!),
+      glossary: lesson.visualModel.glossary.map((term) =>
+        term.note ? { ...term, note: pick(term.note, term.noteVi, locale) } : term
+      ),
     },
+    media: lesson.media?.map((m) => localizeMedia(m, locale)),
     conceptCheck: {
       ...lesson.conceptCheck,
       multipleChoice: lesson.conceptCheck.multipleChoice.map((item) => localizeMultipleChoice(item, locale)),
       flashcards: lesson.conceptCheck.flashcards.map((card) => localizeFlashcard(card, locale)),
+      openChecks: lesson.conceptCheck.openChecks?.map((item) => localizeOpenCheck(item, locale)),
     },
     practice: localizePractice(lesson.practice, locale),
   };

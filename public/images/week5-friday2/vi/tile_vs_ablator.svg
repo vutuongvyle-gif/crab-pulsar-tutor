@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Hai cách làm tấm chắn nhiệt">
+<rect width="800" height="460" rx="14" fill="#f8fafc"/>
+<text x="400.0" y="34" font-size="22" text-anchor="middle" font-weight="bold" fill="#0f172a" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Hai cách làm tấm chắn nhiệt</text>
+<rect x="30" y="60" width="355" height="370" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="3"/>
+<rect x="415" y="60" width="355" height="370" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+<rect x="110" y="170" width="200" height="70" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+<g fill="#94a3b8"><circle cx="135" cy="190" r="6"/><circle cx="170" cy="215" r="6"/><circle cx="205" cy="190" r="6"/><circle cx="240" cy="218" r="6"/><circle cx="275" cy="192" r="6"/><circle cx="150" cy="226" r="5"/><circle cx="225" cy="205" r="5"/></g>
+<g stroke="#dc2626" stroke-width="4"><line x1="150" y1="128" x2="150" y2="158"/><line x1="210" y1="128" x2="210" y2="158"/><line x1="270" y1="128" x2="270" y2="158"/></g>
+<g fill="#dc2626"><polygon points="142,152 150,168 158,152"/><polygon points="202,152 210,168 218,152"/><polygon points="262,152 270,168 278,152"/></g>
+<rect x="110" y="250" width="200" height="14" fill="#94a3b8"/>
+<rect x="495" y="190" width="200" height="30" rx="4" fill="#78716c"/>
+<rect x="495" y="220" width="200" height="40" fill="#d6a86b"/>
+<rect x="495" y="260" width="200" height="14" fill="#94a3b8"/>
+<g stroke="#dc2626" stroke-width="4"><line x1="540" y1="128" x2="540" y2="150"/><line x1="600" y1="128" x2="600" y2="150"/><line x1="660" y1="128" x2="660" y2="150"/></g>
+<g stroke="#b91c1c" stroke-width="4" fill="none"><path d="M530 180 L530 140"/><path d="M590 180 L590 140"/><path d="M650 180 L650 140"/></g>
+<g fill="#78716c"><polygon points="520,190 530,172 540,190"/><polygon points="610,190 620,170 630,190"/><polygon points="665,190 675,176 685,190"/></g><text x="207" y="88" font-size="18" text-anchor="middle" font-weight="bold" fill="#047857" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Gạch chịu nhiệt tái sử dụng</text>
+<text x="207" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#047857" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">(Tàu con thoi)</text><text x="592" y="88" font-size="18" text-anchor="middle" font-weight="bold" fill="#c2410c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Tấm chắn ablative</text>
+<text x="592" y="108" font-size="18" text-anchor="middle" font-weight="bold" fill="#c2410c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">(Apollo, Orion)</text><text x="48" y="310" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">• Khoảng 90% là không khí bị giữ lại</text>
+<text x="48" y="340" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">• Cách nhiệt: nhiệt truyền rất chậm</text>
+<text x="48" y="370" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">• Còn nguyên sau chuyến bay – dùng lại!</text><text x="433" y="310" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">• Cố ý hóa than và bong dần</text>
+<text x="433" y="340" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">• Mang nhiệt đi theo</text>
+<text x="433" y="370" font-size="16" text-anchor="start" font-weight="normal" fill="#1f2937" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">• Dùng một lần – hợp với chuyến về nóng hơn</text>
+</svg>

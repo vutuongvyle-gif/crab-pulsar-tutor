@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Dòng nhiệt: chất dẫn nhiệt và chất cách nhiệt">
+<rect width="800" height="460" rx="14" fill="#f8fafc"/>
+<text x="400.0" y="34" font-size="22" text-anchor="middle" font-weight="bold" fill="#0f172a" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Dòng nhiệt: chất dẫn nhiệt và chất cách nhiệt</text>
+<defs><linearGradient id="hot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+<linearGradient id="slow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="0.25" stop-color="#fca5a5"/><stop offset="0.45" stop-color="#bfdbfe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient></defs>
+<path d="M60 150 Q80 110 90 95 Q100 125 120 100 Q125 130 115 150 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+<rect x="130" y="110" width="450" height="40" rx="6" fill="url(#hot)" stroke="#475569" stroke-width="2"/>
+<circle cx="650" cy="130" r="38" fill="#fde047" stroke="#a16207" stroke-width="3"/>
+<circle cx="636" cy="120" r="5" fill="#1f2937"/><circle cx="664" cy="120" r="5" fill="#1f2937"/><ellipse cx="650" cy="146" rx="9" ry="12" fill="#7f1d1d"/>
+<g stroke="#dc2626" stroke-width="3"><line x1="180" y1="100" x2="520" y2="100"/><line x1="220" y1="160" x2="540" y2="160"/></g>
+<g fill="#dc2626"><polygon points="520,92 540,100 520,108"/><polygon points="540,152 560,160 540,168"/></g>
+<path d="M60 340 Q80 300 90 285 Q100 315 120 290 Q125 320 115 340 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+<rect x="130" y="300" width="450" height="40" rx="6" fill="url(#slow)" stroke="#475569" stroke-width="2"/>
+<circle cx="650" cy="320" r="38" fill="#fde047" stroke="#a16207" stroke-width="3"/>
+<circle cx="636" cy="310" r="5" fill="#1f2937"/><circle cx="664" cy="310" r="5" fill="#1f2937"/><path d="M632 328 Q650 346 668 328" fill="none" stroke="#1f2937" stroke-width="3"/>
+<line x1="180" y1="290" x2="260" y2="290" stroke="#dc2626" stroke-width="3"/><polygon points="260,282 280,290 260,298" fill="#dc2626"/><text x="130" y="64" font-size="16" text-anchor="start" font-weight="bold" fill="#b91c1c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Độ dẫn nhiệt CAO (kim loại)</text>
+<text x="130" y="84" font-size="16" text-anchor="start" font-weight="bold" fill="#b91c1c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Nhiệt chạy nhanh dọc thanh</text><text x="650" y="190" font-size="19" text-anchor="middle" font-weight="bold" fill="#b91c1c" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Nóng quá!</text><text x="130" y="250" font-size="16" text-anchor="start" font-weight="bold" fill="#1d4ed8" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Độ dẫn nhiệt THẤP (gốm xốp / gỗ)</text>
+<text x="130" y="270" font-size="16" text-anchor="start" font-weight="bold" fill="#1d4ed8" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">Nhiệt truyền rất chậm</text><text x="650" y="380" font-size="19" text-anchor="middle" font-weight="bold" fill="#15803d" font-family="Arial, 'Helvetica Neue', Helvetica, sans-serif">An toàn!</text>
+</svg>

@@ -4152,12 +4152,42 @@ const WEEK5_LESSONS: Lesson[] = [
       "Theo dõi bằng tay một vòng lặp tích lũy tổng chạy và dự đoán giá trị cuối cùng.",
     ],
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "List iteration | Intro to CS - Python | Khan Academy",
+      videoUrlEn: "jNjRP0tVY5s",
       videoUrlVi: "",
-      durationMinutes: 0,
+      durationMinutes: 5,
     },
+    media: [
+      {
+        language: "en",
+        platform: "Khan Academy (YouTube)",
+        title: "List iteration | Intro to CS - Python | Khan Academy",
+        url: "https://www.youtube.com/watch?v=jNjRP0tVY5s",
+        searchQuery: "List iteration | Intro to CS - Python | Khan Academy",
+        timestampRange: "02:50 - 03:47",
+        verified: true,
+        visualFocus: "Iterating by element with a for-each loop (`for item in a_list:`); earlier chapters show the same list walked with a while loop and range().",
+      },
+      {
+        language: "en",
+        platform: "Khan Academy (YouTube)",
+        title: "Program design: screen time | Intro to CS - Python | Khan Academy",
+        url: "https://www.youtube.com/watch?v=_MsHKS96o3k",
+        searchQuery: "Program design: screen time | Intro to CS - Python | Khan Academy",
+        timestampRange: "00:58 - 01:53",
+        verified: true,
+        visualFocus: "\"count minutes function\" chapter: loops over a list of app sessions, adding each one's minutes onto a running total.",
+      },
+    ],
+    externalResources: [
+      {
+        label: "Watch next: Program design: screen time (Khan Academy, 5:41)",
+        url: "https://www.youtube.com/watch?v=_MsHKS96o3k",
+        description: "A real accumulator: adds up minutes of screen time from a list. The \"count minutes function\" part (0:58–1:53) is the key bit.",
+      },
+    ],
     visualModel: {
+      interactive: { kind: "loop-tracer" },
       description:
         "A `for` loop over a list visits each item one at a time, in order: `for item in a_list:` binds `item` to the first element, runs the body, then moves to the next element, until the list is exhausted. An accumulator is a variable created BEFORE the loop (e.g. `total = 0`) that is updated INSIDE the loop body to build up a result, e.g. `total = total + n` adds each `n` onto the running total.",
       descriptionVi:
@@ -4219,40 +4249,51 @@ const WEEK5_LESSONS: Lesson[] = [
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right STEM 7",
-      pageNumber: 10,
-      exerciseNumber: "Exercise 1B — Loops & Accumulators",
       description:
-        "Trace each for-loop by hand, write down the value of the accumulator after every iteration, then state the final result.",
+        "Practise for-loops and accumulators on real Python sites. Do at least two of the four below — start with number 1.",
       descriptionVi:
-        "Theo dõi từng vòng lặp for bằng tay, ghi lại giá trị của biến tích lũy sau mỗi lần lặp, rồi nêu kết quả cuối cùng.",
-      items: [
+        "Luyện tập vòng lặp for và biến tích lũy trên các trang Python thật. Làm ít nhất hai trong bốn trang dưới đây — bắt đầu với số 1.",
+      items: [],
+      onlineLinks: [
         {
-          id: "w5-fri-ta-1",
-          prompt:
-            "Trace this loop and state the final value of `total`:\n```\ntotal = 0\nfor n in [3, 5, 7]:\n    total = total + n\n```",
-          promptVi:
-            "Theo dõi vòng lặp sau và nêu giá trị cuối cùng của `total`:\n```\ntotal = 0\nfor n in [3, 5, 7]:\n    total = total + n\n```",
-          multiline: true,
-          placeholder: "n = 3: total = ...\nn = 5: total = ...\nn = 7: total = ...\nFinal total = ...",
+          name: "W3Schools — Python For Loops exercises",
+          url: "https://www.w3schools.com/python/exercise.asp?x=xrcise_for_loops1",
+          task: "Do all 5 For Loops exercises (click \"Submit Answer\" on each, then \"Next\"). Stuck? Read the first two examples on the Python For Loops page first. You don't need the \"Sign in\" button.",
+          taskVi: "Làm cả 5 bài tập For Loops (bấm \"Submit Answer\" ở mỗi bài, rồi \"Next\"). Bí thì đọc hai ví dụ đầu trên trang Python For Loops trước. Không cần bấm \"Sign in\".",
+          minutes: 15,
+          noLogin: true,
+          note: "Shows ads — don't click them.",
+          noteVi: "Có quảng cáo — đừng bấm vào.",
         },
         {
-          id: "w5-fri-ta-2",
-          prompt:
-            "This loop is missing its accumulator's starting value. Add the missing line, then trace it:\n```\nfor word in [\"cat\", \"dog\", \"ox\"]:\n    count = count + 1\n```",
-          promptVi:
-            "Vòng lặp này thiếu dòng khởi tạo biến tích lũy. Thêm dòng còn thiếu, rồi theo dõi:\n```\nfor word in [\"cat\", \"dog\", \"ox\"]:\n    count = count + 1\n```",
-          multiline: true,
-          placeholder: "Missing line: count = ...\nFinal count: ...",
+          name: "futurecoder — Introducing Lists",
+          url: "https://futurecoder.io/course/#IntroducingLists",
+          task: "Work through the \"Introducing Lists\" page: type each piece of code and press Run. It builds `total = 0` and then adds each number — exactly like today's Loop Tracer.",
+          taskVi: "Làm hết trang \"Introducing Lists\": gõ từng đoạn mã rồi bấm Run. Trang này tạo `total = 0` rồi cộng dồn từng số — giống hệt Trình Theo Dõi Vòng Lặp hôm nay.",
+          minutes: 15,
+          noLogin: true,
+          note: "Progress is only saved in this browser unless you make an account — you don't need one.",
+          noteVi: "Tiến độ chỉ lưu trên trình duyệt này nếu không tạo tài khoản — em không cần tài khoản.",
         },
         {
-          id: "w5-fri-ta-3",
-          prompt:
-            "Trace this loop and state what is printed:\n```\nbiggest = 0\nfor n in [4, 9, 2, 7]:\n    if n > biggest:\n        biggest = n\nprint(biggest)\n```",
-          promptVi:
-            "Theo dõi vòng lặp sau và nêu kết quả in ra:\n```\nbiggest = 0\nfor n in [4, 9, 2, 7]:\n    if n > biggest:\n        biggest = n\nprint(biggest)\n```",
-          multiline: true,
-          placeholder: "n = 4: biggest = ...\nn = 9: biggest = ...\nn = 2: biggest = ...\nn = 7: biggest = ...\nPrinted: ...",
+          name: "Python Tutor — see your own loop run",
+          url: "https://pythontutor.com/visualize.html#mode=edit",
+          task: "Type the sum loop (`total = 0`, then `for n in [3, 5, 7]:` with `total = total + n` inside, then `print(total)`), click \"Visualize Execution\" and press Next to watch total grow. Then delete `total = 0` and run it again to see the NameError.",
+          taskVi: "Gõ vòng lặp tính tổng (`total = 0`, rồi `for n in [3, 5, 7]:` với `total = total + n` bên trong, rồi `print(total)`), bấm \"Visualize Execution\" và bấm Next để xem total tăng dần. Sau đó xoá `total = 0` và chạy lại để thấy lỗi NameError.",
+          minutes: 10,
+          noLogin: true,
+          note: "Shows ads — don't click them.",
+          noteVi: "Có quảng cáo — đừng bấm vào.",
+        },
+        {
+          name: "Practice Python — Exercise 3: List Less Than Ten",
+          url: "https://www.practicepython.org/exercise/2014/02/15/03-list-less-than-ten.html",
+          task: "Write a for-loop that prints every number in the list that is less than 5. Bonus: add a `count = 0` accumulator and print how many there were. Test your code in Python Tutor.",
+          taskVi: "Viết một vòng lặp for in ra mọi số trong danh sách nhỏ hơn 5. Thêm: dùng biến tích lũy `count = 0` và in ra có bao nhiêu số như vậy. Chạy thử mã trong Python Tutor.",
+          minutes: 15,
+          noLogin: true,
+          note: "Shows ads and a comments section — skip both.",
+          noteVi: "Có quảng cáo và phần bình luận — bỏ qua cả hai.",
         },
       ],
     },
