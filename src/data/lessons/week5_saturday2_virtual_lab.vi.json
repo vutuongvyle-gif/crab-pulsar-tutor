@@ -118,9 +118,9 @@
     {
       "platform": "NASA eClips",
       "search_query_exact": "NASA eClips Real World Environmental Control on the International Space Station",
-      "url": "https://science.nasa.gov/eclips/videos/environmental-control-on-the-international-space-station",
+      "url": "https://www.youtube.com/watch?v=WmIVAz5-iEg",
       "timestamp_range": null,
-      "verification": "Verified 2026-11-09: NASA page loads; aimed at grades 6-8. The page does not state a length; the same video on NASA's eClips YouTube archive (https://www.youtube.com/watch?v=WmIVAz5-iEg) is 5:07, so the earlier \"under 1 minute\" note was wrong. The page does not say whether the video explains oxygen, CO₂ or water recovery in detail, so use it as a short opener.",
+      "verification": "Verified 2026-11-09: original NASA page https://science.nasa.gov/eclips/videos/environmental-control-on-the-international-space-station loads (grades 6-8) but cannot be embedded, so the link points to the same video on NASA's eClips YouTube archive (title and NASA channel match), 5:07 long, embeddable, family-safe. The earlier \"under 1 minute\" note was wrong. The page does not say whether the video explains oxygen, CO₂ or water recovery in detail, so use it as a short opener.",
       "title": "Real World: Kiểm soát môi trường trên Trạm Vũ trụ Quốc tế",
       "visual_focus": "Giới thiệu ngắn về hệ thống hỗ trợ sự sống (ECLSS): nhiệt độ, độ ẩm và không khí để thở. Dừng lại hỏi: những gì phải được tái chế?"
     },

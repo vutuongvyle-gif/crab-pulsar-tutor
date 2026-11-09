@@ -107,6 +107,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const displayLesson = useMemo(() => localizeLesson(lesson, locale), [lesson, locale]);
   // Absent for lessons without a Visual Model card — the card and glossary are then skipped.
   const visualModel = displayLesson.visualModel;
+  const hasMediaCards = Boolean(lesson.media?.some((m) => m.verification !== undefined));
   // Today's practice questions, for the Socratic AI chat's context — prompts/options only, never
   // the data that would hand over an answer (correctIndex, explanation, sampleAnswer).
   const exercisesForChat = useMemo(() => {
@@ -562,6 +563,10 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             )}
           </div>
 
+          {/* Video tabs (lessons whose media carry verification notes) sit right after the tutor's
+              greeting; other lessons keep their "More videos" list further down. */}
+          {hasMediaCards && displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
+
           {displayLesson.conceptBrief && (
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
@@ -575,7 +580,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {/* A lesson with no embedded video but curated video cards (see MediaLinks) skips the
               "Video coming soon" placeholder — its videos are listed further down. */}
-          {(hasVideo || lesson.video.externalUrl || !lesson.media?.some((m) => m.verification !== undefined)) && (
+          {(hasVideo || lesson.video.externalUrl || !hasMediaCards) && (
           <VideoEmbed
             video={lesson.video}
             onWatchedChange={setVideoWatched}
@@ -679,7 +684,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {displayLesson.virtualLab && <VirtualLabSection lab={displayLesson.virtualLab} locale={locale} />}
 
-          {displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
+          {!hasMediaCards && displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
 
           {lesson.simulator && <SimulatorCard simulator={lesson.simulator} locale={locale} />}
 
