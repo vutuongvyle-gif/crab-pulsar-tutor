@@ -4051,7 +4051,12 @@ const WEEK5_LESSONS: Lesson[] = [
       "Chọn dấu hiệu chia hết phù hợp cho mỗi bài toán.",
       "Kết hợp các dấu hiệu để giải bài toán thực tế nhiều bước.",
     ],
-    video: weekVideo(5, "Applying Divisibility Rules", "Ứng dụng dấu hiệu chia hết", 11),
+    // English video: Khan Academy (verified 2026-11-09: official channel, 6:33, embeddable, family-safe).
+    video: {
+      ...weekVideo(5, "Applying Divisibility Rules", "Ứng dụng dấu hiệu chia hết", 7),
+      title: "Divisibility tests for 2, 3, 4, 5, 6, 9, 10 | Khan Academy",
+      videoUrlEn: "Df9h5t64NlQ",
+    },
     visualModel: {
       description:
         "Quick reference: 2 → last digit even; 5 → last digit 0 or 5; 3 → digit sum $\\vdots 3$; 9 → digit sum $\\vdots 9$.",
@@ -4442,7 +4447,12 @@ const WEEK5_LESSONS: Lesson[] = [
       "Củng cố tất cả dấu hiệu chia hết cho 2, 3, 5 và 9.",
       "Giải bài toán nâng cao kết hợp nhiều dấu hiệu.",
     ],
-    video: weekVideo(5, "Divisibility Rules Review", "Ôn tập dấu hiệu chia hết", 12),
+    // English video: Khan Academy (verified 2026-11-09: official channel, 7:55, embeddable, family-safe).
+    video: {
+      ...weekVideo(5, "Divisibility Rules Review", "Ôn tập dấu hiệu chia hết", 8),
+      title: "Common divisibility examples | Khan Academy",
+      videoUrlEn: "zWcfVC-oCNw",
+    },
     visualModel: {
       description:
         "Week 5 summary: 2 → last digit even; 5 → last digit 0 or 5; 3 → digit sum $\\vdots 3$; 9 → digit sum $\\vdots 9$; combine rules for 6, 15, 45.",
