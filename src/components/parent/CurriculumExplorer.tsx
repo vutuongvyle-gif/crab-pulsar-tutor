@@ -32,6 +32,7 @@ import LoopTracerSimulator from "@/components/visuals/LoopTracerSimulator";
 import PracticeOnlineCard from "@/components/lesson/PracticeOnlineCard";
 import LessonFigure from "@/components/lesson/LessonFigure";
 import PrintableResources from "@/components/lesson/PrintableResources";
+import { virtualLabUrl } from "@/lib/virtualLab";
 import { localizeLesson } from "@/lib/localizeLesson";
 import type { Lesson } from "@/types/curriculum";
 
@@ -766,7 +767,7 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
         </section>
       )}
 
-      {(teacherOpenChecks.length > 0 || verifiedMedia.length > 0) && (
+      {(teacherOpenChecks.length > 0 || verifiedMedia.length > 0 || localized.virtualLab || localized.teacherResources) && (
         <section className="rounded-2xl border border-violet-200 bg-violet-50/50 p-4">
           <p className="mb-3 font-semibold text-violet-900">
             {isVi ? "Ghi chú cho giáo viên (học sinh không thấy)" : "Teacher notes (hidden from students)"}
@@ -780,6 +781,49 @@ function LessonDetail({ lesson }: { lesson: Lesson }) {
                     <span className="font-semibold">{isVi ? "Đáp án mẫu:" : "Model answer:"}</span> {item.answer}
                   </p>
                   <TeacherNote text={isVi ? item.teacherNoteVi ?? item.teacherNote! : item.teacherNote!} isVi={isVi} />
+                </div>
+              ))}
+            </div>
+          )}
+          {localized.virtualLab && (
+            <div className="mt-3 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+                {isVi ? "Phòng thí nghiệm ảo — đáp án nhiệm vụ" : "Virtual lab — mission answers"}
+              </p>
+              <a
+                href={virtualLabUrl(localized.virtualLab, locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-indigo-700 hover:underline"
+              >
+                {isVi ? "Mở phòng thí nghiệm ↗" : "Open the lab ↗"}
+              </a>
+              <ol className="space-y-1.5">
+                {localized.virtualLab.missions.map((m) => (
+                  <li key={m.id} className="rounded-xl border border-violet-100 bg-white p-3 text-sm">
+                    <p className="text-slate-800">
+                      <span className="font-semibold">{m.id}.</span> {m.task}
+                    </p>
+                    <p className="mt-1 text-emerald-800">
+                      <span className="font-semibold">{isVi ? "Kết quả mong đợi:" : "Expected:"}</span> {m.expected}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              {localized.virtualLab.assumptions && <p className="text-xs text-slate-600">{localized.virtualLab.assumptions}</p>}
+            </div>
+          )}
+          {localized.teacherResources && localized.teacherResources.length > 0 && (
+            <div className="mt-3 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+                {isVi ? "Tài liệu cho giáo viên" : "Teacher resources"}
+              </p>
+              {localized.teacherResources.map((r) => (
+                <div key={r.url} className="rounded-xl border border-violet-100 bg-white p-3 text-sm">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-700 hover:underline">
+                    {r.platform}: {r.title} ↗
+                  </a>
+                  <p className="mt-1 text-xs text-slate-600">{r.note}</p>
                 </div>
               ))}
             </div>

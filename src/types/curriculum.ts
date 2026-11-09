@@ -250,6 +250,28 @@ export interface CuratedMedia {
   verificationVi?: string;
 }
 
+/**
+ * A self-contained HTML lab under /public, shown in an iframe with "?lang=en|vi" appended, plus
+ * missions to try in it. `expected` results are teacher-only.
+ */
+export interface VirtualLab {
+  src: string;
+  missions: { id: string; task: string; taskVi?: string; expected: string; expectedVi?: string }[];
+  assumptions?: string;
+  assumptionsVi?: string;
+  /** Extension simulators on other sites (open in a new tab). */
+  extensions: { name: string; url: string; note: string; noteVi?: string }[];
+}
+
+/** Teacher/dev-only background material (never shown to the student). */
+export interface TeacherResource {
+  platform: string;
+  title: string;
+  url: string;
+  note: string;
+  noteVi?: string;
+}
+
 /** A simulator for a lesson: an external site, or a custom in-app one that is still to be built. */
 export interface Simulator {
   kind: "external" | "custom";
@@ -438,6 +460,8 @@ export interface Lesson {
   /** All curated media suggestions, including ones with no URL yet (see `video` for the playable slot). */
   media?: CuratedMedia[];
   simulator?: Simulator;
+  virtualLab?: VirtualLab;
+  teacherResources?: TeacherResource[];
   /** Extra links that open in a new tab (e.g. a standalone page under /public). */
   links?: { label: string; labelVi?: string; href: string }[];
   /** Optional external practice/reading links shown in a "Go further (free resources)" card. */

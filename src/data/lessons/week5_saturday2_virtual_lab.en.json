@@ -1,0 +1,428 @@
+{
+  "subject": "Aerospace",
+  "topic_name": "Virtual Lab: Balancing Oxygen, Water & CO₂",
+  "year_level": 7,
+  "language": "en",
+  "lesson_ref": "Week 5 - Saturday (Session 2)",
+  "learning_goals": [
+    "Explain why a space station is a nearly closed system and why inputs must balance outputs.",
+    "Calculate daily oxygen, CO₂ and water for a crew and how long a stock lasts.",
+    "Use the virtual lab to choose crew size, recycling rate, oxygen generation and an emergency reserve."
+  ],
+  "concept_brief": "Imagine living in a sealed spaceship where you cannot open a window or pop to the shop. Every breath and every sip of water must be accounted for! A space station is a nearly closed system, so engineers treat it like a bank account: what goes in must be balanced by what comes out. Each astronaut uses about 0.8 kg of oxygen a day, breathes out about 1 kg of carbon dioxide (CO₂) and needs about 3.8 litres of water. Machines help: an oxygen generator splits water into oxygen and hydrogen, a CO₂ scrubber removes the gas we breathe out, and a water recovery system turns used water back into clean water, recycling about 90%. But nothing is perfect. A little water is always lost, parts can break and supply ships can arrive late. That is why engineers keep an emergency reserve. In the virtual lab you are the engineer: change the crew size, the recycling rate and the oxygen-generation rate, and watch the stocks change day by day.",
+  "visual_model": {
+    "title": "Visual Model",
+    "text": "A space station is a nearly closed system: everything that goes in must be balanced by what comes out. Each person uses about 0.8 kg of oxygen and breathes out about 1 kg of CO₂ per day, and needs about 3.8 L of water. With the simulation, you change the number of astronauts, the recycling rate and the oxygen-generation rate to see how the stock changes day by day. Engineers always add an emergency reserve because equipment can fail and supply ships can be late.",
+    "images": [
+      {
+        "file": "/images/week5-saturday2/en/station_closed_loop.svg",
+        "alt": "Diagram of a station as a nearly closed system: oxygen generator, CO₂ scrubber and water recovery connected to an astronaut, with a supply ship from Earth."
+      },
+      {
+        "file": "/images/week5-saturday2/en/daily_budget.svg",
+        "alt": "Bar chart of daily oxygen, CO₂ and water for 1, 4 and 7 astronauts."
+      },
+      {
+        "file": "/images/week5-saturday2/en/water_recycling.svg",
+        "alt": "Flow diagram: 100 L used, 90 L recovered, 10 L lost; bars show water lost at 50%, 90% and 98% recycling."
+      },
+      {
+        "file": "/images/week5-saturday2/en/electrolysis.svg",
+        "alt": "Two water molecules split by electricity into two hydrogen molecules and one oxygen molecule; 9 kg water gives 1 kg hydrogen and 8 kg oxygen."
+      }
+    ],
+    "bilingual_glossary": [
+      {
+        "term_en": "closed system",
+        "term_vi": "hệ kín",
+        "definition": "a system where almost nothing enters or leaves"
+      },
+      {
+        "term_en": "life support system (ECLSS)",
+        "term_vi": "hệ thống hỗ trợ sự sống",
+        "definition": "machines that keep air, water and temperature safe for the crew"
+      },
+      {
+        "term_en": "recycling rate",
+        "term_vi": "tỉ lệ tái chế",
+        "definition": "the share of used water that is cleaned and reused"
+      },
+      {
+        "term_en": "electrolysis",
+        "term_vi": "điện phân",
+        "definition": "using electricity to split water into hydrogen and oxygen"
+      },
+      {
+        "term_en": "CO₂ scrubber",
+        "term_vi": "bộ lọc CO₂",
+        "definition": "a machine that removes carbon dioxide from the cabin air"
+      },
+      {
+        "term_en": "stock / reserve",
+        "term_vi": "dự trữ",
+        "definition": "the amount of a supply you have left"
+      },
+      {
+        "term_en": "emergency reserve",
+        "term_vi": "dự trữ khẩn cấp",
+        "definition": "extra supplies kept in case something fails or is late"
+      },
+      {
+        "term_en": "resupply",
+        "term_vi": "tiếp tế",
+        "definition": "a delivery of supplies from Earth"
+      }
+    ]
+  },
+  "virtual_lab": {
+    "internal_simulator": {
+      "path": "/simulator/space_station_lab.html",
+      "url_for_language": "?lang=en",
+      "note": "Self-contained HTML + JavaScript. No account, no network calls. Embed in an iframe or port to a component."
+    },
+    "external_simulators": [
+      {
+        "name": "SIMOC (Scalable, Interactive Model of an Off-world Community)",
+        "url": "https://ngs.simoc.space/",
+        "info_url": "https://simoc.space/",
+        "lessons_url": "https://simoc.space/education/classroom-lessons/",
+        "natgeo_url": "https://education.nationalgeographic.org/resource/simoc/",
+        "note": "Free web simulator of a Mars habitat (crew, greenhouse, food, energy). More advanced than our lab: suggest as an extension for confident students. Check that it opens on the school network and whether an account is needed (not confirmed)."
+      }
+    ],
+    "missions": [
+      {
+        "id": "M1",
+        "task": "With 4 astronauts and no events, set the oxygen generator so the oxygen stock stays steady.",
+        "expected": "3.2 kg/day (4 × 0.8)."
+      },
+      {
+        "id": "M2",
+        "task": "Keep water above zero for all 60 days (4 astronauts, 5 reserve days). Find the lowest recycling rate.",
+        "expected": "About 83% in this model."
+      },
+      {
+        "id": "M3",
+        "task": "Choose the 'generator fails' event. Find the smallest emergency reserve (days) that keeps oxygen above zero until the ship arrives on day 30.",
+        "expected": "20 days."
+      },
+      {
+        "id": "M4",
+        "task": "Raise the crew to 7. Set the generator and scrubber so everything is stable again.",
+        "expected": "Generator 5.6 kg/day, scrubber at least 7.0 kg/day."
+      }
+    ],
+    "model_assumptions": "Oxygen 0.8 kg, CO₂ 1.0 kg and water 3.8 L per person per day; the ship arrives on day 30 with 10 days of supplies; the CO₂ danger line (10 kg) is an invented teaching value."
+  },
+  "curated_media": [
+    {
+      "platform": "NASA eClips",
+      "search_query_exact": "NASA eClips Real World Environmental Control on the International Space Station",
+      "url": "https://science.nasa.gov/eclips/videos/environmental-control-on-the-international-space-station",
+      "timestamp_range": null,
+      "verification": "Verified 2026-11-09: NASA page loads; aimed at grades 6-8. The page does not state a length; the same video on NASA's eClips YouTube archive (https://www.youtube.com/watch?v=WmIVAz5-iEg) is 5:07, so the earlier \"under 1 minute\" note was wrong. The page does not say whether the video explains oxygen, CO₂ or water recovery in detail, so use it as a short opener.",
+      "title": "Real World: Environmental Control on the International Space Station",
+      "visual_focus": "Short intro to the life-support system (ECLSS): temperature, humidity and breathable air. Pause to ask: what must be recycled?"
+    },
+    {
+      "platform": "NASA eClips",
+      "search_query_exact": "NASA eClips Our World Recycling on the International Space Station",
+      "url": "https://www.youtube.com/watch?v=2XIK5wXFQDY",
+      "timestamp_range": "03:52 - 05:08",
+      "verification": "Verified 2026-11-09: YouTube upload on NASA's \"NASA eClips - ARCHIVE\" channel (its description links nasaeclips.arc.nasa.gov), 7:21 long, embeddable, marked family-safe, published 2010. The range is YouTube's \"Water recovery system\" chapter (3:52-5:08). Older footage: teacher should preview.",
+      "title": "Our World: Recycling on the International Space Station",
+      "visual_focus": "Look for how used water is turned back into drinking water."
+    },
+    {
+      "platform": "Khan Academy",
+      "search_query_exact": "Khan Academy Biogeochemical cycles Ecology",
+      "url": "https://www.youtube.com/watch?v=ccWUDlKC3dE",
+      "timestamp_range": null,
+      "verification": "Verified 2026-11-09: official Khan Academy YouTube upload, 7:54 long, embeddable, marked family-safe; no chapters, so no range is given. It is about Earth's ecosystems, not space stations, and is aimed at older students: preview first. No official Khan Academy video on space-station life support was found. A shorter middle-school option: \"The carbon cycle | Middle school Earth and space science\" (https://www.youtube.com/watch?v=XynPVsE1fd4, 4:43).",
+      "title": "Biogeochemical cycles | Ecology (optional background on how matter is recycled)",
+      "visual_focus": "Watch how matter such as carbon and water is reused in a cycle, like a closed system."
+    }
+  ],
+  "teacher_resources": [
+    {
+      "platform": "ESA",
+      "title": "Ingredients for Life: On Earth and in Space (31 min)",
+      "url": "https://www.esa.int/Education/Ingredients_for_Life_On_Earth_and_in_Space",
+      "note": "Aimed at ages 16-18, so too advanced for Year 7 as a whole. Teacher may pick short clips."
+    },
+    {
+      "platform": "NASA",
+      "title": "Environmental Control and Life Support System (ECLSS) fact sheet (PDF)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2020/10/g-281237_eclss_0.pdf",
+      "note": "Source for: about a gallon (3.8 L) of water per person per day and about 90% water recovery."
+    }
+  ],
+  "concept_checks": [
+    {
+      "id": "CC_1",
+      "type": "mcq",
+      "image": {
+        "file": "/images/week5-saturday2/en/station_closed_loop.svg",
+        "alt": "Diagram of a station as a nearly closed system: oxygen generator, CO₂ scrubber and water recovery connected to an astronaut, with a supply ship from Earth."
+      },
+      "question": "Why do engineers call a space station a 'nearly closed system'?",
+      "options": [
+        "A) Almost nothing enters or leaves, so what is used must be recycled or resupplied",
+        "B) Its doors are always locked",
+        "C) It has no astronauts inside",
+        "D) It can make unlimited oxygen from nothing"
+      ],
+      "correct_answer": "A) Almost nothing enters or leaves, so what is used must be recycled or resupplied",
+      "diagnostic_insight": "B and C describe a station by accident, not by exchange of matter. D ignores that oxygen must come from somewhere (water, supplies)."
+    },
+    {
+      "id": "CC_2",
+      "type": "true_false",
+      "image": {
+        "file": "/images/week5-saturday2/en/water_recycling.svg",
+        "alt": "Flow diagram: 100 L used, 90 L recovered, 10 L lost; bars show water lost at 50%, 90% and 98% recycling."
+      },
+      "question": "True or False: If a station recycles 90% of its water, it never needs any more water from Earth. Explain your answer.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "model_justification": "False. 10% is lost every time. For 4 astronauts using 15.2 L a day, that is 1.52 L a day, about 46 L in a month, so resupply or a reserve is still needed.",
+      "diagnostic_insight": "Students who say True think 'recycling' means 'no loss'. Ask: where does the missing 10% come from?"
+    },
+    {
+      "id": "CC_3",
+      "type": "scenario",
+      "image": {
+        "file": "/images/week5-saturday2/en/stock_over_days.svg",
+        "alt": "Line chart of oxygen stock over 25 days when the generator fails on day 5; a 32 kg stock runs out on day 15, a 48 kg stock on day 20; the supply ship arrives on day 18."
+      },
+      "question": "The oxygen generator breaks on day 5. The crew of 4 has 32 kg of oxygen and uses 3.2 kg a day. The supply ship arrives on day 18. Is the crew safe? What could engineers do?",
+      "correct_answer": "No. 32 kg lasts 10 days, so the oxygen runs out on day 15, three days before the ship. Engineers could use an emergency reserve (they need at least 13 days × 3.2 = 41.6 kg from day 5, so 9.6 kg extra), repair the generator, or reduce oxygen use.",
+      "diagnostic_insight": "A student who says 'yes, the ship comes' ignores the three-day gap. Ask them to read the day-15 point on the chart."
+    }
+  ],
+  "practice_questions": [
+    {
+      "id": "PQ_01",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/en/daily_budget.svg",
+        "alt": "Bar chart of daily oxygen, CO₂ and water for 1, 4 and 7 astronauts."
+      },
+      "question": "About how much oxygen does one astronaut use in a day?",
+      "options": [
+        "A) 0.8 kg",
+        "B) 8 kg",
+        "C) 0.08 kg",
+        "D) 3.8 kg"
+      ],
+      "correct_answer": "A) 0.8 kg",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B is ten times too big and C ten times too small. D is the water need in litres, not oxygen in kilograms."
+      },
+      "socratic_hint": "Look at the first bar of the Oxygen group on the chart (1 astronaut).",
+      "step_by_step_solution": "Step 1: Find the Oxygen group and the bar for 1 astronaut. Step 2: Read the label: 0.8 kg. Answer: A."
+    },
+    {
+      "id": "PQ_02",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/en/station_closed_loop.svg",
+        "alt": "Diagram of a station as a nearly closed system: oxygen generator, CO₂ scrubber and water recovery connected to an astronaut, with a supply ship from Earth."
+      },
+      "question": "Which machine removes the gas that astronauts breathe out?",
+      "options": [
+        "A) Oxygen generator",
+        "B) CO₂ scrubber",
+        "C) Water recovery system",
+        "D) Supply ship"
+      ],
+      "correct_answer": "B) CO₂ scrubber",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A makes oxygen. C cleans used water. D brings supplies from Earth."
+      },
+      "socratic_hint": "Follow the brown arrow that leaves the astronaut in the picture.",
+      "step_by_step_solution": "Step 1: Astronauts breathe out CO₂. Step 2: The brown arrow leads to the CO₂ scrubber. Answer: B."
+    },
+    {
+      "id": "PQ_03",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/en/water_recycling.svg",
+        "alt": "Flow diagram: 100 L used, 90 L recovered, 10 L lost; bars show water lost at 50%, 90% and 98% recycling."
+      },
+      "question": "A water recycling rate of 90% means...",
+      "options": [
+        "A) 90% of the used water is recovered and reused",
+        "B) 90 astronauts can live on the station",
+        "C) 90 L of new water arrive every day",
+        "D) 90% of the water is lost"
+      ],
+      "correct_answer": "A) 90% of the used water is recovered and reused",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B and C use the number 90 for the wrong thing. D is the opposite: 90% is kept, 10% is lost."
+      },
+      "socratic_hint": "In the picture, how much of the 100 L comes back?",
+      "step_by_step_solution": "Step 1: 100 L go into the recovery system. Step 2: 90 L come back and are reused. Answer: A."
+    },
+    {
+      "id": "PQ_04",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/en/daily_budget.svg",
+        "alt": "Bar chart of daily oxygen, CO₂ and water for 1, 4 and 7 astronauts."
+      },
+      "question": "A crew of 4 astronauts uses 0.8 kg of oxygen each per day. How much oxygen does the crew use in one day?",
+      "options": [
+        "A) 3.2 kg",
+        "B) 0.8 kg",
+        "C) 4.0 kg",
+        "D) 15.2 kg"
+      ],
+      "correct_answer": "A) 3.2 kg",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B is one astronaut only. C is the CO₂ made, not oxygen used. D is the crew's water in litres."
+      },
+      "socratic_hint": "Same amount for each person, so which operation do you use?",
+      "step_by_step_solution": "Step 1: 4 astronauts × 0.8 kg. Step 2: 4 × 0.8 = 3.2 kg. Check with the chart: the 4-astronaut oxygen bar says 3.2. Answer: A."
+    },
+    {
+      "id": "PQ_05",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/en/stock_over_days.svg",
+        "alt": "Line chart of oxygen stock over 25 days when the generator fails on day 5; a 32 kg stock runs out on day 15, a 48 kg stock on day 20; the supply ship arrives on day 18."
+      },
+      "question": "The generator is off. The crew has 32 kg of oxygen and uses 3.2 kg per day. For how many days will it last?",
+      "options": [
+        "A) 10 days",
+        "B) 3.2 days",
+        "C) 100 days",
+        "D) 35 days"
+      ],
+      "correct_answer": "A) 10 days",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B is just the daily use. C multiplies instead of dividing. D adds the numbers."
+      },
+      "socratic_hint": "How many 3.2 kg portions fit into 32 kg?",
+      "step_by_step_solution": "Step 1: Days = stock ÷ daily use. Step 2: 32 ÷ 3.2 = 10 days. On the chart, 32 kg runs out on day 15, which is 10 days after the failure on day 5. Answer: A."
+    },
+    {
+      "id": "PQ_06",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/en/water_recycling.svg",
+        "alt": "Flow diagram: 100 L used, 90 L recovered, 10 L lost; bars show water lost at 50%, 90% and 98% recycling."
+      },
+      "question": "A crew of 4 needs 3.8 L of water per person per day, and the station recycles 90%. How much water is lost each day?",
+      "options": [
+        "A) 1.52 L",
+        "B) 15.2 L",
+        "C) 13.68 L",
+        "D) 3.8 L"
+      ],
+      "correct_answer": "A) 1.52 L",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B is the total water used, not the loss. C is the amount recycled (90%). D is one person's need."
+      },
+      "socratic_hint": "First find the whole crew's water, then find the 10% that is not recovered.",
+      "step_by_step_solution": "Step 1: Crew water = 4 × 3.8 = 15.2 L. Step 2: Lost = 10% of 15.2 = 1.52 L. Answer: A."
+    },
+    {
+      "id": "PQ_07",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/en/electrolysis.svg",
+        "alt": "Two water molecules split by electricity into two hydrogen molecules and one oxygen molecule; 9 kg water gives 1 kg hydrogen and 8 kg oxygen."
+      },
+      "question": "Every 9 kg of water makes 8 kg of oxygen (plus 1 kg of hydrogen). How much water is needed to make 3.2 kg of oxygen, the crew's daily need?",
+      "options": [
+        "A) 3.6 kg",
+        "B) 3.2 kg",
+        "C) 6.4 kg",
+        "D) 1.6 kg"
+      ],
+      "correct_answer": "A) 3.6 kg",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B assumes 1 kg of water makes 1 kg of oxygen. C doubles the oxygen. D halves it. The ratio is 9 : 8."
+      },
+      "socratic_hint": "How many 8 kg portions of oxygen are in 3.2 kg? Then use the 9 kg of water for each portion.",
+      "step_by_step_solution": "Step 1: 3.2 ÷ 8 = 0.4 portions. Step 2: Water = 0.4 × 9 = 3.6 kg. Answer: A."
+    },
+    {
+      "id": "PQ_08",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/en/stock_over_days.svg",
+        "alt": "Line chart of oxygen stock over 25 days when the generator fails on day 5; a 32 kg stock runs out on day 15, a 48 kg stock on day 20; the supply ship arrives on day 18."
+      },
+      "question": "Mai says: \"If the generator makes exactly the oxygen the crew uses, we do not need a reserve.\" What is the best reply?",
+      "options": [
+        "A) Right, balanced means perfectly safe",
+        "B) Not quite: if the generator fails or the ship is late, the stock runs down. The chart shows 32 kg is gone by day 15 after a failure on day 5",
+        "C) Wrong, the generator always makes too much oxygen",
+        "D) Right, astronauts can stop breathing for a few days"
+      ],
+      "correct_answer": "B) Not quite: if the generator fails or the ship is late, the stock runs down. The chart shows 32 kg is gone by day 15 after a failure on day 5",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A only looks at the normal day, not at failures. C is not true. D is unsafe and impossible."
+      },
+      "socratic_hint": "What does the red line do after the generator fails on day 5?",
+      "step_by_step_solution": "Step 1: Balanced stock is steady (green dashed line). Step 2: After a failure the stock falls 3.2 kg a day. Step 3: A reserve gives time to repair or wait for the ship. Answer: B."
+    },
+    {
+      "id": "PQ_09",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/en/reserve_choice.svg",
+        "alt": "Three plans for 4 astronauts: A no reserve, B 10-day reserve (32 kg extra), C 60-day reserve (192 kg extra)."
+      },
+      "question": "Engineers expect problems for 4 astronauts to last up to about 10 days. Which plan best balances safety and cost?",
+      "options": [
+        "A) Plan A: no reserve, because it is the lightest",
+        "B) Plan B: a 10-day reserve (32 kg extra), which covers the expected delay without too much weight",
+        "C) Plan C: a 60-day reserve, because more is always better",
+        "D) None, astronauts should hold their breath"
+      ],
+      "correct_answer": "B) Plan B: a 10-day reserve (32 kg extra), which covers the expected delay without too much weight",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A has no margin at all. C needs 192 kg of extra oxygen, which is heavy and costly to launch for a 10-day problem. D is not an engineering plan."
+      },
+      "socratic_hint": "For each plan write one good point and one bad point. Which one has the best balance?",
+      "step_by_step_solution": "Step 1: A: light, but one failure is an emergency. Step 2: C: very safe, but 192 kg is heavy and costly. Step 3: B: 10 days × 3.2 kg = 32 kg covers the expected delay. Trade-off: some extra weight for safety. Answer: B."
+    },
+    {
+      "id": "PQ_10",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/en/water_recycling.svg",
+        "alt": "Flow diagram: 100 L used, 90 L recovered, 10 L lost; bars show water lost at 50%, 90% and 98% recycling."
+      },
+      "question": "In the lab, a student sets water recycling to 100% and says: \"The real station will never need water from Earth.\" Which reply is best?",
+      "options": [
+        "A) Correct, 100% means no water is ever lost",
+        "B) Not realistic: real systems still lose a little (even 98% loses 2 L per 100 L), and parts can break, so supplies and reserves are still needed",
+        "C) Wrong, because recycling makes more water",
+        "D) Correct, because astronauts do not drink water"
+      ],
+      "correct_answer": "B) Not realistic: real systems still lose a little (even 98% loses 2 L per 100 L), and parts can break, so supplies and reserves are still needed",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A trusts a setting in a model over real life. C is false: recycling cannot create new water. D is false: astronauts need about 3.8 L each per day."
+      },
+      "socratic_hint": "Look at the bars at the bottom of the picture. Does even 98% reach zero loss?",
+      "step_by_step_solution": "Step 1: A model can use ideal numbers, real machines cannot. Step 2: Even 98% loses 2 L per 100 L. Step 3: Failures and delays also happen. Answer: B."
+    }
+  ]
+}

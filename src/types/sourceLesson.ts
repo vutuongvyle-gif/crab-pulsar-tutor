@@ -73,6 +73,36 @@ export interface SourcePracticeQuestion {
   step_by_step_solution: string;
 }
 
+/** A self-contained HTML lab plus missions for students to try in it. */
+export interface SourceVirtualLab {
+  internal_simulator: {
+    /** Public path, e.g. "/simulator/space_station_lab.html". */
+    path: string;
+    /** Query string selecting the lab's language, e.g. "?lang=vi". */
+    url_for_language: string;
+    note: string;
+  };
+  /** Optional extension simulators on other sites. */
+  external_simulators: {
+    name: string;
+    url: string;
+    info_url?: string;
+    lessons_url?: string;
+    natgeo_url?: string;
+    note: string;
+  }[];
+  missions: { id: string; task: string; /** Teacher-only expected result. */ expected: string }[];
+  model_assumptions: string;
+}
+
+/** Teacher/dev-only background material. */
+export interface SourceTeacherResource {
+  platform: string;
+  title: string;
+  url: string;
+  note: string;
+}
+
 export interface SourceLesson {
   subject: string;
   topic_name: string;
@@ -89,6 +119,8 @@ export interface SourceLesson {
     bilingual_glossary: SourceGlossaryTerm[];
   };
   curated_media: SourceMedia[];
+  virtual_lab?: SourceVirtualLab;
+  teacher_resources?: SourceTeacherResource[];
   concept_checks: SourceConceptCheck[];
   practice_questions: SourcePracticeQuestion[];
 }

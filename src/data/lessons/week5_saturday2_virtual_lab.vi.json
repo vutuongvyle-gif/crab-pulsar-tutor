@@ -1,0 +1,428 @@
+{
+  "subject": "Aerospace",
+  "topic_name": "Phòng thí nghiệm ảo: Cân bằng Oxy, Nước & CO₂",
+  "year_level": 7,
+  "language": "vi",
+  "lesson_ref": "Week 5 - Saturday (Session 2)",
+  "learning_goals": [
+    "Giải thích vì sao trạm vũ trụ là hệ gần như kín và vì sao đầu vào phải cân bằng với đầu ra.",
+    "Tính lượng oxy, CO₂ và nước mỗi ngày cho phi hành đoàn và thời gian một lượng dự trữ đủ dùng.",
+    "Dùng phòng thí nghiệm ảo để chọn số phi hành gia, tỉ lệ tái chế, tốc độ tạo oxy và dự trữ khẩn cấp."
+  ],
+  "concept_brief": "Hãy tưởng tượng em sống trong một con tàu kín, không thể mở cửa sổ hay chạy ra cửa hàng. Mỗi hơi thở và mỗi ngụm nước đều phải được tính toán! Trạm vũ trụ là một hệ gần như kín, nên kỹ sư coi nó như một tài khoản ngân hàng: thứ đi vào phải được cân bằng bằng thứ đi ra. Mỗi phi hành gia dùng khoảng 0,8 kg oxy mỗi ngày, thở ra khoảng 1 kg khí carbon dioxide (CO₂) và cần khoảng 3,8 lít nước. Máy móc giúp ích: máy tạo oxy tách nước thành oxy và hiđro, bộ lọc CO₂ loại bỏ khí chúng ta thở ra, và hệ thống thu hồi nước biến nước đã dùng thành nước sạch, tái chế khoảng 90%. Nhưng không gì hoàn hảo. Luôn mất đi một ít nước, linh kiện có thể hỏng và tàu tiếp tế có thể đến trễ. Vì vậy kỹ sư luôn giữ một dự trữ khẩn cấp. Trong phòng thí nghiệm ảo, em là kỹ sư: hãy thay đổi số phi hành gia, tỉ lệ tái chế và tốc độ tạo oxy, rồi xem dự trữ thay đổi theo từng ngày.",
+  "visual_model": {
+    "title": "Mô hình trực quan",
+    "text": "Trạm vũ trụ là một hệ gần như kín: mọi thứ đi vào phải được tính bằng thứ đi ra. Mỗi người dùng khoảng 0,8 kg oxy và thải khoảng 1 kg CO₂ mỗi ngày, cần khoảng 3,8 L nước. Bằng mô phỏng, em thay đổi số phi hành gia, tỉ lệ tái chế và tốc độ tạo oxy để xem dự trữ thay đổi theo ngày. Kỹ sư luôn thêm dự trữ khẩn cấp vì thiết bị có thể hỏng và tàu tiếp tế có thể bị trễ.",
+    "images": [
+      {
+        "file": "/images/week5-saturday2/vi/station_closed_loop.svg",
+        "alt": "Sơ đồ trạm vũ trụ như một hệ gần như kín: máy tạo oxy, bộ lọc CO₂ và thu hồi nước nối với phi hành gia, cùng tàu tiếp tế từ Trái Đất."
+      },
+      {
+        "file": "/images/week5-saturday2/vi/daily_budget.svg",
+        "alt": "Biểu đồ cột về oxy, CO₂ và nước mỗi ngày cho 1, 4 và 7 phi hành gia."
+      },
+      {
+        "file": "/images/week5-saturday2/vi/water_recycling.svg",
+        "alt": "Sơ đồ dòng nước: dùng 100 L, thu hồi 90 L, mất 10 L; các cột cho thấy lượng nước mất khi tái chế 50%, 90% và 98%."
+      },
+      {
+        "file": "/images/week5-saturday2/vi/electrolysis.svg",
+        "alt": "Hai phân tử nước bị điện tách thành hai phân tử hiđro và một phân tử oxy; 9 kg nước cho 1 kg hiđro và 8 kg oxy."
+      }
+    ],
+    "bilingual_glossary": [
+      {
+        "term_en": "closed system",
+        "term_vi": "hệ kín",
+        "definition": "hệ mà hầu như không có gì đi vào hoặc đi ra"
+      },
+      {
+        "term_en": "life support system (ECLSS)",
+        "term_vi": "hệ thống hỗ trợ sự sống",
+        "definition": "máy móc giữ không khí, nước và nhiệt độ an toàn cho phi hành đoàn"
+      },
+      {
+        "term_en": "recycling rate",
+        "term_vi": "tỉ lệ tái chế",
+        "definition": "phần nước đã dùng được làm sạch và dùng lại"
+      },
+      {
+        "term_en": "electrolysis",
+        "term_vi": "điện phân",
+        "definition": "dùng điện để tách nước thành hiđro và oxy"
+      },
+      {
+        "term_en": "CO₂ scrubber",
+        "term_vi": "bộ lọc CO₂",
+        "definition": "máy loại bỏ khí carbon dioxide khỏi không khí trong khoang"
+      },
+      {
+        "term_en": "stock / reserve",
+        "term_vi": "dự trữ",
+        "definition": "lượng vật tư còn lại"
+      },
+      {
+        "term_en": "emergency reserve",
+        "term_vi": "dự trữ khẩn cấp",
+        "definition": "vật tư thêm để dùng khi có sự cố hoặc chậm trễ"
+      },
+      {
+        "term_en": "resupply",
+        "term_vi": "tiếp tế",
+        "definition": "chuyến chở vật tư từ Trái Đất"
+      }
+    ]
+  },
+  "virtual_lab": {
+    "internal_simulator": {
+      "path": "/simulator/space_station_lab.html",
+      "url_for_language": "?lang=vi",
+      "note": "HTML + JavaScript độc lập. Không cần tài khoản, không gọi mạng. Có thể nhúng bằng iframe hoặc chuyển thành component."
+    },
+    "external_simulators": [
+      {
+        "name": "SIMOC (Scalable, Interactive Model of an Off-world Community)",
+        "url": "https://ngs.simoc.space/",
+        "info_url": "https://simoc.space/",
+        "lessons_url": "https://simoc.space/education/classroom-lessons/",
+        "natgeo_url": "https://education.nationalgeographic.org/resource/simoc/",
+        "note": "Mô phỏng web miễn phí về khu cư trú trên Sao Hỏa (phi hành đoàn, nhà kính, thức ăn, năng lượng). Khó hơn phòng thí nghiệm của chúng ta: gợi ý làm phần mở rộng cho học sinh khá. Cần kiểm tra có mở được trên mạng trường và có cần tài khoản hay không (chưa xác nhận)."
+      }
+    ],
+    "missions": [
+      {
+        "id": "M1",
+        "task": "Với 4 phi hành gia và không có sự cố, đặt máy tạo oxy sao cho dự trữ oxy không đổi.",
+        "expected": "3,2 kg/ngày (4 × 0,8)."
+      },
+      {
+        "id": "M2",
+        "task": "Giữ nước không cạn trong cả 60 ngày (4 phi hành gia, 5 ngày dự trữ). Tìm tỉ lệ tái chế thấp nhất.",
+        "expected": "Khoảng 83% trong mô hình này."
+      },
+      {
+        "id": "M3",
+        "task": "Chọn sự kiện 'máy tạo oxy hỏng'. Tìm dự trữ khẩn cấp nhỏ nhất (số ngày) để oxy không cạn trước khi tàu đến vào ngày 30.",
+        "expected": "20 ngày."
+      },
+      {
+        "id": "M4",
+        "task": "Tăng phi hành đoàn lên 7. Đặt máy tạo oxy và bộ lọc sao cho mọi thứ ổn định trở lại.",
+        "expected": "Máy tạo oxy 5,6 kg/ngày, bộ lọc ít nhất 7,0 kg/ngày."
+      }
+    ],
+    "model_assumptions": "Oxy 0,8 kg, CO₂ 1,0 kg và nước 3,8 L mỗi người mỗi ngày; tàu đến ngày 30 mang 10 ngày vật tư; vạch nguy hiểm CO₂ (10 kg) là giá trị giả định để dạy học."
+  },
+  "curated_media": [
+    {
+      "platform": "NASA eClips",
+      "search_query_exact": "NASA eClips Real World Environmental Control on the International Space Station",
+      "url": "https://science.nasa.gov/eclips/videos/environmental-control-on-the-international-space-station",
+      "timestamp_range": null,
+      "verification": "Verified 2026-11-09: NASA page loads; aimed at grades 6-8. The page does not state a length; the same video on NASA's eClips YouTube archive (https://www.youtube.com/watch?v=WmIVAz5-iEg) is 5:07, so the earlier \"under 1 minute\" note was wrong. The page does not say whether the video explains oxygen, CO₂ or water recovery in detail, so use it as a short opener.",
+      "title": "Real World: Kiểm soát môi trường trên Trạm Vũ trụ Quốc tế",
+      "visual_focus": "Giới thiệu ngắn về hệ thống hỗ trợ sự sống (ECLSS): nhiệt độ, độ ẩm và không khí để thở. Dừng lại hỏi: những gì phải được tái chế?"
+    },
+    {
+      "platform": "NASA eClips",
+      "search_query_exact": "NASA eClips Our World Recycling on the International Space Station",
+      "url": "https://www.youtube.com/watch?v=2XIK5wXFQDY",
+      "timestamp_range": "03:52 - 05:08",
+      "verification": "Verified 2026-11-09: YouTube upload on NASA's \"NASA eClips - ARCHIVE\" channel (its description links nasaeclips.arc.nasa.gov), 7:21 long, embeddable, marked family-safe, published 2010. The range is YouTube's \"Water recovery system\" chapter (3:52-5:08). Older footage: teacher should preview.",
+      "title": "Our World: Tái chế trên Trạm Vũ trụ Quốc tế",
+      "visual_focus": "Tìm cách nước đã dùng được biến lại thành nước uống."
+    },
+    {
+      "platform": "Khan Academy",
+      "search_query_exact": "Khan Academy Biogeochemical cycles Ecology",
+      "url": "https://www.youtube.com/watch?v=ccWUDlKC3dE",
+      "timestamp_range": null,
+      "verification": "Verified 2026-11-09: official Khan Academy YouTube upload, 7:54 long, embeddable, marked family-safe; no chapters, so no range is given. It is about Earth's ecosystems, not space stations, and is aimed at older students: preview first. No official Khan Academy video on space-station life support was found. A shorter middle-school option: \"The carbon cycle | Middle school Earth and space science\" (https://www.youtube.com/watch?v=XynPVsE1fd4, 4:43).",
+      "title": "Chu trình sinh địa hóa | Sinh thái học (nền tảng tùy chọn về cách vật chất được tái chế)",
+      "visual_focus": "Xem cách vật chất như carbon và nước được dùng lại theo chu trình, giống một hệ kín."
+    }
+  ],
+  "teacher_resources": [
+    {
+      "platform": "ESA",
+      "title": "Ingredients for Life: On Earth and in Space (31 min)",
+      "url": "https://www.esa.int/Education/Ingredients_for_Life_On_Earth_and_in_Space",
+      "note": "Dành cho học sinh 16-18 tuổi nên quá khó với lớp 7 nếu xem trọn. Giáo viên có thể chọn các đoạn ngắn."
+    },
+    {
+      "platform": "NASA",
+      "title": "Environmental Control and Life Support System (ECLSS) fact sheet (PDF)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2020/10/g-281237_eclss_0.pdf",
+      "note": "Nguồn cho: khoảng một gallon (3,8 L) nước mỗi người mỗi ngày và khoảng 90% nước được thu hồi."
+    }
+  ],
+  "concept_checks": [
+    {
+      "id": "CC_1",
+      "type": "mcq",
+      "image": {
+        "file": "/images/week5-saturday2/vi/station_closed_loop.svg",
+        "alt": "Sơ đồ trạm vũ trụ như một hệ gần như kín: máy tạo oxy, bộ lọc CO₂ và thu hồi nước nối với phi hành gia, cùng tàu tiếp tế từ Trái Đất."
+      },
+      "question": "Vì sao kỹ sư gọi trạm vũ trụ là 'hệ gần như kín'?",
+      "options": [
+        "A) Hầu như không có gì đi vào hoặc đi ra, nên thứ đã dùng phải được tái chế hoặc tiếp tế",
+        "B) Cửa của nó luôn bị khóa",
+        "C) Bên trong không có phi hành gia",
+        "D) Nó có thể tạo oxy vô hạn từ hư không"
+      ],
+      "correct_answer": "A) Hầu như không có gì đi vào hoặc đi ra, nên thứ đã dùng phải được tái chế hoặc tiếp tế",
+      "diagnostic_insight": "B và C không nói đến sự trao đổi vật chất. D quên rằng oxy phải đến từ đâu đó (nước, vật tư)."
+    },
+    {
+      "id": "CC_2",
+      "type": "true_false",
+      "image": {
+        "file": "/images/week5-saturday2/vi/water_recycling.svg",
+        "alt": "Sơ đồ dòng nước: dùng 100 L, thu hồi 90 L, mất 10 L; các cột cho thấy lượng nước mất khi tái chế 50%, 90% và 98%."
+      },
+      "question": "Đúng hay Sai: Nếu trạm tái chế 90% nước thì không bao giờ cần thêm nước từ Trái Đất. Hãy giải thích.",
+      "options": [
+        "Đúng",
+        "Sai"
+      ],
+      "correct_answer": "Sai",
+      "model_justification": "Sai. Mỗi lần luôn mất 10%. Với 4 phi hành gia dùng 15,2 L mỗi ngày, lượng mất là 1,52 L mỗi ngày, khoảng 46 L mỗi tháng, nên vẫn cần tiếp tế hoặc dự trữ.",
+      "diagnostic_insight": "Học sinh trả lời Đúng nghĩ 'tái chế' là 'không hao hụt'. Hãy hỏi: 10% thiếu sẽ lấy từ đâu?"
+    },
+    {
+      "id": "CC_3",
+      "type": "scenario",
+      "image": {
+        "file": "/images/week5-saturday2/vi/stock_over_days.svg",
+        "alt": "Biểu đồ đường dự trữ oxy trong 25 ngày khi máy hỏng vào ngày 5; dự trữ 32 kg cạn vào ngày 15, 48 kg cạn vào ngày 20; tàu tiếp tế đến ngày 18."
+      },
+      "question": "Máy tạo oxy hỏng vào ngày 5. Phi hành đoàn 4 người có 32 kg oxy và dùng 3,2 kg mỗi ngày. Tàu tiếp tế đến vào ngày 18. Phi hành đoàn có an toàn không? Kỹ sư có thể làm gì?",
+      "correct_answer": "Không. 32 kg đủ dùng 10 ngày nên oxy cạn vào ngày 15, trước khi tàu đến 3 ngày. Kỹ sư có thể dùng dự trữ khẩn cấp (cần ít nhất 13 ngày × 3,2 = 41,6 kg kể từ ngày 5, tức thêm 9,6 kg), sửa máy hoặc giảm lượng oxy dùng.",
+      "diagnostic_insight": "Học sinh nói 'có, vì tàu sẽ đến' đã bỏ qua khoảng trống 3 ngày. Hãy yêu cầu đọc điểm ngày 15 trên biểu đồ."
+    }
+  ],
+  "practice_questions": [
+    {
+      "id": "PQ_01",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/vi/daily_budget.svg",
+        "alt": "Biểu đồ cột về oxy, CO₂ và nước mỗi ngày cho 1, 4 và 7 phi hành gia."
+      },
+      "question": "Một phi hành gia dùng khoảng bao nhiêu oxy mỗi ngày?",
+      "options": [
+        "A) 0,8 kg",
+        "B) 8 kg",
+        "C) 0,08 kg",
+        "D) 3,8 kg"
+      ],
+      "correct_answer": "A) 0,8 kg",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B lớn gấp mười lần và C nhỏ hơn mười lần. D là nhu cầu nước tính bằng lít, không phải oxy tính bằng kilôgam."
+      },
+      "socratic_hint": "Hãy nhìn cột đầu tiên của nhóm Oxy trên biểu đồ (1 phi hành gia).",
+      "step_by_step_solution": "Bước 1: Tìm nhóm Oxy và cột cho 1 phi hành gia. Bước 2: Đọc nhãn: 0,8 kg. Đáp án: A."
+    },
+    {
+      "id": "PQ_02",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/vi/station_closed_loop.svg",
+        "alt": "Sơ đồ trạm vũ trụ như một hệ gần như kín: máy tạo oxy, bộ lọc CO₂ và thu hồi nước nối với phi hành gia, cùng tàu tiếp tế từ Trái Đất."
+      },
+      "question": "Máy nào loại bỏ khí mà phi hành gia thở ra?",
+      "options": [
+        "A) Máy tạo oxy",
+        "B) Bộ lọc CO₂",
+        "C) Hệ thống thu hồi nước",
+        "D) Tàu tiếp tế"
+      ],
+      "correct_answer": "B) Bộ lọc CO₂",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A tạo oxy. C làm sạch nước đã dùng. D chở vật tư từ Trái Đất."
+      },
+      "socratic_hint": "Hãy theo mũi tên màu nâu rời khỏi phi hành gia trong hình.",
+      "step_by_step_solution": "Bước 1: Phi hành gia thở ra CO₂. Bước 2: Mũi tên nâu dẫn đến bộ lọc CO₂. Đáp án: B."
+    },
+    {
+      "id": "PQ_03",
+      "difficulty": "foundation",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/vi/water_recycling.svg",
+        "alt": "Sơ đồ dòng nước: dùng 100 L, thu hồi 90 L, mất 10 L; các cột cho thấy lượng nước mất khi tái chế 50%, 90% và 98%."
+      },
+      "question": "Tỉ lệ tái chế nước 90% nghĩa là...",
+      "options": [
+        "A) 90% nước đã dùng được thu hồi và dùng lại",
+        "B) 90 phi hành gia có thể sống trên trạm",
+        "C) Mỗi ngày có 90 L nước mới đến",
+        "D) 90% nước bị mất"
+      ],
+      "correct_answer": "A) 90% nước đã dùng được thu hồi và dùng lại",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B và C dùng số 90 sai ý nghĩa. D ngược lại: 90% được giữ, 10% bị mất."
+      },
+      "socratic_hint": "Trong hình, bao nhiêu trong 100 L quay trở lại?",
+      "step_by_step_solution": "Bước 1: 100 L đi vào hệ thống thu hồi. Bước 2: 90 L quay lại và được dùng lại. Đáp án: A."
+    },
+    {
+      "id": "PQ_04",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/vi/daily_budget.svg",
+        "alt": "Biểu đồ cột về oxy, CO₂ và nước mỗi ngày cho 1, 4 và 7 phi hành gia."
+      },
+      "question": "Phi hành đoàn 4 người, mỗi người dùng 0,8 kg oxy mỗi ngày. Cả đoàn dùng bao nhiêu oxy trong một ngày?",
+      "options": [
+        "A) 3,2 kg",
+        "B) 0,8 kg",
+        "C) 4,0 kg",
+        "D) 15,2 kg"
+      ],
+      "correct_answer": "A) 3,2 kg",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B chỉ là một phi hành gia. C là CO₂ thải ra, không phải oxy dùng. D là lượng nước của đoàn tính bằng lít."
+      },
+      "socratic_hint": "Mỗi người dùng như nhau, vậy em dùng phép tính nào?",
+      "step_by_step_solution": "Bước 1: 4 phi hành gia × 0,8 kg. Bước 2: 4 × 0,8 = 3,2 kg. Kiểm tra với biểu đồ: cột oxy của 4 phi hành gia ghi 3,2. Đáp án: A."
+    },
+    {
+      "id": "PQ_05",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/vi/stock_over_days.svg",
+        "alt": "Biểu đồ đường dự trữ oxy trong 25 ngày khi máy hỏng vào ngày 5; dự trữ 32 kg cạn vào ngày 15, 48 kg cạn vào ngày 20; tàu tiếp tế đến ngày 18."
+      },
+      "question": "Máy tạo oxy đang tắt. Phi hành đoàn có 32 kg oxy và dùng 3,2 kg mỗi ngày. Lượng này đủ dùng trong bao nhiêu ngày?",
+      "options": [
+        "A) 10 ngày",
+        "B) 3,2 ngày",
+        "C) 100 ngày",
+        "D) 35 ngày"
+      ],
+      "correct_answer": "A) 10 ngày",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B chỉ là lượng dùng mỗi ngày. C nhân thay vì chia. D cộng các số."
+      },
+      "socratic_hint": "32 kg chứa được bao nhiêu phần 3,2 kg?",
+      "step_by_step_solution": "Bước 1: Số ngày = dự trữ ÷ lượng dùng mỗi ngày. Bước 2: 32 ÷ 3,2 = 10 ngày. Trên biểu đồ, 32 kg cạn vào ngày 15, tức 10 ngày sau khi hỏng vào ngày 5. Đáp án: A."
+    },
+    {
+      "id": "PQ_06",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/vi/water_recycling.svg",
+        "alt": "Sơ đồ dòng nước: dùng 100 L, thu hồi 90 L, mất 10 L; các cột cho thấy lượng nước mất khi tái chế 50%, 90% và 98%."
+      },
+      "question": "Phi hành đoàn 4 người cần 3,8 L nước mỗi người mỗi ngày và trạm tái chế 90%. Mỗi ngày mất bao nhiêu nước?",
+      "options": [
+        "A) 1,52 L",
+        "B) 15,2 L",
+        "C) 13,68 L",
+        "D) 3,8 L"
+      ],
+      "correct_answer": "A) 1,52 L",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B là tổng nước dùng, không phải lượng mất. C là lượng được tái chế (90%). D là nhu cầu của một người."
+      },
+      "socratic_hint": "Trước hết tìm lượng nước của cả đoàn, rồi tìm 10% không được thu hồi.",
+      "step_by_step_solution": "Bước 1: Nước của đoàn = 4 × 3,8 = 15,2 L. Bước 2: Mất = 10% của 15,2 = 1,52 L. Đáp án: A."
+    },
+    {
+      "id": "PQ_07",
+      "difficulty": "application",
+      "type": "numerical",
+      "image": {
+        "file": "/images/week5-saturday2/vi/electrolysis.svg",
+        "alt": "Hai phân tử nước bị điện tách thành hai phân tử hiđro và một phân tử oxy; 9 kg nước cho 1 kg hiđro và 8 kg oxy."
+      },
+      "question": "Cứ 9 kg nước tạo ra 8 kg oxy (và 1 kg hiđro). Cần bao nhiêu nước để tạo 3,2 kg oxy, nhu cầu mỗi ngày của đoàn?",
+      "options": [
+        "A) 3,6 kg",
+        "B) 3,2 kg",
+        "C) 6,4 kg",
+        "D) 1,6 kg"
+      ],
+      "correct_answer": "A) 3,6 kg",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "B giả sử 1 kg nước tạo 1 kg oxy. C nhân đôi oxy. D chia đôi. Tỉ lệ là 9 : 8."
+      },
+      "socratic_hint": "3,2 kg chứa bao nhiêu phần 8 kg oxy? Sau đó dùng 9 kg nước cho mỗi phần.",
+      "step_by_step_solution": "Bước 1: 3,2 ÷ 8 = 0,4 phần. Bước 2: Nước = 0,4 × 9 = 3,6 kg. Đáp án: A."
+    },
+    {
+      "id": "PQ_08",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/vi/stock_over_days.svg",
+        "alt": "Biểu đồ đường dự trữ oxy trong 25 ngày khi máy hỏng vào ngày 5; dự trữ 32 kg cạn vào ngày 15, 48 kg cạn vào ngày 20; tàu tiếp tế đến ngày 18."
+      },
+      "question": "Mai nói: \"Nếu máy tạo ra đúng lượng oxy mà phi hành đoàn dùng thì không cần dự trữ.\" Câu trả lời tốt nhất là gì?",
+      "options": [
+        "A) Đúng, cân bằng nghĩa là hoàn toàn an toàn",
+        "B) Chưa đúng: nếu máy hỏng hoặc tàu đến trễ, dự trữ sẽ giảm dần. Biểu đồ cho thấy 32 kg cạn vào ngày 15 sau khi hỏng ở ngày 5",
+        "C) Sai, máy luôn tạo quá nhiều oxy",
+        "D) Đúng, phi hành gia có thể ngừng thở vài ngày"
+      ],
+      "correct_answer": "B) Chưa đúng: nếu máy hỏng hoặc tàu đến trễ, dự trữ sẽ giảm dần. Biểu đồ cho thấy 32 kg cạn vào ngày 15 sau khi hỏng ở ngày 5",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A chỉ xét ngày bình thường, không xét sự cố. C không đúng. D nguy hiểm và không thể."
+      },
+      "socratic_hint": "Đường màu đỏ thay đổi thế nào sau khi máy hỏng vào ngày 5?",
+      "step_by_step_solution": "Bước 1: Khi cân bằng, dự trữ không đổi (đường xanh nét đứt). Bước 2: Sau sự cố, dự trữ giảm 3,2 kg mỗi ngày. Bước 3: Dự trữ cho thời gian sửa máy hoặc chờ tàu. Đáp án: B."
+    },
+    {
+      "id": "PQ_09",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/vi/reserve_choice.svg",
+        "alt": "Ba phương án cho 4 phi hành gia: A không dự trữ, B dự trữ 10 ngày (thêm 32 kg), C dự trữ 60 ngày (thêm 192 kg)."
+      },
+      "question": "Kỹ sư dự đoán sự cố của 4 phi hành gia kéo dài tối đa khoảng 10 ngày. Phương án nào cân bằng tốt nhất giữa an toàn và chi phí?",
+      "options": [
+        "A) Phương án A: không dự trữ, vì nhẹ nhất",
+        "B) Phương án B: dự trữ 10 ngày (thêm 32 kg), đủ cho sự cố dự kiến mà không quá nặng",
+        "C) Phương án C: dự trữ 60 ngày, vì nhiều luôn tốt hơn",
+        "D) Không phương án nào, phi hành gia nên nín thở"
+      ],
+      "correct_answer": "B) Phương án B: dự trữ 10 ngày (thêm 32 kg), đủ cho sự cố dự kiến mà không quá nặng",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A hoàn toàn không có dự phòng. C cần thêm 192 kg oxy, nặng và tốn kém khi phóng cho sự cố 10 ngày. D không phải phương án kỹ thuật."
+      },
+      "socratic_hint": "Với mỗi phương án, viết một điểm tốt và một điểm xấu. Phương án nào cân bằng nhất?",
+      "step_by_step_solution": "Bước 1: A: nhẹ, nhưng một sự cố là khẩn cấp. Bước 2: C: rất an toàn, nhưng 192 kg nặng và tốn kém. Bước 3: B: 10 ngày × 3,2 kg = 32 kg đủ cho sự cố dự kiến. Sự đánh đổi: thêm chút khối lượng để đổi lấy an toàn. Đáp án: B."
+    },
+    {
+      "id": "PQ_10",
+      "difficulty": "challenge",
+      "type": "multiple_choice",
+      "image": {
+        "file": "/images/week5-saturday2/vi/water_recycling.svg",
+        "alt": "Sơ đồ dòng nước: dùng 100 L, thu hồi 90 L, mất 10 L; các cột cho thấy lượng nước mất khi tái chế 50%, 90% và 98%."
+      },
+      "question": "Trong phòng thí nghiệm, một học sinh đặt tỉ lệ tái chế nước 100% và nói: \"Trạm thật sẽ không bao giờ cần nước từ Trái Đất.\" Câu trả lời nào tốt nhất?",
+      "options": [
+        "A) Đúng, 100% nghĩa là không bao giờ mất nước",
+        "B) Không thực tế: hệ thống thật vẫn mất một ít (ngay cả 98% vẫn mất 2 L trên 100 L) và linh kiện có thể hỏng, nên vẫn cần tiếp tế và dự trữ",
+        "C) Sai, vì tái chế tạo ra thêm nước",
+        "D) Đúng, vì phi hành gia không uống nước"
+      ],
+      "correct_answer": "B) Không thực tế: hệ thống thật vẫn mất một ít (ngay cả 98% vẫn mất 2 L trên 100 L) và linh kiện có thể hỏng, nên vẫn cần tiếp tế và dự trữ",
+      "distractor_analysis": {
+        "why_wrong_answers_fail": "A tin vào cài đặt trong mô hình hơn là thực tế. C sai: tái chế không thể tạo ra nước mới. D sai: mỗi phi hành gia cần khoảng 3,8 L mỗi ngày."
+      },
+      "socratic_hint": "Nhìn các cột ở cuối hình. Ngay cả 98% có đạt mức mất bằng 0 không?",
+      "step_by_step_solution": "Bước 1: Mô hình có thể dùng số lý tưởng, máy móc thật thì không. Bước 2: Ngay cả 98% vẫn mất 2 L trên 100 L. Bước 3: Sự cố và chậm trễ cũng xảy ra. Đáp án: B."
+    }
+  ]
+}

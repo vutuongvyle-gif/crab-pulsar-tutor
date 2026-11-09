@@ -135,6 +135,19 @@ export function localizeLesson(lesson: Lesson, locale: Locale): Lesson {
       ),
     },
     media: lesson.media?.map((m) => localizeMedia(m, locale)),
+    virtualLab: lesson.virtualLab && {
+      ...lesson.virtualLab,
+      missions: lesson.virtualLab.missions.map((m) => ({
+        ...m,
+        task: pick(m.task, m.taskVi, locale),
+        expected: pick(m.expected, m.expectedVi, locale),
+      })),
+      assumptions: lesson.virtualLab.assumptions
+        ? pick(lesson.virtualLab.assumptions, lesson.virtualLab.assumptionsVi, locale)
+        : lesson.virtualLab.assumptions,
+      extensions: lesson.virtualLab.extensions.map((x) => ({ ...x, note: pick(x.note, x.noteVi, locale) })),
+    },
+    teacherResources: lesson.teacherResources?.map((r) => ({ ...r, note: pick(r.note, r.noteVi, locale) })),
     conceptCheck: {
       ...lesson.conceptCheck,
       multipleChoice: lesson.conceptCheck.multipleChoice.map((item) => localizeMultipleChoice(item, locale)),

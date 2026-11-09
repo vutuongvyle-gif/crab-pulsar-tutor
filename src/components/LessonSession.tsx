@@ -48,6 +48,7 @@ import PracticeOnlineCard from "./lesson/PracticeOnlineCard";
 import LessonFigure from "./lesson/LessonFigure";
 import PracticeScore from "./lesson/PracticeScore";
 import PrintableResources from "./lesson/PrintableResources";
+import VirtualLabSection from "./lesson/VirtualLabSection";
 import OpenCheckCard from "./lesson/OpenCheckCard";
 import { extractYouTubeId } from "@/lib/youtube";
 import { clipAnswer, clipPrompt, type LessonReport, type ReportItem } from "@/lib/lessonReport";
@@ -675,6 +676,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             )}
           </div>
           )}
+
+          {displayLesson.virtualLab && <VirtualLabSection lab={displayLesson.virtualLab} locale={locale} />}
 
           {displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
 

@@ -1,6 +1,8 @@
 import type {
   CuratedMedia,
   Lesson,
+  TeacherResource,
+  VirtualLab,
   LessonImage,
   MultipleChoiceItem,
   OpenCheckItem,
@@ -88,6 +90,48 @@ export function sourceLessonErrors(raw: Json): string[] {
     });
   }
 
+  const isHttps = (v: Json) => isStr(v) && v.startsWith("https://");
+  if (raw.virtual_lab !== undefined) {
+    const vl = raw.virtual_lab;
+    need(isObj(vl), "virtual_lab", "must be an object");
+    if (isObj(vl)) {
+      const sim = vl.internal_simulator;
+      need(
+        isObj(sim) && isStr(sim.path) && sim.path.startsWith("/") && sim.path.endsWith(".html") && isStr(sim.url_for_language),
+        "virtual_lab.internal_simulator",
+        "needs an absolute .html path and url_for_language"
+      );
+      if (isObj(sim) && isStr(sim.url_for_language)) {
+        need(sim.url_for_language === `?lang=${raw.language}`, "virtual_lab.internal_simulator.url_for_language", `must be "?lang=${raw.language}"`);
+      }
+      need(Array.isArray(vl.external_simulators), "virtual_lab.external_simulators", "must be an array");
+      if (Array.isArray(vl.external_simulators)) {
+        vl.external_simulators.forEach((x, i) => {
+          need(isObj(x) && isStr(x.name) && isHttps(x.url) && isStr(x.note), `virtual_lab.external_simulators[${i}]`, "needs name, https url, note");
+        });
+      }
+      need(Array.isArray(vl.missions) && vl.missions.length > 0, "virtual_lab.missions", "must be a non-empty array");
+      if (Array.isArray(vl.missions)) {
+        vl.missions.forEach((m, i) => {
+          need(isObj(m) && isStr(m.id) && isStr(m.task) && isStr(m.expected), `virtual_lab.missions[${i}]`, "needs id, task, expected");
+        });
+      }
+      need(isStr(vl.model_assumptions), "virtual_lab.model_assumptions", "must be a string");
+    }
+  }
+  if (raw.teacher_resources !== undefined) {
+    need(Array.isArray(raw.teacher_resources), "teacher_resources", "must be an array");
+    if (Array.isArray(raw.teacher_resources)) {
+      raw.teacher_resources.forEach((r, i) => {
+        need(
+          isObj(r) && isStr(r.platform) && isStr(r.title) && isHttps(r.url) && isStr(r.note),
+          `teacher_resources[${i}]`,
+          "needs platform, title, https url, note"
+        );
+      });
+    }
+  }
+
   need(Array.isArray(raw.concept_checks), "concept_checks", "must be an array");
   if (Array.isArray(raw.concept_checks)) {
     raw.concept_checks.forEach((c, i) => {
@@ -153,6 +197,16 @@ export function sourcePairErrors(en: SourceLesson, vi: SourceLesson): string[] {
   if (en.visual_model.images.length !== vi.visual_model.images.length) errors.push("visual_model.images: count differs");
   if (en.visual_model.bilingual_glossary.length !== vi.visual_model.bilingual_glossary.length) errors.push("glossary: count differs");
   if (en.curated_media.length !== vi.curated_media.length) errors.push("curated_media: count differs");
+  if (Boolean(en.virtual_lab) !== Boolean(vi.virtual_lab)) errors.push("virtual_lab: present in only one language");
+  if (en.virtual_lab && vi.virtual_lab) {
+    if (en.virtual_lab.internal_simulator.path !== vi.virtual_lab.internal_simulator.path) errors.push("virtual_lab: simulator path differs");
+    const ids = (l: SourceLesson) => l.virtual_lab!.missions.map((m) => m.id).join(",");
+    if (ids(en) !== ids(vi)) errors.push(`virtual_lab.missions: ids differ (${ids(en)} vs ${ids(vi)})`);
+    const urls = (l: SourceLesson) => l.virtual_lab!.external_simulators.map((x) => x.url).join(",");
+    if (urls(en) !== urls(vi)) errors.push("virtual_lab.external_simulators: urls differ");
+  }
+  const resUrls = (l: SourceLesson) => (l.teacher_resources ?? []).map((r) => r.url).join(",");
+  if (resUrls(en) !== resUrls(vi)) errors.push("teacher_resources: urls differ");
   return errors;
 }
 
@@ -227,6 +281,34 @@ function mediaItem(en: SourceLesson["curated_media"][number], vi: SourceLesson["
   };
 }
 
+function virtualLab(en: SourceLesson, vi: SourceLesson): VirtualLab | undefined {
+  if (!en.virtual_lab || !vi.virtual_lab) return undefined;
+  const v = vi.virtual_lab;
+  return {
+    src: en.virtual_lab.internal_simulator.path,
+    missions: en.virtual_lab.missions.map((m, i) => ({
+      id: m.id,
+      task: m.task,
+      taskVi: v.missions[i].task,
+      expected: m.expected,
+      expectedVi: v.missions[i].expected,
+    })),
+    assumptions: en.virtual_lab.model_assumptions,
+    assumptionsVi: v.model_assumptions,
+    extensions: en.virtual_lab.external_simulators.map((x, i) => ({
+      name: x.name,
+      url: x.url,
+      note: x.note,
+      noteVi: v.external_simulators[i].note,
+    })),
+  };
+}
+
+function teacherResources(en: SourceLesson, vi: SourceLesson): TeacherResource[] | undefined {
+  if (!en.teacher_resources) return undefined;
+  return en.teacher_resources.map((r, i) => ({ ...r, noteVi: vi.teacher_resources?.[i]?.note }));
+}
+
 /** Slot/scheduling fields that the JSON files don't carry. */
 export type LessonSlot = Omit<
   Lesson,
@@ -241,6 +323,8 @@ export type LessonSlot = Omit<
   | "practice"
   | "media"
   | "yearLevel"
+  | "virtualLab"
+  | "teacherResources"
 >;
 
 /** Merges a validated EN + VI pair into one bilingual app Lesson. Throws if the pair disagrees. */
@@ -281,5 +365,7 @@ export function sourcePairToLesson(en: SourceLesson, vi: SourceLesson, slot: Les
       showScore: true,
     },
     media: en.curated_media.map((m, i) => mediaItem(m, vi.curated_media[i])),
+    virtualLab: virtualLab(en, vi),
+    teacherResources: teacherResources(en, vi),
   };
 }

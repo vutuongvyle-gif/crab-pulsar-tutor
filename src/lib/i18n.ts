@@ -550,6 +550,12 @@ const DICTIONARY = {
   printablesPages: { en: "pages", vi: "trang" },
   printablesPage: { en: "page", vi: "trang" },
 
+  // Virtual lab (lesson/VirtualLabSection.tsx)
+  virtualLabTitle: { en: "Virtual lab", vi: "Phòng thí nghiệm ảo" },
+  virtualLabFullScreen: { en: "Open full screen", vi: "Mở toàn màn hình" },
+  virtualLabMissions: { en: "Lab missions", vi: "Nhiệm vụ trong phòng thí nghiệm" },
+  virtualLabExtension: { en: "Extension: go further", vi: "Mở rộng: thử thách thêm" },
+
   // Practice online card (lesson/PracticeOnlineCard.tsx)
   practiceOnlineTitle: { en: "Practice online", vi: "Luyện tập trực tuyến" },
   practiceOnlineIntro: {
