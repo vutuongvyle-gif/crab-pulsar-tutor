@@ -11,8 +11,8 @@ export default function ParentPinGate({ onSuccess }: { onSuccess: (pin: string) 
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (pin.length !== 4) {
-      setError("Please enter all 4 digits.");
+    if (!pin) {
+      setError("Please enter the password.");
       return;
     }
     setSubmitting(true);
@@ -25,7 +25,7 @@ export default function ParentPinGate({ onSuccess }: { onSuccess: (pin: string) 
       });
       const data: VerifyPinResponseBody = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.error ?? "Incorrect PIN. Please try again.");
+        setError(data.error ?? "Incorrect password. Please try again.");
         setSubmitting(false);
         return;
       }
@@ -43,27 +43,25 @@ export default function ParentPinGate({ onSuccess }: { onSuccess: (pin: string) 
       </div>
       <div>
         <h1 className="text-lg font-bold text-slate-900">Parent / Teacher Portal</h1>
-        <p className="mt-1 text-sm text-slate-500">Enter the 4-digit PIN to view your students&apos; curriculum and analytics.</p>
+        <p className="mt-1 text-sm text-slate-500">Enter the parent password to view your students&apos; curriculum and analytics.</p>
       </div>
       <form onSubmit={handleSubmit} className="w-full">
         <div className="relative">
           <KeyRound className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             type="password"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={4}
+            autoComplete="current-password"
             autoFocus
             value={pin}
-            onChange={(e) => setPin(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
-            placeholder="••••"
-            className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-center text-2xl tracking-[0.75em] outline-none focus:border-violet-400 focus:ring-1 focus:ring-violet-400"
+            onChange={(e) => setPin(e.target.value)}
+            placeholder="Password"
+            className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-center text-lg outline-none focus:border-violet-400 focus:ring-1 focus:ring-violet-400"
           />
         </div>
         {error && <p className="mt-2 text-sm font-medium text-red-600">{error}</p>}
         <button
           type="submit"
-          disabled={submitting || pin.length !== 4}
+          disabled={submitting || !pin}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}

@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (!isValidParentPin(body?.pin)) {
-    return NextResponse.json({ success: false, error: "Incorrect PIN. Please try again." }, { status: 401 });
+    return NextResponse.json({ success: false, error: "Incorrect password. Please try again." }, { status: 401 });
   }
 
   return NextResponse.json({ success: true });

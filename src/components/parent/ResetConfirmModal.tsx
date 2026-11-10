@@ -41,7 +41,7 @@ export default function ResetConfirmModal({
   const [done, setDone] = useState(false);
 
   const classes = SEVERITY_CLASSES[severity];
-  const pinOk = enteredPin.length === 4 && enteredPin === pin;
+  const pinOk = enteredPin.length > 0 && enteredPin === pin;
   const wordOk = !confirmWord || typedWord.trim().toUpperCase() === confirmWord;
   const canSubmit = pinOk && wordOk && !submitting;
 
@@ -86,17 +86,15 @@ export default function ResetConfirmModal({
           <>
             <p className="mb-4 text-sm text-slate-600">{description}</p>
 
-            <label className="mb-1 block text-xs font-semibold text-slate-500">Confirm your PIN</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-500">Confirm your password</label>
             <input
               type="password"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={4}
+              autoComplete="current-password"
               autoFocus
               value={enteredPin}
-              onChange={(e) => setEnteredPin(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
-              placeholder="••••"
-              className="mb-3 w-full rounded-lg border border-slate-200 px-3 py-2 text-center text-lg tracking-[0.5em] outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+              onChange={(e) => setEnteredPin(e.target.value)}
+              placeholder="Password"
+              className="mb-3 w-full rounded-lg border border-slate-200 px-3 py-2 text-center text-lg outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
             />
 
             {confirmWord && (
