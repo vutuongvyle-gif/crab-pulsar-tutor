@@ -7,7 +7,7 @@
     "pattern": "Each topic = Fri concept → Sat simulator lab → Sun engineering application (W10: Mon–Wed, Thu–Sat, Sun capstone).",
     "schema_note": "Same fields as sample_curriculum_data.json plus lesson_id/week/day/session/module/topic/lesson_role/simulator. curated_media items add language, url, verified.",
     "video_status": "verified=true: URL found in search results on 2026-10-21 (preview before release). verified=false: title/search query only, needs a person to find and check the URL. timestamp_range='full' until someone previews and sets ranges.",
-    "simulator_status": "external = live site (PhET/NASA/NOAA); custom_spec = a simulator to build in-app (spec included). stuffin.space is unverified.",
+    "simulator_status": "external = live site (PhET/NASA/NOAA); custom_spec = a simulator to build in-app (spec included). keeptrack.space (successor to stuffin.space) is unverified.",
     "practice_questions": "Every lesson has 10 auto-gradable multiple-choice items (3 foundation, 4 application, 3 challenge); option order shuffled with a fixed seed."
   },
   "schedule": [
@@ -2363,22 +2363,22 @@
         {
           "language": "en",
           "platform": "ESA (YouTube)",
-          "title": "Clean Space: the challenge of space debris",
-          "url": "https://www.youtube.com/watch?v=oFVV8v0Xf-Q",
-          "search_query_exact": "Clean Space: the challenge of space debris",
+          "title": "Space Debris: Is it a Crisis?",
+          "url": "https://www.youtube.com/watch?v=yIsPbysinKw",
+          "search_query_exact": "Space Debris: Is it a Crisis?",
           "timestamp_range": "full",
           "verified": true,
-          "visual_focus": "Hoạt hình ngắn về ba mục tiêu của ESA Clean Space."
+          "visual_focus": "Phim ngắn 8 phút của ESA: rác vũ trụ nhiều đến mức nào, hội chứng Kessler và cách ESA Clean Space xử lý."
         },
         {
           "language": "en",
           "platform": "ESA (YouTube)",
-          "title": "Clean Space: how to take space debris out of orbit",
-          "url": "https://www.youtube.com/watch?v=pHYDEhZKdQM",
-          "search_query_exact": "Clean Space: how to take space debris out of orbit",
+          "title": "Earth’s first space debris removal mission",
+          "url": "https://www.youtube.com/watch?v=il5cvSzYMfE",
+          "search_query_exact": "Earth’s first space debris removal mission",
           "timestamp_range": "full",
           "verified": true,
-          "visual_focus": "Ý tưởng sứ mệnh bắt giữ và kéo một mảnh rác lớn ra khỏi quỹ đạo."
+          "visual_focus": "ClearSpace-1: sứ mệnh bắt giữ một mảnh rác lớn và kéo nó ra khỏi quỹ đạo."
         },
         {
           "language": "vi",
@@ -2392,9 +2392,9 @@
         }
       ],
       "simulator": {
-        "name": "Stuff in Space – bản đồ 3D vật thể quanh Trái Đất",
-        "platform": "stuffin.space",
-        "url": "https://stuffin.space/",
+        "name": "KeepTrack – bản đồ 3D vật thể quanh Trái Đất",
+        "platform": "keeptrack.space",
+        "url": "https://app.keeptrack.space/",
         "verified": false,
         "tasks": [
           "Xoay quả địa cầu, quan sát vùng LEO dày đặc vật thể.",
@@ -7401,12 +7401,12 @@
         {
           "language": "en",
           "platform": "ESA (YouTube)",
-          "title": "Clean Space: the challenge of space debris",
-          "url": "https://www.youtube.com/watch?v=oFVV8v0Xf-Q",
-          "search_query_exact": "Clean Space: the challenge of space debris",
+          "title": "Space Debris: Is it a Crisis?",
+          "url": "https://www.youtube.com/watch?v=yIsPbysinKw",
+          "search_query_exact": "Space Debris: Is it a Crisis?",
           "timestamp_range": "full",
           "verified": true,
-          "visual_focus": "Hoạt hình ngắn về ba mục tiêu của ESA Clean Space."
+          "visual_focus": "Phim ngắn 8 phút của ESA: rác vũ trụ nhiều đến mức nào, hội chứng Kessler và cách ESA Clean Space xử lý."
         }
       ],
       "simulator": {

@@ -1532,10 +1532,10 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "titleVi": "Kỹ sư thực chiến: Rác vũ trụ & ESA Clean Space",
     "learningIntentions": [],
     "video": {
-      "title": "Clean Space: the challenge of space debris",
-      "videoUrlEn": "https://www.youtube.com/watch?v=oFVV8v0Xf-Q",
+      "title": "Space Debris: Is it a Crisis?",
+      "videoUrlEn": "https://www.youtube.com/watch?v=yIsPbysinKw",
       "videoUrlVi": "",
-      "durationMinutes": 0
+      "durationMinutes": 8
     },
     "visualModel": {
       "description": "Quanh Trái Đất có hàng chục nghìn mảnh rác vũ trụ được theo dõi: vệ tinh hỏng, tầng tên lửa, mảnh vỡ. Chúng bay khoảng 7–8 km/s nên mảnh chỉ vài cm cũng mang động năng cực lớn. Mỗi vụ va chạm lại sinh thêm mảnh mới, có thể gây phản ứng dây chuyền (hội chứng Kessler). Sáng kiến Clean Space của ESA hướng tới thiết kế vệ tinh tự rời quỹ đạo và cháy hết khi hết hạn (design for demise), và phát triển sứ mệnh bắt giữ, kéo rác ra khỏi quỹ đạo.",
@@ -1718,22 +1718,22 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
       {
         "language": "en",
         "platform": "ESA (YouTube)",
-        "title": "Clean Space: the challenge of space debris",
-        "url": "https://www.youtube.com/watch?v=oFVV8v0Xf-Q",
-        "searchQuery": "Clean Space: the challenge of space debris",
+        "title": "Space Debris: Is it a Crisis?",
+        "url": "https://www.youtube.com/watch?v=yIsPbysinKw",
+        "searchQuery": "Space Debris: Is it a Crisis?",
         "timestampRange": "full",
         "verified": true,
-        "visualFocus": "Hoạt hình ngắn về ba mục tiêu của ESA Clean Space."
+        "visualFocus": "Phim ngắn 8 phút của ESA: rác vũ trụ nhiều đến mức nào, hội chứng Kessler và cách ESA Clean Space xử lý."
       },
       {
         "language": "en",
         "platform": "ESA (YouTube)",
-        "title": "Clean Space: how to take space debris out of orbit",
-        "url": "https://www.youtube.com/watch?v=pHYDEhZKdQM",
-        "searchQuery": "Clean Space: how to take space debris out of orbit",
+        "title": "Earth’s first space debris removal mission",
+        "url": "https://www.youtube.com/watch?v=il5cvSzYMfE",
+        "searchQuery": "Earth’s first space debris removal mission",
         "timestampRange": "full",
         "verified": true,
-        "visualFocus": "Ý tưởng sứ mệnh bắt giữ và kéo một mảnh rác lớn ra khỏi quỹ đạo."
+        "visualFocus": "ClearSpace-1: sứ mệnh bắt giữ một mảnh rác lớn và kéo nó ra khỏi quỹ đạo."
       },
       {
         "language": "vi",
@@ -1748,9 +1748,9 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     ],
     "simulator": {
       "kind": "external",
-      "name": "Stuff in Space – bản đồ 3D vật thể quanh Trái Đất",
-      "platform": "stuffin.space",
-      "url": "https://stuffin.space/",
+      "name": "KeepTrack – bản đồ 3D vật thể quanh Trái Đất",
+      "platform": "keeptrack.space",
+      "url": "https://app.keeptrack.space/",
       "verified": false,
       "tasks": [
         "Xoay quả địa cầu, quan sát vùng LEO dày đặc vật thể.",
@@ -6300,12 +6300,12 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
       {
         "language": "en",
         "platform": "ESA (YouTube)",
-        "title": "Clean Space: the challenge of space debris",
-        "url": "https://www.youtube.com/watch?v=oFVV8v0Xf-Q",
-        "searchQuery": "Clean Space: the challenge of space debris",
+        "title": "Space Debris: Is it a Crisis?",
+        "url": "https://www.youtube.com/watch?v=yIsPbysinKw",
+        "searchQuery": "Space Debris: Is it a Crisis?",
         "timestampRange": "full",
         "verified": true,
-        "visualFocus": "Hoạt hình ngắn về ba mục tiêu của ESA Clean Space."
+        "visualFocus": "Phim ngắn 8 phút của ESA: rác vũ trụ nhiều đến mức nào, hội chứng Kessler và cách ESA Clean Space xử lý."
       }
     ],
     "simulator": {
