@@ -1,5 +1,9 @@
 import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types/curriculum";
 import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
+import { W6_SUN_STANDARD, W6_THU_STANDARD, W6_WED_STANDARD } from "./week6Geometry";
+import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
+import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
+import { W7_SUN_STANDARD, W7_THU_STANDARD, W7_WED_STANDARD } from "./week7Quadrilaterals";
 import { DAY_ORDER } from "@/lib/weeks";
 
 /**
@@ -22,7 +26,10 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Lũy thừa & Số mũ",
     theme: "Index notation, repeated multiplication, and powers of 10.",
     themeVi: "Ký hiệu lũy thừa, phép nhân lặp lại, và lũy thừa của 10.",
-    videos: { en: "vo8etPDJ4AE", vi: "f9OVigQwQeU" },
+    // Checked 2026-11-21 on the YouTube watch pages: Math Antics 10:04 (2.16M views) and OLM.vn
+    // 4:14 (21.9K views, Vietnamese speech), both embeddable. They replace IXL vo8etPDJ4AE (526 views)
+    // and VietJack f9OVigQwQeU (65:48, over the 15-minute cap).
+    videos: { en: "-zUmvpkhvW8", vi: "cIgA5p4F7qQ" },
   },
   {
     week: 3,
@@ -54,7 +61,9 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Hình học trực quan",
     theme: "Identifying and understanding properties of basic geometric shapes.",
     themeVi: "Nhận biết và hiểu tính chất của các hình học cơ bản.",
-    videos: { en: "JDp0d_IArtc", vi: "RzguLMiKx94" },
+    // Checked 2026-11-21: Math Antics "Polygons" 7:26 and OLM.vn "Hình lục giác đều" 7:30. They replace
+    // House of Math JDp0d_IArtc (1:45) and VietJack RzguLMiKx94 (48:22). See src/data/week6Geometry.ts.
+    videos: { en: "IaoZhhx_I9s", vi: "krJ9I40d0FQ" },
   },
   {
     week: 7,
@@ -62,7 +71,9 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Tứ giác & hình phẳng",
     theme: "Properties of quadrilaterals and regular polygons.",
     themeVi: "Tính chất của tứ giác và đa giác đều.",
-    videos: { en: "JDp0d_IArtc", vi: "s2f_w8-qvD0" },
+    // Checked 2026-11-21: Math Antics "Quadrilaterals" 9:49 and OLM.vn "Hình bình hành" 8:31. They replace
+    // House of Math JDp0d_IArtc (1:45) and s2f_w8-qvD0 (69:10). See src/data/week7Quadrilaterals.ts.
+    videos: { en: "yiREqzDsMP8", vi: "CudQGkTKFA8" },
   },
   {
     week: 8,
@@ -70,9 +81,9 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Chu vi & Diện tích",
     theme: "Calculating perimeter and area of rectangles, squares, parallelograms, rhombi, and trapezoids.",
     themeVi: "Tính chu vi và diện tích hình chữ nhật, hình vuông, hình bình hành, hình thoi và hình thang.",
-    // No verified English-language video specific to this topic — falls back to the Concept
-    // Summary instead of reusing Week 3's unrelated "Order of Operations" video.
-    videos: { en: "", vi: "oLizLXVy63M" },
+    // Checked 2026-11-21: Math Antics "Area" 10:26 and OLM.vn "Chu vi, diện tích hình thoi, hình bình hành" 7:44.
+    // They replace Tech12h oLizLXVy63M (11:54, 994 views, not a trusted channel). See src/data/week8Area.ts.
+    videos: { en: "xCdxURXMdFY", vi: "s-ccjkJex00" },
   },
   {
     week: 9,
@@ -80,9 +91,9 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Ôn tập & Ứng dụng",
     theme: "Consolidating the term's number, geometry, and problem-solving skills.",
     themeVi: "Củng cố kỹ năng số học, hình học và giải toán của cả học kỳ.",
-    // No verified English-language video specific to this topic — falls back to the Concept
-    // Summary instead of reusing Week 3's unrelated "Order of Operations" video.
-    videos: { en: "", vi: "ffsPzLahVzQ" },
+    // Checked 2026-11-21: Khan Academy "Area and perimeter word problem" 3:14 and OLM.vn "Chu vi, diện tích hình
+    // vuông, hình chữ nhật" 5:09. They replace ffsPzLahVzQ (98:18, about divisibility). See src/data/week9Synthesis.ts.
+    videos: { en: "AIb5x7fmtvE", vi: "5oD-7oE2aOI" },
   },
   {
     week: 10,
@@ -1501,12 +1512,56 @@ export const LESSONS: Lesson[] = [
       "Biểu diễn số tự nhiên dưới dạng tổng các lũy thừa của 10",
     ],
     video: {
-      title: "Powers of 10",
-      titleVi: "Lũy thừa của 10",
-      videoUrlEn: "vo8etPDJ4AE",
-      videoUrlVi: "f9OVigQwQeU",
-      durationMinutes: 8,
+      title: "Introduction to powers of 10 (Khan Academy)",
+      titleVi: "Lũy thừa với số mũ tự nhiên (Khái niệm) — Toán 6 (OLM.vn)",
+      videoUrlEn: "Xvsqv2oO2ac",
+      videoUrlVi: "cIgA5p4F7qQ",
+      durationMinutes: 4,
     },
+    requireSimulator: true,
+    virtualLab: {
+      src: "/sims/powers-of-ten.html",
+      missions: [
+        {
+          id: "w2-wed-sim-1",
+          task: "Move the exponent slider to $n = 6$. Count the zeros after the 1. What is the number called?",
+          taskVi: "Kéo thanh trượt đến số mũ $n = 6$. Đếm số chữ số 0 sau số 1. Số đó đọc là gì?",
+          expected: "1,000,000 (one million): six zeros, six tens multiplied.",
+          expectedVi: "1.000.000 (một triệu): sáu chữ số 0, sáu thừa số 10.",
+        },
+        {
+          id: "w2-wed-sim-2",
+          task: "In the builder, make $6{,}040$. Which place values drop out of the expanded form, and why?",
+          taskVi: "Trong phần xếp số, hãy tạo số $6{,}040$. Hàng nào biến mất khỏi dạng khai triển, vì sao?",
+          expected: "6 · 10^3 + 4 · 10^1. The hundreds and ones digits are 0, so those terms are 0.",
+          expectedVi: "6 · 10^3 + 4 · 10^1. Chữ số hàng trăm và hàng đơn vị là 0 nên các số hạng đó bằng 0.",
+        },
+        {
+          id: "w2-wed-sim-3",
+          task: "Answer three of the \"which exponent?\" questions. How do you work out the exponent from the number?",
+          taskVi: "Trả lời ba câu hỏi \"số mũ nào?\". Em tìm số mũ từ con số bằng cách nào?",
+          expected: "Count the zeros after the 1: that count is the exponent.",
+          expectedVi: "Đếm số chữ số 0 sau số 1: số đó chính là số mũ.",
+        },
+      ],
+      extensions: [],
+    },
+    teacherResources: [
+      {
+        platform: "YouTube · Khan Academy",
+        title: "Introduction to powers of 10",
+        url: "https://www.youtube.com/watch?v=Xvsqv2oO2ac",
+        note:
+          "English video. Checked 2026-11-21 on the YouTube watch page: Khan Academy, 4:11 (251 s), 72,486 views, playable in embeds, oEmbed 200. It replaces the IXL video vo8etPDJ4AE (titled 'Exponents Explained: How to Rewrite Products Using Powers'), which is still used by the Thursday and Sunday lessons of Week 2.",
+      },
+      {
+        platform: "YouTube · Học trực tuyến OLM",
+        title: "Bài 5. Lũy thừa với số mũ tự nhiên (Khái niệm)- Toán lớp 6 (SGK mới) - OLM.vn",
+        url: "https://www.youtube.com/watch?v=cIgA5p4F7qQ",
+        note:
+          "Vietnamese video. Checked 2026-11-21 on the YouTube watch page: OLM.vn's channel, 4:14 (254 s), 21,873 views, Education category, playable in embeds, oEmbed 200, Vietnamese speech (its auto captions are vi). Covers lũy thừa, cơ số, số mũ, how to read powers and special powers. It replaces VietJack f9OVigQwQeU, which is 65:48 long (over the 15-minute cap). Below the app's 50K-view badge threshold, so no 'Verified' badge. Not yet watched end to end by a person.",
+      },
+    ],
     visualModel: {
       description:
         "Every place value is a power of 10: $10^0 = 1$, $10^1 = 10$, $10^2 = 100$, $10^3 = 1000$, and so on. Any natural number can be written as a sum of digit $\\times$ power of 10, e.g. $4{,}325 = 4 \\cdot 10^3 + 3 \\cdot 10^2 + 2 \\cdot 10^1 + 5 \\cdot 10^0$.",
@@ -1552,6 +1607,32 @@ export const LESSONS: Lesson[] = [
           explanation: "$2{,}507 = 2000 + 500 + 7 = 2 \\cdot 10^3 + 5 \\cdot 10^2 + 7 \\cdot 10^0$.",
           explanationVi: "$2{,}507 = 2000 + 500 + 7 = 2 \\cdot 10^3 + 5 \\cdot 10^2 + 7 \\cdot 10^0$.",
         },
+        {
+          id: "w2-wed-mc-4",
+          prompt: "In the video, $10^3$ is read \"ten to the third power\". Which number is the exponent?",
+          promptVi: "Trong video, $10^3$ được đọc là \"mười mũ ba\". Số nào là số mũ?",
+          options: ["$10$", "$3$", "$1{,}000$", "$30$"],
+          correctIndex: 1,
+          explanation: "The big number $10$ is the base. The small raised number $3$ is the exponent: it counts how many tens are multiplied.",
+          explanationVi: "Số $10$ ở dưới là cơ số. Số $3$ nhỏ nâng lên là số mũ: nó cho biết có bao nhiêu thừa số $10$ được nhân với nhau.",
+          hint: "Which number is written small and raised?",
+          hintVi: "Số nào được viết nhỏ và nâng lên cao?",
+          teacherNote: "A wrong answer usually means base and exponent are swapped, or the student read $10^3$ as $10 \\times 3$.",
+          teacherNoteVi: "Chọn sai thường do nhầm cơ số với số mũ, hoặc đọc $10^3$ là $10 \\times 3$.",
+        },
+        {
+          id: "w2-wed-mc-5",
+          prompt: "The video writes very big numbers as powers of 10. Which power equals 10 billion, $10{,}000{,}000{,}000$?",
+          promptVi: "Video viết các số rất lớn dưới dạng lũy thừa của 10. Lũy thừa nào bằng 10 tỷ, $10{,}000{,}000{,}000$?",
+          options: ["$10^8$", "$10^9$", "$10^{10}$", "$10^{11}$"],
+          correctIndex: 2,
+          explanation: "$10{,}000{,}000{,}000$ is a 1 followed by 10 zeros, so it is $10^{10}$.",
+          explanationVi: "$10{,}000{,}000{,}000$ là số 1 theo sau là 10 chữ số 0, nên bằng $10^{10}$.",
+          hint: "Count the zeros after the 1.",
+          hintVi: "Hãy đếm số chữ số 0 sau số 1.",
+          teacherNote: "Choosing $10^9$ means the student counted \"billion\" as nine zeros: 10 billion has one more zero.",
+          teacherNoteVi: "Chọn $10^9$ nghĩa là em đếm theo \"một tỷ\" (chín chữ số 0); 10 tỷ có thêm một chữ số 0.",
+        },
       ],
       flashcards: [
         {
@@ -1575,6 +1656,13 @@ export const LESSONS: Lesson[] = [
           back: "$6 \\cdot 10^3 + 4 \\cdot 10^1$",
           backVi: "$6 \\cdot 10^3 + 4 \\cdot 10^1$",
         },
+        {
+          id: "w2-wed-fc-4",
+          front: "Base and exponent in $10^3$",
+          frontVi: "Cơ số và số mũ trong $10^3$",
+          back: "Base $= 10$, exponent $= 3$ (three tens multiplied)",
+          backVi: "Cơ số $= 10$, số mũ $= 3$ (ba thừa số $10$ nhân với nhau)",
+        },
       ],
     },
     breakMinutes: 5,
@@ -1585,6 +1673,136 @@ export const LESSONS: Lesson[] = [
       descriptionVi:
         "Viết mỗi số dưới dạng khai triển bằng lũy thừa của 10, rồi viết mỗi dạng khai triển trở lại thành số.",
       items: [
+        {
+          id: "w2-wed-pq-1",
+          prompt: "Write $10 \\times 10 \\times 10 \\times 10 \\times 10$ as a power.",
+          promptVi: "Viết $10 \\times 10 \\times 10 \\times 10 \\times 10$ dưới dạng lũy thừa.",
+          options: ["$10^4$", "$10^5$", "$5^{10}$", "$10 \\times 5$"],
+          correctIndex: 1,
+          explanation: "There are five factors of 10, so it is $10^5$.",
+          explanationVi: "Có năm thừa số $10$, nên bằng $10^5$.",
+          hint: "How many tens are being multiplied?",
+          hintVi: "Có bao nhiêu thừa số $10$ được nhân với nhau?",
+          wrongAnswerNote: "The exponent counts the factors. $5^{10}$ swaps base and exponent, and $10 \\times 5$ is not a power.",
+          wrongAnswerNoteVi: "Số mũ cho biết số thừa số. $5^{10}$ bị đổi chỗ cơ số và số mũ, còn $10 \\times 5$ không phải lũy thừa.",
+        },
+        {
+          id: "w2-wed-pq-2",
+          prompt: "In $7^4$, which is the base and which is the exponent?",
+          promptVi: "Trong $7^4$, đâu là cơ số và đâu là số mũ?",
+          options: ["Base $4$, exponent $7$", "Base $7$, exponent $4$", "Base $28$, exponent $1$", "Base $11$, exponent $0$"],
+          correctIndex: 1,
+          explanation: "The base is the number being multiplied ($7$) and the exponent says how many times ($4$): $7^4 = 7 \\times 7 \\times 7 \\times 7$.",
+          explanationVi: "Cơ số là số được nhân ($7$), số mũ cho biết nhân bao nhiêu lần ($4$): $7^4 = 7 \\times 7 \\times 7 \\times 7$.",
+          hint: "Which number is written small and raised?",
+          hintVi: "Số nào được viết nhỏ và nâng lên cao?",
+          wrongAnswerNote: "Swapping them gives $4^7$, a different number.",
+          wrongAnswerNoteVi: "Đổi chỗ sẽ thành $4^7$, một số khác.",
+        },
+        {
+          id: "w2-wed-pq-3",
+          prompt: "What is $10^6$?",
+          promptVi: "$10^6$ bằng bao nhiêu?",
+          options: ["$60$", "$600{,}000$", "$1{,}000{,}000$", "$10{,}000{,}000$"],
+          correctIndex: 2,
+          explanation: "$10^6$ is a 1 followed by six zeros: $1{,}000{,}000$.",
+          explanationVi: "$10^6$ là số 1 theo sau là sáu chữ số 0: $1{,}000{,}000$.",
+          hint: "How many zeros follow the 1?",
+          hintVi: "Có bao nhiêu chữ số 0 theo sau số 1?",
+          wrongAnswerNote: "$60$ comes from $10 \\times 6$, which is not what the exponent means.",
+          wrongAnswerNoteVi: "$60$ có được từ $10 \\times 6$, nhưng số mũ không có nghĩa như vậy.",
+        },
+        {
+          id: "w2-wed-pq-4",
+          prompt: "Write $100 \\cdot 10 \\cdot 10 \\cdot 10$ as a power of 10.",
+          promptVi: "Viết $100 \\cdot 10 \\cdot 10 \\cdot 10$ dưới dạng lũy thừa của 10.",
+          options: ["$10^4$", "$10^5$", "$10^6$", "$10^{10}$"],
+          correctIndex: 1,
+          explanation: "$100 = 10^2$, so $10^2 \\cdot 10 \\cdot 10 \\cdot 10 = 10^{2+1+1+1} = 10^5$.",
+          explanationVi: "$100 = 10^2$, nên $10^2 \\cdot 10 \\cdot 10 \\cdot 10 = 10^{2+1+1+1} = 10^5$.",
+          hint: "Write 100 as a power of 10 first.",
+          hintVi: "Hãy viết 100 dưới dạng lũy thừa của 10 trước.",
+          wrongAnswerNote: "$10^4$ counts $100$ as one factor. $10^{10}$ multiplies the exponents instead of adding them.",
+          wrongAnswerNoteVi: "$10^4$ coi $100$ là một thừa số. $10^{10}$ do nhân các số mũ thay vì cộng.",
+        },
+        {
+          id: "w2-wed-pq-5",
+          prompt: "Calculate $2^4 \\cdot 3^2 \\cdot 7$.",
+          promptVi: "Tính $2^4 \\cdot 3^2 \\cdot 7$.",
+          options: ["$252$", "$1{,}008$", "$336$", "$126$"],
+          correctIndex: 1,
+          explanation: "$2^4 = 16$ and $3^2 = 9$, so $16 \\cdot 9 \\cdot 7 = 144 \\cdot 7 = 1{,}008$.",
+          explanationVi: "$2^4 = 16$ và $3^2 = 9$, nên $16 \\cdot 9 \\cdot 7 = 144 \\cdot 7 = 1{,}008$.",
+          hint: "Work out $2^4$ and $3^2$ separately first.",
+          hintVi: "Hãy tính riêng $2^4$ và $3^2$ trước.",
+          wrongAnswerNote: "Wrong choices usually come from computing $2 \\cdot 4$ or $3 \\cdot 2$ instead of the powers.",
+          wrongAnswerNoteVi: "Các đáp án sai thường do tính $2 \\cdot 4$ hoặc $3 \\cdot 2$ thay vì tính lũy thừa.",
+        },
+        {
+          id: "w2-wed-pq-6",
+          prompt: "Write $3 \\cdot 3^4 \\cdot 3^5$ as a single power.",
+          promptVi: "Viết $3 \\cdot 3^4 \\cdot 3^5$ dưới dạng một lũy thừa.",
+          options: ["$3^9$", "$3^{10}$", "$3^{20}$", "$9^9$"],
+          correctIndex: 1,
+          explanation: "$3 = 3^1$, so $3^1 \\cdot 3^4 \\cdot 3^5 = 3^{1+4+5} = 3^{10}$.",
+          explanationVi: "$3 = 3^1$, nên $3^1 \\cdot 3^4 \\cdot 3^5 = 3^{1+4+5} = 3^{10}$.",
+          hint: "Remember that $3$ is the same as $3^1$.",
+          hintVi: "Hãy nhớ rằng $3$ chính là $3^1$.",
+          wrongAnswerNote: "$3^9$ forgets the exponent 1. $3^{20}$ multiplies the exponents instead of adding.",
+          wrongAnswerNoteVi: "$3^9$ bỏ quên số mũ 1. $3^{20}$ do nhân các số mũ thay vì cộng.",
+        },
+        {
+          id: "w2-wed-pq-7",
+          prompt: "Write $2^5 \\cdot 64$ as a single power of 2.",
+          promptVi: "Viết $2^5 \\cdot 64$ dưới dạng một lũy thừa của 2.",
+          options: ["$2^{30}$", "$2^{11}$", "$2^{10}$", "$2^{12}$"],
+          correctIndex: 1,
+          explanation: "$64 = 2^6$, so $2^5 \\cdot 2^6 = 2^{5+6} = 2^{11}$.",
+          explanationVi: "$64 = 2^6$, nên $2^5 \\cdot 2^6 = 2^{5+6} = 2^{11}$.",
+          hint: "Can you write 64 as a power of 2?",
+          hintVi: "Em có viết được 64 dưới dạng lũy thừa của 2 không?",
+          wrongAnswerNote: "$2^{30}$ multiplies $5 \\cdot 6$. When the base is the same, add the exponents.",
+          wrongAnswerNoteVi: "$2^{30}$ do nhân $5 \\cdot 6$. Khi cùng cơ số, ta cộng các số mũ.",
+        },
+        {
+          id: "w2-wed-pq-8",
+          prompt: "Sam says $10^3 = 30$. What is his mistake?",
+          promptVi: "Sam nói $10^3 = 30$. Bạn ấy sai ở đâu?",
+          options: ["He multiplied 10 by 3 instead of multiplying three 10s", "He forgot to add a zero", "He used the wrong base", "There is no mistake"],
+          correctIndex: 0,
+          explanation: "$10^3 = 10 \\times 10 \\times 10 = 1{,}000$. The exponent counts how many tens to multiply; it is not a multiplier.",
+          explanationVi: "$10^3 = 10 \\times 10 \\times 10 = 1{,}000$. Số mũ cho biết nhân bao nhiêu thừa số $10$, không phải là số để nhân.",
+          hint: "Write $10^3$ out as repeated multiplication.",
+          hintVi: "Hãy viết $10^3$ thành phép nhân lặp lại.",
+          wrongAnswerNote: "This is the most common exponent misconception: treating $a^n$ as $a \\times n$.",
+          wrongAnswerNoteVi: "Đây là lỗi hay gặp nhất: coi $a^n$ là $a \\times n$.",
+        },
+        {
+          id: "w2-wed-pq-9",
+          prompt: "A message is sent to 10 people. Each of them forwards it to 10 new people, and this repeats. How many people receive it in round 4?",
+          promptVi: "Một tin nhắn được gửi cho 10 người. Mỗi người chuyển tiếp cho 10 người mới, và cứ lặp lại như vậy. Ở vòng 4 có bao nhiêu người nhận được tin?",
+          options: ["$40$", "$1{,}000$", "$10{,}000$", "$100{,}000$"],
+          correctIndex: 2,
+          explanation: "Round 1 is $10^1$, round 2 is $10^2$, round 3 is $10^3$, so round 4 is $10^4 = 10{,}000$.",
+          explanationVi: "Vòng 1 là $10^1$, vòng 2 là $10^2$, vòng 3 là $10^3$, nên vòng 4 là $10^4 = 10{,}000$.",
+          hint: "Write the number of people in rounds 1, 2 and 3 as powers of 10.",
+          hintVi: "Hãy viết số người ở vòng 1, 2, 3 dưới dạng lũy thừa của 10.",
+          wrongAnswerNote: "$40$ adds instead of multiplying; $1{,}000$ is round 3.",
+          wrongAnswerNoteVi: "$40$ do cộng thay vì nhân; $1{,}000$ là vòng 3.",
+        },
+        {
+          id: "w2-wed-pq-10",
+          prompt: "The Earth is about $150{,}000{,}000$ km from the Sun. Which expression is correct?",
+          promptVi: "Trái Đất cách Mặt Trời khoảng $150{,}000{,}000$ km. Biểu thức nào đúng?",
+          options: ["$15 \\cdot 10^6$", "$15 \\cdot 10^7$", "$15 \\cdot 10^8$", "$150 \\cdot 10^7$"],
+          correctIndex: 1,
+          explanation: "$15 \\cdot 10^7 = 15 \\cdot 10{,}000{,}000 = 150{,}000{,}000$.",
+          explanationVi: "$15 \\cdot 10^7 = 15 \\cdot 10{,}000{,}000 = 150{,}000{,}000$.",
+          hint: "Check each option by writing the power of 10 as a full number.",
+          hintVi: "Hãy kiểm tra từng đáp án bằng cách viết lũy thừa của 10 thành số đầy đủ.",
+          wrongAnswerNote: "$15 \\cdot 10^6$ is 15 million and $15 \\cdot 10^8$ is 1.5 billion, each off by a factor of 10.",
+          wrongAnswerNoteVi: "$15 \\cdot 10^6$ là 15 triệu và $15 \\cdot 10^8$ là 1,5 tỷ, mỗi đáp án lệch 10 lần.",
+        },
         {
           id: "w2-wed-ta-1",
           prompt: "Write $8{,}204$ in expanded form using powers of 10.",
@@ -1598,6 +1816,65 @@ export const LESSONS: Lesson[] = [
           placeholder: "Your answer...",
         },
       ],
+      printableWorksheet: {
+        title: "Đề luyện tập Toán 6 / Maths 6 practice paper",
+        topicLabel: "Lũy thừa của 10 / Powers of 10",
+        timeMinutes: 20,
+        totalMarks: 10,
+        instructions: "Answer all questions. Show your working in Part II.",
+        instructionsVi: "Làm tất cả các câu. Trình bày lời giải ở Phần II.",
+        problems: [
+          {
+            id: "w2-wed-paper-1", section: "mcq", marks: 1, workingLines: 0,
+            prompt: "Write $10 \\cdot 10 \\cdot 10 \\cdot 10$ as a power.",
+            promptVi: "Viết $10 \\cdot 10 \\cdot 10 \\cdot 10$ dưới dạng lũy thừa.",
+            options: ["$10^3$", "$10^4$", "$4^{10}$", "$40$"],
+            answer: "B ($10^4$)",
+          },
+          {
+            id: "w2-wed-paper-2", section: "mcq", marks: 1, workingLines: 0,
+            prompt: "The value of $10^5$ is:",
+            promptVi: "Giá trị của $10^5$ là:",
+            options: ["$50$", "$10{,}000$", "$100{,}000$", "$1{,}000{,}000$"],
+            answer: "C ($100{,}000$)",
+          },
+          {
+            id: "w2-wed-paper-3", section: "mcq", marks: 1, workingLines: 0,
+            prompt: "In $2^5$, the base is:",
+            promptVi: "Trong $2^5$, cơ số là:",
+            options: ["$2$", "$5$", "$7$", "$10$"],
+            answer: "A ($2$)",
+          },
+          {
+            id: "w2-wed-paper-4", section: "mcq", marks: 1, workingLines: 0,
+            prompt: "Write $3^2 \\cdot 3^4$ as a single power.",
+            promptVi: "Viết $3^2 \\cdot 3^4$ dưới dạng một lũy thừa.",
+            options: ["$3^6$", "$3^8$", "$9^6$", "$6^3$"],
+            answer: "A ($3^6$)",
+          },
+          {
+            id: "w2-wed-paper-5", section: "written", marks: 2, workingLines: 5,
+            prompt: "Write $8{,}204$ as a sum of powers of 10.",
+            promptVi: "Viết số $8{,}204$ dưới dạng tổng các lũy thừa của 10.",
+            answer: "$8 \\cdot 10^3 + 2 \\cdot 10^2 + 4 \\cdot 10^0$. 1 mark for the thousands and hundreds terms, 1 mark for the ones term and leaving out the tens (digit 0).",
+            answerVi: "$8 \\cdot 10^3 + 2 \\cdot 10^2 + 4 \\cdot 10^0$. 1 điểm cho hàng nghìn và hàng trăm, 1 điểm cho hàng đơn vị và bỏ hàng chục (chữ số 0).",
+          },
+          {
+            id: "w2-wed-paper-6", section: "written", marks: 2, workingLines: 6,
+            prompt: "Calculate: (a) $2^4 \\cdot 3^2 \\cdot 7$ (b) $10^9 : 10^4$",
+            promptVi: "Tính: (a) $2^4 \\cdot 3^2 \\cdot 7$ (b) $10^9 : 10^4$",
+            answer: "(a) $16 \\cdot 9 \\cdot 7 = 1{,}008$ (1 mark). (b) $10^{9-4} = 10^5 = 100{,}000$ (1 mark).",
+            answerVi: "(a) $16 \\cdot 9 \\cdot 7 = 1{,}008$ (1 điểm). (b) $10^{9-4} = 10^5 = 100{,}000$ (1 điểm).",
+          },
+          {
+            id: "w2-wed-paper-7", section: "written", marks: 2, workingLines: 6,
+            prompt: "The Earth is about $150{,}000{,}000$ km from the Sun. Write this number as $15 \\cdot 10^n$ and find $n$.",
+            promptVi: "Trái Đất cách Mặt Trời khoảng $150{,}000{,}000$ km. Viết số này dưới dạng $15 \\cdot 10^n$ và tìm $n$.",
+            answer: "$150{,}000{,}000 = 15 \\cdot 10{,}000{,}000 = 15 \\cdot 10^7$, so $n = 7$. 1 mark for the factorisation, 1 mark for $n = 7$.",
+            answerVi: "$150{,}000{,}000 = 15 \\cdot 10{,}000{,}000 = 15 \\cdot 10^7$, nên $n = 7$. 1 điểm cho phân tích, 1 điểm cho $n = 7$.",
+          },
+        ],
+      },
     },
   },
 
@@ -1622,11 +1899,14 @@ export const LESSONS: Lesson[] = [
       "Giải bài toán thực tế về quy luật nhân đôi và lũy thừa",
     ],
     video: {
-      title: "Exponent Word Problems",
-      titleVi: "Bài toán thực tế về lũy thừa",
-      videoUrlEn: "vo8etPDJ4AE",
-      videoUrlVi: "f9OVigQwQeU",
-      durationMinutes: 11,
+      // TED-Ed AmFMJC45f1Q, checked 2026-11-21: 3:49, 7.05M views, embeddable; a paper-folding
+      // doubling story. No Vietnamese doubling/growth word-problem video under 15 minutes from a
+      // reputable channel was found (the Bài 6 lessons are 18–66 min), so videoUrlVi stays empty.
+      title: "Exponential growth: How folding paper can get you to the Moon (TED-Ed)",
+      titleVi: "Tăng trưởng theo lũy thừa: gấp giấy lên tới Mặt Trăng (TED-Ed, tiếng Anh)",
+      videoUrlEn: "AmFMJC45f1Q",
+      videoUrlVi: "",
+      durationMinutes: 4,
     },
     visualModel: {
       description:
@@ -2043,11 +2323,14 @@ export const LESSONS: Lesson[] = [
       "Hệ thống hóa phép tính lũy thừa và giải bài tập nâng cao",
     ],
     video: {
-      title: "Week 2 Review",
-      titleVi: "Ôn tập Tuần 2",
-      videoUrlEn: "vo8etPDJ4AE",
-      videoUrlVi: "f9OVigQwQeU",
-      durationMinutes: 15,
+      // Checked 2026-11-21 on the YouTube watch pages: Math Antics LkhPRz7Hocg 13:46 (4.02M views)
+      // and OLM.vn 1i7WMzegGD4 "Nhân chia lũy thừa cùng cơ số" 3:52 (14.4K views, Vietnamese
+      // speech), both embeddable.
+      title: "Laws Of Exponents (Math Antics)",
+      titleVi: "Nhân, chia hai lũy thừa cùng cơ số (OLM.vn)",
+      videoUrlEn: "LkhPRz7Hocg",
+      videoUrlVi: "1i7WMzegGD4",
+      durationMinutes: 14,
     },
     visualModel: {
       description:
@@ -4757,7 +5040,7 @@ const WEEK6_LESSONS: Lesson[] = [
       "Nhận biết lục giác đều: sáu cạnh bằng nhau và sáu góc bằng nhau.",
       "Tính chu vi lục giác đều.",
     ],
-    video: weekVideo(6, "Regular Hexagons", "Lục giác đều", 9),
+    video: weekVideo(6, "Regular Hexagons", "Lục giác đều", 8),
     visualModel: {
       description:
         "A regular hexagon has six equal sides and six equal angles of $120°$ each. Perimeter $= 6s$.",
@@ -4769,73 +5052,9 @@ const WEEK6_LESSONS: Lesson[] = [
         { en: "perimeter", vi: "chu vi", note: "the total distance around a shape" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w6-wed-mc-1",
-          prompt: "How many sides does a hexagon have?",
-          promptVi: "Lục giác có bao nhiêu cạnh?",
-          options: ["$4$", "$5$", "$6$", "$8$"],
-          correctIndex: 2,
-          explanation: "A hexagon has six sides.",
-          explanationVi: "Lục giác có sáu cạnh.",
-        },
-        {
-          id: "w6-wed-mc-2",
-          prompt: "What is each interior angle of a regular hexagon?",
-          promptVi: "Mỗi góc trong của lục giác đều bằng bao nhiêu?",
-          options: ["$60°$", "$90°$", "$120°$", "$150°$"],
-          correctIndex: 2,
-          explanation: "Each interior angle is $120°$.",
-          explanationVi: "Mỗi góc trong là $120°$.",
-        },
-        {
-          id: "w6-wed-mc-3",
-          prompt: "A regular hexagon has side $4\\text{ cm}$. What is its perimeter?",
-          promptVi: "Lục giác đều có cạnh $4\\text{ cm}$. Chu vi là bao nhiêu?",
-          options: ["$16\\text{ cm}$", "$20\\text{ cm}$", "$24\\text{ cm}$", "$28\\text{ cm}$"],
-          correctIndex: 2,
-          explanation: "Perimeter $= 6 \\times 4 = 24\\text{ cm}$.",
-          explanationVi: "Chu vi $= 6 \\times 4 = 24\\text{ cm}$.",
-        },
-      ],
-      flashcards: [
-        { id: "w6-wed-fc-1", front: "Regular hexagon", frontVi: "Lục giác đều", back: "6 equal sides, 6 equal 120° angles", backVi: "6 cạnh bằng nhau, 6 góc bằng 120°" },
-        { id: "w6-wed-fc-2", front: "Perimeter of regular hexagon", frontVi: "Chu vi lục giác đều", back: "$6s$", backVi: "$6s$" },
-        { id: "w6-wed-fc-3", front: "Hexagon sides", frontVi: "Số cạnh lục giác", back: "$6$", backVi: "$6$" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(6, 2, "Identify regular hexagons and calculate their perimeters.", "Nhận biết lục giác đều và tính chu vi.", [
-      {
-        id: "w6-wed-regular-hexagon-ta-1",
-        prompt: "A regular hexagon has side $6\\text{ cm}$. Find its perimeter.",
-        promptVi: "Lục giác đều có cạnh $6\\text{ cm}$. Tính chu vi.",
-        multiline: true,
-        sampleAnswer: "Hint: Perimeter is 6 times the side. Answer: $36\\text{ cm}$, since $6 \\times 6 = 36$.",
-      },
-      {
-        id: "w6-wed-regular-hexagon-ta-2",
-        prompt: "A regular hexagon has perimeter $48\\text{ cm}$. Find its side length.",
-        promptVi: "Lục giác đều có chu vi $48\\text{ cm}$. Tính độ dài cạnh.",
-        multiline: true,
-        sampleAnswer: "Hint: Divide the perimeter by 6. Answer: $8\\text{ cm}$, since $48 \\div 6 = 8$.",
-      },
-      {
-        id: "w6-wed-regular-hexagon-ta-3",
-        prompt: "Explain why a regular hexagon can be divided into $6$ equilateral triangles.",
-        promptVi: "Giải thích vì sao lục giác đều có thể chia thành $6$ tam giác đều.",
-        multiline: true,
-        sampleAnswer: "Hint: Think about the angle at the centre and the equal side lengths. Answer: Joining the centre to each vertex makes $6$ triangles, each with a $60°$ central angle (since $360°\\div6=60°$) and two equal radii, making them equilateral.",
-      },
-      {
-        id: "w6-wed-regular-hexagon-ta-4",
-        prompt: "A regular hexagon and a square both have side $5\\text{ cm}$. Which has the greater perimeter, and by how much?",
-        promptVi: "Lục giác đều và hình vuông đều có cạnh $5\\text{ cm}$. Hình nào có chu vi lớn hơn, và lớn hơn bao nhiêu?",
-        multiline: true,
-        sampleAnswer: "Hint: Find each perimeter, then compare. Answer: The hexagon, by $10\\text{ cm}$, since its perimeter is $6\\times5=30\\text{ cm}$ versus the square's $4\\times5=20\\text{ cm}$.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week6Geometry.ts.
+    ...W6_WED_STANDARD,
   },
   {
     id: "w6-thu-shape-properties",
@@ -4856,7 +5075,14 @@ const WEEK6_LESSONS: Lesson[] = [
       "So sánh cạnh, góc và tính đối xứng của tam giác, hình vuông và lục giác.",
       "Phân loại hình theo tính chất.",
     ],
-    video: weekVideo(6, "Comparing Shape Properties", "So sánh tính chất các hình", 10),
+    // Math Antics QHq3CSoal0I and OLM krJ9I40d0FQ, both checked 2026-11-21 (see week6Geometry.ts).
+    video: {
+      title: "Symmetry (Math Antics)",
+      titleVi: "Hình lục giác đều và tổng kết tam giác đều, hình vuông, lục giác đều (OLM.vn)",
+      videoUrlEn: "QHq3CSoal0I",
+      videoUrlVi: "krJ9I40d0FQ",
+      durationMinutes: 12,
+    },
     visualModel: {
       description:
         "Comparison table: triangle (3 sides, 3 angles), square (4 sides, 4 right angles), hexagon (6 sides, 6 angles). Regular shapes have all sides and angles equal.",
@@ -4868,73 +5094,9 @@ const WEEK6_LESSONS: Lesson[] = [
         { en: "symmetry", vi: "đối xứng", note: "a shape looks the same when folded or rotated" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w6-thu-mc-1",
-          prompt: "Which shape has the most sides?",
-          promptVi: "Hình nào có nhiều cạnh nhất?",
-          options: ["Triangle", "Square", "Hexagon", "All equal"],
-          correctIndex: 2,
-          explanation: "A hexagon has 6 sides, more than a triangle (3) or square (4).",
-          explanationVi: "Lục giác có 6 cạnh, nhiều hơn tam giác (3) và hình vuông (4).",
-        },
-        {
-          id: "w6-thu-mc-2",
-          prompt: "Which shape has four right angles?",
-          promptVi: "Hình nào có bốn góc vuông?",
-          options: ["Triangle", "Square", "Hexagon", "None"],
-          correctIndex: 1,
-          explanation: "A square has four right angles.",
-          explanationVi: "Hình vuông có bốn góc vuông.",
-        },
-        {
-          id: "w6-thu-mc-3",
-          prompt: "Which of these is a regular polygon?",
-          promptVi: "Hình nào sau đây là đa giác đều?",
-          options: ["A scalene triangle", "A rectangle", "An equilateral triangle", "A parallelogram"],
-          correctIndex: 2,
-          explanation: "An equilateral triangle has all sides and angles equal, so it is regular.",
-          explanationVi: "Tam giác đều có tất cả cạnh và góc bằng nhau, nên là đa giác đều.",
-        },
-      ],
-      flashcards: [
-        { id: "w6-thu-fc-1", front: "Triangle sides", frontVi: "Số cạnh tam giác", back: "$3$", backVi: "$3$" },
-        { id: "w6-thu-fc-2", front: "Square sides", frontVi: "Số cạnh hình vuông", back: "$4$", backVi: "$4$" },
-        { id: "w6-thu-fc-3", front: "Hexagon sides", frontVi: "Số cạnh lục giác", back: "$6$", backVi: "$6$" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(6, 3, "Compare and classify shapes by their properties.", "So sánh và phân loại hình theo tính chất.", [
-      {
-        id: "w6-thu-shape-properties-ta-1",
-        prompt: "Complete: the sum of interior angles is $180°$ for a triangle, $360°$ for a square, and $720°$ for a hexagon. Explain where the square's $360°$ comes from.",
-        promptVi: "Hoàn thành: tổng góc trong là $180°$ với tam giác, $360°$ với hình vuông, $720°$ với lục giác. Giải thích $360°$ của hình vuông từ đâu ra.",
-        multiline: true,
-        sampleAnswer: "Hint: A square has four 90° angles. Answer: $4 \\times 90° = 360°$.",
-      },
-      {
-        id: "w6-thu-shape-properties-ta-2",
-        prompt: "A triangle has angles $70°$ and $60°$. Find the third angle.",
-        promptVi: "Tam giác có hai góc $70°$ và $60°$. Tìm góc còn lại.",
-        multiline: true,
-        sampleAnswer: "Hint: All three angles of a triangle add to 180°. Answer: $50°$, since $180° - 70° - 60° = 50°$.",
-      },
-      {
-        id: "w6-thu-shape-properties-ta-3",
-        prompt: "Explain the difference between a regular and an irregular polygon, using a square and a non-square rectangle as examples.",
-        promptVi: "Giải thích sự khác nhau giữa đa giác đều và không đều, dùng ví dụ hình vuông và hình chữ nhật không phải hình vuông.",
-        multiline: true,
-        sampleAnswer: "Hint: A regular polygon needs BOTH equal sides AND equal angles. Answer: A square is regular (equal sides and angles); a non-square rectangle has equal angles but unequal sides, so it is irregular.",
-      },
-      {
-        id: "w6-thu-shape-properties-ta-4",
-        prompt: "Which of a triangle, square, or hexagon has rotational symmetry of order $6$? Explain.",
-        promptVi: "Trong tam giác, hình vuông, lục giác, hình nào có đối xứng quay bậc $6$? Giải thích.",
-        multiline: true,
-        sampleAnswer: "Hint: Order of rotational symmetry equals the number of equal sides/angles for a regular polygon. Answer: The regular hexagon, since it looks the same after each $60°$ rotation, giving $6$ positions.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week6Geometry.ts.
+    ...W6_THU_STANDARD,
   },
   {
     id: "w6-fri-nested-loops",
@@ -5170,7 +5332,7 @@ const WEEK6_LESSONS: Lesson[] = [
       "Củng cố tính chất của tam giác, hình vuông và lục giác.",
       "Giải bài toán nâng cao kết hợp tính chất các hình.",
     ],
-    video: weekVideo(6, "Geometry Review", "Ôn tập hình học", 12),
+    video: weekVideo(6, "Geometry Review", "Ôn tập hình học", 8),
     visualModel: {
       description:
         "Week 6 summary: equilateral triangle (3 equal sides, 60° angles), square (4 equal sides, 90° angles), regular hexagon (6 equal sides, 120° angles).",
@@ -5181,73 +5343,9 @@ const WEEK6_LESSONS: Lesson[] = [
         { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining shapes" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w6-sun-mc-1",
-          prompt: "Which shape has all angles equal to 60°?",
-          promptVi: "Hình nào có tất cả các góc bằng 60°?",
-          options: ["Square", "Equilateral triangle", "Regular hexagon", "Rectangle"],
-          correctIndex: 1,
-          explanation: "An equilateral triangle has three 60° angles.",
-          explanationVi: "Tam giác đều có ba góc 60°.",
-        },
-        {
-          id: "w6-sun-mc-2",
-          prompt: "A regular hexagon has side $7\\text{ cm}$. What is its perimeter?",
-          promptVi: "Lục giác đều có cạnh $7\\text{ cm}$. Chu vi là bao nhiêu?",
-          options: ["$28\\text{ cm}$", "$35\\text{ cm}$", "$42\\text{ cm}$", "$49\\text{ cm}$"],
-          correctIndex: 2,
-          explanation: "Perimeter $= 6 \\times 7 = 42\\text{ cm}$.",
-          explanationVi: "Chu vi $= 6 \\times 7 = 42\\text{ cm}$.",
-        },
-        {
-          id: "w6-sun-mc-3",
-          prompt: "A square has perimeter $20\\text{ cm}$. What is its side length?",
-          promptVi: "Hình vuông có chu vi $20\\text{ cm}$. Cạnh của nó là bao nhiêu?",
-          options: ["$4\\text{ cm}$", "$5\\text{ cm}$", "$6\\text{ cm}$", "$10\\text{ cm}$"],
-          correctIndex: 1,
-          explanation: "$4s = 20$, so $s = 5\\text{ cm}$.",
-          explanationVi: "$4s = 20$, nên $s = 5\\text{ cm}$.",
-        },
-      ],
-      flashcards: [
-        { id: "w6-sun-fc-1", front: "Equilateral triangle angles", frontVi: "Góc tam giác đều", back: "$60°$ each", backVi: "$60°$ mỗi góc" },
-        { id: "w6-sun-fc-2", front: "Square angles", frontVi: "Góc hình vuông", back: "$90°$ each", backVi: "$90°$ mỗi góc" },
-        { id: "w6-sun-fc-3", front: "Regular hexagon angles", frontVi: "Góc lục giác đều", back: "$120°$ each", backVi: "$120°$ mỗi góc" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(6, 4, "Mixed geometry review and challenge problems.", "Ôn tập hình học tổng hợp và bài toán nâng cao.", [
-      {
-        id: "w6-sun-geometry-review-ta-1",
-        prompt: "An equilateral triangle and a square have the same perimeter of $24\\text{ cm}$. Find each shape's side length.",
-        promptVi: "Tam giác đều và hình vuông có cùng chu vi $24\\text{ cm}$. Tìm cạnh mỗi hình.",
-        multiline: true,
-        sampleAnswer: "Hint: Divide the perimeter by the number of sides for each shape. Answer: Triangle side $=24\\div3=8\\text{ cm}$; square side $=24\\div4=6\\text{ cm}$.",
-      },
-      {
-        id: "w6-sun-geometry-review-ta-2",
-        prompt: "A regular hexagon has side $5\\text{ cm}$. Find its perimeter, then compare it to a square of side $8\\text{ cm}$.",
-        promptVi: "Lục giác đều có cạnh $5\\text{ cm}$. Tính chu vi, rồi so với hình vuông cạnh $8\\text{ cm}$.",
-        multiline: true,
-        sampleAnswer: "Hint: Find both perimeters, then compare. Answer: Hexagon perimeter $=30\\text{ cm}$; square perimeter $=32\\text{ cm}$, so the square's is bigger by $2\\text{ cm}$.",
-      },
-      {
-        id: "w6-sun-geometry-review-ta-3",
-        prompt: "A square has area $49\\text{ cm}^2$. Find its perimeter.",
-        promptVi: "Hình vuông có diện tích $49\\text{ cm}^2$. Tính chu vi.",
-        multiline: true,
-        sampleAnswer: "Hint: Find the side length first (what squared gives 49?), then multiply by 4. Answer: $28\\text{ cm}$, since the side is $7\\text{ cm}$ ($7^2=49$) and $4 \\times 7 = 28$.",
-      },
-      {
-        id: "w6-sun-geometry-review-ta-4",
-        prompt: "Explain, using angle sums, why regular pentagons cannot tile a flat surface with no gaps, but equilateral triangles, squares, and regular hexagons can.",
-        promptVi: "Dùng tổng số đo góc giải thích vì sao ngũ giác đều không thể lát kín mặt phẳng, nhưng tam giác đều, hình vuông, lục giác đều thì có thể.",
-        multiline: true,
-        sampleAnswer: "Hint: The angles meeting at a point must add exactly to 360°. Answer: A regular pentagon's interior angle is $108°$, and no whole number of $108°$s makes $360°$; but $60°, 90°,$ and $120°$ each divide $360°$ exactly ($6, 4,$ and $3$ times).",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week6Geometry.ts.
+    ...W6_SUN_STANDARD,
   },
 ];
 
@@ -5503,7 +5601,7 @@ const WEEK7_LESSONS: Lesson[] = [
       "Nhận biết hình bình hành: các cạnh đối song song và bằng nhau.",
       "Tính chu vi hình bình hành.",
     ],
-    video: weekVideo(7, "Parallelograms", "Hình bình hành", 9),
+    video: weekVideo(7, "Parallelograms", "Hình bình hành", 10),
     visualModel: {
       description:
         "A parallelogram has opposite sides parallel and equal, and opposite angles equal. Perimeter $= 2(a + b)$.",
@@ -5515,73 +5613,9 @@ const WEEK7_LESSONS: Lesson[] = [
         { en: "opposite sides", vi: "cạnh đối", note: "sides that do not share a vertex" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-wed-mc-1",
-          prompt: "In a parallelogram, opposite sides are...",
-          promptVi: "Trong hình bình hành, các cạnh đối...",
-          options: ["perpendicular", "parallel and equal", "always unequal", "curved"],
-          correctIndex: 1,
-          explanation: "Opposite sides of a parallelogram are parallel and equal.",
-          explanationVi: "Các cạnh đối của hình bình hành song song và bằng nhau.",
-        },
-        {
-          id: "w7-wed-mc-2",
-          prompt: "A parallelogram has sides $7\\text{ cm}$ and $4\\text{ cm}$. What is its perimeter?",
-          promptVi: "Hình bình hành có hai cạnh $7\\text{ cm}$ và $4\\text{ cm}$. Chu vi là bao nhiêu?",
-          options: ["$11\\text{ cm}$", "$22\\text{ cm}$", "$28\\text{ cm}$", "$14\\text{ cm}$"],
-          correctIndex: 1,
-          explanation: "Perimeter $= 2(7 + 4) = 22\\text{ cm}$.",
-          explanationVi: "Chu vi $= 2(7 + 4) = 22\\text{ cm}$.",
-        },
-        {
-          id: "w7-wed-mc-3",
-          prompt: "Which shape is NOT necessarily a parallelogram?",
-          promptVi: "Hình nào KHÔNG nhất thiết là hình bình hành?",
-          options: ["Rectangle", "Rhombus", "Square", "Trapezoid"],
-          correctIndex: 3,
-          explanation: "A trapezoid has only one pair of parallel sides, so it is not necessarily a parallelogram.",
-          explanationVi: "Hình thang chỉ có một cặp cạnh song song, nên không nhất thiết là hình bình hành.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-wed-fc-1", front: "Parallelogram properties", frontVi: "Tính chất hình bình hành", back: "Opposite sides parallel and equal", backVi: "Cạnh đối song song và bằng nhau" },
-        { id: "w7-wed-fc-2", front: "Perimeter of parallelogram", frontVi: "Chu vi hình bình hành", back: "$2(a + b)$", backVi: "$2(a + b)$" },
-        { id: "w7-wed-fc-3", front: "Is a rectangle a parallelogram?", frontVi: "Hình chữ nhật có phải hình bình hành không?", back: "Yes", backVi: "Có" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(7, 2, "Identify parallelograms and calculate their perimeters.", "Nhận biết hình bình hành và tính chu vi.", [
-      {
-        id: "w7-wed-parallelogram-ta-1",
-        prompt: "A parallelogram has sides $10\\text{ cm}$ and $6\\text{ cm}$. Find its perimeter.",
-        promptVi: "Hình bình hành có hai cạnh $10\\text{ cm}$ và $6\\text{ cm}$. Tính chu vi.",
-        multiline: true,
-        sampleAnswer: "Hint: Perimeter is $2(a+b)$. Answer: $32\\text{ cm}$, since $2(10+6)=32$.",
-      },
-      {
-        id: "w7-wed-parallelogram-ta-2",
-        prompt: "A parallelogram has perimeter $34\\text{ cm}$ and one side $9\\text{ cm}$. Find the other side.",
-        promptVi: "Hình bình hành có chu vi $34\\text{ cm}$ và một cạnh $9\\text{ cm}$. Tính cạnh còn lại.",
-        multiline: true,
-        sampleAnswer: "Hint: Set up $2(9+b)=34$ and solve for $b$. Answer: $8\\text{ cm}$, since $9+b=17$ gives $b=8$.",
-      },
-      {
-        id: "w7-wed-parallelogram-ta-3",
-        prompt: "Explain why a rectangle is a special type of parallelogram.",
-        promptVi: "Giải thích vì sao hình chữ nhật là một trường hợp đặc biệt của hình bình hành.",
-        multiline: true,
-        sampleAnswer: "Hint: Check whether a rectangle satisfies the parallelogram definition. Answer: A rectangle has opposite sides parallel and equal (the parallelogram condition), plus the extra condition of four right angles.",
-      },
-      {
-        id: "w7-wed-parallelogram-ta-4",
-        prompt: "A parallelogram has sides $7\\text{ cm}$ and $5\\text{ cm}$. If the $7\\text{ cm}$ side is doubled and the other stays the same, find the new perimeter.",
-        promptVi: "Hình bình hành có cạnh $7\\text{ cm}$ và $5\\text{ cm}$. Nếu cạnh $7\\text{ cm}$ tăng gấp đôi, cạnh kia giữ nguyên, tính chu vi mới.",
-        multiline: true,
-        sampleAnswer: "Hint: Double one side, then apply the perimeter formula. Answer: $38\\text{ cm}$, since the sides become $14\\text{ cm}$ and $5\\text{ cm}$, and $2(14+5)=38$.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week7Quadrilaterals.ts.
+    ...W7_WED_STANDARD,
   },
   {
     id: "w7-thu-quadrilateral-compare",
@@ -5602,7 +5636,7 @@ const WEEK7_LESSONS: Lesson[] = [
       "So sánh hình chữ nhật, hình thoi và hình bình hành theo tính chất.",
       "Phân loại tứ giác theo sơ đồ phân cấp.",
     ],
-    video: weekVideo(7, "Comparing Quadrilaterals", "So sánh các tứ giác", 10),
+    video: { title: "Quadrilaterals (Math Antics)", titleVi: "Hình thoi (OLM.vn)", videoUrlEn: "yiREqzDsMP8", videoUrlVi: "0JuNKjiV5o4", durationMinutes: 12 },
     visualModel: {
       description:
         "Hierarchy: all squares are rhombuses and rectangles; all rectangles and rhombuses are parallelograms; all parallelograms are quadrilaterals.",
@@ -5614,73 +5648,9 @@ const WEEK7_LESSONS: Lesson[] = [
         { en: "classify", vi: "phân loại", note: "group shapes by shared properties" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-thu-mc-1",
-          prompt: "Is every square a rectangle?",
-          promptVi: "Mọi hình vuông có phải là hình chữ nhật không?",
-          options: ["Yes", "No", "Only if it is large", "Only if it is small"],
-          correctIndex: 0,
-          explanation: "A square has four right angles, so it satisfies the definition of a rectangle.",
-          explanationVi: "Hình vuông có bốn góc vuông, nên thỏa mãn định nghĩa hình chữ nhật.",
-        },
-        {
-          id: "w7-thu-mc-2",
-          prompt: "Is every rhombus a parallelogram?",
-          promptVi: "Mọi hình thoi có phải là hình bình hành không?",
-          options: ["Yes", "No", "Only if it has right angles", "Only if it is a square"],
-          correctIndex: 0,
-          explanation: "A rhombus has both pairs of opposite sides parallel, so it is a parallelogram.",
-          explanationVi: "Hình thoi có hai cặp cạnh đối song song, nên là hình bình hành.",
-        },
-        {
-          id: "w7-thu-mc-3",
-          prompt: "Which quadrilateral has four right angles AND four equal sides?",
-          promptVi: "Tứ giác nào có bốn góc vuông VÀ bốn cạnh bằng nhau?",
-          options: ["Rectangle", "Rhombus", "Square", "Parallelogram"],
-          correctIndex: 2,
-          explanation: "A square has both four right angles and four equal sides.",
-          explanationVi: "Hình vuông có cả bốn góc vuông và bốn cạnh bằng nhau.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-thu-fc-1", front: "Square is a...", frontVi: "Hình vuông là...", back: "Rectangle and rhombus", backVi: "Hình chữ nhật và hình thoi" },
-        { id: "w7-thu-fc-2", front: "Rhombus is a...", frontVi: "Hình thoi là...", back: "Parallelogram", backVi: "Hình bình hành" },
-        { id: "w7-thu-fc-3", front: "Rectangle is a...", frontVi: "Hình chữ nhật là...", back: "Parallelogram", backVi: "Hình bình hành" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(7, 3, "Compare and classify quadrilaterals by their properties.", "So sánh và phân loại tứ giác theo tính chất.", [
-      {
-        id: "w7-thu-quadrilateral-compare-ta-1",
-        prompt: "Explain why every square is a rhombus, but not every rhombus is a square.",
-        promptVi: "Giải thích vì sao mọi hình vuông đều là hình thoi, nhưng không phải mọi hình thoi đều là hình vuông.",
-        multiline: true,
-        sampleAnswer: "Hint: Check which properties a square has that a general rhombus might lack. Answer: A square has four equal sides (the rhombus condition) plus four right angles; a rhombus only needs the equal sides, so it may have non-right angles.",
-      },
-      {
-        id: "w7-thu-quadrilateral-compare-ta-2",
-        prompt: "List all the quadrilaterals among rectangle, rhombus, parallelogram, and square that have all four sides equal.",
-        promptVi: "Trong hình chữ nhật, hình thoi, hình bình hành, hình vuông, liệt kê những hình có cả bốn cạnh bằng nhau.",
-        multiline: true,
-        sampleAnswer: "Hint: Check each shape's side-length property. Answer: Rhombus and square.",
-      },
-      {
-        id: "w7-thu-quadrilateral-compare-ta-3",
-        prompt: "List all the quadrilaterals among rectangle, rhombus, parallelogram, and square that have opposite sides parallel.",
-        promptVi: "Trong các hình trên, liệt kê những hình có các cạnh đối song song.",
-        multiline: true,
-        sampleAnswer: "Hint: All of these four shapes share one property in common. Answer: All four — rectangle, rhombus, parallelogram, and square are all types of parallelograms.",
-      },
-      {
-        id: "w7-thu-quadrilateral-compare-ta-4",
-        prompt: "A quadrilateral has four equal sides but no right angles. What shape is it? Could it also be a square?",
-        promptVi: "Một tứ giác có bốn cạnh bằng nhau nhưng không có góc vuông. Đó là hình gì? Có thể là hình vuông không?",
-        multiline: true,
-        sampleAnswer: "Hint: Equal sides with no right angles describes one specific shape. Answer: It is a (non-square) rhombus; it cannot be a square, since a square requires right angles.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week7Quadrilaterals.ts.
+    ...W7_THU_STANDARD,
   },
   {
     id: "w7-fri-string-methods",
@@ -5914,7 +5884,7 @@ const WEEK7_LESSONS: Lesson[] = [
       "Củng cố tính chất của hình chữ nhật, hình thoi và hình bình hành.",
       "Giải bài toán nâng cao kết hợp tính chất tứ giác.",
     ],
-    video: weekVideo(7, "Quadrilateral Review", "Ôn tập tứ giác", 12),
+    video: { title: "Quadrilaterals (Math Antics)", titleVi: "Hình chữ nhật (OLM.vn)", videoUrlEn: "yiREqzDsMP8", videoUrlVi: "hxbdtCKKtAI", durationMinutes: 10 },
     visualModel: {
       description:
         "Week 7 summary: rectangle (4 right angles), rhombus (4 equal sides), parallelogram (opposite sides parallel and equal).",
@@ -5925,73 +5895,9 @@ const WEEK7_LESSONS: Lesson[] = [
         { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining quadrilaterals" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-sun-mc-1",
-          prompt: "A rhombus has side $9\\text{ cm}$. What is its perimeter?",
-          promptVi: "Hình thoi có cạnh $9\\text{ cm}$. Chu vi là bao nhiêu?",
-          options: ["$18\\text{ cm}$", "$27\\text{ cm}$", "$36\\text{ cm}$", "$45\\text{ cm}$"],
-          correctIndex: 2,
-          explanation: "Perimeter $= 4 \\times 9 = 36\\text{ cm}$.",
-          explanationVi: "Chu vi $= 4 \\times 9 = 36\\text{ cm}$.",
-        },
-        {
-          id: "w7-sun-mc-2",
-          prompt: "A rectangle has perimeter $30\\text{ cm}$ and length $10\\text{ cm}$. What is its width?",
-          promptVi: "Hình chữ nhật có chu vi $30\\text{ cm}$ và chiều dài $10\\text{ cm}$. Chiều rộng là bao nhiêu?",
-          options: ["$3\\text{ cm}$", "$5\\text{ cm}$", "$10\\text{ cm}$", "$15\\text{ cm}$"],
-          correctIndex: 1,
-          explanation: "$2(10 + w) = 30 \\Rightarrow 10 + w = 15 \\Rightarrow w = 5\\text{ cm}$.",
-          explanationVi: "$2(10 + w) = 30 \\Rightarrow 10 + w = 15 \\Rightarrow w = 5\\text{ cm}$.",
-        },
-        {
-          id: "w7-sun-mc-3",
-          prompt: "Which quadrilateral has opposite sides parallel but no right angles?",
-          promptVi: "Tứ giác nào có cạnh đối song song nhưng không có góc vuông?",
-          options: ["Rectangle", "Square", "Rhombus (non-square)", "Trapezoid"],
-          correctIndex: 2,
-          explanation: "A non-square rhombus has parallel opposite sides but no right angles.",
-          explanationVi: "Hình thoi không phải hình vuông có cạnh đối song song nhưng không có góc vuông.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-sun-fc-1", front: "Rectangle perimeter", frontVi: "Chu vi hình chữ nhật", back: "$2(l + w)$", backVi: "$2(l + w)$" },
-        { id: "w7-sun-fc-2", front: "Rhombus perimeter", frontVi: "Chu vi hình thoi", back: "$4s$", backVi: "$4s$" },
-        { id: "w7-sun-fc-3", front: "Parallelogram perimeter", frontVi: "Chu vi hình bình hành", back: "$2(a + b)$", backVi: "$2(a + b)$" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(7, 4, "Mixed quadrilateral review and challenge problems.", "Ôn tập tứ giác tổng hợp và bài toán nâng cao.", [
-      {
-        id: "w7-sun-quadrilateral-review-ta-1",
-        prompt: "A rectangle has length $12\\text{ cm}$ and width $5\\text{ cm}$. Find its perimeter and area.",
-        promptVi: "Hình chữ nhật có chiều dài $12\\text{ cm}$ và chiều rộng $5\\text{ cm}$. Tính chu vi và diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Perimeter is $2(l+w)$; area is $l \\times w$. Answer: Perimeter $=34\\text{ cm}$, area $=60\\text{ cm}^2$.",
-      },
-      {
-        id: "w7-sun-quadrilateral-review-ta-2",
-        prompt: "A rhombus has perimeter $44\\text{ cm}$. Find its side length.",
-        promptVi: "Hình thoi có chu vi $44\\text{ cm}$. Tính độ dài cạnh.",
-        multiline: true,
-        sampleAnswer: "Hint: Divide the perimeter by 4. Answer: $11\\text{ cm}$, since $44 \\div 4 = 11$.",
-      },
-      {
-        id: "w7-sun-quadrilateral-review-ta-3",
-        prompt: "A parallelogram has one side $13\\text{ cm}$ and perimeter $38\\text{ cm}$. Find the other side.",
-        promptVi: "Hình bình hành có một cạnh $13\\text{ cm}$ và chu vi $38\\text{ cm}$. Tính cạnh còn lại.",
-        multiline: true,
-        sampleAnswer: "Hint: Set up $2(13+b)=38$. Answer: $6\\text{ cm}$, since $13+b=19$ gives $b=6$.",
-      },
-      {
-        id: "w7-sun-quadrilateral-review-ta-4",
-        prompt: "Describe, in words, the hierarchy linking squares, rectangles, rhombuses, and parallelograms.",
-        promptVi: "Mô tả bằng lời sơ đồ phân cấp liên kết hình vuông, hình chữ nhật, hình thoi và hình bình hành.",
-        multiline: true,
-        sampleAnswer: "Hint: Start from the most general shape and work toward the most specific. Answer: Parallelogram is the general case; rectangles (equal angles) and rhombuses (equal sides) are each special parallelograms; a square is both at once, so it is a special case of each.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week7Quadrilaterals.ts.
+    ...W7_SUN_STANDARD,
   },
 ];
 
@@ -6219,7 +6125,7 @@ const WEEK8_LESSONS: Lesson[] = [
       "Tính diện tích hình bình hành: đáy × chiều cao.",
       "Tính diện tích hình thoi bằng hai đường chéo.",
     ],
-    video: weekVideo(8, "Area of Parallelograms and Rhombuses", "Diện tích hình bình hành và hình thoi", 11),
+    video: { title: "Area of a parallelogram (Khan Academy)", titleVi: "Chu vi, diện tích hình thoi, hình bình hành (OLM.vn)", videoUrlEn: "tFhBAeZVTMw", videoUrlVi: "s-ccjkJex00", durationMinutes: 6 },
     visualModel: {
       description:
         "Parallelogram area $= b \\times h$ (base × perpendicular height). Rhombus area $= \\frac{1}{2} d_1 d_2$ (half the product of the diagonals).",
@@ -6231,73 +6137,9 @@ const WEEK8_LESSONS: Lesson[] = [
         { en: "diagonal", vi: "đường chéo", note: "a line joining two non-adjacent vertices" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-wed-mc-1",
-          prompt: "A parallelogram has base $8\\text{ cm}$ and height $5\\text{ cm}$. What is its area?",
-          promptVi: "Hình bình hành có đáy $8\\text{ cm}$ và chiều cao $5\\text{ cm}$. Diện tích là bao nhiêu?",
-          options: ["$13\\text{ cm}^2$", "$26\\text{ cm}^2$", "$40\\text{ cm}^2$", "$80\\text{ cm}^2$"],
-          correctIndex: 2,
-          explanation: "Area $= 8 \\times 5 = 40\\text{ cm}^2$.",
-          explanationVi: "Diện tích $= 8 \\times 5 = 40\\text{ cm}^2$.",
-        },
-        {
-          id: "w8-wed-mc-2",
-          prompt: "A rhombus has diagonals $6\\text{ cm}$ and $8\\text{ cm}$. What is its area?",
-          promptVi: "Hình thoi có hai đường chéo $6\\text{ cm}$ và $8\\text{ cm}$. Diện tích là bao nhiêu?",
-          options: ["$14\\text{ cm}^2$", "$24\\text{ cm}^2$", "$48\\text{ cm}^2$", "$28\\text{ cm}^2$"],
-          correctIndex: 1,
-          explanation: "Area $= \\frac{1}{2} \\times 6 \\times 8 = 24\\text{ cm}^2$.",
-          explanationVi: "Diện tích $= \\frac{1}{2} \\times 6 \\times 8 = 24\\text{ cm}^2$.",
-        },
-        {
-          id: "w8-wed-mc-3",
-          prompt: "Which formula gives the area of a parallelogram?",
-          promptVi: "Công thức nào cho diện tích hình bình hành?",
-          options: ["$b \\times h$", "$\\frac{1}{2} b h$", "$2(b + h)$", "$b + h$"],
-          correctIndex: 0,
-          explanation: "Area of a parallelogram is base × height.",
-          explanationVi: "Diện tích hình bình hành là đáy × chiều cao.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-wed-fc-1", front: "Area of parallelogram", frontVi: "Diện tích hình bình hành", back: "$b \\times h$", backVi: "$b \\times h$" },
-        { id: "w8-wed-fc-2", front: "Area of rhombus", frontVi: "Diện tích hình thoi", back: "$\\frac{1}{2} d_1 d_2$", backVi: "$\\frac{1}{2} d_1 d_2$" },
-        { id: "w8-wed-fc-3", front: "Height of a parallelogram", frontVi: "Chiều cao hình bình hành", back: "Perpendicular distance from base to top", backVi: "Khoảng cách vuông góc từ đáy lên đỉnh" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(8, 2, "Calculate areas of parallelograms and rhombuses.", "Tính diện tích hình bình hành và hình thoi.", [
-      {
-        id: "w8-wed-area-parallelogram-rhombus-ta-1",
-        prompt: "A parallelogram has base $14\\text{ cm}$ and height $6\\text{ cm}$. Find its area.",
-        promptVi: "Hình bình hành có đáy $14\\text{ cm}$ và chiều cao $6\\text{ cm}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is base × height. Answer: $84\\text{ cm}^2$, since $14 \\times 6 = 84$.",
-      },
-      {
-        id: "w8-wed-area-parallelogram-rhombus-ta-2",
-        prompt: "A rhombus has diagonals $9\\text{ cm}$ and $12\\text{ cm}$. Find its area.",
-        promptVi: "Hình thoi có hai đường chéo $9\\text{ cm}$ và $12\\text{ cm}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is half the product of the diagonals. Answer: $54\\text{ cm}^2$, since $\\frac{1}{2} \\times 9 \\times 12 = 54$.",
-      },
-      {
-        id: "w8-wed-area-parallelogram-rhombus-ta-3",
-        prompt: "A parallelogram has area $56\\text{ cm}^2$ and base $8\\text{ cm}$. Find its height.",
-        promptVi: "Hình bình hành có diện tích $56\\text{ cm}^2$ và đáy $8\\text{ cm}$. Tính chiều cao.",
-        multiline: true,
-        sampleAnswer: "Hint: Divide the area by the base. Answer: $7\\text{ cm}$, since $56 \\div 8 = 7$.",
-      },
-      {
-        id: "w8-wed-area-parallelogram-rhombus-ta-4",
-        prompt: "A rhombus has area $40\\text{ cm}^2$ and one diagonal $10\\text{ cm}$. Find the other diagonal.",
-        promptVi: "Hình thoi có diện tích $40\\text{ cm}^2$ và một đường chéo $10\\text{ cm}$. Tính đường chéo còn lại.",
-        multiline: true,
-        sampleAnswer: "Hint: Use $\\frac{1}{2} d_1 d_2 = 40$ with $d_1=10$. Answer: $8\\text{ cm}$, since $\\frac{1}{2}\\times10\\times d_2=40$ gives $d_2=8$.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week8Area.ts.
+    ...W8_WED_STANDARD,
   },
   {
     id: "w8-thu-area-trapezoid",
@@ -6318,7 +6160,7 @@ const WEEK8_LESSONS: Lesson[] = [
       "Tính diện tích hình thang bằng công thức $\\frac{1}{2}(a + b)h$.",
       "Giải bài toán thực tế về diện tích hình thang.",
     ],
-    video: weekVideo(8, "Area of Trapezoids", "Diện tích hình thang", 11),
+    video: { title: "Area of a trapezoid (Khan Academy)", titleVi: "Chu vi, diện tích hình thang (OLM.vn)", videoUrlEn: "j3-XYLnxJDY", videoUrlVi: "g608zgQ6ZBE", durationMinutes: 5 },
     visualModel: {
       description:
         "Trapezoid area $= \\frac{1}{2}(a + b)h$, where $a$ and $b$ are the parallel sides and $h$ is the perpendicular height.",
@@ -6330,73 +6172,9 @@ const WEEK8_LESSONS: Lesson[] = [
         { en: "height", vi: "chiều cao", note: "the perpendicular distance between the parallel sides" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-thu-mc-1",
-          prompt: "A trapezoid has parallel sides $6\\text{ cm}$ and $10\\text{ cm}$, height $4\\text{ cm}$. What is its area?",
-          promptVi: "Hình thang có hai đáy $6\\text{ cm}$ và $10\\text{ cm}$, chiều cao $4\\text{ cm}$. Diện tích là bao nhiêu?",
-          options: ["$20\\text{ cm}^2$", "$32\\text{ cm}^2$", "$40\\text{ cm}^2$", "$64\\text{ cm}^2$"],
-          correctIndex: 1,
-          explanation: "Area $= \\frac{1}{2}(6 + 10) \\times 4 = 32\\text{ cm}^2$.",
-          explanationVi: "Diện tích $= \\frac{1}{2}(6 + 10) \\times 4 = 32\\text{ cm}^2$.",
-        },
-        {
-          id: "w8-thu-mc-2",
-          prompt: "Which formula gives the area of a trapezoid?",
-          promptVi: "Công thức nào cho diện tích hình thang?",
-          options: ["$a \\times b$", "$\\frac{1}{2}(a + b)h$", "$2(a + b)$", "$a + b + h$"],
-          correctIndex: 1,
-          explanation: "Area of a trapezoid is $\\frac{1}{2}(a + b)h$.",
-          explanationVi: "Diện tích hình thang là $\\frac{1}{2}(a + b)h$.",
-        },
-        {
-          id: "w8-thu-mc-3",
-          prompt: "A trapezoid has parallel sides $5\\text{ m}$ and $7\\text{ m}$, height $3\\text{ m}$. What is its area?",
-          promptVi: "Hình thang có hai đáy $5\\text{ m}$ và $7\\text{ m}$, chiều cao $3\\text{ m}$. Diện tích là bao nhiêu?",
-          options: ["$15\\text{ m}^2$", "$18\\text{ m}^2$", "$21\\text{ m}^2$", "$36\\text{ m}^2$"],
-          correctIndex: 1,
-          explanation: "Area $= \\frac{1}{2}(5 + 7) \\times 3 = 18\\text{ m}^2$.",
-          explanationVi: "Diện tích $= \\frac{1}{2}(5 + 7) \\times 3 = 18\\text{ m}^2$.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-thu-fc-1", front: "Area of trapezoid", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
-        { id: "w8-thu-fc-2", front: "Trapezoid parallel sides", frontVi: "Hai đáy hình thang", back: "The two sides that are parallel", backVi: "Hai cạnh song song" },
-        { id: "w8-thu-fc-3", front: "Height of trapezoid", frontVi: "Chiều cao hình thang", back: "Perpendicular distance between the parallel sides", backVi: "Khoảng cách vuông góc giữa hai đáy" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(8, 3, "Calculate areas of trapezoids and solve real-world problems.", "Tính diện tích hình thang và giải bài toán thực tế.", [
-      {
-        id: "w8-thu-area-trapezoid-ta-1",
-        prompt: "A trapezoid has parallel sides $7\\text{ cm}$ and $11\\text{ cm}$, height $5\\text{ cm}$. Find its area.",
-        promptVi: "Hình thang có hai đáy $7\\text{ cm}$ và $11\\text{ cm}$, chiều cao $5\\text{ cm}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is $\\frac{1}{2}(a+b)h$. Answer: $45\\text{ cm}^2$, since $\\frac{1}{2}(7+11)\\times5=45$.",
-      },
-      {
-        id: "w8-thu-area-trapezoid-ta-2",
-        prompt: "A trapezoid has area $60\\text{ cm}^2$ and parallel sides $8\\text{ cm}$ and $12\\text{ cm}$. Find its height.",
-        promptVi: "Hình thang có diện tích $60\\text{ cm}^2$ và hai đáy $8\\text{ cm}$ và $12\\text{ cm}$. Tính chiều cao.",
-        multiline: true,
-        sampleAnswer: "Hint: Use $\\frac{1}{2}(8+12)h=60$. Answer: $6\\text{ cm}$, since $\\frac{1}{2}\\times20\\times h=60$ gives $h=6$.",
-      },
-      {
-        id: "w8-thu-area-trapezoid-ta-3",
-        prompt: "A trapezoid has parallel sides $10\\text{ m}$ and $6\\text{ m}$, height $3\\text{ m}$. Find its area.",
-        promptVi: "Hình thang có hai đáy $10\\text{ m}$ và $6\\text{ m}$, chiều cao $3\\text{ m}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is $\\frac{1}{2}(a+b)h$. Answer: $24\\text{ m}^2$, since $\\frac{1}{2}(10+6)\\times3=24$.",
-      },
-      {
-        id: "w8-thu-area-trapezoid-ta-4",
-        prompt: "A trapezoid has area $45\\text{ cm}^2$, height $6\\text{ cm}$, and one parallel side $8\\text{ cm}$. Find the other parallel side.",
-        promptVi: "Hình thang có diện tích $45\\text{ cm}^2$, chiều cao $6\\text{ cm}$, một đáy $8\\text{ cm}$. Tính đáy còn lại.",
-        multiline: true,
-        sampleAnswer: "Hint: Use $\\frac{1}{2}(8+b)\\times6=45$. Answer: $7\\text{ cm}$, since $8+b=15$ gives $b=7$.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week8Area.ts.
+    ...W8_THU_STANDARD,
   },
   {
     id: "w8-fri-debugging",
@@ -6629,7 +6407,7 @@ const WEEK8_LESSONS: Lesson[] = [
       "Củng cố công thức chu vi và diện tích của các hình phẳng.",
       "Giải bài toán thực tế nhiều bước kết hợp chu vi và diện tích.",
     ],
-    video: weekVideo(8, "Perimeter and Area Review", "Ôn tập chu vi và diện tích", 13),
+    video: weekVideo(8, "Perimeter and Area Review", "Ôn tập chu vi và diện tích", 10),
     visualModel: {
       description:
         "Week 8 summary: rectangle $P = 2(l+w)$, $A = lw$; square $P = 4s$, $A = s^2$; parallelogram $A = bh$; rhombus $A = \\frac{1}{2}d_1 d_2$; trapezoid $A = \\frac{1}{2}(a+b)h$.",
@@ -6640,73 +6418,9 @@ const WEEK8_LESSONS: Lesson[] = [
         { en: "challenge", vi: "bài nâng cao", note: "a harder problem combining formulas" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-sun-mc-1",
-          prompt: "A rectangle is $15\\text{ m}$ by $4\\text{ m}$. What is its perimeter?",
-          promptVi: "Hình chữ nhật có kích thước $15\\text{ m}$ và $4\\text{ m}$. Chu vi là bao nhiêu?",
-          options: ["$19\\text{ m}$", "$38\\text{ m}$", "$60\\text{ m}$", "$30\\text{ m}$"],
-          correctIndex: 1,
-          explanation: "Perimeter $= 2(15 + 4) = 38\\text{ m}$.",
-          explanationVi: "Chu vi $= 2(15 + 4) = 38\\text{ m}$.",
-        },
-        {
-          id: "w8-sun-mc-2",
-          prompt: "A parallelogram has base $10\\text{ cm}$ and height $6\\text{ cm}$. What is its area?",
-          promptVi: "Hình bình hành có đáy $10\\text{ cm}$ và chiều cao $6\\text{ cm}$. Diện tích là bao nhiêu?",
-          options: ["$16\\text{ cm}^2$", "$30\\text{ cm}^2$", "$60\\text{ cm}^2$", "$120\\text{ cm}^2$"],
-          correctIndex: 2,
-          explanation: "Area $= 10 \\times 6 = 60\\text{ cm}^2$.",
-          explanationVi: "Diện tích $= 10 \\times 6 = 60\\text{ cm}^2$.",
-        },
-        {
-          id: "w8-sun-mc-3",
-          prompt: "A trapezoid has parallel sides $8\\text{ m}$ and $12\\text{ m}$, height $5\\text{ m}$. What is its area?",
-          promptVi: "Hình thang có hai đáy $8\\text{ m}$ và $12\\text{ m}$, chiều cao $5\\text{ m}$. Diện tích là bao nhiêu?",
-          options: ["$25\\text{ m}^2$", "$50\\text{ m}^2$", "$100\\text{ m}^2$", "$20\\text{ m}^2$"],
-          correctIndex: 1,
-          explanation: "Area $= \\frac{1}{2}(8 + 12) \\times 5 = 50\\text{ m}^2$.",
-          explanationVi: "Diện tích $= \\frac{1}{2}(8 + 12) \\times 5 = 50\\text{ m}^2$.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-sun-fc-1", front: "Rectangle area", frontVi: "Diện tích hình chữ nhật", back: "$l \\times w$", backVi: "$l \\times w$" },
-        { id: "w8-sun-fc-2", front: "Parallelogram area", frontVi: "Diện tích hình bình hành", back: "$b \\times h$", backVi: "$b \\times h$" },
-        { id: "w8-sun-fc-3", front: "Trapezoid area", frontVi: "Diện tích hình thang", back: "$\\frac{1}{2}(a + b)h$", backVi: "$\\frac{1}{2}(a + b)h$" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(8, 4, "Mixed perimeter and area review and challenge problems.", "Ôn tập chu vi và diện tích tổng hợp và bài toán nâng cao.", [
-      {
-        id: "w8-sun-area-perimeter-review-ta-1",
-        prompt: "A rectangular pool is $20\\text{ m}$ by $8\\text{ m}$. Find its perimeter and area.",
-        promptVi: "Hồ bơi hình chữ nhật có kích thước $20\\text{ m}$ và $8\\text{ m}$. Tính chu vi và diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Perimeter is $2(l+w)$; area is $l \\times w$. Answer: Perimeter $=56\\text{ m}$, area $=160\\text{ m}^2$.",
-      },
-      {
-        id: "w8-sun-area-perimeter-review-ta-2",
-        prompt: "A parallelogram has base $9\\text{ cm}$ and height $7\\text{ cm}$. Find its area.",
-        promptVi: "Hình bình hành có đáy $9\\text{ cm}$ và chiều cao $7\\text{ cm}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is base × height. Answer: $63\\text{ cm}^2$, since $9 \\times 7 = 63$.",
-      },
-      {
-        id: "w8-sun-area-perimeter-review-ta-3",
-        prompt: "A trapezoid has parallel sides $6\\text{ m}$ and $10\\text{ m}$, height $5\\text{ m}$. Find its area.",
-        promptVi: "Hình thang có hai đáy $6\\text{ m}$ và $10\\text{ m}$, chiều cao $5\\text{ m}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is $\\frac{1}{2}(a+b)h$. Answer: $40\\text{ m}^2$, since $\\frac{1}{2}(6+10)\\times5=40$.",
-      },
-      {
-        id: "w8-sun-area-perimeter-review-ta-4",
-        prompt: "A square and a rectangle both have area $36\\text{ cm}^2$. The rectangle has length $12\\text{ cm}$. Find the square's side and the rectangle's width.",
-        promptVi: "Hình vuông và hình chữ nhật đều có diện tích $36\\text{ cm}^2$. Hình chữ nhật có chiều dài $12\\text{ cm}$. Tìm cạnh hình vuông và chiều rộng hình chữ nhật.",
-        multiline: true,
-        sampleAnswer: "Hint: For the square, find what squared gives 36; for the rectangle, divide the area by the length. Answer: Square side $=6\\text{ cm}$ (since $6^2=36$); rectangle width $=3\\text{ cm}$ (since $36\\div12=3$).",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week8Area.ts.
+    ...W8_SUN_STANDARD,
   },
 ];
 
@@ -6958,7 +6672,7 @@ const WEEK9_LESSONS: Lesson[] = [
       "Áp dụng kỹ năng số học và hình học vào bài toán thực tế.",
       "Chọn chiến lược phù hợp cho mỗi bài toán.",
     ],
-    video: weekVideo(9, "Real-world Problem Solving", "Giải toán thực tế", 12),
+    video: weekVideo(9, "Real-world Problem Solving", "Giải toán thực tế", 4),
     visualModel: {
       description:
         "Strategy: read the problem, identify what is asked, choose a formula or operation, solve, then check the answer makes sense in context.",
@@ -6970,73 +6684,9 @@ const WEEK9_LESSONS: Lesson[] = [
         { en: "check", vi: "kiểm tra", note: "verify the answer makes sense" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-wed-mc-1",
-          prompt: "A garden is $12\\text{ m}$ by $8\\text{ m}$. How much fencing is needed to go around it?",
-          promptVi: "Khu vườn có kích thước $12\\text{ m}$ và $8\\text{ m}$. Cần bao nhiêu mét hàng rào để rào quanh vườn?",
-          options: ["$20\\text{ m}$", "$40\\text{ m}$", "$96\\text{ m}$", "$48\\text{ m}$"],
-          correctIndex: 1,
-          explanation: "Perimeter $= 2(12 + 8) = 40\\text{ m}$.",
-          explanationVi: "Chu vi $= 2(12 + 8) = 40\\text{ m}$.",
-        },
-        {
-          id: "w9-wed-mc-2",
-          prompt: "A room is $5\\text{ m}$ by $4\\text{ m}$. How many $1\\text{ m}^2$ tiles are needed to cover the floor?",
-          promptVi: "Căn phòng có kích thước $5\\text{ m}$ và $4\\text{ m}$. Cần bao nhiêu viên gạch $1\\text{ m}^2$ để lát kín sàn?",
-          options: ["$9$", "$18$", "$20$", "$40$"],
-          correctIndex: 2,
-          explanation: "Area $= 5 \\times 4 = 20\\text{ m}^2$, so 20 tiles.",
-          explanationVi: "Diện tích $= 5 \\times 4 = 20\\text{ m}^2$, nên cần 20 viên gạch.",
-        },
-        {
-          id: "w9-wed-mc-3",
-          prompt: "A shop sells 3 pens for \\$6. How much do 12 pens cost?",
-          promptVi: "Cửa hàng bán 3 bút giá \\$6. 12 bút giá bao nhiêu?",
-          options: ["\\$12", "\\$18", "\\$24", "\\$36"],
-          correctIndex: 2,
-          explanation: "Each pen is \\$2, so 12 pens cost \\$24.",
-          explanationVi: "Mỗi bút giá \\$2, nên 12 bút giá \\$24.",
-        },
-      ],
-      flashcards: [
-        { id: "w9-wed-fc-1", front: "Fencing a garden uses...", frontVi: "Rào vườn dùng...", back: "Perimeter", backVi: "Chu vi" },
-        { id: "w9-wed-fc-2", front: "Tiling a floor uses...", frontVi: "Lát sàn dùng...", back: "Area", backVi: "Diện tích" },
-        { id: "w9-wed-fc-3", front: "First step in a word problem", frontVi: "Bước đầu tiên của bài toán có lời văn", back: "Identify what is asked", backVi: "Xác định yêu cầu đề bài" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(9, 2, "Solve real-world problems using number and geometry skills.", "Giải bài toán thực tế bằng kỹ năng số học và hình học.", [
-      {
-        id: "w9-wed-real-world-ta-1",
-        prompt: "A rectangular driveway is $15\\text{ m}$ by $4\\text{ m}$. How much will it cost to pave it at \\$20 per $\\text{m}^2$?",
-        promptVi: "Lối xe vào hình chữ nhật có kích thước $15\\text{ m}$ và $4\\text{ m}$. Chi phí trải nhựa với giá \\$20 mỗi $\\text{m}^2$ là bao nhiêu?",
-        multiline: true,
-        sampleAnswer: "Hint: Find the area first, then multiply by the rate. Answer: \\$1200, since the area is $15\\times4=60\\text{ m}^2$ and $60\\times20=1200$.",
-      },
-      {
-        id: "w9-wed-real-world-ta-2",
-        prompt: "A fence is needed around a square yard of side $18\\text{ m}$. How many metres of fencing are needed?",
-        promptVi: "Cần hàng rào quanh sân hình vuông cạnh $18\\text{ m}$. Cần bao nhiêu mét hàng rào?",
-        multiline: true,
-        sampleAnswer: "Hint: Fencing length equals the perimeter. Answer: $72\\text{ m}$, since $4 \\times 18 = 72$.",
-      },
-      {
-        id: "w9-wed-real-world-ta-3",
-        prompt: "A parallelogram-shaped garden bed has base $6\\text{ m}$ and height $4\\text{ m}$. If one bag of fertiliser covers $3\\text{ m}^2$, how many bags are needed?",
-        promptVi: "Luống vườn hình bình hành có đáy $6\\text{ m}$ và chiều cao $4\\text{ m}$. Nếu một bao phân bón phủ được $3\\text{ m}^2$, cần bao nhiêu bao?",
-        multiline: true,
-        sampleAnswer: "Hint: Find the area first, then divide by the coverage per bag. Answer: $8$ bags, since the area is $6\\times4=24\\text{ m}^2$ and $24 \\div 3 = 8$.",
-      },
-      {
-        id: "w9-wed-real-world-ta-4",
-        prompt: "A shop sells $4$ notebooks for \\$10. How much would $10$ notebooks cost at the same rate?",
-        promptVi: "Cửa hàng bán $4$ quyển vở giá \\$10. Cùng mức giá đó, $10$ quyển vở giá bao nhiêu?",
-        multiline: true,
-        sampleAnswer: "Hint: Find the unit price first, then multiply by 10. Answer: \\$25, since each notebook costs $10 \\div 4 = \\$2.5$, and $2.5 \\times 10 = 25$.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week9Synthesis.ts.
+    ...W9_WED_STANDARD,
   },
   {
     id: "w9-thu-nz-practice",
@@ -7057,7 +6707,7 @@ const WEEK9_LESSONS: Lesson[] = [
       "Luyện bài toán nhiều bước kiểu NZ qua các chủ đề của học kỳ.",
       "Tự tin với các câu hỏi kiểu kiểm tra.",
     ],
-    video: weekVideo(9, "NZ Curriculum Practice Paper", "Đề luyện tập theo chương trình NZ", 14),
+    video: { title: "Area (Math Antics)", titleVi: "Chu vi, diện tích hình thoi, hình bình hành (OLM.vn)", videoUrlEn: "xCdxURXMdFY", videoUrlVi: "s-ccjkJex00", durationMinutes: 10 },
     visualModel: {
       description:
         "Exam strategy: read each question twice, underline key numbers, show all working, and check units in your final answer.",
@@ -7069,73 +6719,9 @@ const WEEK9_LESSONS: Lesson[] = [
         { en: "units", vi: "đơn vị", note: "the measurement label, e.g. cm, m²" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-thu-mc-1",
-          prompt: "Evaluate $5 + 3 \\times (8 - 2)$.",
-          promptVi: "Tính $5 + 3 \\times (8 - 2)$.",
-          options: ["$23$", "$48$", "$18$", "$30$"],
-          correctIndex: 0,
-          explanation: "Brackets: $8 - 2 = 6$. Multiply: $3 \\times 6 = 18$. Add: $5 + 18 = 23$.",
-          explanationVi: "Ngoặc: $8 - 2 = 6$. Nhân: $3 \\times 6 = 18$. Cộng: $5 + 18 = 23$.",
-        },
-        {
-          id: "w9-thu-mc-2",
-          prompt: "Which number is divisible by 9?",
-          promptVi: "Số nào chia hết cho 9?",
-          options: ["$123$", "$234$", "$345$", "$456$"],
-          correctIndex: 1,
-          explanation: "$2+3+4=9$, so 234 is divisible by 9.",
-          explanationVi: "$2+3+4=9$, nên 234 chia hết cho 9.",
-        },
-        {
-          id: "w9-thu-mc-3",
-          prompt: "A rectangle is $10\\text{ cm}$ by $6\\text{ cm}$. What is its area?",
-          promptVi: "Hình chữ nhật có kích thước $10\\text{ cm}$ và $6\\text{ cm}$. Diện tích là bao nhiêu?",
-          options: ["$16\\text{ cm}^2$", "$32\\text{ cm}^2$", "$60\\text{ cm}^2$", "$120\\text{ cm}^2$"],
-          correctIndex: 2,
-          explanation: "Area $= 10 \\times 6 = 60\\text{ cm}^2$.",
-          explanationVi: "Diện tích $= 10 \\times 6 = 60\\text{ cm}^2$.",
-        },
-      ],
-      flashcards: [
-        { id: "w9-thu-fc-1", front: "Exam tip: read twice", frontVi: "Mẹo làm bài: đọc hai lần", back: "Underline key numbers", backVi: "Gạch chân số liệu quan trọng" },
-        { id: "w9-thu-fc-2", front: "Exam tip: show working", frontVi: "Mẹo làm bài: trình bày các bước", back: "Earn method marks", backVi: "Được điểm phương pháp" },
-        { id: "w9-thu-fc-3", front: "Exam tip: check units", frontVi: "Mẹo làm bài: kiểm tra đơn vị", back: "cm, m, cm², m²", backVi: "cm, m, cm², m²" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(9, 3, "NZ-style practice paper covering the whole term.", "Đề luyện tập kiểu NZ bao quát cả học kỳ.", [
-      {
-        id: "w9-thu-nz-practice-ta-1",
-        prompt: "Evaluate $(9 - 4) \\times 2^2 + 3$.",
-        promptVi: "Tính $(9 - 4) \\times 2^2 + 3$.",
-        multiline: true,
-        sampleAnswer: "Hint: Brackets, then the exponent, then multiply, then add. Answer: $23$, since $9-4=5$, $2^2=4$, $5\\times4=20$, then $20+3=23$.",
-      },
-      {
-        id: "w9-thu-nz-practice-ta-2",
-        prompt: "Find all values of $x$ so that $\\overline{5x6}$ is divisible by $3$.",
-        promptVi: "Tìm tất cả giá trị $x$ để $\\overline{5x6}$ chia hết cho $3$.",
-        multiline: true,
-        sampleAnswer: "Hint: Set up $5+x+6 \\vdots 3$. Answer: $x \\in \\{1, 4, 7\\}$, since $11+x$ must be a multiple of 3.",
-      },
-      {
-        id: "w9-thu-nz-practice-ta-3",
-        prompt: "A rectangle has area $96\\text{ cm}^2$ and length $12\\text{ cm}$. Find its perimeter.",
-        promptVi: "Hình chữ nhật có diện tích $96\\text{ cm}^2$ và chiều dài $12\\text{ cm}$. Tính chu vi.",
-        multiline: true,
-        sampleAnswer: "Hint: Find the width first, then use the perimeter formula. Answer: $40\\text{ cm}$, since the width is $96\\div12=8$, and $2(12+8)=40$.",
-      },
-      {
-        id: "w9-thu-nz-practice-ta-4",
-        prompt: "List all factors of $40$.",
-        promptVi: "Liệt kê tất cả các ước của $40$.",
-        multiline: true,
-        sampleAnswer: "Hint: Pair up factors from 1 upward. Answer: $1, 2, 4, 5, 8, 10, 20, 40$.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week9Synthesis.ts.
+    ...W9_THU_STANDARD,
   },
   {
     id: "w9-fri-mini-project",
@@ -7372,7 +6958,7 @@ const WEEK9_LESSONS: Lesson[] = [
       "Luyện bài toán kiểu SGK Toán 6 qua các chủ đề của học kỳ.",
       "Nhìn lại tiến bộ và đặt mục tiêu cho học kỳ sau.",
     ],
-    video: weekVideo(9, "SGK Vietnam Practice & Term Wrap-up", "Đề luyện tập SGK Toán 6 & tổng kết", 14),
+    video: { title: "Perimeter (Math Antics)", titleVi: "Chu vi, diện tích hình thang (OLM.vn)", videoUrlEn: "AAY1bsazcgM", videoUrlVi: "g608zgQ6ZBE", durationMinutes: 7 },
     visualModel: {
       description:
         "Term wrap-up: review the key formulas and rules from Weeks 1-9, then set one specific goal for next term.",
@@ -7384,73 +6970,9 @@ const WEEK9_LESSONS: Lesson[] = [
         { en: "reflect", vi: "nhìn lại", note: "think about what you have learned" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-sun-mc-1",
-          prompt: "Evaluate $2^4 + 3^2$.",
-          promptVi: "Tính $2^4 + 3^2$.",
-          options: ["$25$", "$17$", "$13$", "$49$"],
-          correctIndex: 0,
-          explanation: "$2^4 = 16$; $3^2 = 9$; $16 + 9 = 25$.",
-          explanationVi: "$2^4 = 16$; $3^2 = 9$; $16 + 9 = 25$.",
-        },
-        {
-          id: "w9-sun-mc-2",
-          prompt: "A rhombus has diagonals $12\\text{ cm}$ and $8\\text{ cm}$. What is its area?",
-          promptVi: "Hình thoi có hai đường chéo $12\\text{ cm}$ và $8\\text{ cm}$. Diện tích là bao nhiêu?",
-          options: ["$20\\text{ cm}^2$", "$48\\text{ cm}^2$", "$96\\text{ cm}^2$", "$40\\text{ cm}^2$"],
-          correctIndex: 1,
-          explanation: "Area $= \\frac{1}{2} \\times 12 \\times 8 = 48\\text{ cm}^2$.",
-          explanationVi: "Diện tích $= \\frac{1}{2} \\times 12 \\times 8 = 48\\text{ cm}^2$.",
-        },
-        {
-          id: "w9-sun-mc-3",
-          prompt: "Which number is divisible by 2, 3, and 5?",
-          promptVi: "Số nào chia hết cho 2, 3 và 5?",
-          options: ["$30$", "$45$", "$50$", "$63$"],
-          correctIndex: 0,
-          explanation: "30 ends in 0 (÷2, ÷5) and has digit sum 3 (÷3).",
-          explanationVi: "30 tận cùng là 0 (÷2, ÷5) và tổng chữ số 3 (÷3).",
-        },
-      ],
-      flashcards: [
-        { id: "w9-sun-fc-1", front: "Term 4 key formula", frontVi: "Công thức chính Học kỳ", back: "Rectangle area = l × w", backVi: "Diện tích hình chữ nhật = l × w" },
-        { id: "w9-sun-fc-2", front: "Term 4 key rule", frontVi: "Quy tắc chính Học kỳ", back: "BEDMAS order", backVi: "Thứ tự BEDMAS" },
-        { id: "w9-sun-fc-3", front: "Next term goal", frontVi: "Mục tiêu học kỳ sau", back: "Write one specific goal", backVi: "Viết một mục tiêu cụ thể" },
-      ],
-    },
     breakMinutes: 5,
-    practice: weekPractice(9, 4, "SGK Toán 6-style practice paper and term reflection.", "Đề luyện tập kiểu SGK Toán 6 và nhìn lại học kỳ.", [
-      {
-        id: "w9-sun-vn-practice-ta-1",
-        prompt: "Evaluate $3^3 + 2 \\times 5^2$.",
-        promptVi: "Tính $3^3 + 2 \\times 5^2$.",
-        multiline: true,
-        sampleAnswer: "Hint: Work out both exponents first, then multiply, then add. Answer: $77$, since $3^3=27$, $5^2=25$, $2\\times25=50$, and $27+50=77$.",
-      },
-      {
-        id: "w9-sun-vn-practice-ta-2",
-        prompt: "Find all values of $x$ so that $\\overline{72x}$ is divisible by $9$.",
-        promptVi: "Tìm tất cả giá trị $x$ để $\\overline{72x}$ chia hết cho $9$.",
-        multiline: true,
-        sampleAnswer: "Hint: Set up $7+2+x \\vdots 9$. Answer: $x = 0$ or $x = 9$, since $9+x$ must be a multiple of 9.",
-      },
-      {
-        id: "w9-sun-vn-practice-ta-3",
-        prompt: "A trapezoid has parallel sides $8\\text{ cm}$ and $14\\text{ cm}$, height $5\\text{ cm}$. Find its area.",
-        promptVi: "Hình thang có hai đáy $8\\text{ cm}$ và $14\\text{ cm}$, chiều cao $5\\text{ cm}$. Tính diện tích.",
-        multiline: true,
-        sampleAnswer: "Hint: Area is $\\frac{1}{2}(a+b)h$. Answer: $55\\text{ cm}^2$, since $\\frac{1}{2}(8+14)\\times5=55$.",
-      },
-      {
-        id: "w9-sun-vn-practice-ta-4",
-        prompt: "Write down one maths topic from this term you feel confident about, and one you want to practise more.",
-        promptVi: "Viết ra một chủ đề toán trong học kỳ này em tự tin, và một chủ đề em muốn luyện tập thêm.",
-        multiline: true,
-        sampleAnswer: "Hint: There's no single right answer — be honest about your own learning. Answer: Open-ended: any honest, specific reflection naming two real topics from the term is a good answer.",
-      },
-    ]),
+    // Simulator, concept check, practice and A4 paper: see src/data/week9Synthesis.ts.
+    ...W9_SUN_STANDARD,
   },
 ];
 

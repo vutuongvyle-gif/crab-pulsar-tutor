@@ -111,6 +111,21 @@ body {
     display: block !important;
   }
 
+  /* A page can hold two print targets (the A4 question paper and the "More practice" sheet). The
+     print button names the one it wants via <html data-print-target>; the other is dropped. */
+  html[data-print-target="paper"] [data-print-id="bank"],
+  html[data-print-target="bank"] [data-print-id="paper"] {
+    display: none !important;
+  }
+  /* The A4 paper fills the whole 267 mm printable height, so any spacing around it (main's py-6,
+     the practice section's space-y-6 margin) would spill a blank second page. */
+  html[data-print-target] main {
+    padding: 0 !important;
+  }
+  html[data-print-target] [data-print-id] {
+    margin: 0 !important;
+  }
+
   /* Keep each worksheet problem (and its KaTeX math) on one page where possible. */
   .worksheet-problem {
     break-inside: avoid;

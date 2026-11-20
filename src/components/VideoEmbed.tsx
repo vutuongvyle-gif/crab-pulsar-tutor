@@ -105,7 +105,7 @@ export default function VideoEmbed({
   }, [curation]);
 
   // Look up each language's video against the curation rules (trusted channel, >50k views,
-  // 3-10 min) — see src/lib/videoCuration.ts. Best-effort: a failed fetch just means no badge.
+  // 3-15 min) — see src/lib/videoCuration.ts. Best-effort: a failed fetch just means no badge.
   useEffect(() => {
     let cancelled = false;
 

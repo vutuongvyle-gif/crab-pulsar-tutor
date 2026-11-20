@@ -35,3 +35,8 @@ next-env.d.ts
 
 # Playwright MCP scratch output (session-local browser snapshots/logs, never commit)
 /.playwright-mcp/
+
+# Private textbook sources and OCR output (copyrighted, family use only)
+/*.pdf
+toan6-ocr-work/
+docs/textbook-ingestion/ocr/

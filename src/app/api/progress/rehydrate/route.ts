@@ -1,25 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseClient } from "@/lib/supabaseClient";
-import type { Subject } from "@/types/curriculum";
-import type { RehydratedAttempt } from "@/types/progressSync";
-
-interface LessonHistoryRow {
-  lesson_id: string;
-  lesson_date: string;
-  subject: string;
-  topic: string;
-  quiz_correct: number | null;
-  quiz_total: number | null;
-  flashcards_reviewed: number;
-  duration_minutes: number;
-  video_watch_pct: number | null;
-  visual_model_opened: boolean | null;
-  is_on_schedule: boolean | null;
-  parent_signed_off: boolean;
-  answers: Record<string, string> | null;
-  scratchpad_png: string | null;
-  signed_off_at: string;
-}
+import { isMissingColumnError } from "@/lib/supabaseSync";
+import {
+  LESSON_HISTORY_COLUMNS,
+  LESSON_HISTORY_COLUMNS_LEGACY,
+  rowToRehydratedAttempt,
+  type LessonHistoryRow,
+} from "@/lib/lessonHistoryRows";
 
 /**
  * Called once per login (see src/lib/useActiveStudent.ts) to recover a student's completed-lesson
@@ -41,33 +28,14 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const { data, error } = await supabase
-      .from("lesson_history")
-      .select(
-        "lesson_id, lesson_date, subject, topic, quiz_correct, quiz_total, flashcards_reviewed, duration_minutes, video_watch_pct, visual_model_opened, is_on_schedule, parent_signed_off, answers, scratchpad_png, signed_off_at"
-      )
-      .eq("student_id", studentId);
+    const query = (columns: string) => supabase.from("lesson_history").select(columns).eq("student_id", studentId);
+    let { data, error } = await query(LESSON_HISTORY_COLUMNS);
+    if (error && isMissingColumnError(error.message, "simulator_engaged")) {
+      ({ data, error } = await query(LESSON_HISTORY_COLUMNS_LEGACY));
+    }
     if (error) throw new Error(error.message);
 
-    const attempts: RehydratedAttempt[] = (data as LessonHistoryRow[]).map((row) => ({
-      lessonId: row.lesson_id,
-      dateISO: row.signed_off_at ?? `${row.lesson_date}T00:00:00.000Z`,
-      subject: row.subject as Subject,
-      topic: row.topic,
-      quiz:
-        row.quiz_correct != null && row.quiz_total != null
-          ? { correct: row.quiz_correct, total: row.quiz_total }
-          : null,
-      flashcardsReviewed: row.flashcards_reviewed,
-      durationMinutes: row.duration_minutes,
-      videoWatchPercent: row.video_watch_pct ?? undefined,
-      visualModelOpened: row.visual_model_opened ?? undefined,
-      onSchedule: row.is_on_schedule ?? undefined,
-      signedOff: row.parent_signed_off,
-      answers: row.answers ?? undefined,
-      scratchpadDataUrl: row.scratchpad_png ?? undefined,
-    }));
-
+    const attempts = ((data ?? []) as unknown as LessonHistoryRow[]).map(rowToRehydratedAttempt);
     return NextResponse.json({ success: true, attempts });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error rehydrating progress.";

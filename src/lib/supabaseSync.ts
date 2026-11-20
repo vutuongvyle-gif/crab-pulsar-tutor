@@ -11,6 +11,8 @@ export interface ProgressSyncPayload {
   durationMinutes: number;
   videoWatchPercent?: number;
   visualModelOpened?: boolean;
+  /** Unlock-gate telemetry; undefined when the lesson has no simulator gate. */
+  simulatorEngaged?: boolean;
   onSchedule?: boolean;
   answers?: Record<string, string>;
   scratchpadDataUrl?: string;
@@ -29,6 +31,15 @@ export interface ProgressSyncPayload {
   badges?: string[];
   performanceNotes?: string[];
   weakTopics?: string[];
+}
+
+/**
+ * True when PostgREST rejected a query because `column` is not in the table yet, i.e. the
+ * migration that adds it (see supabase/) has not been run on this project. Callers retry without
+ * the column so a pending migration never breaks the rest of the cloud mirror.
+ */
+export function isMissingColumnError(message: string | undefined, column: string): boolean {
+  return Boolean(message && message.includes(column));
 }
 
 export interface SyncResult {
@@ -61,6 +72,7 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
       duration_minutes: payload.durationMinutes,
       video_watch_pct: payload.videoWatchPercent ?? null,
       visual_model_opened: payload.visualModelOpened ?? null,
+      simulator_engaged: payload.simulatorEngaged ?? null,
       is_on_schedule: payload.onSchedule ?? null,
       parent_signed_off: parentSignedOff,
       answers: payload.answers ?? null,
@@ -79,21 +91,27 @@ export async function syncProgressToSupabase(payload: ProgressSyncPayload): Prom
       .maybeSingle();
     if (selectError) throw new Error(selectError.message);
 
-    if (existingRow) {
-      const { error: updateError } = await supabase
-        .from("lesson_history")
-        .update(historyFields)
-        .eq("id", existingRow.id);
-      if (updateError) throw new Error(updateError.message);
-    } else {
-      const { error: insertError } = await supabase.from("lesson_history").insert({
-        student_id: payload.studentId,
-        lesson_id: payload.lessonId,
-        lesson_date: lessonDate,
-        ...historyFields,
-      });
-      if (insertError) throw new Error(insertError.message);
+    const writeHistory = async (fields: Partial<typeof historyFields>) => {
+      if (existingRow) {
+        return (await supabase.from("lesson_history").update(fields).eq("id", existingRow.id)).error;
+      }
+      return (
+        await supabase.from("lesson_history").insert({
+          student_id: payload.studentId,
+          lesson_id: payload.lessonId,
+          lesson_date: lessonDate,
+          ...fields,
+        })
+      ).error;
+    };
+    let writeError = await writeHistory(historyFields);
+    if (writeError && isMissingColumnError(writeError.message, "simulator_engaged")) {
+      // supabase/add_simulator_engaged_2026-11-21.sql not run yet: keep syncing everything else.
+      const { simulator_engaged: _omitted, ...withoutSimulator } = historyFields;
+      void _omitted;
+      writeError = await writeHistory(withoutSimulator);
     }
+    if (writeError) throw new Error(writeError.message);
 
     // XP/streak/badges and the pedagogical memory ledger represent parent-confirmed stats — only
     // write them once sign-off has actually happened.

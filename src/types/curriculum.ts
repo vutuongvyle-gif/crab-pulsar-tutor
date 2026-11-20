@@ -373,6 +373,12 @@ export interface TextbookPractice {
   showScore?: boolean;
   /** Downloadable worksheets / answer keys, shown in a "Printable practice" section. */
   printables?: PrintableResource[];
+  /**
+   * One-page A4 Vietnam-curriculum question paper printed alongside the interactive practice
+   * (required for maths lessons, see section 7 of CLAUDE.md or AGENTS.md). Printed bilingually: the Vietnamese
+   * wording (`promptVi`) first with the English wording beneath it.
+   */
+  printableWorksheet?: Worksheet;
 }
 
 /** One problem on a printable A4 worksheet. */
@@ -386,11 +392,24 @@ export interface WorksheetProblem {
   /** Render an empty square grid box for diagrams/graphs instead of (or in addition to) lines. */
   graphBox?: boolean;
   bilingualTag?: GlossaryTerm;
+  /** Vietnamese-paper section: "mcq" = Phần I Trắc nghiệm, "written" = Phần II Tự luận. */
+  section?: "mcq" | "written";
+  /** Marks on the paper's 10-point scale. */
+  marks?: number;
+  /** Multiple-choice options printed under the prompt (mcq section). */
+  options?: string[];
+  /** Teacher-only model answer / marking note. Never rendered on the student's printed paper. */
+  answer?: string;
+  answerVi?: string;
 }
 
 export interface Worksheet {
   title: string;
   topicLabel: string;
+  /** Time allowed in minutes, printed in the header of a Vietnamese-style paper. */
+  timeMinutes?: number;
+  /** Total marks (the Vietnamese 10-point scale). */
+  totalMarks?: number;
   instructions: string;
   instructionsVi?: string;
   problems: WorksheetProblem[];
@@ -468,4 +487,11 @@ export interface Lesson {
   externalResources?: { label: string; url: string; description?: string }[];
   /** When true, each externalResources item gets a tick box and the Concept Check stays locked until all are ticked. */
   requireResources?: boolean;
+  /**
+   * When true, the Concept Check also stays locked until the student has engaged with this lesson's
+   * simulator (`virtualLab` iframe reports interaction; an external `simulator` needs opening plus
+   * every task ticked). Set it on every lesson that has a simulator and has been brought up to the
+   * curriculum-rules standard (CLAUDE.md / AGENTS.md). See src/lib/unlockGate.ts.
+   */
+  requireSimulator?: boolean;
 }

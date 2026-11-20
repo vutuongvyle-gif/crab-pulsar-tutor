@@ -14,6 +14,8 @@ export interface LessonAttempt {
   videoWatchPercent?: number;
   /** Whether the lesson's interactive visual model was viewed this session. */
   visualModelOpened?: boolean;
+  /** Whether the student engaged with the lesson's simulator (only set for lessons that require it). */
+  simulatorEngaged?: boolean;
   /** True when the lesson's scheduled day matches the real-world weekday it was completed on. */
   onSchedule?: boolean;
   /** Set once a parent has confirmed this attempt via PIN (session or dashboard sign-off). */

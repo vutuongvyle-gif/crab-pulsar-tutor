@@ -23,7 +23,7 @@ export default function PrintableBankExercises({
   });
 
   return (
-    <div className="hidden print:block print:w-[210mm] print:min-h-[297mm] print:p-8 bg-white text-black">
+    <div data-print-id="bank" className="hidden print:block print:w-[210mm] print:min-h-[297mm] print:p-8 bg-white text-black">
       <header className="mb-4 flex items-start justify-between border-b-2 border-black pb-3">
         <div>
           <p className="text-lg font-bold tracking-tight">Crab Pulsar Academy</p>

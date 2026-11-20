@@ -22,6 +22,7 @@ import CountdownTimer from "./CountdownTimer";
 import TextAnswerField from "./TextAnswerField";
 import WorksheetA4 from "./WorksheetA4";
 import PrintableWorksheet from "./PrintableWorksheet";
+import VietnamPaper from "./VietnamPaper";
 import PrintableBankExercises from "./PrintableBankExercises";
 import PrintWorksheetButton from "./PrintWorksheetButton";
 import GradedExerciseField from "./GradedExerciseField";
@@ -54,6 +55,7 @@ import { extractYouTubeId } from "@/lib/youtube";
 import { clipAnswer, clipPrompt, type LessonReport, type ReportItem } from "@/lib/lessonReport";
 import { clearLessonDraft, loadLessonDraft, saveLessonDraft, type LessonDraft } from "@/lib/lessonDraft";
 import { getBankExercisesForLesson, splitBankExercises } from "@/lib/bankExercises";
+import { canStartConceptCheck, missingRequirements } from "@/lib/unlockGate";
 import type { Lesson } from "@/types/curriculum";
 import type { LessonAttempt } from "@/types/progress";
 import type { TutorIntroResponseBody } from "@/types/tutor";
@@ -143,6 +145,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const [graded, setGraded] = useState<NonNullable<LessonDraft["graded"]>>(draft?.graded ?? {});
   const [answers, setAnswers] = useState<Record<string, string>>(draft?.answers ?? {});
   const [resourcesDone, setResourcesDone] = useState<Set<string>>(new Set(draft?.resourcesDone ?? []));
+  const [simulatorEngaged, setSimulatorEngaged] = useState(Boolean(draft?.simulatorEngaged));
   const [videoInitial] = useState(() => ({
     maxReached: draft?.videoMax ?? { en: 0, vi: 0 },
     watched: draft?.videoWatchedByLang ?? { en: false, vi: false },
@@ -261,6 +264,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
       graded,
       resourcesDone: [...resourcesDone],
       videoWatched,
+      simulatorEngaged,
       videoPercent: videoWatchPercentRef.current,
       videoMax: videoStateRef.current.maxReached,
       videoWatchedByLang: videoStateRef.current.watched,
@@ -273,7 +277,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   });
   useEffect(() => {
     latestRef.current();
-  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, resourcesDone, finished, priorAttempt]);
+  }, [stage, mcSelected, mcCorrect, reviewedCards, flashcardIndex, answers, graded, videoWatched, simulatorEngaged, resourcesDone, finished, priorAttempt]);
   useEffect(() => {
     // Also flush when the tab is hidden / closed, so the last few seconds of work aren't lost.
     const flush = () => latestRef.current();
@@ -293,6 +297,21 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   const gateResources = Boolean(lesson.requireResources) && resources.length > 0;
   const resourcesComplete =
     !gateResources || Boolean(priorAttempt) || resources.every((r) => resourcesDone.has(r.url));
+  // A simulator only gates the Concept Check on lessons flagged `requireSimulator` that actually
+  // have one the student can use (a built-in lab, or an external simulator with a real URL).
+  const simulatorRequired =
+    Boolean(lesson.requireSimulator) &&
+    Boolean(lesson.virtualLab || (lesson.simulator?.kind === "external" && lesson.simulator.url));
+  const gateInputs = {
+    hasVideo,
+    videoWatched,
+    simulatorRequired,
+    simulatorEngaged,
+    resourcesComplete: resourcesComplete || !gateResources,
+    completedBefore: Boolean(priorAttempt),
+  };
+  const conceptCheckUnlocked = canStartConceptCheck(gateInputs);
+  const gateMissing = missingRequirements(gateInputs);
   function toggleResource(url: string) {
     setResourcesDone((prev) => {
       const next = new Set(prev);
@@ -405,6 +424,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
       // undefined (not 0) when there is no trackable video, so dashboards skip it in watch averages.
       videoWatchPercent: hasVideo ? videoWatchPercentRef.current : undefined,
       visualModelOpened: visualModelOpenedRef.current,
+      simulatorEngaged: simulatorRequired ? simulatorEngaged : undefined,
       onSchedule,
       // No parent PIN sign-off any more — finishing is the confirmation.
       signedOff: true,
@@ -434,6 +454,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
         durationMinutes: newAttempt.durationMinutes,
         videoWatchPercent: newAttempt.videoWatchPercent,
         visualModelOpened: newAttempt.visualModelOpened,
+        simulatorEngaged: newAttempt.simulatorEngaged,
         onSchedule: newAttempt.onSchedule,
         answers: newAttempt.answers,
         scratchpadDataUrl: newAttempt.scratchpadDataUrl,
@@ -602,7 +623,14 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
               <BookMarked className="h-4 w-4 text-sky-600" /> {t("lessonVisualModel")}
             </p>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">{visualModel.description}</p>
+            <div className="text-sm leading-relaxed text-slate-600">
+              {/* Line by line: MathText renders $...$ as KaTeX but collapses newlines. */}
+              {visualModel.description.split("\n").map((line, i) => (
+                <span key={i} className="block min-h-[1em]">
+                  <MathText text={line} />
+                </span>
+              ))}
+            </div>
             {visualModel.images && visualModel.images.length > 0 && (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {visualModel.images.map((image) => (
@@ -682,11 +710,19 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           </div>
           )}
 
-          {displayLesson.virtualLab && <VirtualLabSection lab={displayLesson.virtualLab} locale={locale} />}
+          {displayLesson.virtualLab && (
+            <VirtualLabSection lab={displayLesson.virtualLab} locale={locale} onEngaged={() => setSimulatorEngaged(true)} />
+          )}
 
           {!hasMediaCards && displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
 
-          {lesson.simulator && <SimulatorCard simulator={lesson.simulator} locale={locale} />}
+          {lesson.simulator && (
+            <SimulatorCard
+              simulator={lesson.simulator}
+              locale={locale}
+              onEngaged={lesson.requireSimulator ? () => setSimulatorEngaged(true) : undefined}
+            />
+          )}
 
           {lesson.links?.map((link) => (
             <a
@@ -768,27 +804,41 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             stage={STAGE_LABEL_EN.intro}
           />
 
+          {!conceptCheckUnlocked && (
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700" role="status">
+              <p className="mb-1 font-semibold">{t("lessonGateTitle")}</p>
+              <ul className="space-y-1">
+                {(
+                  [
+                    ["video", t("lessonGateVideo").replace("{pct}", String(videoWatchThreshold))],
+                    ["simulator", t("lessonGateSimulator")],
+                    ["resources", t("lessonGateResources")],
+                  ] as const
+                )
+                  .filter(([key]) => gateMissing.includes(key))
+                  .map(([key, label]) => (
+                    <li key={key} className="flex items-center gap-2">
+                      <Lock className="h-3.5 w-3.5 text-slate-400" aria-hidden /> {label}
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
+
           <button
             type="button"
             onClick={() => goTo("concept-check")}
-            disabled={!videoWatched || !resourcesComplete}
-            title={
-              !videoWatched
-                ? `Watch at least ${videoWatchThreshold}% of the video above to unlock this step`
-                : !resourcesComplete
-                  ? "Tick every item in Go further (free resources) to unlock this step"
-                  : undefined
-            }
+            disabled={!conceptCheckUnlocked}
+            title={conceptCheckUnlocked ? undefined : t("lessonGateLocked")}
             className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300"
           >
-            {videoWatched && resourcesComplete ? (
+            {conceptCheckUnlocked ? (
               <>
                 {t("lessonReadyForQuiz")} <ArrowRight className="h-4 w-4" />
               </>
             ) : (
               <>
-                <Lock className="h-4 w-4" />{" "}
-                {videoWatched ? "Tick every Go further item to continue" : t("lessonWatchVideoFirst")}
+                <Lock className="h-4 w-4" /> {t("lessonGateLocked")}
               </>
             )}
           </button>
@@ -966,6 +1016,30 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             </div>
           )}
 
+          {/* One-page A4 Vietnam-curriculum question paper (maths lessons). Printed alone via target="paper". */}
+          {displayLesson.practice.kind === "textbook" && displayLesson.practice.printableWorksheet && (
+            <>
+              <div className="print:hidden space-y-3">
+                <div className="flex items-center justify-between">
+                  <p className="flex items-center gap-2 font-semibold text-slate-800">
+                    <NotebookPen className="h-4 w-4 text-sky-600" /> {t("printableTestTitle")}
+                  </p>
+                  <PrintWorksheetButton target="paper" />
+                </div>
+                <VietnamPaper
+                  mode="screen"
+                  worksheet={displayLesson.practice.printableWorksheet}
+                  studentName={activeStudent.name}
+                />
+              </div>
+              <VietnamPaper
+                mode="print"
+                worksheet={displayLesson.practice.printableWorksheet}
+                studentName={activeStudent.name}
+              />
+            </>
+          )}
+
           {practiceBankExercises.length > 0 && (
             <div className="print:hidden space-y-3">
               <p className="font-semibold text-slate-800">{t("lessonExtraPracticeTitle")}</p>
@@ -990,7 +1064,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                 <p className="text-sm text-slate-600">
                   <strong>{printBankExercises.length}</strong> {t("lessonBankExercisesPrintIntro")}
                 </p>
-                <PrintWorksheetButton label={t("printMorePractice")} />
+                <PrintWorksheetButton label={t("printMorePractice")} target="bank" />
               </div>
               <PrintableBankExercises exercises={printBankExercises} studentName={activeStudent.name} />
             </>

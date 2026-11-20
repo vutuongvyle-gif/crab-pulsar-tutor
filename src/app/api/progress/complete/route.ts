@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
     durationMinutes: body.durationMinutes,
     videoWatchPercent: body.videoWatchPercent,
     visualModelOpened: body.visualModelOpened,
+    simulatorEngaged: body.simulatorEngaged,
     onSchedule: body.onSchedule,
     answers: body.answers,
     scratchpadDataUrl: body.scratchpadDataUrl,

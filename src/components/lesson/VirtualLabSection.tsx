@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, FlaskConical, Maximize2, Rocket } from "lucide-react";
+import MathText from "@/components/MathText";
 import { translate } from "@/lib/i18n";
 import { virtualLabUrl } from "@/lib/virtualLab";
 import type { VirtualLab } from "@/types/curriculum";
@@ -15,10 +16,32 @@ const FRAME_BORDERS = 2;
  * language when the Language Switcher changes), its missions (tasks only — the expected results
  * are teacher-only), and extension simulators. Expects an already-localized lab (localizeLesson).
  */
-export default function VirtualLabSection({ lab, locale }: { lab: VirtualLab; locale: Locale }) {
+export default function VirtualLabSection({
+  lab,
+  locale,
+  onEngaged,
+}: {
+  lab: VirtualLab;
+  locale: Locale;
+  /** Called once the lab reports real interaction (it posts `{ type: "sim-engaged" }` to its parent). */
+  onEngaged?: () => void;
+}) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(MIN_HEIGHT);
   const src = virtualLabUrl(lab, locale);
+
+  // The lab is a same-origin page that tells us when the student has really used it. Only trust
+  // messages that come from our own iframe, on our own origin.
+  useEffect(() => {
+    if (!onEngaged) return;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== frameRef.current?.contentWindow) return;
+      if (event.data && typeof event.data === "object" && event.data.type === "sim-engaged") onEngaged();
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [onEngaged]);
 
   // The lab is same-origin, so the frame can grow to fit it instead of scrolling inside the page.
   // If its document can't be read for any reason, the frame just keeps MIN_HEIGHT and scrolls.
@@ -83,7 +106,9 @@ export default function VirtualLabSection({ lab, locale }: { lab: VirtualLab; lo
         <h3 className="mb-2 font-semibold text-slate-800">{translate("virtualLabMissions", locale)}</h3>
         <ol className="list-inside list-decimal space-y-1.5 text-sm text-slate-700">
           {lab.missions.map((m) => (
-            <li key={m.id}>{m.task}</li>
+            <li key={m.id}>
+              <MathText text={m.task} />
+            </li>
           ))}
         </ol>
         {lab.assumptions && <p className="mt-3 text-xs text-slate-600">{lab.assumptions}</p>}

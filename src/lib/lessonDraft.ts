@@ -18,6 +18,8 @@ export interface LessonDraft {
   /** URLs of "Go further" resources the student has ticked off (lessons with requireResources). */
   resourcesDone?: string[];
   videoWatched: boolean;
+  /** The student engaged with the lesson's simulator (see src/lib/unlockGate.ts). */
+  simulatorEngaged?: boolean;
   videoPercent: number;
   /** Furthest second reached per language, and whether each language counted as "watched". */
   videoMax: { en: number; vi: number };

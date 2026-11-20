@@ -3,6 +3,8 @@ import { getSupabaseClient } from "@/lib/supabaseClient";
 import { isValidParentPin } from "@/lib/parentAuth";
 import { generateRoadblockSummary } from "@/lib/gemini";
 import { groupChatRowsBySession } from "@/lib/chatSync";
+import { isMissingColumnError } from "@/lib/supabaseSync";
+import { percentTrue } from "@/lib/lessonHistoryRows";
 import type { AnalyticsKpis, DayActivity, ParentAnalyticsRequestBody } from "@/types/parent";
 
 const LOOKBACK_DAYS = 7;
@@ -21,6 +23,8 @@ interface LessonHistoryRow {
   quiz_correct?: number | null;
   quiz_total?: number | null;
   duration_minutes?: number | null;
+  /** Absent until supabase/add_simulator_engaged_2026-11-21.sql has been run. */
+  simulator_engaged?: boolean | null;
 }
 
 /** Resolve a row's calendar day, tolerating a missing/null `lesson_date`. */
@@ -43,6 +47,7 @@ function fallbackPayload() {
       lastActive: null,
       avgVideoWatch: 0,
       visualEngagement: 0,
+      simulatorEngagement: 0,
       latestQuizAccuracy: 0,
     },
     activity7Days: [],
@@ -91,12 +96,15 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const [historyRes, chatRes] = await Promise.all([
+    const historyColumns = "id, student_id, lesson_date, signed_off_at, video_watch_pct, quiz_correct, quiz_total, duration_minutes";
+    const historyQuery = (columns: string) =>
       supabase
         .from("lesson_history")
-        .select("id, student_id, lesson_date, signed_off_at, video_watch_pct, quiz_correct, quiz_total, duration_minutes")
+        .select(columns)
         .eq("student_id", body.studentId)
-        .order("signed_off_at", { ascending: false }),
+        .order("signed_off_at", { ascending: false });
+    const [firstHistoryRes, chatRes] = await Promise.all([
+      historyQuery(`${historyColumns}, simulator_engaged`),
       supabase
         .from("chat_messages")
         .select("session_id, lesson_id, role, content, created_at")
@@ -104,6 +112,12 @@ export async function POST(req: NextRequest) {
         .order("created_at", { ascending: false })
         .limit(MAX_CHAT_ROWS),
     ]);
+
+    let historyRes = firstHistoryRes;
+    // simulator_engaged migration not run yet: fall back to the older column set.
+    if (historyRes.error && isMissingColumnError(historyRes.error.message, "simulator_engaged")) {
+      historyRes = await historyQuery(historyColumns);
+    }
 
     // Telemetry tables/columns may be missing or empty — degrade gracefully rather than 502.
     if (historyRes.error) {
@@ -114,7 +128,7 @@ export async function POST(req: NextRequest) {
       console.error("[parent/analytics] chat_messages query failed:", chatRes.error.message);
     }
 
-    const history = (historyRes.data ?? []) as LessonHistoryRow[];
+    const history = (historyRes.data ?? []) as unknown as LessonHistoryRow[];
     const chatRowsDesc = (chatRes.error ? [] : (chatRes.data ?? [])) as ChatMessageRow[];
 
     // --- KPIs ---------------------------------------------------------------------------------
@@ -141,12 +155,14 @@ export async function POST(req: NextRequest) {
       onSchedule: null,
       avgVideoWatchPercent,
       visualEngagementPercent: null,
+      simulatorEngagementPercent: percentTrue(history.map((h) => h.simulator_engaged)),
       latestQuizAccuracyPercent,
     };
 
     const telemetry = history.map((row) => ({
       lessonDate: resolveLessonDate(row),
       videoWatchPercent: row.video_watch_pct ?? null,
+      simulatorEngaged: row.simulator_engaged ?? null,
       quizAccuracy: quizAccuracyPercent(row),
     }));
 
