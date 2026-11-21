@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tense Detective</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--past:#7c3aed;--pres:#0891b2;--fut:#c2410c;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1rem;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.95rem;font-family:inherit}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button.primary{background:var(--ink);color:#fff}
+.passage{font-size:1.15rem;line-height:2.1;margin:6px 0}
+.verb{display:inline-block;border:2px dashed var(--mut);border-radius:8px;padding:0 6px;margin:0 1px;min-height:0;font-size:1.1rem;font-weight:700;line-height:1.6;background:#fff}
+.verb.fixed{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.verb.sel{outline:3px solid #f59e0b}
+.panel{margin-top:8px;padding:10px;border-radius:10px;background:#f1f5f9;border:1.5px solid var(--line)}
+.panel[hidden]{display:none}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+svg{width:100%;height:auto;display:block}
+.legend{font-size:.82rem;color:var(--mut);margin-top:4px}
+.progress{font-size:.85rem;color:var(--mut)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Tense Detective</h1>
+<p class="intro">Every passage has a main time frame. Find the verbs that jump to another time for no reason, and fix them. Careful: some tense changes are correct, because the time really changes.</p>
+
+<section class="card" aria-labelledby="h1x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h1x">Passage <span id="pNum"></span></h2>
+  <span class="progress" id="progress"></span>
+ </div>
+ <p class="passage" id="passage"></p>
+ <h2>Step 1. What is the main time frame?</h2>
+ <div class="row" role="group" aria-label="Main time frame" id="frames">
+  <button data-f="past">Past</button><button data-f="present">Present</button><button data-f="future">Future</button>
+ </div>
+ <div class="msg" id="frameMsg" aria-live="polite"></div>
+ <h2 style="margin-top:10px">Step 2. Tap a verb to check it</h2>
+ <div class="panel" id="panel" hidden>
+  <div id="panelText"></div>
+  <div class="row" id="choices" style="margin-top:8px"></div>
+ </div>
+ <div class="msg" id="verbMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px">
+  <button class="primary" id="check">Check the passage</button>
+  <button id="next">Next passage</button>
+ </div>
+ <div class="msg" id="checkMsg" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-labelledby="h_tl">
+ <h2 id="h_tl">Timeline: when does each verb happen?</h2>
+ <svg viewBox="0 0 640 150" role="img" aria-labelledby="tlDesc"><desc id="tlDesc">Each verb in the passage is placed on a past, now, future timeline.</desc><g id="tl"></g></svg>
+ <p class="legend">Far left = "past of the past" (past perfect, e.g. <i>had left</i>). Verbs that sit apart from the others for no reason are tense shifts.</p>
+</section>
+</div>
+<script>
+// tense: "pastperf" | "past" | "present" | "future". A verb with `fix` is a real error; `options`
+// lists the forms the student can choose (the first wrong-looking ones are common mistakes).
+const PASSAGES=[
+ {frame:"past",parts:["Last Saturday, Mia ",{w:"went",t:"past"}," to the beach. She ",{w:"swims",t:"present",fix:"swam",options:["swam","swum","is swimming"]}," in the sea and ",{w:"built",t:"past"}," a sandcastle. Then she ",{w:"eats",t:"present",fix:"ate",options:["eaten","ate","is eating"]}," an ice cream."],
+  why:"The time word \"Last Saturday\" sets the past, so every action is past: swam, built, ate."},
+ {frame:"past",parts:["Yesterday I ",{w:"finished",t:"past"}," my assignment, and today I ",{w:"start",t:"present",fix:"started",options:["will start","started","starting"]}," a new one."],
+  why:"From the video: both events are already over, so both use the simple past, even though one happened today."},
+ {frame:"present",parts:["Paul ",{w:"is",t:"present"}," very proud of his results, which he ",{w:"worked",t:"past"}," very hard for."],
+  why:"No error. Paul is proud NOW because he worked hard BEFORE. The tense changes because the time really changes (from the video)."},
+ {frame:"present",parts:["Every morning, Tama ",{w:"wakes",t:"present"}," up at seven. He ",{w:"ate",t:"past",fix:"eats",options:["eats","eaten","will eat"]}," breakfast and ",{w:"catches",t:"present"}," the bus. The bus ",{w:"was",t:"past",fix:"is",options:["were","is","be"]}," always late."],
+  why:"\"Every morning\" describes a habit, which uses the present: wakes, eats, catches, is."},
+ {frame:"past",parts:["As Debbie ",{w:"was walking",t:"past"}," to university, she ",{w:"dropped",t:"past"}," her books."],
+  why:"No error. Both verbs are past: \"was walking\" is the long action and \"dropped\" is the short action that happened during it (from the video)."},
+ {frame:"past",parts:["We ",{w:"missed",t:"past"}," our flight. The plane ",{w:"left",t:"past",fix:"had left",options:["leaves","had left","was leaving"]}," when we ",{w:"got",t:"past"}," to the airport."],
+  why:"With \"left\" it sounds as if the plane left at the same moment we arrived. It left first: that is the \"past of the past\", so it takes the past perfect, \"had left\" (from the video)."},
+ {frame:"present",parts:["Our class ",{w:"visits",t:"present"}," the museum every term. We ",{w:"look",t:"present"}," at the old maps, and the guide ",{w:"told",t:"past",fix:"tells",options:["tells","telling","will told"]}," us stories."],
+  why:"\"Every term\" is a habit in the present: visits, look, tells."},
+ {frame:"future",parts:["Tomorrow our class ",{w:"will plant",t:"future"}," trees at school. Everyone ",{w:"brought",t:"past",fix:"will bring",options:["brings","will bring","bringed"]}," a spade, and we ",{w:"will water",t:"future"}," the seedlings."],
+  why:"\"Tomorrow\" sets the future, so every action uses will: will plant, will bring, will water."}
+];
+const NAMES={pastperf:"past perfect (past of the past)",past:"past",present:"present",future:"future"};
+const $=id=>document.getElementById(id);
+let idx=0,state=null,selected=null;
+let interactions=0,engagedSent=false;
+function engage(){interactions++;if(interactions>=5&&!engagedSent){engagedSent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+function tenseOf(f){return f==="had left"?"pastperf":/^will /.test(f)?"future":["swam","started","ate"].includes(f)?"past":"present";}
+function load(i){
+  idx=i;selected=null;
+  const p=PASSAGES[i];
+  state={frame:null,verbs:p.parts.filter(x=>typeof x!=="string").map(v=>({...v,cur:v.w,curT:v.t,fixed:false}))};
+  $("pNum").textContent=(i+1)+" of "+PASSAGES.length;
+  $("progress").textContent="";
+  ["frameMsg","verbMsg","checkMsg"].forEach(k=>{$(k).textContent="";$(k).className="msg";});
+  document.querySelectorAll("#frames button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("panel").hidden=true;
+  render();
+}
+function render(){
+  const p=PASSAGES[idx];let k=0;
+  $("passage").innerHTML=p.parts.map(x=>{if(typeof x==="string")return x;const v=state.verbs[k];const i=k++;return '<button class="verb'+(v.fixed?" fixed":"")+(selected===i?" sel":"")+'" data-i="'+i+'">'+v.cur+'</button>';}).join("");
+  document.querySelectorAll("#passage .verb").forEach(b=>b.addEventListener("click",()=>openVerb(+b.dataset.i)));
+  drawTimeline();
+}
+function openVerb(i){
+  selected=i;const v=state.verbs[i];
+  $("panelText").innerHTML='<b>'+v.cur+'</b> is <b>'+NAMES[v.curT]+'</b>. Does it fit, or should it change?';
+  const opts=v.fix?v.options:[];
+  const choices=['<button data-c="keep">It fits</button>'].concat(opts.map(o=>'<button data-c="'+o+'">Change to "'+o+'"</button>'));
+  if(!v.fix)choices.push('<button data-c="other">Change it</button>');
+  $("choices").innerHTML=choices.join("");
+  document.querySelectorAll("#choices button").forEach(b=>b.addEventListener("click",()=>choose(i,b.dataset.c)));
+  $("panel").hidden=false;$("verbMsg").textContent="";
+  render();
+}
+function choose(i,c){
+  const v=state.verbs[i],m=$("verbMsg");engage();
+  if(!v.fix){
+    if(c==="keep"){m.textContent="Right: \""+v.cur+"\" already fits this passage.";m.className="msg ok";}
+    else{m.textContent="\""+v.cur+"\" already fits. Changing it would create a shift.";m.className="msg bad";}
+  }else if(v.fixed){
+    m.textContent="Already fixed.";m.className="msg ok";
+  }else if(c==="keep"){
+    m.textContent="Look again: does \""+v.cur+"\" happen at the same time as the other actions?";m.className="msg bad";
+  }else if(c===v.fix){
+    v.cur=c;v.curT=tenseOf(c);v.fixed=true;m.textContent="Fixed: \""+c+"\" now matches the time frame.";m.className="msg ok";
+  }else{
+    m.textContent="\""+c+"\" is not right here. Try another form.";m.className="msg bad";
+  }
+  $("panel").hidden=true;selected=null;render();
+}
+function drawTimeline(){
+  const zones=[{k:"pastperf",x:20,w:120,label:"Past of the past",c:"#ede9fe"},{k:"past",x:145,w:190,label:"Past",c:"#f5f3ff"},{k:"present",x:340,w:130,label:"Now",c:"#ecfeff"},{k:"future",x:475,w:145,label:"Future",c:"#fff7ed"}];
+  const col={pastperf:"#5b21b6",past:"#7c3aed",present:"#0891b2",future:"#c2410c"};
+  let s="";
+  zones.forEach(z=>{s+='<rect x="'+z.x+'" y="10" width="'+z.w+'" height="130" rx="8" fill="'+z.c+'"/><text x="'+(z.x+z.w/2)+'" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">'+z.label+'</text>';});
+  s+='<line x1="20" y1="120" x2="620" y2="120" stroke="#0f172a" stroke-width="2"/><polygon points="620,114 632,120 620,126" fill="#0f172a"/>';
+  const counts={};
+  state.verbs.forEach(v=>{const z=zones.find(q=>q.k===v.curT);counts[v.curT]=(counts[v.curT]||0)+1;const n=counts[v.curT];const y=40+n*20;const x=z.x+z.w/2;
+    s+='<circle cx="'+x+'" cy="120" r="5" fill="'+col[v.curT]+'"/><text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+col[v.curT]+'">'+v.cur+'</text>';});
+  $("tl").innerHTML=s;
+}
+document.querySelectorAll("#frames button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#frames button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  state.frame=b.dataset.f;engage();const p=PASSAGES[idx],m=$("frameMsg");
+  if(state.frame===p.frame){m.textContent="Yes: the main time frame is "+p.frame+".";m.className="msg ok";}
+  else{m.textContent="Not quite. Look for time words such as yesterday, every morning or tomorrow, and at most of the verbs.";m.className="msg bad";}
+}));
+$("check").addEventListener("click",()=>{
+  engage();const p=PASSAGES[idx],left=state.verbs.filter(v=>v.fix&&!v.fixed).length,m=$("checkMsg");
+  if(left===0){m.textContent="Passage correct. "+p.why;m.className="msg ok";}
+  else{m.textContent=left===1?"1 verb still jumps to the wrong time.":left+" verbs still jump to the wrong time.";m.className="msg bad";}
+});
+$("next").addEventListener("click",()=>{engage();load((idx+1)%PASSAGES.length);});
+load(0);
+</script>
+</body>
+</html>

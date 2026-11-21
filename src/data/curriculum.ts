@@ -1,6 +1,7 @@
 import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types/curriculum";
 import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
 import { W6_SUN_STANDARD, W6_THU_STANDARD, W6_WED_STANDARD } from "./week6Geometry";
+import { W6_SAT_ENGLISH, W6_TUE_ENGLISH } from "./week6English";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
 import { W7_SUN_STANDARD, W7_THU_STANDARD, W7_WED_STANDARD } from "./week7Quadrilaterals";
@@ -4831,67 +4832,252 @@ const WEEK6_LESSONS: Lesson[] = [
       "Spot an unintended shift in verb tense within a passage.",
       "Rewrite a passage so that verb tense stays consistent throughout.",
     ],
+    // The University of Notre Dame Australia "Verb tense consistency", checked 2026-11-21 on the
+    // YouTube watch page: 5:04 (304 s), 11,462 views, embeddable, Education. English only (no VI).
     video: {
-      title: "Coming soon",
-      videoUrlEn: "",
+      title: "Verb tense consistency (The University of Notre Dame Australia)",
+      videoUrlEn: "tpPVWcwWobo",
       videoUrlVi: "",
-      durationMinutes: 0,
+      durationMinutes: 5,
     },
+    requireSimulator: true,
+    virtualLab: {
+      src: "/sims/tense-consistency.html",
+      missions: [
+        {
+          id: "w6-mon-sim-1",
+          task: "Do passages 1 and 2. For each one, choose the main time frame, then fix every verb that jumps to another time. Watch the verbs move on the timeline.",
+          expected: "Passage 1 is past: swims → swam, eats → ate. Passage 2 is past: start → started (both events are over, as in the video).",
+        },
+        {
+          id: "w6-mon-sim-2",
+          task: "Passages 3 and 5 both change tense. Check every verb and decide whether the change is a mistake.",
+          expected: "Neither has an error. Paul is proud now because he worked hard before; \"was walking\" (long action) and \"dropped\" (short action) are both past.",
+        },
+        {
+          id: "w6-mon-sim-3",
+          task: "In passage 6, where does \"left\" sit on the timeline before and after you fix it? Why does it move?",
+          expected: "It moves from Past to \"Past of the past\" as \"had left\", because the plane left before we got to the airport.",
+        },
+      ],
+      extensions: [],
+    },
+    teacherResources: [
+      {
+        platform: "YouTube · The University of Notre Dame Australia",
+        title: "Verb tense consistency",
+        url: "https://www.youtube.com/watch?v=tpPVWcwWobo",
+        note:
+          "Requested by the parent. Checked 2026-11-21: 5:04, 11,462 views, oEmbed 200, playable in embeds. Transcript read in full: 01:03 use one main tense and do not change it if the time frame does not change (\"Yesterday I finished my assignment and today I started a new one\"); 01:43 change tense to show a real change in time (\"Paul is very proud of his results, which he worked very hard for\"); 02:10 past perfect as the \"past of the past\" (\"The plane had already left when we got to the airport\"); 03:17 second and third conditionals (beyond Year 7, not assessed here); 04:08 past continuous with simple past (\"As Debbie was walking to university, she dropped her books\"). Below the app's 50K-view badge threshold, so no \"Verified\" badge.",
+      },
+    ],
     visualModel: {
       description:
-        "Verb tense tells us when an action happens: past (\"walked\"), present (\"walks\"), or future (\"will walk\"). A tense shift happens when a passage switches tense without the time frame actually changing, e.g. \"She walked to the shop and buys some milk\" mixes past (\"walked\") with present (\"buys\"). To fix it, decide the time frame and make every verb match: \"She walked to the shop and bought some milk.\"",
+        "Verb tense tells us when an action happens: past (\"walked\"), present (\"walks\"), or future (\"will walk\"). Pick one main tense for a piece of writing and keep it while the time frame stays the same: \"She walked to the shop and buys some milk\" should be \"She walked to the shop and bought some milk.\"\nChange tense only when the time really changes: \"Paul is proud of his results, which he worked hard for\" (proud now, worked before). Use the past perfect for the \"past of the past\": \"The plane had already left when we got to the airport.\"",
       glossary: [
         { en: "verb tense", vi: "", note: "the form of a verb that shows when an action happens: past, present, or future" },
+        { en: "main tense", vi: "", note: "the one tense a piece of writing is mostly written in" },
         { en: "tense shift", vi: "", note: "an unintended change from one verb tense to another within the same passage" },
         { en: "tense consistency", vi: "", note: "keeping the same verb tense throughout a passage unless the time frame genuinely changes" },
+        { en: "past perfect", vi: "", note: "had + past participle (had left): an action that happened before another past action" },
       ],
     },
     conceptCheck: {
       multipleChoice: [
         {
           id: "w6-mon-verb-tense-consistency-mc-1",
-          prompt: "Which sentence has a tense shift error?",
-          options: ["She walked to the shop and bought some milk.", "She walked to the shop and buys some milk.", "She walks to the shop and buys some milk.", "She will walk to the shop and will buy some milk."],
-          correctIndex: 1,
-          explanation: "\"Walked\" is past tense but \"buys\" is present tense — the two verbs should match.",
+          prompt: "The video says to use one main tense. When should you NOT change tense?",
+          options: [
+            "When the time frame stays the same",
+            "When the time frame really changes",
+            "When one past event happened before another",
+            "When a short action happens during a longer one",
+          ],
+          correctIndex: 0,
+          explanation: "Keep your main tense while the time frame stays the same. The other three are the cases where the video says a change is needed.",
+          hint: "Think about the rule the video gives before its examples.",
+          teacherNote: "Choosing any other option shows the student has the rule backwards: those are the video's reasons TO change tense.",
         },
         {
           id: "w6-mon-verb-tense-consistency-mc-2",
-          prompt: "Fix the tense shift in: 'He opens the door and walked inside.'",
-          options: ["He opens the door and walks inside.", "He opened the door and walked inside.", "He opens the door and will walk inside.", "He open the door and walked inside."],
+          prompt: "From the video: \"Yesterday I finished my assignment, and today I ___ a new one.\" Which verb keeps the tense consistent?",
+          options: ["start", "started", "will start", "am starting"],
           correctIndex: 1,
-          explanation: "Both verbs should be past tense to match: \"opened\" and \"walked.\"",
+          explanation: "Both events are already over, so both use the simple past: finished, started. \"Today\" does not force the present.",
+          hint: "Has the second event already happened?",
+          teacherNote: "\"start\" shows the student matched the word \"today\" instead of asking whether the action is finished.",
         },
         {
           id: "w6-mon-verb-tense-consistency-mc-3",
-          prompt: "Which passage keeps a consistent tense throughout?",
-          options: ["Yesterday, I finish my homework and watch TV.", "Yesterday, I finished my homework and watched TV.", "Yesterday, I finish my homework and watched TV.", "Yesterday, I will finish my homework and watched TV."],
+          prompt: "Which sentence makes it clear that the plane left BEFORE we arrived?",
+          options: [
+            "The plane left when we got to the airport.",
+            "The plane had already left when we got to the airport.",
+            "The plane leaves when we got to the airport.",
+            "The plane was leaving when we get to the airport.",
+          ],
           correctIndex: 1,
-          explanation: "Both verbs are past tense, matching the time word \"Yesterday.\"",
+          explanation: "\"Had left\" is the past perfect, the \"past of the past\": it shows the plane left first. \"Left ... got\" sounds as if both happened at the same moment.",
+          hint: "Which verb form did the video call the past of the past?",
+          teacherNote: "Choosing \"The plane left when we got...\" means the student has not yet seen why the video adds \"had\".",
         },
         {
           id: "w6-mon-verb-tense-consistency-mc-4",
           prompt: "In 'While she was cooking dinner, the phone rings,' which verb breaks the tense consistency?",
           options: ["was cooking", "rings", "Both verbs are consistent", "Neither verb has a tense"],
           correctIndex: 1,
-          explanation: "\"Was cooking\" is past tense, but \"rings\" is present tense — it should be \"rang\" to stay consistent.",
+          explanation: "\"Was cooking\" is past (the long action), so the short action must be past too: \"rang\". Compare the video's \"As Debbie was walking to university, she dropped her books.\"",
+          hint: "Is the long action happening in the past or now?",
+          teacherNote: "Choosing \"was cooking\" means the student thinks the continuous form is the odd one out; it is the present \"rings\".",
+        },
+      ],
+      openChecks: [
+        {
+          id: "w6-mon-verb-tense-consistency-open-1",
+          question: "True or false: \"Paul is very proud of his results, which he worked very hard for\" has a tense shift error. Explain your answer.",
+          answer: "False. Paul is proud now (present) because he worked hard before (past). The time frame really changes, so changing the tense is correct.",
+          insight: "A change of tense is only an error when the time frame stays the same.",
+          freeText: true,
+          teacherNote: "Students who say \"true\" are treating every change of tense as a mistake.",
         },
       ],
       flashcards: [
         { id: "w6-mon-verb-tense-consistency-fc-1", front: "Tense shift example", back: "\"She walked to the shop and buys milk.\" — \"buys\" should be \"bought\"." },
         { id: "w6-mon-verb-tense-consistency-fc-2", front: "How to fix a tense shift", back: "Decide the main time frame of the passage, then make every verb match it." },
         { id: "w6-mon-verb-tense-consistency-fc-3", front: "When tense CAN change", back: "Only when the time frame genuinely changes, e.g. a past event followed by a present-day opinion." },
+        { id: "w6-mon-verb-tense-consistency-fc-4", front: "Past perfect", back: "had + past participle: \"The plane had already left when we got to the airport.\" The past of the past." },
       ],
     },
     breakMinutes: 5,
     practice: {
       kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 36,
-      exerciseNumber: "Exercise 5A — Verb Tense Consistency",
       description:
         "Find and correct the tense shift in each passage so that every verb matches the same time frame.",
       items: [
+        {
+          id: "w6-mon-pq-1",
+          prompt: "Which verb is in the past tense?",
+          options: ["walks", "walked", "will walk", "walking"],
+          correctIndex: 1,
+          explanation: "\"Walked\" is the simple past. \"Walks\" is present, \"will walk\" is future, and \"walking\" needs a helping verb to show any tense.",
+          hint: "Which one could follow \"Yesterday, I ...\"?",
+          wrongAnswerNote: "\"Walking\" on its own has no tense: it needs \"was\" or \"is\" in front of it.",
+        },
+        {
+          id: "w6-mon-pq-2",
+          prompt: "What is the main time frame of: \"Every Saturday, my brother plays rugby and then eats a pie.\"?",
+          options: ["Past", "Present", "Future", "Past perfect"],
+          correctIndex: 1,
+          explanation: "\"Every Saturday\" describes a habit, and habits use the present: plays, eats.",
+          hint: "Look at the time words at the start.",
+          wrongAnswerNote: "A habit that keeps happening is written in the present, even though it happened last week too.",
+        },
+        {
+          id: "w6-mon-pq-3",
+          prompt: "Which word causes a tense shift in: \"Every Sunday, Grandma bakes bread and shared it with the neighbours.\"?",
+          options: ["bakes", "shared", "Every Sunday", "There is no tense shift"],
+          correctIndex: 1,
+          explanation: "\"Every Sunday\" and \"bakes\" are present, so \"shared\" should be \"shares\".",
+          hint: "Find the main time frame first, then the verb that does not match.",
+          wrongAnswerNote: "\"Bakes\" matches the time words; the verb that jumps to the past is the mistake.",
+        },
+        {
+          id: "w6-mon-pq-4",
+          prompt: "Fix the tense shift: \"Last night the wind howled and the rain falls on the roof.\"",
+          options: [
+            "Last night the wind howled and the rain fell on the roof.",
+            "Last night the wind howled and the rain falling on the roof.",
+            "Last night the wind howled and the rain will fall on the roof.",
+            "Last night the wind howls and the rain falls on the roof.",
+          ],
+          correctIndex: 0,
+          explanation: "\"Last night\" sets the past, so both verbs are past: howled, fell.",
+          hint: "What does \"Last night\" tell you about every action in the sentence?",
+          wrongAnswerNote: "Making both verbs present removes the shift but no longer matches \"Last night\".",
+        },
+        {
+          id: "w6-mon-pq-5",
+          prompt: "As the band was playing, the lights ___ out.",
+          options: ["go", "went", "will go", "are going"],
+          correctIndex: 1,
+          explanation: "\"Was playing\" is a longer past action, and the lights going out is a short action during it, so it is the simple past: went.",
+          hint: "The long action is in the past. When did the short action happen?",
+          wrongAnswerNote: "Present or future forms break the past time frame set by \"was playing\".",
+        },
+        {
+          id: "w6-mon-pq-6",
+          prompt: "Which sentence shows that one past action happened before another?",
+          options: [
+            "When I arrived, the movie had started.",
+            "When I arrived, the movie starts.",
+            "When I arrive, the movie had started.",
+            "When I arrived, the movie will start.",
+          ],
+          correctIndex: 0,
+          explanation: "\"Had started\" is the past perfect: the movie started first, then I arrived. Both are in the past.",
+          hint: "Look for \"had\" + a past participle with a past-tense partner.",
+          wrongAnswerNote: "\"When I arrive ... had started\" mixes a present with a past perfect, so the order of events is unclear.",
+        },
+        {
+          id: "w6-mon-pq-7",
+          prompt: "Which word should change in: \"Tomorrow we will hike up the hill and had a picnic.\"?",
+          options: ["will hike", "had", "Tomorrow", "hill"],
+          correctIndex: 1,
+          explanation: "\"Tomorrow\" and \"will hike\" are future, so \"had\" should be \"have\" (\"will hike ... and have a picnic\").",
+          hint: "Which verb does not belong in the future?",
+          wrongAnswerNote: "\"Will hike\" already matches \"Tomorrow\"; the past-tense verb is the one that shifts.",
+        },
+        {
+          id: "w6-mon-pq-8",
+          prompt: "Sam says: \"Changing tense inside a sentence is always a mistake.\" Which sentence proves Sam wrong?",
+          options: [
+            "I think that dinosaurs lived millions of years ago.",
+            "She walked home and eats lunch.",
+            "He runs fast and jumped high.",
+            "They will visit us and stayed for dinner.",
+          ],
+          correctIndex: 0,
+          explanation: "\"I think\" is happening now and \"lived\" was long ago: the time really changes, so the change of tense is correct. The other three are tense shift errors.",
+          hint: "Find the sentence where the time frame really changes.",
+          wrongAnswerNote: "The other sentences change tense while the time frame stays the same, so they are mistakes, not proof.",
+        },
+        {
+          id: "w6-mon-pq-9",
+          prompt: "Complete: \"At nine o'clock last night I ___ a book, so I didn't hear the phone.\"",
+          options: ["was reading", "am reading", "have read", "will read"],
+          correctIndex: 0,
+          explanation: "The reading was in progress at a past moment (nine o'clock last night), so it is the past continuous: was reading.",
+          hint: "Was the action finished at nine o'clock, or still going on?",
+          wrongAnswerNote: "\"Last night\" is past, so present, present perfect and future forms cannot fit.",
+        },
+        {
+          id: "w6-mon-pq-10",
+          prompt: "Correct or not? \"When we got to the station, the train had already left.\"",
+          options: [
+            "Correct: the train left before we arrived",
+            "Not correct: it should be \"has already left\"",
+            "Not correct: it should be \"already leaves\"",
+            "Not correct: \"had\" cannot be used with \"already\"",
+          ],
+          correctIndex: 0,
+          explanation: "The past perfect (had left) shows the earlier of two past events, just like the plane example in the video.",
+          hint: "Which happened first: the train leaving or us arriving?",
+          wrongAnswerNote: "\"has already left\" is present perfect and does not fit a story told in the past.",
+        },
+        {
+          id: "w6-mon-pq-11",
+          prompt: "Which sentence has a tense mistake?",
+          options: [
+            "He opens the door and walked in.",
+            "She was walking home when it started to rain.",
+            "They had eaten lunch before the match began.",
+            "We were laughing because the film was funny.",
+          ],
+          correctIndex: 0,
+          explanation: "\"opens\" is present but \"walked\" is past, with no change in time: it should be \"opened ... walked\".",
+          hint: "Look for two verbs about the same moment in different tenses.",
+          wrongAnswerNote: "The other three change tense for a reason (long action + short action, or an earlier past event).",
+        },
         {
           id: "w6-mon-verb-tense-consistency-ta-1",
           prompt: "Find and correct the tense shift in: 'Yesterday, Maya cooks dinner and then washes the dishes.'",
@@ -4928,98 +5114,9 @@ const WEEK6_LESSONS: Lesson[] = [
     date: "2026-11-10",
     subject: "english",
     title: "Comparing & Contrasting Structures",
-    learningIntentions: [
-      "Distinguish block structure (all of A, then all of B) from point-by-point structure in comparison writing.",
-      "Use comparison and contrast transition words accurately (similarly, whereas, on the other hand, likewise).",
-      "Plan a short comparison paragraph using one of the two structures.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "Block structure covers everything about Subject A first, then everything about Subject B. Point-by-point structure moves back and forth, comparing one feature of both subjects at a time (e.g. diet, then exercise, then sleep). Transition words signal whether two things are alike (\"similarly\", \"likewise\") or different (\"whereas\", \"on the other hand\", \"in contrast\").",
-      glossary: [
-        { en: "block structure", vi: "", note: "a comparison that covers all points about one subject, then all points about the other" },
-        { en: "point-by-point structure", vi: "", note: "a comparison that moves back and forth between subjects, one feature at a time" },
-        { en: "transition word", vi: "", note: "a word or phrase that signals comparison or contrast, e.g. similarly, whereas, on the other hand" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w6-tue-compare-contrast-mc-1",
-          prompt: "Which structure discusses Subject A completely, then Subject B completely?",
-          options: ["Point-by-point structure", "Block structure", "Chronological structure", "Cause-and-effect structure"],
-          correctIndex: 1,
-          explanation: "Block structure covers everything about one subject before moving to the other.",
-        },
-        {
-          id: "w6-tue-compare-contrast-mc-2",
-          prompt: "Which transition word signals a similarity?",
-          options: ["Whereas", "On the other hand", "Similarly", "In contrast"],
-          correctIndex: 2,
-          explanation: "\"Similarly\" introduces a point of comparison, not contrast.",
-        },
-        {
-          id: "w6-tue-compare-contrast-mc-3",
-          prompt: "Which transition word signals a contrast?",
-          options: ["Likewise", "Similarly", "In the same way", "Whereas"],
-          correctIndex: 3,
-          explanation: "\"Whereas\" introduces a point of difference between two subjects.",
-        },
-        {
-          id: "w6-tue-compare-contrast-mc-4",
-          prompt: "A paragraph compares cats and dogs by discussing diet, then exercise, then sleep, covering both animals each time. Which structure is this?",
-          options: ["Block structure", "Point-by-point structure", "Narrative structure", "Persuasive structure"],
-          correctIndex: 1,
-          explanation: "Moving feature by feature, comparing both subjects each time, is point-by-point structure.",
-        },
-      ],
-      flashcards: [
-        { id: "w6-tue-compare-contrast-fc-1", front: "Block structure", back: "All points about Subject A, then all points about Subject B." },
-        { id: "w6-tue-compare-contrast-fc-2", front: "Point-by-point structure", back: "Alternates between Subject A and Subject B, one feature at a time." },
-        { id: "w6-tue-compare-contrast-fc-3", front: "Contrast transition words", back: "whereas, however, on the other hand, in contrast." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 42,
-      exerciseNumber: "Exercise 5B — Comparing & Contrasting",
-      description:
-        "Practise planning and writing comparisons using block structure, point-by-point structure, and accurate transition words.",
-      items: [
-        {
-          id: "w6-tue-compare-contrast-ta-1",
-          prompt: "Plan a block-structure paragraph comparing two sports of your choice. List the points you would cover for Sport A, then Sport B.",
-          multiline: true,
-          placeholder: "Sport A: ...\nSport B: ...",
-        },
-        {
-          id: "w6-tue-compare-contrast-ta-2",
-          prompt: "Combine these two sentences using a contrast transition word: 'Football is played with feet. Basketball is played with hands.'",
-          multiline: true,
-          placeholder: "Type your combined sentence...",
-        },
-        {
-          id: "w6-tue-compare-contrast-ta-3",
-          prompt: "Identify whether this paragraph uses block or point-by-point structure, and explain why: 'Cats are independent and sleep most of the day. Dogs, on the other hand, are social and need daily walks. Cats groom themselves, whereas dogs need regular bathing.'",
-          multiline: true,
-          placeholder: "Structure: ...\nReason: ...",
-        },
-        {
-          id: "w6-tue-compare-contrast-ta-4",
-          prompt: "Write one sentence comparing two school subjects using the transition word 'similarly'.",
-          multiline: true,
-          placeholder: "Type your sentence...",
-        },
-      ],
-    },
+    // Rebuilt on the Oxford grammar course (see src/data/week6English.ts and docs/english-ingestion/).
+    ...W6_TUE_ENGLISH,
   },
   {
     id: "w6-wed-regular-hexagon",
@@ -5224,93 +5321,9 @@ const WEEK6_LESSONS: Lesson[] = [
     date: "2026-11-14",
     subject: "english",
     title: "Descriptive Craft: Show, Don't Tell",
-    learningIntentions: ["Use the five senses to build vivid, sensory descriptions.", "Identify and use figurative language: metaphor, simile, and personification.", "Transform a 'telling' sentence into a 'showing' passage."],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "\"Telling\" states a fact directly: \"He was scared.\" \"Showing\" reveals it through sensory detail and action: \"His hands trembled, and his heart hammered against his ribs.\" Figurative language — metaphor (a direct comparison), simile (a comparison using \"like\" or \"as\"), and personification (giving human qualities to something non-human) — adds vividness.",
-      glossary: [
-        { en: "show, don't tell", vi: "", note: "revealing emotion or meaning through sensory detail and action rather than stating it directly" },
-        { en: "metaphor", vi: "", note: "a direct comparison between two things, e.g. \"the classroom was a zoo\"" },
-        { en: "simile", vi: "", note: "a comparison using \"like\" or \"as\", e.g. \"as quiet as a mouse\"" },
-        { en: "personification", vi: "", note: "giving human qualities to something non-human, e.g. \"the wind whispered\"" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w6-sat-show-dont-tell-mc-1",
-          prompt: "Which sentence 'shows' rather than 'tells'?",
-          options: ["She was happy.", "A grin spread across her face as she leapt from her seat.", "She felt joy.", "She was in a good mood."],
-          correctIndex: 1,
-          explanation: "It reveals the emotion through action and detail instead of naming it.",
-        },
-        {
-          id: "w6-sat-show-dont-tell-mc-2",
-          prompt: "'The classroom was a zoo' is an example of a...",
-          options: ["simile", "metaphor", "personification", "rhetorical question"],
-          correctIndex: 1,
-          explanation: "It directly compares the classroom to a zoo without using 'like' or 'as'.",
-        },
-        {
-          id: "w6-sat-show-dont-tell-mc-3",
-          prompt: "'The wind whispered through the trees' is an example of...",
-          options: ["simile", "metaphor", "personification", "alliteration"],
-          correctIndex: 2,
-          explanation: "The wind is given the human quality of whispering.",
-        },
-        {
-          id: "w6-sat-show-dont-tell-mc-4",
-          prompt: "Which phrase is a simile?",
-          options: ["Time is a thief.", "As brave as a lion.", "The city never sleeps.", "Opportunity knocked."],
-          correctIndex: 1,
-          explanation: "It compares using 'as... as'.",
-        },
-      ],
-      flashcards: [
-        { id: "w6-sat-show-dont-tell-fc-1", front: "Show, don't tell", back: "Reveal emotion through sensory detail and action, not direct statement" },
-        { id: "w6-sat-show-dont-tell-fc-2", front: "Metaphor example", back: "\"The classroom was a zoo.\"" },
-        { id: "w6-sat-show-dont-tell-fc-3", front: "Simile example", back: "\"As quiet as a mouse.\"" },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 60,
-      exerciseNumber: "Exercise 8A — Show, Don't Tell",
-      description:
-        "Transform each 'telling' sentence into a vivid, sensory 'showing' passage, then identify the figurative language used.",
-      items: [
-      {
-        id: "w6-sat-show-dont-tell-ta-1",
-        prompt: "Transform this 'telling' sentence into 'showing': 'He was scared.'",
-        multiline: true,
-        placeholder: "Your descriptive passage...",
-      },
-      {
-        id: "w6-sat-show-dont-tell-ta-2",
-        prompt: "Transform this 'telling' sentence into 'showing', using at least one of the five senses: 'The kitchen smelled nice.'",
-        multiline: true,
-        placeholder: "Your descriptive passage...",
-      },
-      {
-        id: "w6-sat-show-dont-tell-ta-3",
-        prompt: "Write one simile describing a thunderstorm.",
-        placeholder: "Type your simile...",
-      },
-      {
-        id: "w6-sat-show-dont-tell-ta-4",
-        prompt: "Write one example of personification describing the sea.",
-        placeholder: "Type your sentence...",
-      },
-      ],
-    },
+    // Rebuilt on the Oxford grammar course (see src/data/week6English.ts and docs/english-ingestion/).
+    ...W6_SAT_ENGLISH,
   },
 
   {
