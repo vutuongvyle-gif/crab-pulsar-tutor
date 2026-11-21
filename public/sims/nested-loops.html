@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested Loop Stepper</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--a:#2563eb;--hl:#fef08a;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:1.3rem;margin:0}
+.lang button,.modes button,.act{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.95rem;font-family:inherit}
+.lang button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.act.primary{background:var(--ink);color:#fff}
+.act:disabled{opacity:.4;cursor:default}
+.intro{margin:8px 0 12px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+h2{font-size:1.02rem;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+label{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.ctrl[hidden]{display:none}
+pre.code{font-family:"Courier New",Courier,monospace;font-size:1rem;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;margin:0;overflow-x:auto}
+pre.code span{display:block;padding:1px 6px;border-radius:4px;white-space:pre}
+pre.code span.on{background:var(--hl);color:#0f172a;font-weight:700}
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.var{border:2px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center}
+.var b{display:block;font-size:.78rem;color:var(--mut)}
+.var span{font-size:1.3rem;font-weight:700}
+.board{display:grid;gap:4px;margin:6px 0}
+.cell{width:34px;height:34px;border:1.5px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem}
+.cell.done{border-style:solid;border-color:var(--a);background:#dbeafe}
+.cell.now{outline:3px solid #f59e0b}
+.cell.off{visibility:hidden}
+pre.out{font-family:"Courier New",Courier,monospace;font-size:1.05rem;background:#f1f5f9;border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:3em;margin:0;white-space:pre}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1 id="t_title"></h1>
+ <div class="lang" role="group" aria-label="Language">
+  <button id="b_en" aria-pressed="true">EN</button> <button id="b_vi" aria-pressed="false">VI</button>
+ </div>
+</header>
+<p class="intro" id="t_intro"></p>
+<div class="grid2">
+ <section class="card" aria-labelledby="h_code">
+  <h2 id="h_code"></h2>
+  <div class="row modes" role="group" id="modes">
+   <button data-m="rect" aria-pressed="true" id="m_rect"></button>
+   <button data-m="tri" aria-pressed="false" id="m_tri"></button>
+  </div>
+  <div class="ctrl"><label for="rows"><span id="l_rows"></span><span id="o_rows"></span></label><input id="rows" type="range" min="1" max="6" step="1" value="3"></div>
+  <div class="ctrl" id="c_cols"><label for="cols"><span id="l_cols"></span><span id="o_cols"></span></label><input id="cols" type="range" min="1" max="8" step="1" value="4"></div>
+  <pre class="code" id="code" aria-live="polite"></pre>
+  <div class="vars">
+   <div class="var"><b>row</b><span id="v_row">–</span></div>
+   <div class="var"><b>col</b><span id="v_col">–</span></div>
+   <div class="var"><b id="l_count"></b><span id="v_count">0</span></div>
+  </div>
+  <div class="row">
+   <button class="act primary" id="step"></button>
+   <button class="act" id="runAll"></button>
+   <button class="act" id="reset"></button>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+ </section>
+ <section class="card" aria-labelledby="h_grid">
+  <h2 id="h_grid"></h2>
+  <div class="board" id="board" aria-hidden="true"></div>
+  <h2 id="h_out" style="margin-top:10px"></h2>
+  <pre class="out" id="out"></pre>
+ </section>
+</div>
+</div>
+<script>
+const I18N={
+ en:{title:"Nested Loop Stepper",intro:"Step through a loop inside a loop. Watch which line runs, how row and col change, and how the output grows.",
+  hCode:"1. The code",hGrid:"2. The grid",hOut:"Printed output",rect:"Rectangle",tri:"Triangle",rows:"Outer loop: rows",cols:"Inner loop: columns",
+  count:"inner body runs",step:"Step",runAll:"Run to the end",reset:"Start again",
+  star:(r,c)=>"row = "+r+", col = "+c+": the inner body prints one star.",
+  newline:(r)=>"Row "+r+" is finished: print() starts a new line. The outer loop moves on.",
+  nextRow:(r)=>"The outer loop starts row "+r+". The inner loop starts again from col = 0.",
+  done:(n,rows,cols,tri)=>"Finished! The inner body ran "+n+" times"+(tri?" (1 + 2 + … + "+rows+").":" ("+rows+" × "+cols+").")+" print() ran "+rows+" times, once per row.",
+  start:"Press Step to run the first line."},
+ vi:{title:"Chạy từng bước vòng lặp lồng nhau",intro:"Chạy từng bước một vòng lặp nằm trong một vòng lặp khác. Quan sát dòng lệnh nào đang chạy, row và col thay đổi thế nào, và kết quả in ra lớn dần ra sao.",
+  hCode:"1. Đoạn mã",hGrid:"2. Lưới",hOut:"Kết quả in ra",rect:"Hình chữ nhật",tri:"Hình tam giác",rows:"Vòng lặp ngoài: số hàng",cols:"Vòng lặp trong: số cột",
+  count:"số lần thân vòng lặp trong chạy",step:"Bước tiếp",runAll:"Chạy đến hết",reset:"Làm lại",
+  star:(r,c)=>"row = "+r+", col = "+c+": thân vòng lặp trong in ra một ngôi sao.",
+  newline:(r)=>"Hàng "+r+" đã xong: print() xuống dòng mới. Vòng lặp ngoài chuyển sang lần lặp tiếp theo.",
+  nextRow:(r)=>"Vòng lặp ngoài bắt đầu hàng "+r+". Vòng lặp trong chạy lại từ col = 0.",
+  done:(n,rows,cols,tri)=>"Xong! Thân vòng lặp trong đã chạy "+n+" lần"+(tri?" (1 + 2 + … + "+rows+").":" ("+rows+" × "+cols+").")+" print() chạy "+rows+" lần, mỗi hàng một lần.",
+  start:"Bấm Bước tiếp để chạy dòng đầu tiên."}
+};
+const $=id=>document.getElementById(id);
+let lang=(new URLSearchParams(location.search).get("lang")==="vi")?"vi":"en";
+let mode="rect",events=[],pos=0,interactions=0,engagedSent=false,msgKey=null;
+function engage(){interactions++;if(interactions>=5&&!engagedSent){engagedSent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+const R=()=>+$("rows").value,C=()=>+$("cols").value;
+const inner=r=>mode==="tri"?r+1:C();
+// The program as a list of events: line 0 outer for, 1 inner for, 2 print star, 3 print().
+function build(){
+  events=[];
+  for(let r=0;r<R();r++){
+    events.push({line:0,r});
+    for(let c=0;c<inner(r);c++){events.push({line:1,r,c});events.push({line:2,r,c,star:true});}
+    events.push({line:3,r,nl:true});
+  }
+}
+function codeLines(){
+  return ["for row in range("+R()+"):","    for col in range("+(mode==="tri"?"row + 1":C())+"):","        print(\"*\", end=\"\")","    print()"];
+}
+function render(){
+  const t=I18N[lang],ev=events[pos-1];
+  $("code").innerHTML=codeLines().map((l,i)=>'<span class="'+(ev&&ev.line===i?"on":"")+'">'+l.replace(/</g,"&lt;")+'</span>').join("");
+  const done=events.slice(0,pos);
+  const stars=done.filter(e=>e.star).length;
+  $("v_count").textContent=stars;$("v_row").textContent=ev?ev.r:"–";$("v_col").textContent=ev&&ev.c!=null?ev.c:"–";
+  // Grid: one row per outer iteration, as many cells as the widest row.
+  const width=mode==="tri"?R():C();
+  $("board").style.gridTemplateColumns="repeat("+width+",34px)";
+  let cells="";
+  for(let r=0;r<R();r++)for(let c=0;c<width;c++){
+    const exists=c<inner(r),filled=done.some(e=>e.star&&e.r===r&&e.c===c),now=ev&&ev.line===2&&ev.r===r&&ev.c===c;
+    cells+='<div class="cell'+(exists?"":" off")+(filled?" done":"")+(now?" now":"")+'">'+(filled?"*":"")+'</div>';
+  }
+  $("board").innerHTML=cells;
+  let out="";done.forEach(e=>{if(e.star)out+="*";if(e.nl)out+="\n";});$("out").textContent=out;
+  let m=t.start;
+  if(pos>=events.length&&events.length){m=t.done(stars,R(),C(),mode==="tri");}
+  else if(ev){m=ev.line===2?t.star(ev.r,ev.c):ev.line===3?t.newline(ev.r):ev.line===0?t.nextRow(ev.r):t.star(ev.r,ev.c).split(":")[0]+".";}
+  $("msg").textContent=m;$("msg").className="msg"+(pos>=events.length&&events.length?" ok":"");
+  $("step").disabled=pos>=events.length;$("runAll").disabled=pos>=events.length;
+  $("o_rows").textContent=R();$("o_cols").textContent=C();
+  $("c_cols").hidden=mode==="tri";
+}
+function reset(){build();pos=0;render();}
+function applyLang(){
+  const t=I18N[lang];document.documentElement.lang=lang;
+  $("t_title").textContent=t.title;$("t_intro").textContent=t.intro;$("h_code").textContent=t.hCode;$("h_grid").textContent=t.hGrid;$("h_out").textContent=t.hOut;
+  $("m_rect").textContent=t.rect;$("m_tri").textContent=t.tri;$("l_rows").textContent=t.rows;$("l_cols").textContent=t.cols;$("l_count").textContent=t.count;
+  $("step").textContent=t.step;$("runAll").textContent=t.runAll;$("reset").textContent=t.reset;
+  $("b_en").setAttribute("aria-pressed",lang==="en");$("b_vi").setAttribute("aria-pressed",lang==="vi");
+  render();
+}
+document.querySelectorAll("#modes button").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.m;document.querySelectorAll("#modes button").forEach(x=>x.setAttribute("aria-pressed",x===b));reset();engage();
+}));
+["rows","cols"].forEach(id=>{$(id).addEventListener("input",reset);$(id).addEventListener("change",engage);});
+$("step").addEventListener("click",()=>{if(pos<events.length){pos++;render();engage();}});
+$("runAll").addEventListener("click",()=>{pos=events.length;render();engage();});
+$("reset").addEventListener("click",()=>{reset();engage();});
+$("b_en").addEventListener("click",()=>{lang="en";applyLang();});
+$("b_vi").addEventListener("click",()=>{lang="vi";applyLang();});
+build();applyLang();
+</script>
+</body>
+</html>

@@ -238,6 +238,43 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     viewCount: 269_292,
     durationSeconds: 349,
   },
+  // Week 6 STEM (Friday nested loops; session-2 life support), read from the YouTube watch pages on 2026-11-21.
+  "tdjDQ-uVjR0": {
+    title: "Nested for Loop in Python",
+    channelTitle: "Neso Academy",
+    viewCount: 72_605,
+    durationSeconds: 569,
+  },
+  THFdq7T0RRk: {
+    title: "Lập trình Python - 19. Vòng lặp lồng nhau trong Lập trình Python",
+    channelTitle: "TITV",
+    viewCount: 29_993,
+    durationSeconds: 421,
+  },
+  MB68LeUOvZI: {
+    title: "NASA ScienceCasts: ECLSS on Station",
+    channelTitle: "NASA Science",
+    viewCount: 9_831,
+    durationSeconds: 258,
+  },
+  "5ljV0Vxu00M": {
+    title: "How does the space station never run out of oxygen? - Alvaro Romero-Calvo and Theo St Francis",
+    channelTitle: "TED-Ed",
+    viewCount: 431_454,
+    durationSeconds: 371,
+  },
+  lJJ_tpiclcc: {
+    title: "Cuộc sống không trọng lực của phi hành đoàn Artemis II bên trong tàu vũ trụ Orion | VTV",
+    channelTitle: "Ấn tượng VTV",
+    viewCount: 25_854,
+    durationSeconds: 337,
+  },
+  ynv60pm6QdU: {
+    title: "Samantha Cristoforetti interviews Melissa scientists from space",
+    channelTitle: "European Space Agency, ESA",
+    viewCount: 6_530,
+    durationSeconds: 519,
+  },
   "6uYdXkS6Bwk": {
     title: "Bài 6. Thứ tự thực hiện phép tính. Toán lớp 6. SGK mới",
     channelTitle: "Học trực tuyến OLM",

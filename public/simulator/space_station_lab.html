@@ -60,7 +60,9 @@ svg{width:100%;height:auto;display:block}
   <div class="ctrl"><label for="gen"><span id="l_gen"></span><output id="o_gen"></output></label><input id="gen" type="range" min="0" max="8" step="0.1" value="3.2"></div>
   <div class="ctrl"><label for="scr"><span id="l_scr"></span><output id="o_scr"></output></label><input id="scr" type="range" min="0" max="8" step="0.1" value="4"></div>
   <div class="ctrl"><label for="res"><span id="l_res"></span><output id="o_res"></output></label><input id="res" type="range" min="0" max="30" step="1" value="5"><div class="hint" id="h_res"></div></div>
+  <div class="ctrl" id="row_garden" hidden><label for="garden"><span id="l_garden"></span><output id="o_garden"></output></label><input id="garden" type="range" min="0" max="100" step="5" value="0"><div class="hint" id="h_garden"></div></div>
   <div class="ctrl"><label for="evt"><span id="l_evt"></span></label><select id="evt"></select></div>
+  <div class="ctrl" id="row_backup" hidden><label for="backup"><span id="l_backup"></span></label><select id="backup"></select></div>
   <div class="hint" id="h_need"></div>
  </section>
  <section class="card" aria-labelledby="t_results">
@@ -76,7 +78,12 @@ svg{width:100%;height:auto;display:block}
 </div>
 <script>
 "use strict";
-const DAYS = 60, O2_PP = 0.8, CO2_PP = 1.0, WATER_PP = 3.8, CO2_LIMIT = 10, RESUPPLY_DAY = 30, RESUPPLY_DAYS_WORTH = 10;
+// ?mode=mars (Week 6 Sunday): a 210-day trip to Mars with no supply ship, a greenhouse and a backup
+// generator. Without it the lab behaves exactly as the Week 5 lesson expects.
+const DAYS = (typeof location !== "undefined" && new URLSearchParams(location.search).get("mode") === "mars") ? 210 : 60, O2_PP = 0.8, CO2_PP = 1.0, WATER_PP = 3.8, CO2_LIMIT = 10, RESUPPLY_DAY = 30, RESUPPLY_DAYS_WORTH = 10;
+const MARS = DAYS === 210;
+// Greenhouse (teaching values): 0.04 kg O₂ per m² per day; photosynthesis takes in 44/32 kg CO₂ per kg O₂ made.
+const PLANT_O2 = 0.04, PLANT_CO2 = PLANT_O2 * 44 / 32, MARS_FAIL_DAY = 60;
 const I18N = {
  en: {
   title:"Virtual Lab: Balancing Oxygen, Water & CO₂",
@@ -113,20 +120,50 @@ const I18N = {
   note:"Mô hình lớp học: số liệu đơn giản hóa (oxy 0,8 kg, CO₂ 1,0 kg và nước 3,8 L mỗi người mỗi ngày; tàu tiếp tế mang 10 ngày vật tư vào ngày 30). Vạch nguy hiểm CO₂ là giá trị giả định để dạy học. Muốn dùng mô phỏng cấp nghiên cứu, hãy xem SIMOC (simoc.space)."
  }
 };
+const MARS_I18N = {
+ en: {
+  title:"Mars Habitat Lab: a 210-day trip with no supply ship",
+  intro:"On the way to Mars there is no supply ship: everything the crew needs must be carried, recycled or grown. Each astronaut uses about 0.8 kg of oxygen, breathes out about 1 kg of CO₂ and needs about 3.8 L of water per day. Plants in a greenhouse make oxygen and take in CO₂. A backup generator adds mass to the launch, but keeps the crew alive if the main one breaks.",
+  results:"Results (210 days)", garden:"Greenhouse plants (m²)",
+  hgarden:"Each m² makes about 0.04 kg of oxygen and takes in about 0.055 kg of CO₂ per day.",
+  backup:"Backup oxygen generator",
+  backups:["No backup generator","Backup generator on board (takes over if the main one breaks)"],
+  events:["No problems","Main oxygen generator breaks on day 60 (no repair possible)"],
+  okTxt:"Lasts all 210 days", fail:"Generator breaks",
+  mList:["Mission 1: 4 astronauts and 5 reserve days. Set the water recycling rate to 90%: on which day does the water run out? Now try 98%.","Mission 2: Turn the oxygen generator down to 0. How many m² of plants keep the oxygen steady for 4 astronauts?","Mission 3: Choose “Main oxygen generator breaks”. With no backup and 5 reserve days, when does the oxygen run out? Then put a backup generator on board."],
+  note:"Classroom model with simplified teaching values (oxygen 0.8 kg, CO₂ 1.0 kg and water 3.8 L per person per day; plants 0.04 kg of oxygen per m² per day). Real Mars missions also need food, power, radiation shielding and spare parts. For a research-grade simulator see SIMOC (simoc.space)."
+ },
+ vi: {
+  title:"Phòng thí nghiệm trạm Sao Hỏa: hành trình 210 ngày không có tàu tiếp tế",
+  intro:"Trên đường tới Sao Hỏa không có tàu tiếp tế: mọi thứ phi hành đoàn cần phải mang theo, tái chế hoặc tự trồng. Mỗi phi hành gia dùng khoảng 0,8 kg oxy, thở ra khoảng 1 kg CO₂ và cần khoảng 3,8 L nước mỗi ngày. Cây trồng trong nhà kính tạo oxy và hấp thụ CO₂. Máy tạo oxy dự phòng làm tàu nặng thêm khi phóng, nhưng giữ cho phi hành đoàn an toàn nếu máy chính hỏng.",
+  results:"Kết quả (210 ngày)", garden:"Cây trồng trong nhà kính (m²)",
+  hgarden:"Mỗi m² tạo khoảng 0,04 kg oxy và hấp thụ khoảng 0,055 kg CO₂ mỗi ngày.",
+  backup:"Máy tạo oxy dự phòng",
+  backups:["Không có máy dự phòng","Có máy dự phòng (thay thế khi máy chính hỏng)"],
+  events:["Không có sự cố","Máy tạo oxy chính hỏng vào ngày 60 (không sửa được)"],
+  okTxt:"Đủ dùng cả 210 ngày", fail:"Máy hỏng",
+  mList:["Nhiệm vụ 1: 4 phi hành gia và 5 ngày dự trữ. Đặt tỉ lệ tái chế nước 90%: nước cạn vào ngày nào? Sau đó thử 98%.","Nhiệm vụ 2: Giảm máy tạo oxy xuống 0. Cần bao nhiêu m² cây trồng để oxy của 4 phi hành gia không đổi?","Nhiệm vụ 3: Chọn “Máy tạo oxy chính hỏng”. Không có máy dự phòng và 5 ngày dự trữ, oxy cạn vào ngày nào? Sau đó mang theo máy dự phòng."],
+  note:"Mô hình lớp học với số liệu giả định để dạy học (oxy 0,8 kg, CO₂ 1,0 kg và nước 3,8 L mỗi người mỗi ngày; cây tạo 0,04 kg oxy trên mỗi m² mỗi ngày). Sứ mệnh Sao Hỏa thật còn cần thức ăn, điện, lớp chắn bức xạ và phụ tùng thay thế. Muốn dùng mô phỏng cấp nghiên cứu, hãy xem SIMOC (simoc.space)."
+ }
+};
+if (MARS) for (const l of ["en", "vi"]) Object.assign(I18N[l], MARS_I18N[l]);
 let lang = "en";
 
 function simulate(p) {
   const need = p.crew * O2_PP, co2Make = p.crew * CO2_PP, waterUse = p.crew * WATER_PP;
-  const shipDay = p.event === 2 ? RESUPPLY_DAY + 15 : RESUPPLY_DAY;
+  const shipDay = MARS ? null : p.event === 2 ? RESUPPLY_DAY + 15 : RESUPPLY_DAY;
+  const plantO2 = MARS ? (p.garden || 0) * PLANT_O2 : 0, plantCO2 = MARS ? (p.garden || 0) * PLANT_CO2 : 0;
   let o2 = p.reserve * need, w = p.reserve * waterUse, c = 0;
   const o = [o2], wa = [w], co = [c];
   let o2Out = null, wOut = null, cDanger = null;
   for (let d = 1; d <= DAYS; d++) {
     if (d === shipDay) { o2 += RESUPPLY_DAYS_WORTH * need; w += RESUPPLY_DAYS_WORTH * waterUse; }
-    const gen = (p.event === 1 && d > 10 && d < shipDay) ? 0 : p.gen;
-    o2 += gen - need;
+    const gen = MARS
+      ? (p.event === 1 && d > MARS_FAIL_DAY && !p.backup ? 0 : p.gen)
+      : (p.event === 1 && d > 10 && d < shipDay) ? 0 : p.gen;
+    o2 += gen + plantO2 - need;
     w -= waterUse * (1 - p.rec / 100);
-    c = Math.max(0, c + co2Make - p.scrub);
+    c = Math.max(0, c + co2Make - p.scrub - plantCO2);
     if (o2 <= 1e-9 && o2Out === null) o2Out = d;
     if (w <= 1e-9 && wOut === null) wOut = d;
     if (c >= CO2_LIMIT && cDanger === null) cDanger = d;
@@ -139,17 +176,18 @@ window.simulate = simulate;
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x, n = 1) => (lang === "vi" ? x.toFixed(n).replace(".", ",") : x.toFixed(n));
-function params() { return { crew: +$("crew").value, rec: +$("rec").value, gen: +$("gen").value, scrub: +$("scr").value, reserve: +$("res").value, event: +$("evt").value }; }
+function params() { return { crew: +$("crew").value, rec: +$("rec").value, gen: +$("gen").value, scrub: +$("scr").value, reserve: +$("res").value, event: +$("evt").value, garden: +$("garden").value, backup: $("backup").value === "1" }; }
 
 function chart(svgId, series, ymax, color, opts) {
   const W = 640, H = 150, L = 40, R = 10, T = 8, B = 22;
   const x = (d) => L + (d / DAYS) * (W - L - R), y = (v) => T + (1 - Math.min(v, ymax) / ymax) * (H - T - B);
   let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
   for (let i = 0; i <= 4; i++) { const v = (ymax * i) / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${L - 4}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#475569">${Math.round(v)}</text>`; }
-  for (let d = 0; d <= DAYS; d += 10) s += `<text x="${x(d)}" y="${H - 6}" font-size="10" text-anchor="middle" fill="#475569">${d}</text>`;
+  for (let d = 0; d <= DAYS; d += (MARS ? 30 : 10)) s += `<text x="${x(d)}" y="${H - 6}" font-size="10" text-anchor="middle" fill="#475569">${d}</text>`;
   if (opts.limit) s += `<line x1="${L}" x2="${W - R}" y1="${y(opts.limit)}" y2="${y(opts.limit)}" stroke="#b91c1c" stroke-dasharray="5 4" stroke-width="2"/><text x="${W - R - 2}" y="${y(opts.limit) - 4}" font-size="10" text-anchor="end" fill="#b91c1c">${I18N[lang].danger}</text>`;
   if (opts.ship) s += `<line x1="${x(opts.ship)}" x2="${x(opts.ship)}" y1="${T}" y2="${H - B}" stroke="#15803d" stroke-dasharray="3 3"/><text x="${x(opts.ship) + 3}" y="${T + 10}" font-size="10" fill="#15803d">${I18N[lang].ship}</text>`;
-  if (opts.fail) s += `<line x1="${x(10)}" x2="${x(10)}" y1="${T}" y2="${H - B}" stroke="#b91c1c" stroke-dasharray="3 3"/><text x="${x(10) + 3}" y="${T + 22}" font-size="10" fill="#b91c1c">${I18N[lang].fail}</text>`;
+  const fd = MARS ? MARS_FAIL_DAY : 10;
+  if (opts.fail) s += `<line x1="${x(fd)}" x2="${x(fd)}" y1="${T}" y2="${H - B}" stroke="#b91c1c" stroke-dasharray="3 3"/><text x="${x(fd) + 3}" y="${T + 22}" font-size="10" fill="#b91c1c">${I18N[lang].fail}</text>`;
   s += `<polyline fill="none" stroke="${color}" stroke-width="3" points="${series.map((v, d) => x(d) + "," + y(v)).join(" ")}"/>`;
   const cd = +$("day").value;
   s += `<line x1="${x(cd)}" x2="${x(cd)}" y1="${T}" y2="${H - B}" stroke="#0f172a" stroke-width="1.5"/><circle cx="${x(cd)}" cy="${y(series[cd])}" r="5" fill="${color}" stroke="#0f172a"/>`;
@@ -159,7 +197,7 @@ function chart(svgId, series, ymax, color, opts) {
 function render() {
   const t = I18N[lang], p = params(), r = simulate(p), cd = +$("day").value;
   $("o_crew").textContent = p.crew; $("o_rec").textContent = p.rec + "%"; $("o_gen").textContent = fmt(p.gen); $("o_scr").textContent = fmt(p.scrub);
-  $("o_res").textContent = p.reserve; $("o_day").textContent = `${t.day} ${cd}`;
+  $("o_res").textContent = p.reserve; $("o_day").textContent = `${t.day} ${cd}`; $("o_garden").textContent = p.garden;
   $("h_need").textContent = t.need(p.crew);
   const pill = (name, cls, txt, cur) => `<div class="pill ${cls}"><b>${name}</b><span>${txt}</span><small>${cur}</small></div>`;
   const o2cls = r.o2Out ? "bad" : (r.o[DAYS] < r.o[0] - 0.05 ? "warn" : "ok");
@@ -170,7 +208,7 @@ function render() {
     pill(t.lW, wcls, r.wOut ? t.outDay(r.wOut) : t.okTxt, `${t.day} ${cd}: ${fmt(r.wa[cd])} L`) +
     pill(t.lC, ccls, r.cDanger ? t.dangerDay(r.cDanger) : t.safe, `${t.day} ${cd}: ${fmt(r.co[cd])} kg`);
   const evFail = p.event === 1;
-  chart("ch_o2", r.o, Math.max(10, ...r.o) * 1.05, "#2563eb", { ship: r.shipDay, fail: evFail });
+  chart("ch_o2", r.o, Math.max(10, ...r.o) * 1.05, "#2563eb", { ship: r.shipDay, fail: evFail && !(MARS && p.backup) });
   chart("ch_w", r.wa, Math.max(10, ...r.wa) * 1.05, "#0891b2", { ship: r.shipDay });
   chart("ch_c", r.co, Math.max(CO2_LIMIT * 1.2, ...r.co) * 1.05, "#b45309", { limit: CO2_LIMIT });
   ["ch_o2", "ch_w", "ch_c"].forEach((id, i) => $(id).setAttribute("aria-label", [t.o2, t.w, t.co2][i]));
@@ -184,6 +222,10 @@ function setLang(l) {
   ["crew", "rec", "gen", "scr", "res", "evt"].forEach((k) => ($("l_" + k).textContent = t[k]));
   $("h_res").textContent = t.hres; $("c1").textContent = t.o2; $("c2").textContent = t.w; $("c3").textContent = t.co2;
   const cur = $("evt").value || "0"; $("evt").innerHTML = t.events.map((e, i) => `<option value="${i}">${e}</option>`).join(""); $("evt").value = cur;
+  if (MARS) {
+    $("l_garden").textContent = t.garden; $("h_garden").textContent = t.hgarden; $("l_backup").textContent = t.backup;
+    const b = $("backup").value || "0"; $("backup").innerHTML = t.backups.map((e, i) => `<option value="${i}">${e}</option>`).join(""); $("backup").value = b;
+  }
   $("l_day").textContent = t.day; $("play").textContent = playing ? t.pause : t.play;
   $("t_missions").textContent = t.missions; $("missions").innerHTML = t.mList.map((m) => `<li>${m.replace(/^[^:]+:\s*/, "")}</li>`).join("");
   $("t_note").textContent = t.note; render();
@@ -194,7 +236,20 @@ $("play").addEventListener("click", () => {
   clearInterval(timer);
   if (playing) { if (+$("day").value >= DAYS) $("day").value = 0; timer = setInterval(() => { const d = +$("day").value + 1; $("day").value = Math.min(d, DAYS); render(); if (d >= DAYS) { playing = false; clearInterval(timer); $("play").textContent = I18N[lang].play; } }, 120); }
 });
-["crew", "rec", "gen", "scr", "res", "evt", "day"].forEach((id) => $(id).addEventListener("input", render));
+["crew", "rec", "gen", "scr", "res", "evt", "day", "garden", "backup"].forEach((id) => $(id).addEventListener("input", render));
+// Engagement signal for the lesson's unlock gate (CLAUDE.md section 4): after 5 real actions, tell the
+// parent page once. A slider counts once when released ("change"), not on every pixel of a drag.
+let interactions = 0, engagedSent = false;
+function engage() {
+  interactions++;
+  if (interactions >= 5 && !engagedSent) {
+    engagedSent = true;
+    try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+  }
+}
+["crew", "rec", "gen", "scr", "res", "evt", "day", "garden", "backup"].forEach((id) => $(id).addEventListener("change", engage));
+$("play").addEventListener("click", engage);
+if (MARS) { $("row_garden").hidden = false; $("row_backup").hidden = false; $("day").max = DAYS; }
 $("b_en").addEventListener("click", () => setLang("en")); $("b_vi").addEventListener("click", () => setLang("vi"));
 const q = new URLSearchParams(location.search).get("lang"); setLang(q === "vi" ? "vi" : "en");
 </script>
