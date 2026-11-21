@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.93rem;font-family:inherit}
+button.primary{background:var(--ink);color:#fff}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad)}
+.word{font-size:1.6rem;font-weight:700;margin:6px 0}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.form{border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.form b{display:block;font-size:.8rem;color:var(--mut)}
+.form span{font-size:1.2rem;font-weight:700}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.facts{grid-template-columns:1fr}}
+.fact{border:2px dashed var(--line);border-radius:12px;padding:10px;font-size:1.05rem}
+.joined{font-size:1.15rem;margin-top:10px;padding:10px;border-radius:10px;background:#f1f5f9;min-height:2.6em}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.note{font-size:.85rem;color:var(--mut)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Comparison Lab</h1>
+<p class="intro">Part 1: build comparatives and superlatives with the spelling rules from the video. Part 2: join two facts with a contrast word and see which ones work.</p>
+
+<section class="card" aria-labelledby="h1x">
+ <h2 id="h1x">Part 1. Which rule does this adjective follow?</h2>
+ <div class="word" id="adj"></div>
+ <div class="row" role="group" aria-label="Spelling rules" id="rules"></div>
+ <div class="msg" id="ruleMsg" aria-live="polite"></div>
+ <div class="forms" aria-live="polite">
+  <div class="form"><b>Comparative (two things)</b><span id="comp">?</span></div>
+  <div class="form"><b>Superlative (three or more)</b><span id="sup">?</span></div>
+ </div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextAdj">Next adjective</button></div>
+</section>
+
+<section class="card" aria-labelledby="h2x">
+ <h2 id="h2x">Part 2. Join the facts with a contrast word</h2>
+ <div class="facts"><div class="fact" id="factA"></div><div class="fact" id="factB"></div></div>
+ <div class="row" role="group" aria-label="Contrast words" id="linkers" style="margin-top:10px"></div>
+ <div class="joined" id="joined" aria-live="polite"></div>
+ <div class="msg" id="linkMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextPair">Next pair</button></div>
+ <p class="note">Watch the punctuation: <b>however</b> starts a new sentence (or follows a semicolon), but <b>whereas</b>, <b>while</b> and <b>although</b> join two clauses with a comma.</p>
+</section>
+</div>
+<script>
+// Part 1 uses only words that follow one rule cleanly (no two-syllable words like "quiet" or "simple",
+// which can go either way).
+const RULES=[
+ {k:"e",label:"Ends in e: add -r / -st"},
+ {k:"double",label:"One vowel + one consonant: double it, add -er / -est"},
+ {k:"er",label:"Add -er / -est"},
+ {k:"y",label:"Two syllables ending in y: y → i, add -er / -est"},
+ {k:"more",label:"Long word: more / most"}
+];
+const WHY={e:"It is one syllable and ends in e, so just add -r and -st.",double:"It is one syllable with one vowel and ends in one consonant, so double the consonant.",er:"It is one syllable with two vowels or two final consonants, so just add -er and -est.",y:"It has two syllables and ends in y, so change y to i.",more:"It is long (two or more syllables, not ending in y), so use more and most."};
+const ADJ=[
+ {w:"cute",k:"e",c:"cuter",s:"cutest"},{w:"wide",k:"e",c:"wider",s:"widest"},{w:"safe",k:"e",c:"safer",s:"safest"},
+ {w:"big",k:"double",c:"bigger",s:"biggest"},{w:"hot",k:"double",c:"hotter",s:"hottest"},{w:"thin",k:"double",c:"thinner",s:"thinnest"},
+ {w:"sweet",k:"er",c:"sweeter",s:"sweetest"},{w:"short",k:"er",c:"shorter",s:"shortest"},{w:"fast",k:"er",c:"faster",s:"fastest"},{w:"cold",k:"er",c:"colder",s:"coldest"},
+ {w:"shiny",k:"y",c:"shinier",s:"shiniest"},{w:"funny",k:"y",c:"funnier",s:"funniest"},{w:"busy",k:"y",c:"busier",s:"busiest"},
+ {w:"magnificent",k:"more",c:"more magnificent",s:"most magnificent"},{w:"dangerous",k:"more",c:"more dangerous",s:"most dangerous"},{w:"beautiful",k:"more",c:"more beautiful",s:"most beautiful"}
+];
+// Part 2: each pair lists, per linker, the joined sentence and whether it is correct.
+const PAIRS=[
+ {a:"Cats sleep most of the day.",b:"Dogs need a long walk every day.",
+  out:{whereas:["Cats sleep most of the day, whereas dogs need a long walk every day.",true,"Whereas joins two contrasting clauses with a comma."],
+   however:["Cats sleep most of the day. However, dogs need a long walk every day.",true,"However starts a new sentence and is followed by a comma."],
+   although:["Although cats sleep most of the day, dogs need a long walk every day.",true,"Although introduces one clause; a comma separates it from the main clause."],
+   despite:["Despite cats sleep most of the day, dogs need a long walk every day.",false,"Despite is followed by a noun or an -ing form, not a whole clause. You could say: Despite sleeping most of the day, cats ..."]}},
+ {a:"Rugby players can use their hands.",b:"Football players mostly use their feet.",
+  out:{whereas:["Rugby players can use their hands, whereas football players mostly use their feet.",true,"A clear contrast between two subjects: whereas fits well."],
+   however:["Rugby players can use their hands, however football players mostly use their feet.",false,"However cannot join two clauses with just a comma (a comma splice). Use a full stop or a semicolon before it."],
+   although:["Although rugby players can use their hands, football players mostly use their feet.",true,"Although + clause, comma, main clause."],
+   despite:["Despite rugby players can use their hands, football players mostly use their feet.",false,"Despite needs a noun or -ing form after it, not a clause."]}},
+ {a:"The test was hard.",b:"Most of the class passed.",
+  out:{whereas:["The test was hard. Whereas, most of the class passed.",false,"Whereas is a conjunction: it joins two clauses in one sentence and is not followed by a comma. Only however can start a new sentence like this."],
+   however:["The test was hard. However, most of the class passed.",true,"However shows the surprising result in a new sentence."],
+   although:["Although the test was hard, most of the class passed.",true,"Although shows that the result is surprising."],
+   despite:["Despite the hard test, most of the class passed.",true,"Despite + noun phrase (the hard test) works."]}},
+ {a:"My brother loves maths.",b:"I prefer English.",
+  out:{whereas:["My brother loves maths, whereas I prefer English.",true,"Two people, two different likes: whereas is ideal."],
+   however:["My brother loves maths. However, I prefer English.",true,"Also correct: a new sentence starting with However and a comma."],
+   although:["Although my brother loves maths, I prefer English.",true,"Correct: although + clause, comma, main clause."],
+   despite:["Despite my brother loves maths, I prefer English.",false,"Despite cannot be followed by a full clause."]}}
+];
+const LINKERS=[["whereas","whereas"],["however","However,"],["although","Although"],["despite","Despite"]];
+const $=id=>document.getElementById(id);
+let ai=0,pi=0,interactions=0,engagedSent=false;
+function engage(){interactions++;if(interactions>=5&&!engagedSent){engagedSent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+function showAdj(){
+  const a=ADJ[ai];$("adj").textContent=a.w;$("comp").textContent="?";$("sup").textContent="?";$("ruleMsg").textContent="";$("ruleMsg").className="msg";
+  $("rules").innerHTML=RULES.map(r=>'<button data-k="'+r.k+'">'+r.label+'</button>').join("");
+  document.querySelectorAll("#rules button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=b.dataset.k===a.k;
+    if(ok){b.classList.add("right");$("comp").textContent=a.c;$("sup").textContent=a.s;$("ruleMsg").textContent="Yes! "+WHY[a.k];$("ruleMsg").className="msg ok";}
+    else{b.classList.add("wrong");$("ruleMsg").textContent="Not this rule. Count the syllables and look at the last letters.";$("ruleMsg").className="msg bad";}
+  }));
+}
+function showPair(){
+  const p=PAIRS[pi];$("factA").textContent=p.a;$("factB").textContent=p.b;$("joined").textContent="";$("linkMsg").textContent="";$("linkMsg").className="msg";
+  $("linkers").innerHTML=LINKERS.map(l=>'<button data-l="'+l[0]+'">'+l[1]+'</button>').join("");
+  document.querySelectorAll("#linkers button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const o=p.out[b.dataset.l];
+    $("joined").textContent=o[0];
+    $("linkMsg").textContent=(o[1]?"Works. ":"Doesn't work. ")+o[2];$("linkMsg").className="msg "+(o[1]?"ok":"bad");
+    b.classList.add(o[1]?"right":"wrong");
+  }));
+}
+$("nextAdj").addEventListener("click",()=>{engage();ai=(ai+1)%ADJ.length;showAdj();});
+$("nextPair").addEventListener("click",()=>{engage();pi=(pi+1)%PAIRS.length;showPair();});
+showAdj();showPair();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Description Builder</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:1rem;font-family:inherit}
+button.primary{background:var(--ink);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad)}
+.phrase{font-size:1.4rem;font-weight:700;min-height:2em;padding:8px 10px;border-radius:10px;background:#f1f5f9;margin:8px 0}
+.order{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.order span{font-size:.78rem;border:1.5px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+.order span.on{border-color:var(--ink);color:var(--ink);font-weight:700}
+.sentence{font-size:1.2rem;margin:6px 0}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Description Builder</h1>
+<p class="intro">Good description starts with the right words in the right order. Build noun phrases, then choose between -ed and -ing adjectives.</p>
+
+<section class="card" aria-labelledby="h1x">
+ <h2 id="h1x">Part 1. Tap the adjectives in the right order</h2>
+ <div class="order" id="order" aria-label="Adjective order"></div>
+ <div class="phrase" id="phrase" aria-live="polite"></div>
+ <div class="row" id="cards" role="group" aria-label="Adjectives"></div>
+ <div class="msg" id="orderMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button id="reset">Start again</button><button class="primary" id="nextNoun">Next noun</button></div>
+</section>
+
+<section class="card" aria-labelledby="h2x">
+ <h2 id="h2x">Part 2. -ed or -ing?</h2>
+ <p class="sentence" id="sentence"></p>
+ <div class="row" id="edIng" role="group" aria-label="Choose the adjective"></div>
+ <div class="msg" id="edMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextSentence">Next sentence</button></div>
+</section>
+</div>
+<script>
+const ORDER=["opinion","size","age","shape","colour","origin","material","purpose"];
+const NOUNS=[
+ {noun:"dog",adj:[["friendly","opinion"],["big","size"],["brown","colour"]]},
+ {noun:"boots",adj:[["new","age"],["black","colour"],["leather","material"]]},
+ {noun:"table",adj:[["small","size"],["round","shape"],["wooden","material"]]},
+ {noun:"shoes",adj:[["comfortable","opinion"],["white","colour"],["running","purpose"]]},
+ {noun:"car",adj:[["tiny","size"],["old","age"],["red","colour"]]},
+ {noun:"vase",adj:[["tall","size"],["blue","colour"],["Chinese","origin"]]}
+];
+// Each sentence has exactly one defensible answer: -ed = how someone feels, -ing = what causes the feeling.
+const ED=[
+ {s:"The film was so ___ that I fell asleep.",opts:["boring","bored"],a:"boring",why:"The film causes the feeling, so -ing."},
+ {s:"I was ___ when the lights suddenly went out.",opts:["frightening","frightened"],a:"frightened",why:"It is how I felt, so -ed."},
+ {s:"That roller coaster was really ___!",opts:["exciting","excited"],a:"exciting",why:"The ride causes the feeling, so -ing."},
+ {s:"After the long hike, she felt ___.",opts:["tiring","tired"],a:"tired",why:"It is how she felt, so -ed."},
+ {s:"We were ___ by the magic trick.",opts:["amazing","amazed"],a:"amazed",why:"It is how we felt, so -ed."},
+ {s:"The ending of the story was very ___.",opts:["surprising","surprised"],a:"surprising",why:"The ending causes the feeling, so -ing."}
+];
+const $=id=>document.getElementById(id);
+let ni=0,ei=0,picked=[],interactions=0,engagedSent=false;
+function engage(){interactions++;if(interactions>=5&&!engagedSent){engagedSent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function showNoun(){
+  const n=NOUNS[ni];picked=[];
+  $("order").innerHTML=ORDER.map(o=>'<span data-o="'+o+'">'+o+'</span>').join("");
+  $("cards").innerHTML=shuffle(n.adj).map(a=>'<button data-w="'+a[0]+'" data-c="'+a[1]+'">'+a[0]+'</button>').join("");
+  document.querySelectorAll("#cards button").forEach(b=>b.addEventListener("click",()=>pick(b)));
+  render();$("orderMsg").textContent="";$("orderMsg").className="msg";
+}
+function render(){
+  const n=NOUNS[ni];
+  $("phrase").textContent=(picked.length?"the "+picked.map(p=>p[0]).join(" ")+" ":"the … ")+n.noun;
+  document.querySelectorAll("#order span").forEach(s=>s.classList.toggle("on",picked.some(p=>p[1]===s.dataset.o)));
+}
+function pick(b){
+  b.disabled=true;picked.push([b.dataset.w,b.dataset.c]);render();
+  const n=NOUNS[ni];
+  if(picked.length===n.adj.length){
+    engage();
+    const ok=picked.every((p,i)=>i===0||ORDER.indexOf(picked[i-1][1])<ORDER.indexOf(p[1]));
+    const right=[...n.adj].sort((p,q)=>ORDER.indexOf(p[1])-ORDER.indexOf(q[1])).map(p=>p[0]).join(" ");
+    $("orderMsg").textContent=ok?"Sounds right! "+picked.map(p=>p[0]+" = "+p[1]).join(", ")+".":"Not quite. The order is opinion, size, age, shape, colour, origin, material, purpose: \""+right+" "+n.noun+"\".";
+    $("orderMsg").className="msg "+(ok?"ok":"bad");
+  }
+}
+function showSentence(){
+  const e=ED[ei];$("sentence").textContent=e.s;$("edMsg").textContent="";$("edMsg").className="msg";
+  $("edIng").innerHTML=e.opts.map(o=>'<button data-o="'+o+'">'+o+'</button>').join("");
+  document.querySelectorAll("#edIng button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=b.dataset.o===e.a;b.classList.add(ok?"right":"wrong");
+    $("sentence").textContent=e.s.replace("___",ok?e.a:"___");
+    $("edMsg").textContent=(ok?"Yes. ":"Not this one. ")+e.why;$("edMsg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+$("reset").addEventListener("click",()=>{showNoun();});
+$("nextNoun").addEventListener("click",()=>{engage();ni=(ni+1)%NOUNS.length;showNoun();});
+$("nextSentence").addEventListener("click",()=>{engage();ei=(ei+1)%ED.length;showSentence();});
+showNoun();showSentence();
+</script>
+</body>
+</html>

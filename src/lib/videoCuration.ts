@@ -218,6 +218,26 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     viewCount: 4_336_823,
     durationSeconds: 448,
   },
+  // w6-mon-verb-tense-consistency, read from the YouTube watch page on 2026-11-21.
+  tpPVWcwWobo: {
+    title: "Verb tense consistency",
+    channelTitle: "The University of Notre Dame Australia",
+    viewCount: 11_462,
+    durationSeconds: 304,
+  },
+  // Week 6 English (Tuesday, Saturday), read from the YouTube watch pages on 2026-11-21.
+  Mxblg8xKBoc: {
+    title: "Forming comparative and superlative modifiers | The parts of speech | Grammar | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 150_946,
+    durationSeconds: 460,
+  },
+  "7sHbB9VQBgo": {
+    title: "Adjective order | The parts of speech | Grammar | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 269_292,
+    durationSeconds: 349,
+  },
   "6uYdXkS6Bwk": {
     title: "Bài 6. Thứ tự thực hiện phép tính. Toán lớp 6. SGK mới",
     channelTitle: "Học trực tuyến OLM",

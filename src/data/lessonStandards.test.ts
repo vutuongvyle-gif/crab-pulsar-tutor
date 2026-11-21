@@ -9,7 +9,7 @@ import { extractYouTubeId } from "@/lib/youtube";
  * paper for maths). Add a lesson id here when you finish migrating it. Older lessons are not held
  * to these rules until they are migrated.
  */
-const MIGRATED = ["w2-wed-powers-of-ten", "w6-wed-regular-hexagon", "w6-thu-shape-properties", "w6-sun-review", "w7-wed-parallelogram", "w7-thu-quadrilateral-compare", "w7-sun-review", "w8-wed-area-parallelogram-rhombus", "w8-thu-area-trapezoid", "w8-sun-review", "w9-wed-real-world", "w9-thu-nz-practice", "w9-sun-review"];
+const MIGRATED = ["w2-wed-powers-of-ten", "w6-mon-verb-tense-consistency", "w6-tue-compare-contrast", "w6-sat-show-dont-tell", "w6-wed-regular-hexagon", "w6-thu-shape-properties", "w6-sun-review", "w7-wed-parallelogram", "w7-thu-quadrilateral-compare", "w7-sun-review", "w8-wed-area-parallelogram-rhombus", "w8-thu-area-trapezoid", "w8-sun-review", "w9-wed-real-world", "w9-thu-nz-practice", "w9-sun-review"];
 
 const lessons = LESSONS.filter((l) => MIGRATED.includes(l.id));
 
@@ -31,7 +31,9 @@ describe("lessons migrated to the curriculum-rules standard", () => {
 
   it("has no Vietnamese fields on English/literacy lessons", () => {
     for (const l of lessons.filter((x) => x.subject === "english")) {
-      expect(JSON.stringify(l), l.id).not.toMatch(/"\w+Vi":/);
+      // videoUrlVi is a required string on every lesson; CLAUDE.md says to leave it empty, so only
+      // a non-empty Vietnamese field counts.
+      expect(JSON.stringify(l), l.id).not.toMatch(/"\w+Vi":(?!"")/);
     }
   });
 
@@ -66,6 +68,21 @@ describe("lessons migrated to the curriculum-rules standard", () => {
         expect(i.options, `${l.id}/${i.id}`).toHaveLength(4);
         expect(i.correctIndex, `${l.id}/${i.id}`).toBeDefined();
         expect(i.explanation, `${l.id}/${i.id}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("gives every English lesson at least 10 four-option choice questions, each with a hint and a wrong-answer note", () => {
+    for (const l of lessons.filter((x) => x.subject === "english")) {
+      if (l.practice.kind !== "textbook") throw new Error(`${l.id} must use textbook practice`);
+      const own = l.practice.items.filter((i) => i.options);
+      expect(own.length, l.id).toBeGreaterThanOrEqual(10);
+      for (const i of own) {
+        expect(i.options, `${l.id}/${i.id}`).toHaveLength(4);
+        expect(i.correctIndex, `${l.id}/${i.id}`).toBeDefined();
+        expect(i.explanation, `${l.id}/${i.id}`).toBeTruthy();
+        expect(i.hint, `${l.id}/${i.id} hint`).toBeTruthy();
+        expect(i.wrongAnswerNote, `${l.id}/${i.id} wrongAnswerNote`).toBeTruthy();
       }
     }
   });

@@ -40,3 +40,6 @@ next-env.d.ts
 /*.pdf
 toan6-ocr-work/
 docs/textbook-ingestion/ocr/
+# Oxford grammar course ingestion: the book map paraphrases the book; the PDF, page images and OCR stay outside git
+docs/english-ingestion/book-map.md
+oxford-ocr-work/
