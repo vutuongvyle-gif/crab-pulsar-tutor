@@ -62,6 +62,8 @@ create table if not exists lesson_history (
   is_on_schedule boolean,
   video_watch_pct integer,
   visual_model_opened boolean,
+  -- Null when the lesson has no simulator gate (see supabase/add_simulator_engaged_2026-11-21.sql).
+  simulator_engaged boolean,
   parent_signed_off boolean not null default true,
   -- Weekly Archive review data (see /api/lesson-chat-history and LessonReviewModal) — Steve's
   -- submitted free-text practice answers and a PNG snapshot of his Scratchpad, both optional.
@@ -73,6 +75,7 @@ create table if not exists lesson_history (
 alter table lesson_history add column if not exists is_on_schedule boolean;
 alter table lesson_history add column if not exists video_watch_pct integer;
 alter table lesson_history add column if not exists visual_model_opened boolean;
+alter table lesson_history add column if not exists simulator_engaged boolean;
 alter table lesson_history add column if not exists parent_signed_off boolean not null default true;
 alter table lesson_history add column if not exists answers jsonb;
 alter table lesson_history add column if not exists scratchpad_png text;

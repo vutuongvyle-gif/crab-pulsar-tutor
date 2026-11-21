@@ -64,6 +64,7 @@ function exportCSV(studentId: string, attempts: LessonAttempt[]) {
     "durationMinutes",
     "videoWatchPercent",
     "visualModelOpened",
+    "simulatorEngaged",
     "onSchedule",
     "signedOff",
   ];
@@ -78,6 +79,7 @@ function exportCSV(studentId: string, attempts: LessonAttempt[]) {
     a.durationMinutes,
     a.videoWatchPercent ?? "",
     a.visualModelOpened ?? "",
+    a.simulatorEngaged ?? "",
     a.onSchedule ?? "",
     a.signedOff ?? "",
   ]);

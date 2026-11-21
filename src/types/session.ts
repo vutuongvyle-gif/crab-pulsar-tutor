@@ -7,6 +7,7 @@ export interface SessionSummary {
   flashcardsReviewed: number;
   videoWatchPercent?: number;
   visualModelOpened?: boolean;
+  simulatorEngaged?: boolean;
   onSchedule?: boolean;
   answers?: Record<string, string>;
   scratchpadDataUrl?: string;

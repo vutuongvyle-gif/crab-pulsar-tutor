@@ -32,6 +32,8 @@ export interface AnalyticsKpis {
   onSchedule: boolean | null;
   avgVideoWatchPercent: number | null;
   visualEngagementPercent: number | null;
+  /** Share of simulator-gated lessons where the student engaged the simulator; null if none. */
+  simulatorEngagementPercent: number | null;
   latestQuizAccuracyPercent: number | null;
 }
 

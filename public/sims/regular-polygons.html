@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regular Polygon Explorer</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--a:#2563eb;--b:#0891b2;--c:#c2410c;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:1.3rem;margin:0}
+.lang button,.shapes button,.toggles button,.act{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.95rem}
+.lang button[aria-pressed=true],.shapes button[aria-pressed=true],.toggles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.intro{margin:8px 0 12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+h2{font-size:1.02rem;margin:0 0 10px}
+.shapes,.toggles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+label{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+svg{width:100%;height:auto;max-height:360px;display:block;touch-action:manipulation}
+#shapeG{transition:transform .5s ease;transform-origin:150px 150px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.fact{border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.fact b{display:block;font-size:.8rem;color:var(--mut)}
+.fact span{font-size:1.1rem;font-weight:700}
+.result{margin-top:10px;padding:10px;border-radius:10px;background:#eff6ff;border:1.5px solid #bfdbfe}
+.result:empty{display:none}
+.msg{min-height:1.4em;font-weight:700;margin-top:6px}
+.note{font-size:.8rem;color:var(--mut);margin-top:8px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1 id="t_title"></h1>
+ <div class="lang" role="group" aria-label="Language">
+  <button id="b_en" aria-pressed="true">EN</button> <button id="b_vi" aria-pressed="false">VI</button>
+ </div>
+</header>
+<p class="intro" id="t_intro"></p>
+<div class="grid">
+ <section class="card" aria-labelledby="h_shape">
+  <h2 id="h_shape"></h2>
+  <div class="shapes" role="group" id="shapes"></div>
+  <svg viewBox="0 0 300 300" role="img" id="svg" aria-labelledby="svgDesc">
+   <desc id="svgDesc"></desc>
+   <g id="shapeG"></g>
+   <circle cx="150" cy="150" r="3" fill="#0f172a"/>
+  </svg>
+  <div class="toggles" role="group" id="toggles">
+   <button id="tg_tri" aria-pressed="false"></button>
+   <button id="tg_sym" aria-pressed="false"></button>
+   <button id="tg_diag" aria-pressed="false"></button>
+  </div>
+  <p class="note" id="n_toggles"></p>
+ </section>
+ <section class="card" aria-labelledby="h_facts">
+  <h2 id="h_facts"></h2>
+  <label for="side"><span id="l_side"></span><span><span id="o_side"></span> cm</span></label>
+  <input id="side" type="range" min="1" max="12" step="1" value="4">
+  <div class="facts">
+   <div class="fact"><b id="f_sides"></b><span id="v_sides"></span></div>
+   <div class="fact"><b id="f_per"></b><span id="v_per"></span></div>
+   <div class="fact"><b id="f_ang"></b><span id="v_ang"></span></div>
+   <div class="fact"><b id="f_sum"></b><span id="v_sum"></span></div>
+  </div>
+  <h2 id="h_rot"></h2>
+  <button class="act" id="rotate"></button>
+  <div class="msg" id="rotMsg" aria-live="polite"></div>
+  <h2 id="h_tile" style="margin-top:12px"></h2>
+  <button class="act" id="tile"></button>
+  <div class="result" id="tileMsg" aria-live="polite"></div>
+ </section>
+</div>
+</div>
+<script>
+const I18N={
+ en:{title:"Regular Polygon Explorer",intro:"Pick a shape, change the side length, then look inside it: triangles from the centre, lines of symmetry and diagonals.",
+  hShape:"1. The shape",hFacts:"2. Measure it",hRot:"3. Turn it",hTile:"4. Do copies fit around a point?",
+  names:{3:"Equilateral triangle",4:"Square",5:"Regular pentagon",6:"Regular hexagon"},
+  tri:"Triangles from the centre",sym:"Lines of symmetry",diag:"Main diagonals",
+  nToggles:"Every side is the same length and every angle is the same size: that is what \"regular\" means.",
+  side:"Side length",fSides:"Sides and angles",fPer:"Perimeter",fAng:"Each angle",fSum:"All angles added",
+  rotate:"Turn by one step",rotMsg:(k,n,step)=>"Turned "+k+" step"+(k===1?"":"s")+" of "+step+"°. "+(k%n===0?"Back to the start: it matched the start shape "+n+" times in a full turn.":"It still looks exactly the same."),
+  tile:"Check",tileMsg:(a,q,ok)=>"360° ÷ "+a+"° = "+q+". "+(ok?"A whole number, so "+q+" copies fit around one point with no gaps.":"Not a whole number, so copies leave a gap or overlap."),
+  centre:(n,c,eq)=>n+" triangles meet at the centre, each with a "+c+"° angle there."+(eq?" For the hexagon every one is an equilateral triangle.":""),
+  symCount:n=>n+" lines of symmetry.",
+  diagCount:(n)=>n===6?"3 main diagonals, all the same length (twice the side), crossing at the centre.":n===4?"2 diagonals, the same length, crossing at the centre.":"This shape has no main diagonals through the centre.",
+  desc:(name,s)=>name+" with side "+s+" cm"},
+ vi:{title:"Khám phá đa giác đều",intro:"Chọn một hình, thay đổi độ dài cạnh, rồi quan sát bên trong: các tam giác chung đỉnh ở tâm, các trục đối xứng và các đường chéo.",
+  hShape:"1. Hình",hFacts:"2. Đo hình",hRot:"3. Quay hình",hTile:"4. Ghép các hình quanh một điểm",
+  names:{3:"Tam giác đều",4:"Hình vuông",5:"Ngũ giác đều",6:"Lục giác đều"},
+  tri:"Chia thành tam giác từ tâm",sym:"Trục đối xứng",diag:"Đường chéo chính",
+  nToggles:"Tất cả các cạnh bằng nhau và tất cả các góc bằng nhau: đó là ý nghĩa của chữ \"đều\".",
+  side:"Độ dài cạnh",fSides:"Số cạnh và số góc",fPer:"Chu vi",fAng:"Mỗi góc",fSum:"Tổng các góc",
+  rotate:"Quay một bước",rotMsg:(k,n,step)=>"Đã quay "+k+" bước, mỗi bước "+step+"°. "+(k%n===0?"Trở về vị trí ban đầu: trong một vòng, hình trùng với chính nó "+n+" lần.":"Hình vẫn trông y như lúc đầu."),
+  tile:"Kiểm tra",tileMsg:(a,q,ok)=>"360° : "+a+"° = "+q+". "+(ok?"Là số tự nhiên, nên "+q+" hình ghép kín quanh một điểm, không có khe hở.":"Không phải số tự nhiên, nên các hình sẽ bị hở hoặc chồng lên nhau."),
+  centre:(n,c,eq)=>"Có "+n+" tam giác chung đỉnh ở tâm, mỗi tam giác có góc ở tâm bằng "+c+"°."+(eq?" Với lục giác đều, cả 6 tam giác đều là tam giác đều.":""),
+  symCount:n=>"Có "+n+" trục đối xứng.",
+  diagCount:(n)=>n===6?"Có 3 đường chéo chính, dài bằng nhau (gấp đôi cạnh) và cắt nhau tại tâm.":n===4?"Có 2 đường chéo, dài bằng nhau và cắt nhau tại tâm.":"Hình này không có đường chéo chính đi qua tâm.",
+  desc:(name,s)=>name+" có cạnh "+s+" cm"}
+};
+const $=id=>document.getElementById(id);
+let lang=(new URLSearchParams(location.search).get("lang")==="vi")?"vi":"en";
+let n=6, steps=0;
+const show={tri:false,sym:false,diag:false};
+let interactions=0, engagedSent=false;
+function engage(){
+  interactions++;
+  if(interactions>=5&&!engagedSent){
+    engagedSent=true;
+    try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}
+  }
+}
+const R=110, C=150;
+function vertices(k){
+  const pts=[];
+  // Start at the top for odd shapes, flat top for even ones.
+  const start=-Math.PI/2+(k%2===0?Math.PI/k:0);
+  for(let i=0;i<k;i++){const a=start+2*Math.PI*i/k;pts.push([C+R*Math.cos(a),C+R*Math.sin(a)]);}
+  return pts;
+}
+const line=(a,b,col,dash,w)=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="6 5"':"")+'/>';
+function extend(p,q,len){const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);return [[C-dx/d*len,C-dy/d*len],[C+dx/d*len,C+dy/d*len]];}
+function draw(){
+  const v=vertices(n),t=I18N[lang];let s="";
+  s+='<polygon points="'+v.map(p=>p.map(x=>x.toFixed(1)).join(",")).join(" ")+'" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3"/>';
+  if(show.tri) v.forEach(p=>{s+=line([C,C],p,"#0891b2",false,2);});
+  if(show.sym){
+    // Lines of symmetry: through each vertex (and the opposite vertex or side midpoint), and through side midpoints.
+    const mids=v.map((p,i)=>{const q=v[(i+1)%n];return [(p[0]+q[0])/2,(p[1]+q[1])/2];});
+    const axes=[];
+    v.forEach(p=>axes.push(p));mids.forEach(m=>axes.push(m));
+    const drawn=[];
+    axes.forEach(p=>{const ang=Math.round((Math.atan2(p[1]-C,p[0]-C)*180/Math.PI+360)%180);if(drawn.indexOf(ang)<0){drawn.push(ang);const e=extend([C,C],p,135);s+=line(e[0],e[1],"#c2410c",true,2);}});
+  }
+  if(show.diag&&(n===6||n===4)) for(let i=0;i<n/2;i++) s+=line(v[i],v[i+n/2],"#15803d",false,3);
+  v.forEach((p,i)=>{s+='<text x="'+(C+(p[0]-C)*1.16).toFixed(1)+'" y="'+(C+(p[1]-C)*1.16+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">'+"ABCDEF"[i]+'</text>';});
+  $("shapeG").innerHTML=s;
+  $("shapeG").style.transform="rotate("+(steps*360/n)+"deg)";
+  $("svgDesc").textContent=t.desc(t.names[n],+$("side").value);
+}
+function facts(){
+  const t=I18N[lang],side=+$("side").value,ang=(n-2)*180/n;
+  $("o_side").textContent=side;
+  $("v_sides").textContent=n;
+  $("v_per").textContent=n+" × "+side+" = "+(n*side)+" cm";
+  $("v_ang").textContent=ang+"°";
+  $("v_sum").textContent=n+" × "+ang+"° = "+((n-2)*180)+"°";
+  const notes=[t.nToggles];
+  if(show.tri) notes.push(t.centre(n,360/n,n===6));
+  if(show.sym) notes.push(t.symCount(n));
+  if(show.diag) notes.push(t.diagCount(n));
+  $("n_toggles").textContent=notes.join(" ");
+}
+function buildShapes(){
+  const t=I18N[lang];
+  $("shapes").innerHTML=[3,4,5,6].map(k=>'<button data-n="'+k+'" aria-pressed="'+(k===n)+'">'+t.names[k]+'</button>').join("");
+  document.querySelectorAll("#shapes button").forEach(b=>b.addEventListener("click",()=>{n=+b.dataset.n;steps=0;$("rotMsg").textContent="";$("tileMsg").textContent="";buildShapes();draw();facts();engage();}));
+}
+function applyLang(){
+  const t=I18N[lang];document.documentElement.lang=lang;
+  $("t_title").textContent=t.title;$("t_intro").textContent=t.intro;
+  $("h_shape").textContent=t.hShape;$("h_facts").textContent=t.hFacts;$("h_rot").textContent=t.hRot;$("h_tile").textContent=t.hTile;
+  $("tg_tri").textContent=t.tri;$("tg_sym").textContent=t.sym;$("tg_diag").textContent=t.diag;
+  $("l_side").textContent=t.side;$("f_sides").textContent=t.fSides;$("f_per").textContent=t.fPer;$("f_ang").textContent=t.fAng;$("f_sum").textContent=t.fSum;
+  $("rotate").textContent=t.rotate;$("tile").textContent=t.tile;
+  $("b_en").setAttribute("aria-pressed",lang==="en");$("b_vi").setAttribute("aria-pressed",lang==="vi");
+  $("rotMsg").textContent="";$("tileMsg").textContent="";
+  buildShapes();draw();facts();
+}
+["tri","sym","diag"].forEach(k=>$("tg_"+k).addEventListener("click",()=>{show[k]=!show[k];$("tg_"+k).setAttribute("aria-pressed",show[k]);draw();facts();engage();}));
+$("side").addEventListener("input",()=>{draw();facts();});
+// Count a slider move once, when the student lets go (not on every pixel of a drag).
+$("side").addEventListener("change",engage);
+$("rotate").addEventListener("click",()=>{steps++;draw();$("rotMsg").textContent=I18N[lang].rotMsg(steps,n,360/n);engage();});
+$("tile").addEventListener("click",()=>{
+  const a=(n-2)*180/n,q=360/a,ok=Number.isInteger(q);
+  $("tileMsg").textContent=I18N[lang].tileMsg(a,ok?q:q.toFixed(2).replace(".",lang==="vi"?",":"."),ok);engage();
+});
+$("b_en").addEventListener("click",()=>{lang="en";applyLang();});
+$("b_vi").addEventListener("click",()=>{lang="vi";applyLang();});
+applyLang();
+</script>
+</body>
+</html>

@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:agents": "node scripts/sync-agent-rules.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.27.0",

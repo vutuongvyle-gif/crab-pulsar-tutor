@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powers of 10 Explorer</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--a:#2563eb;--b:#0891b2;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:1.3rem;margin:0}
+.lang button{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;border-radius:8px;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.intro{margin:8px 0 12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+h2{font-size:1.02rem;margin:0 0 10px}
+label{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+.big{font-size:1.5rem;font-weight:700;margin:8px 0;word-break:break-all}
+.big sup{font-size:.65em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.fact{border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.fact b{display:block;font-size:.8rem;color:var(--mut)}
+.fact span{font-size:1.1rem;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;min-height:44px}
+.tile{background:var(--a);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700}
+.times{color:var(--mut);font-weight:700}
+.places{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.places div{border:1.5px solid var(--line);border-radius:10px;padding:6px 2px}
+.places small{display:block;color:var(--mut);font-size:.72rem}
+.places sup{font-size:.7em}
+select{width:100%;font-size:1.2rem;padding:8px 2px;border-radius:8px;border:1.5px solid var(--line);margin-top:4px;min-height:44px}
+.result{margin-top:10px;padding:10px;border-radius:10px;background:#eff6ff;border:1.5px solid #bfdbfe;word-break:break-word}
+.result sup{font-size:.7em}
+.quiz button{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;margin:3px;min-height:44px}
+.quiz button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.quiz button.wrong{background:#fee2e2;border-color:#b91c1c}
+.msg{min-height:1.4em;font-weight:700;margin-top:6px}
+.note{font-size:.8rem;color:var(--mut);margin-top:8px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1 id="t_title"></h1>
+ <div class="lang" role="group" aria-label="Language">
+  <button id="b_en" aria-pressed="true">EN</button> <button id="b_vi" aria-pressed="false">VI</button>
+ </div>
+</header>
+<p class="intro" id="t_intro"></p>
+<div class="grid">
+ <section class="card" aria-labelledby="h_pow">
+  <h2 id="h_pow"></h2>
+  <label for="exp"><span id="l_exp"></span><output id="o_exp"></output></label>
+  <input id="exp" type="range" min="0" max="9" step="1" value="3">
+  <div class="big" id="powerLine" aria-live="polite"></div>
+  <div class="tiles" id="tiles" aria-hidden="true"></div>
+  <div class="facts">
+   <div class="fact"><b id="f1"></b><span id="v1"></span></div>
+   <div class="fact"><b id="f2"></b><span id="v2"></span></div>
+   <div class="fact"><b id="f3"></b><span id="v3"></span></div>
+  </div>
+  <p class="note" id="n_pow"></p>
+ </section>
+
+ <section class="card" aria-labelledby="h_build">
+  <h2 id="h_build"></h2>
+  <div class="places" id="places"></div>
+  <div class="result" id="built" aria-live="polite"></div>
+  <p class="note" id="n_build"></p>
+ </section>
+
+ <section class="card quiz" aria-labelledby="h_quiz" style="grid-column:1/-1">
+  <h2 id="h_quiz"></h2>
+  <div class="big" id="qNum"></div>
+  <div id="qBtns"></div>
+  <div class="msg" id="qMsg" aria-live="polite"></div>
+  <button id="qNext" style="border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:44px"></button>
+ </section>
+</div>
+</div>
+<script>
+const I18N={
+ en:{title:"Powers of 10 Explorer",intro:"Slide the exponent, build numbers from powers of 10, and test yourself. Math: 10 to the power n means n tens multiplied together.",
+  hPow:"1. Exponent slider",lExp:"Exponent n",hBuild:"2. Expanded form builder",hQuiz:"3. Quick check: which exponent?",
+  fWords:"Name",fZeros:"Zeros after the 1",fFactors:"Tens multiplied",nPow:"Look at the number of zeros. What do you notice about n and the zeros?",
+  nBuild:"Pick a digit for each place. Zero places drop out of the expanded form.",
+  numeral:"Number",expanded:"Expanded form",
+  qPrompt:"Write this number as a power of 10:",next:"Next number",right:"Correct!",wrong:"Not quite. Count the zeros after the 1.",
+  names:["one","ten","one hundred","one thousand","ten thousand","one hundred thousand","one million","ten million","one hundred million","one billion"],
+  digitLabel:"digit for place",tenTo:"10"},
+ vi:{title:"Khám phá lũy thừa của 10",intro:"Kéo số mũ, xếp số từ các lũy thừa của 10 và tự kiểm tra. 10 mũ n nghĩa là nhân n thừa số 10 với nhau.",
+  hPow:"1. Thanh trượt số mũ",lExp:"Số mũ n",hBuild:"2. Xếp dạng khai triển",hQuiz:"3. Kiểm tra nhanh: số mũ nào?",
+  fWords:"Cách đọc",fZeros:"Số chữ số 0 sau số 1",fFactors:"Số thừa số 10",nPow:"Hãy nhìn số chữ số 0. Em thấy n và số chữ số 0 có liên hệ gì?",
+  nBuild:"Chọn một chữ số cho mỗi hàng. Hàng có chữ số 0 sẽ không xuất hiện trong dạng khai triển.",
+  numeral:"Số",expanded:"Dạng khai triển",
+  qPrompt:"Viết số này dưới dạng lũy thừa của 10:",next:"Số tiếp theo",right:"Chính xác!",wrong:"Chưa đúng. Hãy đếm số chữ số 0 sau số 1.",
+  names:["một","mười","một trăm","một nghìn","mười nghìn","một trăm nghìn","một triệu","mười triệu","một trăm triệu","một tỷ"],
+  digitLabel:"chữ số hàng",tenTo:"10"}
+};
+const $=id=>document.getElementById(id);
+let lang=(new URLSearchParams(location.search).get("lang")==="vi")?"vi":"en";
+let interactions=0, engagedSent=false;
+function engage(){
+  interactions++;
+  if(interactions>=5&&!engagedSent){
+    engagedSent=true;
+    try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}
+  }
+}
+const fmt=n=>{const s=String(n);const sep=lang==="vi"?".":",";return s.replace(/\B(?=(\d{3})+(?!\d))/g,sep);};
+const pw=(k)=>"10<sup>"+k+"</sup>";
+
+function renderPower(){
+  const t=I18N[lang],n=+$("exp").value,v=Math.pow(10,n);
+  $("o_exp").textContent=n;
+  $("powerLine").innerHTML=pw(n)+" = "+fmt(v);
+  const tiles=[];
+  for(let i=0;i<n;i++){tiles.push('<span class="tile">10</span>');if(i<n-1)tiles.push('<span class="times">×</span>');}
+  $("tiles").innerHTML=n===0?'<span class="tile">1</span>':tiles.join("");
+  $("v1").textContent=t.names[n];$("v2").textContent=n;$("v3").textContent=n===0?"1 ("+(lang==="vi"?"quy ước":"by definition")+")":n;
+}
+const digits=[0,0,0,0,0]; // index 0 = 10^4 ... index 4 = 10^0
+function buildPlaces(){
+  const t=I18N[lang];
+  $("places").innerHTML=digits.map((d,i)=>{
+    const e=4-i;
+    return '<div><small>'+pw(e)+'</small><select aria-label="'+t.digitLabel+' 10^'+e+'" data-i="'+i+'">'+
+      [0,1,2,3,4,5,6,7,8,9].map(x=>'<option value="'+x+'"'+(x===d?' selected':'')+'>'+x+'</option>').join("")+'</select></div>';
+  }).join("");
+  document.querySelectorAll("#places select").forEach(sel=>sel.addEventListener("change",e=>{
+    digits[+e.target.dataset.i]=+e.target.value;renderBuilt();engage();
+  }));
+  renderBuilt();
+}
+function renderBuilt(){
+  const t=I18N[lang];
+  const num=digits.reduce((a,d)=>a*10+d,0);
+  const parts=[];
+  digits.forEach((d,i)=>{if(d>0)parts.push(d+" · "+pw(4-i));});
+  $("built").innerHTML="<b>"+t.numeral+":</b> "+fmt(num)+"<br><b>"+t.expanded+":</b> "+(parts.length?parts.join(" + "):"0");
+}
+let qExp=0;
+function newQuestion(){
+  const t=I18N[lang];
+  qExp=1+Math.floor(Math.random()*9);
+  $("qNum").textContent=fmt(Math.pow(10,qExp));
+  $("qMsg").textContent="";
+  const opts=new Set([qExp]);
+  while(opts.size<4){const o=Math.max(1,Math.min(10,qExp+Math.floor(Math.random()*5)-2));opts.add(o);}
+  $("qBtns").innerHTML=[...opts].sort((a,b)=>a-b).map(o=>'<button data-e="'+o+'">'+pw(o)+'</button>').join("");
+  document.querySelectorAll("#qBtns button").forEach(b=>b.addEventListener("click",()=>{
+    const ok=+b.dataset.e===qExp;
+    b.className=ok?"right":"wrong";
+    $("qMsg").textContent=ok?t.right:t.wrong;
+    engage();
+  }));
+}
+function applyLang(){
+  const t=I18N[lang];
+  document.documentElement.lang=lang;
+  $("t_title").textContent=t.title;document.title=t.title;
+  $("t_intro").textContent=t.intro;$("h_pow").textContent=t.hPow;$("l_exp").textContent=t.lExp;
+  $("h_build").textContent=t.hBuild;$("h_quiz").textContent=t.hQuiz+" "+t.qPrompt;
+  $("f1").textContent=t.fWords;$("f2").textContent=t.fFactors;$("f3").textContent=t.fZeros;
+  $("n_pow").textContent=t.nPow;$("n_build").textContent=t.nBuild;$("qNext").textContent=t.next;
+  $("b_en").setAttribute("aria-pressed",lang==="en");$("b_vi").setAttribute("aria-pressed",lang==="vi");
+  renderPower();buildPlaces();newQuestion();
+}
+$("exp").addEventListener("input",renderPower);
+// Count a slider move once, when the student lets go (not on every pixel of a drag).
+$("exp").addEventListener("change",engage);
+$("qNext").addEventListener("click",()=>{newQuestion();});
+$("b_en").addEventListener("click",()=>{lang="en";applyLang();});
+$("b_vi").addEventListener("click",()=>{lang="vi";applyLang();});
+applyLang();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   Bell,
   Film,
+  FlaskConical,
   Loader2,
   MessageSquareText,
   ShieldAlert,
@@ -15,6 +16,7 @@ import {
 import { useProgressStore } from "@/store/progressStore";
 import { buildPerformanceNotes, computeBadges, computeStreak, computeWeakTopics, computeXP } from "@/lib/progress";
 import { LESSONS } from "@/data/curriculum";
+import { percentTrue } from "@/lib/lessonHistoryRows";
 import type {
   ChatAuditSession,
   AnalyticsKpis,
@@ -99,6 +101,7 @@ function buildLocalKpisAndDays(attempts: LessonAttempt[]): {
         watchPercents.length > 0 ? Math.round(watchPercents.reduce((a, b) => a + b, 0) / watchPercents.length) : null,
       visualEngagementPercent:
         visualFlags.length > 0 ? Math.round((visualFlags.filter(Boolean).length / visualFlags.length) * 100) : null,
+      simulatorEngagementPercent: percentTrue(safeAttempts.map((a) => a.simulatorEngaged)),
       latestQuizAccuracyPercent: latestQuizAttempt?.quiz
         ? Math.round((latestQuizAttempt.quiz.correct / latestQuizAttempt.quiz.total) * 100)
         : null,
@@ -259,6 +262,7 @@ export default function AnalyticsDashboard({
             flashcardsReviewed: attempt.flashcardsReviewed,
             videoWatchPercent: attempt.videoWatchPercent,
             visualModelOpened: attempt.visualModelOpened,
+            simulatorEngaged: attempt.simulatorEngaged,
             onSchedule: attempt.onSchedule,
           },
           progress: {
@@ -309,7 +313,7 @@ export default function AnalyticsDashboard({
 
       <section>
         <h2 className="mb-3 text-lg font-bold text-slate-800">Executive KPIs</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <KpiCard
             icon={BadgeCheck}
             label={`Last Active${kpis.onSchedule === null ? "" : kpis.onSchedule ? " — ✅ On Schedule" : " — ⚠ Catch-up"}`}
@@ -325,6 +329,11 @@ export default function AnalyticsDashboard({
             icon={Target}
             label="Visual Model Engagement"
             value={kpis.visualEngagementPercent != null ? `${kpis.visualEngagementPercent}%` : "—"}
+          />
+          <KpiCard
+            icon={FlaskConical}
+            label="Simulator Engagement"
+            value={kpis.simulatorEngagementPercent != null ? `${kpis.simulatorEngagementPercent}%` : "—"}
           />
           <KpiCard
             icon={Sparkles}

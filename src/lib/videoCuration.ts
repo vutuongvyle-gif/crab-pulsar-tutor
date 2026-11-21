@@ -1,12 +1,12 @@
 const MIN_VIEWS = 50_000;
 const MIN_DURATION_SECONDS = 3 * 60;
-const MAX_DURATION_SECONDS = 10 * 60;
+const MAX_DURATION_SECONDS = 15 * 60;
 
 /**
  * Examples named in the spec, plus the handful of real channels our seeded lessons actually use.
  * Matching is substring/case-insensitive, so e.g. "HOCMAI THCS" still matches "HOCMAI".
  */
-const TRUSTED_CHANNELS = ["math antics", "mathantics", "khan academy", "don't memorise", "vtv7", "hocmai"];
+const TRUSTED_CHANNELS = ["math antics", "mathantics", "khan academy", "don't memorise", "vtv7", "hocmai", "ted-ed"];
 
 function isTrustedChannel(channelTitle: string | null): boolean {
   if (!channelTitle) return false;
@@ -105,6 +105,119 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     viewCount: 25_364,
     durationSeconds: 351,
   },
+  // w2-wed-powers-of-ten, read from the YouTube watch pages on 2026-11-21.
+  Xvsqv2oO2ac: {
+    title: "Introduction to powers of 10",
+    channelTitle: "Khan Academy",
+    viewCount: 72_486,
+    durationSeconds: 251,
+  },
+  cIgA5p4F7qQ: {
+    title: "Bài 5. Lũy thừa với số mũ tự nhiên (Khái niệm)- Toán lớp 6 (SGK mới) - OLM.vn",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 21_873,
+    durationSeconds: 254,
+  },
+  // Week 2 (WEEK_META, w2 Thursday and Sunday), read from the YouTube watch pages on 2026-11-21.
+  "-zUmvpkhvW8": {
+    title: "Math Antics - Intro To Exponents (aka Indices)",
+    channelTitle: "mathantics",
+    viewCount: 2_164_398,
+    durationSeconds: 604,
+  },
+  AmFMJC45f1Q: {
+    title: "Exponential growth: How folding paper can get you to the Moon",
+    channelTitle: "TED-Ed",
+    viewCount: 7_052_500,
+    durationSeconds: 229,
+  },
+  LkhPRz7Hocg: {
+    title: "Algebra Basics: Laws Of Exponents - Math Antics",
+    channelTitle: "mathantics",
+    viewCount: 4_023_289,
+    durationSeconds: 826,
+  },
+  "1i7WMzegGD4": {
+    title: "Bài 5. Lũy thừa với số mũ tự nhiên (Nhân chia lũy thừa cùng cơ số)- Toán lớp 6 (SGK mới) - OLM.vn",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 14_426,
+    durationSeconds: 232,
+  },
+  // Week 7, read from the YouTube watch pages on 2026-11-21.
+  yiREqzDsMP8: {
+    title: "Math Antics - Quadrilaterals",
+    channelTitle: "mathantics",
+    viewCount: 2_897_036,
+    durationSeconds: 589,
+  },
+  CudQGkTKFA8: {
+    title: "Bài 2. Hình bình hành_Chương 4_SGK 6 mới",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 8_191,
+    durationSeconds: 511,
+  },
+  "0JuNKjiV5o4": {
+    title: "Bài 2. Hình thoi_Chương 4_SGK 6 mới",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 8_442,
+    durationSeconds: 705,
+  },
+  hxbdtCKKtAI: {
+    title: "Bài 2. Hình chữ nhật_Chương 4_SGK 6 mới",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 10_919,
+    durationSeconds: 455,
+  },
+  // Week 8, read from the YouTube watch pages on 2026-11-21.
+  tFhBAeZVTMw: {
+    title: "Area of a parallelogram | Perimeter, area, and volume | Geometry | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 492_293,
+    durationSeconds: 341,
+  },
+  "j3-XYLnxJDY": {
+    title: "Area of a trapezoid | Perimeter, area, and volume | Geometry | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 974_284,
+    durationSeconds: 288,
+  },
+  xCdxURXMdFY: {
+    title: "Math Antics - Area",
+    channelTitle: "mathantics",
+    viewCount: 8_160_291,
+    durationSeconds: 626,
+  },
+  "s-ccjkJex00": {
+    title: "Bài 3. Chu vi, diện tích hình thoi, hình bình hành_Chương 4_SGK 6 mới",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 5_784,
+    durationSeconds: 464,
+  },
+  g608zgQ6ZBE: {
+    title: "Bài 3. Chu vi, diện tích hình thang_Chương 4_SGK 6 mới",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 3_950,
+    durationSeconds: 246,
+  },
+  // Week 9, read from the YouTube watch pages on 2026-11-21.
+  AIb5x7fmtvE: {
+    title: "Area and perimeter word problem: width of a dog pen | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 398_029,
+    durationSeconds: 194,
+  },
+  "5oD-7oE2aOI": {
+    title: "Bài 3. Chu vi, diện tích hình vuông, hình chữ nhật_Chương 4_SGK 6 mới",
+    channelTitle: "Học trực tuyến OLM",
+    viewCount: 5_328,
+    durationSeconds: 309,
+  },
+  AAY1bsazcgM: {
+    title: "Math Antics - Perimeter",
+    channelTitle: "mathantics",
+    viewCount: 4_336_823,
+    durationSeconds: 448,
+  },
   "6uYdXkS6Bwk": {
     title: "Bài 6. Thứ tự thực hiện phép tính. Toán lớp 6. SGK mới",
     channelTitle: "Học trực tuyến OLM",
@@ -172,7 +285,7 @@ async function fetchFromYouTubeApi(videoId: string): Promise<RawVideoMetadata | 
 
 /**
  * Validates a YouTube video against the curation rules: a trusted educational channel, >50,000
- * views, and a 3–10 minute runtime. Prefers a live YouTube Data API v3 lookup (`YOUTUBE_API_KEY`);
+ * views, and a 3–15 minute runtime. Prefers a live YouTube Data API v3 lookup (`YOUTUBE_API_KEY`);
  * without one, falls back to `CURATED_METADATA` for videos this app already knows about, and
  * reports `source: "unavailable"` (never throws) for anything else.
  */
@@ -207,7 +320,7 @@ export async function curateVideo(videoId: string): Promise<VideoCurationResult>
   const reasons: string[] = [];
   if (!verifiedChannel) reasons.push(`Channel "${data.channelTitle ?? "unknown"}" is not on the trusted-channel allowlist.`);
   if (!meetsViewThreshold) reasons.push(`View count (${data.viewCount ?? "unknown"}) is below the ${MIN_VIEWS.toLocaleString()} threshold.`);
-  if (!meetsDuration) reasons.push(`Duration (${data.durationSeconds ?? "unknown"}s) is outside the 3–10 minute window.`);
+  if (!meetsDuration) reasons.push(`Duration (${data.durationSeconds ?? "unknown"}s) is outside the 3–15 minute window.`);
 
   return {
     videoId,

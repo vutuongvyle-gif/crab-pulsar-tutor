@@ -21,6 +21,7 @@ export interface CompleteLessonRequestBody {
   durationMinutes: number;
   videoWatchPercent?: number;
   visualModelOpened?: boolean;
+  simulatorEngaged?: boolean;
   onSchedule?: boolean;
   answers?: Record<string, string>;
   scratchpadDataUrl?: string;
@@ -50,6 +51,7 @@ export interface RehydratedAttempt {
   durationMinutes: number;
   videoWatchPercent?: number;
   visualModelOpened?: boolean;
+  simulatorEngaged?: boolean;
   onSchedule?: boolean;
   signedOff?: boolean;
   answers?: Record<string, string>;
