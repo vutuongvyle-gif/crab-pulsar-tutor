@@ -1769,180 +1769,481 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "subject": "stem",
     "title": "The ISS & the ECLSS Life-Support System",
     "titleVi": "Trạm ISS & hệ thống hỗ trợ sự sống ECLSS",
-    "learningIntentions": [],
+    "learningIntentions": [
+      "Name the three parts of the ISS life-support system (ECLSS) and what each one does.",
+      "Explain how electrolysis makes oxygen from water, and how the Sabatier reactor turns hydrogen and CO₂ back into water.",
+      "Explain why recycling about 98% of the water matters for long missions."
+    ],
+    "learningIntentionsVi": [
+      "Kể tên ba phần của hệ thống hỗ trợ sự sống trên ISS (ECLSS) và nhiệm vụ của từng phần.",
+      "Giải thích cách điện phân tạo oxy từ nước, và cách lò Sabatier biến hydro và CO₂ trở lại thành nước.",
+      "Giải thích vì sao tái chế khoảng 98% nước lại quan trọng với các sứ mệnh dài ngày."
+    ],
     "video": {
-      "title": "Trạm ISS & hệ thống hỗ trợ sự sống ECLSS",
-      "videoUrlEn": "",
+      "title": "NASA ScienceCasts: ECLSS on Station (NASA Science)",
+      "titleVi": "ECLSS trên trạm vũ trụ (NASA Science, tiếng Anh)",
+      "videoUrlEn": "MB68LeUOvZI",
       "videoUrlVi": "",
-      "durationMinutes": 0
+      "durationMinutes": 4
     },
+    "requireSimulator": true,
+    "virtualLab": {
+      "src": "/simulator/space_station_lab.html",
+      "missions": [
+        {
+          "id": "w6-fri-s2-sim-1",
+          "task": "Set 4 astronauts and a water recycling rate of 0%. On which day does the water run out? Then set the recycling rate to 98%.",
+          "taskVi": "Đặt 4 phi hành gia và tỉ lệ tái chế nước 0%. Nước cạn vào ngày nào? Sau đó đặt tỉ lệ tái chế 98%.",
+          "expected": "At 0% the water runs out on day 5 (5 reserve days, 15.2 L used per day). At 98% it lasts all 60 days.",
+          "expectedVi": "Ở 0%, nước cạn vào ngày 5 (5 ngày dự trữ, dùng 15,2 L mỗi ngày). Ở 98%, nước đủ dùng cả 60 ngày."
+        },
+        {
+          "id": "w6-fri-s2-sim-2",
+          "task": "Put the recycling rate back to 90%. Turn the oxygen generator (electrolysis) down to 0. How long does the oxygen last?",
+          "taskVi": "Đặt lại tỉ lệ tái chế 90%. Giảm máy tạo oxy (điện phân) xuống 0. Oxy đủ dùng bao lâu?",
+          "expected": "The oxygen runs out on day 5: 16 kg in reserve ÷ 3.2 kg used per day. With 3.2 kg/day of electrolysis it stays steady.",
+          "expectedVi": "Oxy cạn vào ngày 5: 16 kg dự trữ : 3,2 kg dùng mỗi ngày. Với máy điện phân 3,2 kg/ngày, oxy giữ ổn định."
+        },
+        {
+          "id": "w6-fri-s2-sim-3",
+          "task": "Set the generator back to 3.2 and the CO₂ scrubber to 3 kg/day. On which day does CO₂ reach the danger line, and why?",
+          "taskVi": "Đặt lại máy tạo oxy 3,2 và bộ lọc CO₂ 3 kg/ngày. CO₂ chạm vạch nguy hiểm vào ngày nào, vì sao?",
+          "expected": "Day 10: 4 astronauts make 4 kg of CO₂ a day but only 3 kg is removed, so 1 kg builds up each day until it reaches 10 kg.",
+          "expectedVi": "Ngày 10: 4 phi hành gia thải 4 kg CO₂ mỗi ngày nhưng chỉ lọc được 3 kg, nên mỗi ngày tích thêm 1 kg cho đến khi đạt 10 kg."
+        }
+      ],
+      "assumptions": "Simplified teaching values: oxygen 0.8 kg, CO₂ 1.0 kg and water 3.8 L per astronaut per day.",
+      "assumptionsVi": "Số liệu đơn giản hóa để dạy học: mỗi phi hành gia dùng 0,8 kg oxy, thải 1,0 kg CO₂ và cần 3,8 L nước mỗi ngày.",
+      "extensions": []
+    },
+    "teacherResources": [
+      {
+        "platform": "YouTube · NASA Science",
+        "title": "NASA ScienceCasts: ECLSS on Station",
+        "url": "https://www.youtube.com/watch?v=MB68LeUOvZI",
+        "note": "Checked 2026-11-21 on the YouTube watch page: NASA Science, 4:18 (258 s), 9,831 views, oEmbed 200, playable in embeds. Transcript read in full: ECLSS keeps the crew alive with clean air and water and has been regenerative since 2008 (00:00-00:37); its three parts are air revitalization (pressure, temperature, humidity, filtering, CO₂ removal), oxygen generation by electrolysis, and water recovery (01:50-02:37); hydrogen is vented or combined with exhaled CO₂ in a Sabatier reactor to make water and methane (02:20-02:55); water comes from breath, sweat, cabin humidity and urine, and since a brine processor was added in 2021 NASA recycles 98% (02:37-03:45).",
+        "noteVi": "Đã kiểm tra ngày 21/11/2026 trên trang YouTube: kênh NASA Science, 4:18 (258 giây), 9.831 lượt xem, nhúng được. Đã đọc toàn bộ phụ đề: ECLSS gồm ba phần: làm sạch không khí (áp suất, nhiệt độ, độ ẩm, lọc bụi, loại bỏ CO₂), tạo oxy bằng điện phân, và thu hồi nước (hơi thở, mồ hôi, độ ẩm, nước tiểu); hydro được thải ra ngoài hoặc kết hợp với CO₂ trong lò Sabatier để tạo nước và methane; từ năm 2021 NASA tái chế được 98% nước."
+      },
+      {
+        "platform": "ESA Education",
+        "title": "Paxi on the ISS: Closed loop system",
+        "url": "https://www.esa.int/ESA_Multimedia/Videos/2025/07/Paxi_on_the_ISS_Closed_loop_system",
+        "note": "Extra video kept from the earlier lesson plan (ESA Education, 3:45 on YouTube as tmqQMUB9mdI). Its transcript could not be downloaded on 2026-11-21, so no question depends on it.",
+        "noteVi": "Video bổ sung từ kế hoạch trước (ESA Education, 3:45). Chưa tải được phụ đề ngày 21/11/2026 nên không có câu hỏi nào dựa vào video này."
+      }
+    ],
     "visualModel": {
-      "description": "ECLSS (Environmental Control and Life Support System) giữ cho phi hành gia sống được trên ISS: tạo oxy, loại bỏ CO₂, tái chế nước, điều khiển nhiệt độ, độ ẩm và áp suất. Oxy được tạo bằng điện phân nước (dùng điện từ pin mặt trời) tách nước thành hydro và oxy. Hơi ẩm từ hơi thở, mồ hôi và cả nước tiểu được thu lại, lọc và chưng cất thành nước uống. Năm 2023, NASA thông báo hệ thống đã đạt mức thu hồi khoảng 98% nước.",
-      "glossary": []
+      "description": "ECLSS (Environmental Control and Life Support System) keeps the ISS crew alive with three connected parts. 1) Air revitalization keeps the cabin pressure, temperature and humidity right, filters the air and removes the CO₂ the crew breathes out. 2) Oxygen generation uses electricity from the solar panels to split water into hydrogen and oxygen (electrolysis); the oxygen goes into the cabin. 3) Water recovery collects water from breath, sweat, cabin humidity and urine and cleans it until it is safe to drink. Leftover hydrogen can be combined with CO₂ in a Sabatier reactor to make water (used again) and methane (vented). Today about 98% of the water is recycled.",
+      "descriptionVi": "ECLSS (hệ thống điều khiển môi trường và hỗ trợ sự sống) giữ cho phi hành đoàn ISS sống được nhờ ba phần liên kết với nhau. 1) Làm sạch không khí: giữ áp suất, nhiệt độ và độ ẩm phù hợp, lọc không khí và loại bỏ CO₂ phi hành đoàn thở ra. 2) Tạo oxy: dùng điện từ pin mặt trời tách nước thành hydro và oxy (điện phân); oxy được đưa vào khoang. 3) Thu hồi nước: thu nước từ hơi thở, mồ hôi, độ ẩm trong khoang và nước tiểu, rồi làm sạch đến mức uống được. Hydro dư có thể kết hợp với CO₂ trong lò Sabatier để tạo nước (dùng lại) và methane (thải ra ngoài). Hiện nay khoảng 98% nước được tái chế.",
+      "glossary": [
+        {
+          "en": "ECLSS",
+          "vi": "hệ thống hỗ trợ sự sống ECLSS",
+          "note": "Environmental Control and Life Support System: the machines that keep air and water safe on the ISS"
+        },
+        {
+          "en": "electrolysis",
+          "vi": "điện phân",
+          "note": "using electricity to split water into hydrogen and oxygen"
+        },
+        {
+          "en": "Sabatier reactor",
+          "vi": "lò phản ứng Sabatier",
+          "note": "combines hydrogen with CO₂ to make water and methane"
+        },
+        {
+          "en": "water recovery",
+          "vi": "thu hồi nước",
+          "note": "collecting and cleaning used water (breath, sweat, urine) so it can be drunk again"
+        },
+        {
+          "en": "air revitalization",
+          "vi": "làm sạch không khí",
+          "note": "keeping pressure, temperature and humidity right and removing CO₂"
+        }
+      ]
     },
     "conceptCheck": {
       "multipleChoice": [
         {
-          "id": "w6-fri-s2-eclss-intro-cc-2",
-          "prompt": "Trên ISS, nước tiểu của phi hành gia được tái chế thành nước uống. Đúng hay Sai?",
+          "id": "w6-fri-s2-eclss-intro-cc-4",
+          "prompt": "The video says ECLSS has three connected parts. Which list is correct?",
+          "promptVi": "Video nói ECLSS có ba phần liên kết với nhau. Dãy nào đúng?",
           "options": [
-            "Đúng",
-            "Sai"
+            "Air revitalization, oxygen generation, water recovery",
+            "Solar panels, radiators, airlocks",
+            "Food storage, sleeping bags, exercise machines",
+            "Rocket engines, fuel tanks, heat shield"
+          ],
+          "optionsVi": [
+            "Làm sạch không khí, tạo oxy, thu hồi nước",
+            "Pin mặt trời, bộ tản nhiệt, khoang điều áp",
+            "Kho thức ăn, túi ngủ, máy tập thể dục",
+            "Động cơ tên lửa, bình nhiên liệu, tấm chắn nhiệt"
           ],
           "correctIndex": 0,
-          "explanation": "Hệ thống thu hồi nước xử lý cả nước tiểu bằng chưng cất và lọc."
-        }
-      ],
-      "flashcards": [],
-      "openChecks": [
-        {
-          "id": "w6-fri-s2-eclss-intro-cc-1",
-          "question": "Oxy trên ISS chủ yếu được tạo ra bằng cách nào?",
-          "answer": "Điện phân nước (dùng điện từ pin mặt trời) để tách hydro và oxy.",
-          "insight": "Nối năng lượng điện với hỗ trợ sự sống."
+          "explanation": "ECLSS is the air revitalization system, the oxygen generation system and the water recovery system, working together.",
+          "explanationVi": "ECLSS gồm hệ thống làm sạch không khí, hệ thống tạo oxy và hệ thống thu hồi nước, hoạt động cùng nhau.",
+          "hint": "Think about what a person needs every minute: air and water.",
+          "hintVi": "Con người cần gì liên tục mỗi phút? Không khí và nước.",
+          "teacherNote": "Choosing solar panels or engines shows the student is listing parts of the station, not parts of the life-support system.",
+          "teacherNoteVi": "Chọn pin mặt trời hay động cơ là nhầm các bộ phận của trạm với các phần của hệ thống hỗ trợ sự sống."
         },
         {
+          "id": "w6-fri-s2-eclss-intro-cc-5",
+          "prompt": "How does the oxygen generation system make oxygen?",
+          "promptVi": "Hệ thống tạo oxy tạo ra oxy bằng cách nào?",
+          "options": [
+            "It uses electricity to split water into hydrogen and oxygen",
+            "It burns fuel inside the station",
+            "It collects oxygen from outside the station",
+            "It grows trees in the modules"
+          ],
+          "optionsVi": [
+            "Dùng điện tách nước thành hydro và oxy",
+            "Đốt nhiên liệu bên trong trạm",
+            "Thu oxy từ bên ngoài trạm",
+            "Trồng cây xanh trong các khoang"
+          ],
+          "correctIndex": 0,
+          "explanation": "This is electrolysis: water from the water recovery system is split into hydrogen and oxygen, and the oxygen is pumped into the cabin.",
+          "explanationVi": "Đó là điện phân: nước từ hệ thống thu hồi nước được tách thành hydro và oxy, oxy được bơm vào khoang.",
+          "hint": "The video says the oxygen system breaks up water molecules.",
+          "hintVi": "Video nói hệ thống tạo oxy tách các phân tử nước.",
+          "teacherNote": "\"Collects oxygen from outside\" misses that space is a vacuum with no air to collect.",
+          "teacherNoteVi": "Chọn \"thu oxy từ bên ngoài\" là quên rằng ngoài không gian là chân không, không có không khí."
+        },
+        {
+          "id": "w6-fri-s2-eclss-intro-cc-6",
+          "prompt": "What happens to the leftover hydrogen, according to the video?",
+          "promptVi": "Theo video, hydro dư được xử lý thế nào?",
+          "options": [
+            "It is vented into space, or combined with exhaled CO₂ in a Sabatier reactor to make water and methane",
+            "The crew breathes it",
+            "It is stored as rocket fuel for the trip home",
+            "It is turned straight back into oxygen"
+          ],
+          "optionsVi": [
+            "Thải ra không gian, hoặc kết hợp với CO₂ thở ra trong lò Sabatier để tạo nước và methane",
+            "Phi hành đoàn hít thở nó",
+            "Được cất giữ làm nhiên liệu tên lửa để về Trái Đất",
+            "Được biến ngay trở lại thành oxy"
+          ],
+          "correctIndex": 0,
+          "explanation": "The Sabatier reactor turns two waste gases (hydrogen and CO₂) into water, which goes back into the system, and methane, which is vented.",
+          "explanationVi": "Lò Sabatier biến hai khí thải (hydro và CO₂) thành nước, được đưa trở lại hệ thống, và methane, được thải ra ngoài.",
+          "hint": "Two waste gases meet in the reactor. Which useful liquid comes out?",
+          "hintVi": "Hai khí thải gặp nhau trong lò. Chất lỏng hữu ích nào được tạo ra?",
+          "teacherNote": "\"Turned straight back into oxygen\" skips the step that makes water first.",
+          "teacherNoteVi": "Chọn \"biến ngay thành oxy\" là bỏ qua bước tạo nước."
+        },
+        {
+          "id": "w6-fri-s2-eclss-intro-cc-7",
+          "prompt": "Since a brine processor was added in 2021, about how much of the collected water can NASA recycle on its part of the station?",
+          "promptVi": "Từ khi lắp thêm bộ xử lý nước muối năm 2021, NASA tái chế được khoảng bao nhiêu phần nước thu được?",
+          "options": [
+            "98%",
+            "50%",
+            "75%",
+            "100%"
+          ],
+          "optionsVi": [
+            "98%",
+            "50%",
+            "75%",
+            "100%"
+          ],
+          "correctIndex": 0,
+          "explanation": "The video gives 98%. The last 2% still has to be replaced, which matters a lot on long missions.",
+          "explanationVi": "Video nêu con số 98%. 2% còn lại vẫn phải bù vào, điều này rất quan trọng với sứ mệnh dài ngày.",
+          "hint": "It is very close to all of it, but not quite.",
+          "hintVi": "Gần như toàn bộ, nhưng chưa hẳn.",
+          "teacherNote": "100% shows the student thinks the loop is perfectly closed; a little water is always lost.",
+          "teacherNoteVi": "Chọn 100% là nghĩ vòng tuần hoàn khép kín hoàn toàn; luôn có một ít nước bị mất."
+        }
+      ],
+      "openChecks": [
+        {
           "id": "w6-fri-s2-eclss-intro-cc-3",
-          "question": "Cảm biến báo nồng độ CO₂ trong một module tăng cao. Phi hành gia nên làm gì?",
-          "answer": "Kiểm tra và bật hệ thống loại bỏ CO₂ (bộ lọc hấp thụ), tăng thông gió; CO₂ cao gây đau đầu, mệt mỏi.",
-          "insight": "Phản ứng đúng với cảnh báo môi trường."
+          "question": "A sensor shows that CO₂ in one module is rising. Which part of ECLSS should the crew check, and why does it matter?",
+          "questionVi": "Cảm biến báo CO₂ trong một module đang tăng. Phi hành đoàn nên kiểm tra phần nào của ECLSS, và vì sao điều này quan trọng?",
+          "answer": "The air revitalization system, which removes CO₂ from the cabin. They should check that the CO₂ removal is working and that air is moving through the module, because high CO₂ causes headaches and tiredness and becomes dangerous.",
+          "answerVi": "Hệ thống làm sạch không khí, vì nó loại bỏ CO₂ khỏi khoang. Cần kiểm tra bộ loại bỏ CO₂ có hoạt động không và không khí có lưu thông trong module không, vì CO₂ cao gây đau đầu, mệt mỏi và có thể nguy hiểm.",
+          "insight": "Each warning points to one part of the life-support system.",
+          "freeText": true,
+          "teacherNote": "Answers that mention the oxygen generator confuse making oxygen with removing CO₂.",
+          "teacherNoteVi": "Trả lời \"máy tạo oxy\" là nhầm việc tạo oxy với việc loại bỏ CO₂."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "w6-fri-s2-fc-1",
+          "front": "ECLSS",
+          "frontVi": "ECLSS",
+          "back": "Environmental Control and Life Support System: air, oxygen and water for the crew",
+          "backVi": "Hệ thống điều khiển môi trường và hỗ trợ sự sống: không khí, oxy và nước cho phi hành đoàn"
+        },
+        {
+          "id": "w6-fri-s2-fc-2",
+          "front": "Electrolysis",
+          "frontVi": "Điện phân",
+          "back": "water + electricity → hydrogen + oxygen",
+          "backVi": "nước + điện → hydro + oxy"
+        },
+        {
+          "id": "w6-fri-s2-fc-3",
+          "front": "Sabatier reactor",
+          "frontVi": "Lò Sabatier",
+          "back": "hydrogen + CO₂ → water + methane",
+          "backVi": "hydro + CO₂ → nước + methane"
         }
       ]
     },
     "breakMinutes": 5,
     "practice": {
       "kind": "textbook",
-      "description": "",
+      "description": "Answer each question about how the ISS life-support system works. Use the lab to check the numbers.",
+      "descriptionVi": "Trả lời từng câu hỏi về cách hệ thống hỗ trợ sự sống trên ISS hoạt động. Dùng phòng thí nghiệm ảo để kiểm tra các con số.",
       "items": [
         {
           "id": "w6-fri-s2-eclss-intro-pq-01",
-          "prompt": "ECLSS là viết tắt của cụm từ nào?",
+          "prompt": "What does ECLSS stand for?",
+          "promptVi": "ECLSS là viết tắt của cụm từ nào?",
           "options": [
             "Earth Communication and Landing Safety System",
             "Environmental Control and Life Support System",
             "Engine Cooling and Launch Stage System",
             "Electric Charging and Lighting Support System"
           ],
+          "optionsVi": [
+            "Earth Communication and Landing Safety System",
+            "Environmental Control and Life Support System",
+            "Engine Cooling and Launch Stage System",
+            "Electric Charging and Lighting Support System"
+          ],
           "correctIndex": 1,
-          "explanation": "Hệ thống điều khiển môi trường và hỗ trợ sự sống.\n\nCác phương án khác là cụm từ bịa ra, không liên quan hỗ trợ sự sống.",
-          "hint": "'Life Support' nghĩa là hỗ trợ sự sống."
+          "explanation": "Environmental Control and Life Support System: it controls the cabin environment and supports life.",
+          "explanationVi": "Hệ thống điều khiển môi trường và hỗ trợ sự sống.",
+          "hint": "\"Life Support\" is in the name.",
+          "hintVi": "'Life Support' nghĩa là hỗ trợ sự sống.",
+          "wrongAnswerNote": "The other options are made-up phrases with nothing to do with life support.",
+          "wrongAnswerNoteVi": "Các phương án khác là cụm từ bịa ra, không liên quan hỗ trợ sự sống."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-02",
-          "prompt": "Con người thở ra khí nào cần phải loại bỏ khỏi không khí trên trạm?",
+          "prompt": "Which gas do people breathe out that must be removed from the station's air?",
+          "promptVi": "Con người thở ra khí nào cần phải loại bỏ khỏi không khí trên trạm?",
           "options": [
             "CO₂",
             "He",
             "N₂",
             "O₂"
           ],
+          "optionsVi": [
+            "CO₂",
+            "He",
+            "N₂",
+            "O₂"
+          ],
           "correctIndex": 0,
-          "explanation": "Chúng ta hít O₂ và thở ra CO₂; CO₂ tích tụ sẽ gây hại.\n\nO₂ là khí cần giữ; N₂ chiếm phần lớn không khí và vô hại; He không do con người tạo ra.",
-          "hint": "Cây xanh hấp thụ khí này."
+          "explanation": "We breathe in O₂ and breathe out CO₂; if CO₂ builds up it becomes harmful.",
+          "explanationVi": "Chúng ta hít O₂ và thở ra CO₂; CO₂ tích tụ sẽ gây hại.",
+          "hint": "Plants take this gas in.",
+          "hintVi": "Cây xanh hấp thụ khí này.",
+          "wrongAnswerNote": "O₂ is the gas we need to keep; N₂ makes up most of the air and is harmless; people do not make He.",
+          "wrongAnswerNoteVi": "O₂ là khí cần giữ; N₂ chiếm phần lớn không khí và vô hại; He không do con người tạo ra."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-03",
-          "prompt": "Máy điện phân nước trên ISS lấy điện từ đâu?",
+          "prompt": "Where does the ISS electrolysis machine get its electricity?",
+          "promptVi": "Máy điện phân nước trên ISS lấy điện từ đâu?",
           "options": [
+            "From the solar panels",
+            "From an oil engine",
+            "From burning coal",
+            "From wind turbines"
+          ],
+          "optionsVi": [
             "Từ các tấm pin mặt trời",
             "Từ động cơ dầu",
             "Từ máy đốt than",
             "Từ tua-bin gió"
           ],
           "correctIndex": 0,
-          "explanation": "Các tấm pin mặt trời cung cấp điện cho toàn trạm.\n\nTrong chân không không có gió và không có oxy để đốt nhiên liệu.",
-          "hint": "ISS có những 'cánh' lớn màu vàng nâu là gì?"
+          "explanation": "The solar panels power the whole station.",
+          "explanationVi": "Các tấm pin mặt trời cung cấp điện cho toàn trạm.",
+          "hint": "What are the big golden \"wings\" on the ISS?",
+          "hintVi": "ISS có những 'cánh' lớn màu vàng nâu là gì?",
+          "wrongAnswerNote": "Space has no wind, and there is no oxygen outside to burn fuel.",
+          "wrongAnswerNoteVi": "Trong chân không không có gió và không có oxy để đốt nhiên liệu."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-04",
-          "prompt": "Mỗi phi hành gia cần khoảng 3,8 L nước mỗi ngày. 4 người trong 30 ngày cần bao nhiêu?",
+          "prompt": "Each astronaut needs about 3.8 L of water a day. How much do 4 astronauts need in 30 days?",
+          "promptVi": "Mỗi phi hành gia cần khoảng 3,8 L nước mỗi ngày. 4 người trong 30 ngày cần bao nhiêu?",
           "options": [
+            "152 L",
+            "3,800 L",
+            "456 L",
+            "114 L"
+          ],
+          "optionsVi": [
             "152 L",
             "3 800 L",
             "456 L",
             "114 L"
           ],
           "correctIndex": 2,
-          "explanation": "3,8 × 4 × 30 = 456 L.\n\n114 L là chỉ tính 1 người; 152 L là chỉ tính 10 ngày.",
-          "hint": "Nhân ba số: lít × người × ngày."
+          "explanation": "3.8 × 4 × 30 = 456 L.",
+          "explanationVi": "3,8 × 4 × 30 = 456 L.",
+          "hint": "Multiply three numbers: litres × people × days.",
+          "hintVi": "Nhân ba số: lít × người × ngày.",
+          "wrongAnswerNote": "114 L counts only 1 person; 152 L counts only 10 days.",
+          "wrongAnswerNoteVi": "114 L là chỉ tính 1 người; 152 L là chỉ tính 10 ngày."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-05",
-          "prompt": "Hệ thống tái chế 98% nước. Trong 456 L nước dùng, khoảng bao nhiêu lít bị mất đi và phải bù từ Trái Đất?",
+          "prompt": "The system recycles 98% of the water. Of 456 L used, about how much is lost and must be sent from Earth?",
+          "promptVi": "Hệ thống tái chế 98% nước. Trong 456 L nước dùng, khoảng bao nhiêu lít bị mất đi và phải bù từ Trái Đất?",
           "options": [
+            "About 45 L",
+            "0 L",
+            "About 447 L",
+            "About 9 L"
+          ],
+          "optionsVi": [
             "Khoảng 45 L",
             "0 L",
             "Khoảng 447 L",
             "Khoảng 9 L"
           ],
           "correctIndex": 3,
-          "explanation": "456 × 0,02 ≈ 9 L.\n\n447 L là phần được tái chế; 45 L là tính 10%.",
-          "hint": "Phần mất đi là 100% − 98% = 2%."
+          "explanation": "456 × 0.02 ≈ 9 L.",
+          "explanationVi": "456 × 0,02 ≈ 9 L.",
+          "hint": "The lost part is 100% − 98% = 2%.",
+          "hintVi": "Phần mất đi là 100% − 98% = 2%.",
+          "wrongAnswerNote": "447 L is the part that is recycled; 45 L would be 10%.",
+          "wrongAnswerNoteVi": "447 L là phần được tái chế; 45 L là tính 10%."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-06",
-          "prompt": "Điện phân nước tạo hydro và oxy theo tỉ lệ thể tích 2 : 1. Thu được 10 L oxy thì có bao nhiêu lít hydro?",
+          "prompt": "Electrolysis makes hydrogen and oxygen in a 2 : 1 ratio by volume. If 10 L of oxygen is made, how much hydrogen is made?",
+          "promptVi": "Điện phân nước tạo hydro và oxy theo tỉ lệ thể tích 2 : 1. Thu được 10 L oxy thì có bao nhiêu lít hydro?",
           "options": [
             "20 L",
             "10 L",
             "5 L",
             "30 L"
           ],
+          "optionsVi": [
+            "20 L",
+            "10 L",
+            "5 L",
+            "30 L"
+          ],
           "correctIndex": 0,
-          "explanation": "H₂ : O₂ = 2 : 1 nên 10 L O₂ đi cùng 20 L H₂.\n\n5 L là đảo ngược tỉ lệ; 30 L là cộng tổng.",
-          "hint": "Công thức nước H₂O có mấy nguyên tử H cho mỗi nguyên tử O?"
+          "explanation": "H₂ : O₂ = 2 : 1, so 10 L of O₂ comes with 20 L of H₂.",
+          "explanationVi": "H₂ : O₂ = 2 : 1 nên 10 L O₂ đi cùng 20 L H₂.",
+          "hint": "How many H atoms are there for each O atom in H₂O?",
+          "hintVi": "Công thức nước H₂O có mấy nguyên tử H cho mỗi nguyên tử O?",
+          "wrongAnswerNote": "5 L reverses the ratio; 30 L adds the two gases together.",
+          "wrongAnswerNoteVi": "5 L là đảo ngược tỉ lệ; 30 L là cộng tổng."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-07",
-          "prompt": "Vì sao hơi ẩm từ hơi thở và mồ hôi được thu lại trên ISS?",
+          "prompt": "Why is the moisture from breath and sweat collected on the ISS?",
+          "promptVi": "Vì sao hơi ẩm từ hơi thở và mồ hôi được thu lại trên ISS?",
           "options": [
+            "To cool the solar panels",
+            "To make clouds inside the station",
+            "It does not need to be collected",
+            "To recycle it into water and stop condensation damaging equipment"
+          ],
+          "optionsVi": [
             "Để làm mát pin mặt trời",
             "Để tạo mây trong trạm",
             "Không cần thu lại",
             "Để tái chế thành nước và tránh hơi nước đọng làm hỏng thiết bị"
           ],
           "correctIndex": 3,
-          "explanation": "Hơi ẩm là nguồn nước quý; để đọng lại còn gây nấm mốc và chập điện.\n\nKhông ai muốn mây trong trạm; hơi ẩm không dùng để làm mát pin mặt trời.",
-          "hint": "Hơi nước đọng trên thiết bị điện gây ra điều gì?"
+          "explanation": "Moisture is a valuable source of water, and if it condenses it causes mould and electrical faults.",
+          "explanationVi": "Hơi ẩm là nguồn nước quý; để đọng lại còn gây nấm mốc và chập điện.",
+          "hint": "What happens when water condenses on electrical equipment?",
+          "hintVi": "Hơi nước đọng trên thiết bị điện gây ra điều gì?",
+          "wrongAnswerNote": "Nobody wants clouds in the station, and moisture is not used to cool the solar panels.",
+          "wrongAnswerNoteVi": "Không ai muốn mây trong trạm; hơi ẩm không dùng để làm mát pin mặt trời."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-08",
-          "prompt": "Trước đây hệ thống thu hồi khoảng 94% nước, nay khoảng 98%. Với 1 000 L nước dùng, lượng mất đi giảm từ 60 L xuống còn bao nhiêu?",
+          "prompt": "The system used to recover about 94% of the water; now it recovers about 98%. For 1,000 L of water used, the loss falls from 60 L to how much?",
+          "promptVi": "Trước đây hệ thống thu hồi khoảng 94% nước, nay khoảng 98%. Với 1 000 L nước dùng, lượng mất đi giảm từ 60 L xuống còn bao nhiêu?",
           "options": [
             "40 L",
             "20 L",
             "6 L",
             "980 L"
           ],
+          "optionsVi": [
+            "40 L",
+            "20 L",
+            "6 L",
+            "980 L"
+          ],
           "correctIndex": 1,
-          "explanation": "1 000 × 0,02 = 20 L; giảm 40 L so với trước, tức mất đi chỉ còn 1/3.\n\n40 L là phần giảm được; 980 L là phần thu hồi.",
-          "hint": "Tính 2% của 1 000."
+          "explanation": "1,000 × 0.02 = 20 L: 40 L less than before, so the loss is now only a third of what it was.",
+          "explanationVi": "1 000 × 0,02 = 20 L; giảm 40 L so với trước, tức mất đi chỉ còn 1/3.",
+          "hint": "Work out 2% of 1,000.",
+          "hintVi": "Tính 2% của 1 000.",
+          "wrongAnswerNote": "40 L is the amount saved; 980 L is the amount recovered.",
+          "wrongAnswerNoteVi": "40 L là phần giảm được; 980 L là phần thu hồi."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-09",
-          "prompt": "Vì sao tái chế nước và oxy quan trọng hơn nữa với sứ mệnh Sao Hỏa so với ISS?",
+          "prompt": "Why does recycling water and oxygen matter even more on a Mars mission than on the ISS?",
+          "promptVi": "Vì sao tái chế nước và oxy quan trọng hơn nữa với sứ mệnh Sao Hỏa so với ISS?",
           "options": [
+            "Supplies cannot be sent often; the trip lasts many months to years",
+            "Because astronauts on Mars do not need to drink",
+            "Because Mars has lots of clean water",
+            "Because a Mars ship is lighter than the ISS"
+          ],
+          "optionsVi": [
             "Không thể tiếp tế thường xuyên; hành trình kéo dài nhiều tháng đến nhiều năm",
             "Vì phi hành gia Sao Hỏa không cần uống nước",
             "Vì Sao Hỏa có nhiều nước sạch",
             "Vì tàu Sao Hỏa nhẹ hơn ISS"
           ],
           "correctIndex": 0,
-          "explanation": "Không thể gửi đồ tiếp tế nhanh tới Sao Hỏa nên hệ thống phải gần như khép kín.\n\nSao Hỏa có băng nhưng không có nước sạch sẵn; ai cũng cần nước.",
-          "hint": "Tàu tiếp tế tới ISS mất vài ngày, tới Sao Hỏa mất bao lâu?"
+          "explanation": "Supplies cannot be sent to Mars quickly, so the system has to be almost completely closed.",
+          "explanationVi": "Không thể gửi đồ tiếp tế nhanh tới Sao Hỏa nên hệ thống phải gần như khép kín.",
+          "hint": "A supply ship reaches the ISS in days. How long would it take to reach Mars?",
+          "hintVi": "Tàu tiếp tế tới ISS mất vài ngày, tới Sao Hỏa mất bao lâu?",
+          "wrongAnswerNote": "Mars has ice but no clean water ready to use, and everyone needs water.",
+          "wrongAnswerNoteVi": "Sao Hỏa có băng nhưng không có nước sạch sẵn; ai cũng cần nước."
         },
         {
           "id": "w6-fri-s2-eclss-intro-pq-10",
-          "prompt": "Hydro dư từ máy điện phân có thể phản ứng với CO₂ (phản ứng Sabatier) tạo ra nước và khí methane. Ý nghĩa của việc này?",
+          "prompt": "Leftover hydrogen from electrolysis can react with CO₂ (the Sabatier reaction) to make water and methane. Why is this useful?",
+          "promptVi": "Hydro dư từ máy điện phân có thể phản ứng với CO₂ (phản ứng Sabatier) tạo ra nước và khí methane. Ý nghĩa của việc này?",
           "options": [
+            "It makes the air smell nicer",
+            "It makes oxygen directly",
+            "It makes fuel for the ISS to fly to Mars",
+            "It recovers extra water from CO₂, so the loop is more closed"
+          ],
+          "optionsVi": [
             "Làm không khí thơm hơn",
             "Tạo ra oxy trực tiếp",
             "Tạo nhiên liệu cho ISS bay sang Sao Hỏa",
             "Thu hồi thêm nước từ CO₂, giúp vòng tuần hoàn khép kín hơn"
           ],
           "correctIndex": 3,
-          "explanation": "Nước tạo ra lại được điện phân thành oxy; hai 'chất thải' (H₂ và CO₂) trở thành tài nguyên.\n\nMethane trên ISS không dùng làm nhiên liệu bay; phản ứng này tạo nước chứ không tạo oxy trực tiếp.",
-          "hint": "Sản phẩm nào của phản ứng có thể dùng lại?"
+          "explanation": "The water made can be split again to make oxygen, so two \"waste\" gases (H₂ and CO₂) become a resource.",
+          "explanationVi": "Nước tạo ra lại được điện phân thành oxy; hai 'chất thải' (H₂ và CO₂) trở thành tài nguyên.",
+          "hint": "Which product of the reaction can be used again?",
+          "hintVi": "Sản phẩm nào của phản ứng có thể dùng lại?",
+          "wrongAnswerNote": "The ISS does not use the methane as fuel, and the reaction makes water, not oxygen directly.",
+          "wrongAnswerNoteVi": "Methane trên ISS không dùng làm nhiên liệu bay; phản ứng này tạo nước chứ không tạo oxy trực tiếp."
         }
       ]
     },
@@ -1956,66 +2257,31 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "media": [
       {
         "language": "en",
-        "platform": "ESA Paxi",
-        "title": "Paxi on the ISS: Closed loop system",
-        "url": "https://www.esa.int/ESA_Multimedia/Videos/2025/07/Paxi_on_the_ISS_Closed_loop_system",
-        "searchQuery": "Paxi on the ISS: Closed loop system",
-        "timestampRange": "full",
+        "platform": "YouTube · NASA Science",
+        "title": "NASA ScienceCasts: ECLSS on Station",
+        "url": "https://www.youtube.com/watch?v=MB68LeUOvZI",
+        "searchQuery": "NASA ScienceCasts ECLSS on Station",
+        "timestampRange": "00:00 - 04:18",
         "verified": true,
-        "visualFocus": "Paxi cùng phi hành gia NASA Stephen Bowen tìm hiểu hệ tái chế khí và nước khép kín."
-      },
-      {
-        "language": "en",
-        "platform": "NASA eClips",
-        "title": "Our World: Recycling on the International Space Station",
-        "url": "https://science.nasa.gov/eclips/videos/recycling-on-the-international-space-station",
-        "searchQuery": "Our World: Recycling on the International Space Station",
-        "timestampRange": "full",
-        "verified": true,
-        "visualFocus": "Hệ thống thu hồi nước (Water Recovery System) trên ISS."
+        "visualFocus": "The diagram of the three ECLSS parts (01:50) and the Sabatier loop (02:20).",
+        "visualFocusVi": "Sơ đồ ba phần của ECLSS (01:50) và vòng Sabatier (02:20).",
+        "verification": "Checked 2026-11-21 on the YouTube watch page: NASA Science, 4:18 (258 s), 9,831 views, oEmbed 200, playable in embeds. Transcript read in full: ECLSS keeps the crew alive with clean air and water and has been regenerative since 2008 (00:00-00:37); its three parts are air revitalization (pressure, temperature, humidity, filtering, CO₂ removal), oxygen generation by electrolysis, and water recovery (01:50-02:37); hydrogen is vented or combined with exhaled CO₂ in a Sabatier reactor to make water and methane (02:20-02:55); water comes from breath, sweat, cabin humidity and urine, and since a brine processor was added in 2021 NASA recycles 98% (02:37-03:45).",
+        "verificationVi": "Đã kiểm tra ngày 21/11/2026 trên trang YouTube: kênh NASA Science, 4:18 (258 giây), 9.831 lượt xem, nhúng được. Đã đọc toàn bộ phụ đề: ECLSS gồm ba phần: làm sạch không khí (áp suất, nhiệt độ, độ ẩm, lọc bụi, loại bỏ CO₂), tạo oxy bằng điện phân, và thu hồi nước (hơi thở, mồ hôi, độ ẩm, nước tiểu); hydro được thải ra ngoài hoặc kết hợp với CO₂ trong lò Sabatier để tạo nước và methane; từ năm 2021 NASA tái chế được 98% nước."
       },
       {
         "language": "vi",
-        "platform": "YouTube (tìm kiếm)",
-        "title": "Trạm vũ trụ ISS tái chế nước và oxy như thế nào",
+        "platform": "YouTube (search)",
+        "title": "Hệ thống hỗ trợ sự sống trên trạm vũ trụ",
         "url": null,
-        "searchQuery": "Trạm vũ trụ ISS tái chế nước và oxy như thế nào",
+        "searchQuery": "hệ thống hỗ trợ sự sống trạm vũ trụ",
         "timestampRange": "full",
         "verified": false,
-        "visualFocus": "Video tiếng Việt về đời sống và hỗ trợ sự sống trên ISS."
+        "visualFocus": "A Vietnamese explanation of life support on the ISS.",
+        "visualFocusVi": "Video tiếng Việt giải thích hệ thống hỗ trợ sự sống trên ISS.",
+        "verification": "No Vietnamese video qualified (checked 2026-11-21). Searches \"hệ thống hỗ trợ sự sống trạm vũ trụ\", \"trạm vũ trụ quốc tế ISS tái chế nước tiểu\", \"VTV24 trạm vũ trụ quốc tế\" and \"sự sống trên sao hỏa nhà kính khoa học\" found only VTV/VTV24 news clips under 3 minutes or long videos from unverified channels.",
+        "verificationVi": "Chưa tìm được video tiếng Việt đạt chuẩn (kiểm tra ngày 21/11/2026): chỉ có các bản tin VTV/VTV24 dưới 3 phút hoặc video dài từ các kênh chưa được kiểm chứng."
       }
-    ],
-    "simulator": {
-      "kind": "custom",
-      "name": "ECLSS Balance Simulator (tự xây trong app)",
-      "platform": "Crab Pulsar (custom)",
-      "url": null,
-      "verified": false,
-      "tasks": [
-        "Đặt 4 phi hành gia, tái chế 0%, quan sát nước cạn sau bao nhiêu ngày.",
-        "Tăng tái chế lên 98% và so sánh.",
-        "Tắt máy tạo oxy và xem dự trữ O₂ giảm thế nào."
-      ],
-      "spec": {
-        "summary": "Mô phỏng cân bằng oxy, CO₂ và nước theo ngày cho một trạm vũ trụ kín.",
-        "inputs": {
-          "crew": "1–8 người",
-          "days": "1–365",
-          "recycle_rate": "0–98% (nước)",
-          "o2_generation_kg_per_day": "0–8",
-          "o2_reserve_kg": "0–200",
-          "water_reserve_l": "0–2000"
-        },
-        "constants": {
-          "o2_per_person_kg_day": 0.8,
-          "co2_per_person_kg_day": 1.0,
-          "water_per_person_l_day": 3.8
-        },
-        "loop": "Mỗi ngày: o2 += o2_generation - crew*0.8; water -= crew*3.8*(1-recycle_rate). Dừng và cảnh báo khi o2 hoặc water < 0.",
-        "outputs": "Biểu đồ đường dự trữ O₂ và nước theo ngày; số ngày tới khi cạn.",
-        "python_link": "Có thể giao làm bài Python cho W5 Fri (vòng lặp + mẫu tích lũy)."
-      }
-    }
+    ]
   },
   {
     "id": "w6-sat-s2-closed-loop-lab",
@@ -2027,180 +2293,457 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "subject": "stem",
     "title": "Virtual Lab: Balancing Oxygen, Water & CO₂",
     "titleVi": "Phòng thí nghiệm ảo: Cân bằng oxy – nước – CO₂",
-    "learningIntentions": [],
+    "learningIntentions": [
+      "Use a closed-loop model to find the lowest safe water recycling rate.",
+      "Plan for failures: calculate how many reserve days keep a crew safe until help arrives.",
+      "Explain why engineers add reserves and backups even when the calculations work."
+    ],
+    "learningIntentionsVi": [
+      "Dùng mô hình vòng kín để tìm tỉ lệ tái chế nước thấp nhất vẫn an toàn.",
+      "Lập kế hoạch cho sự cố: tính số ngày dự trữ giữ an toàn cho phi hành đoàn đến khi được trợ giúp.",
+      "Giải thích vì sao kỹ sư thêm dự trữ và thiết bị dự phòng ngay cả khi tính toán đã đủ."
+    ],
     "video": {
-      "title": "Phòng thí nghiệm ảo: Cân bằng oxy – nước – CO₂",
-      "videoUrlEn": "",
-      "videoUrlVi": "",
-      "durationMinutes": 0
+      "title": "How does the space station never run out of oxygen? (TED-Ed)",
+      "titleVi": "Cuộc sống không trọng lực của phi hành đoàn Artemis II trên tàu Orion (Ấn tượng VTV)",
+      "videoUrlEn": "5ljV0Vxu00M",
+      "videoUrlVi": "lJJ_tpiclcc",
+      "durationMinutes": 6
     },
+    "requireSimulator": true,
+    "virtualLab": {
+      "src": "/simulator/space_station_lab.html",
+      "missions": [
+        {
+          "id": "w6-sat-s2-sim-1",
+          "task": "Choose the event \"Supply ship arrives 15 days late\". With 4 astronauts and 5 reserve days, find the lowest water recycling rate that keeps the water above zero for all 60 days.",
+          "taskVi": "Chọn sự kiện \"Tàu tiếp tế đến trễ 15 ngày\". Với 4 phi hành gia và 5 ngày dự trữ, tìm tỉ lệ tái chế nước thấp nhất để nước không cạn trong cả 60 ngày.",
+          "expected": "89%. At 88% the water runs out on day 42, three days before the late ship arrives on day 45.",
+          "expectedVi": "89%. Ở 88%, nước cạn vào ngày 42, ba ngày trước khi tàu trễ đến vào ngày 45."
+        },
+        {
+          "id": "w6-sat-s2-sim-2",
+          "task": "Keep the late ship, but the recycler is worn out: set the recycling rate to 80%. What is the smallest emergency reserve (days) that keeps the water above zero?",
+          "taskVi": "Vẫn là tàu đến trễ, nhưng máy tái chế đã cũ: đặt tỉ lệ tái chế 80%. Dự trữ khẩn cấp nhỏ nhất (số ngày) để nước không cạn là bao nhiêu?",
+          "expected": "9 days. With 8 reserve days the water runs out on day 40.",
+          "expectedVi": "9 ngày. Với 8 ngày dự trữ, nước cạn vào ngày 40."
+        },
+        {
+          "id": "w6-sat-s2-sim-3",
+          "task": "Reset the event to \"Oxygen generator fails\". Set 6 astronauts, the generator to 4.8 and the CO₂ scrubber to 6. What is the smallest reserve that keeps the oxygen above zero until the ship on day 30?",
+          "taskVi": "Đổi sự kiện thành \"Máy tạo oxy hỏng\". Đặt 6 phi hành gia, máy tạo oxy 4,8 và bộ lọc CO₂ 6. Dự trữ nhỏ nhất để oxy không cạn trước khi tàu đến vào ngày 30 là bao nhiêu?",
+          "expected": "20 days. With 19 days the oxygen runs out on day 29, one day before the spare part arrives.",
+          "expectedVi": "20 ngày. Với 19 ngày, oxy cạn vào ngày 29, một ngày trước khi phụ tùng đến."
+        }
+      ],
+      "assumptions": "Simplified teaching values: oxygen 0.8 kg, CO₂ 1.0 kg and water 3.8 L per astronaut per day. The supply ship brings 10 days of supplies on day 30 (day 45 if it is late).",
+      "assumptionsVi": "Số liệu đơn giản hóa để dạy học: mỗi phi hành gia dùng 0,8 kg oxy, thải 1,0 kg CO₂ và cần 3,8 L nước mỗi ngày. Tàu tiếp tế mang 10 ngày vật tư vào ngày 30 (ngày 45 nếu đến trễ).",
+      "extensions": []
+    },
+    "teacherResources": [
+      {
+        "platform": "YouTube · TED-Ed",
+        "title": "How does the space station never run out of oxygen?",
+        "url": "https://www.youtube.com/watch?v=5ljV0Vxu00M",
+        "note": "Checked 2026-11-21 on the YouTube watch page: TED-Ed, 6:11 (371 s), 431,454 views, oEmbed 200, playable in embeds. Transcript read in full: an air-supply failure that the crew fixes with mission control (00:06-00:36); each astronaut needs about 0.8 kg of oxygen a day and Apollo 11 carried about 50 kg for 3 astronauts (01:11-01:36); a 6-8 month station expedition would need over 1,000 kg, so stations make oxygen by electrolysis of recycled water (02:01-02:57); in microgravity bubbles cling to the electrodes, so the water is spun in a separator with many moving parts that can break (02:57-03:55); hydrogen is vented or combined with CO₂ to make methane and water; MOGA, a magnet-based design with no moving parts, is being researched for Mars (04:21-05:41).",
+        "noteVi": "Đã kiểm tra ngày 21/11/2026: kênh TED-Ed, 6:11, 431.454 lượt xem, nhúng được. Đã đọc toàn bộ phụ đề: hệ thống tạo không khí bị hỏng và phi hành đoàn sửa cùng trung tâm điều khiển; mỗi người cần khoảng 0,8 kg oxy mỗi ngày; trạm tạo oxy bằng điện phân nước tái chế; trong vi trọng lực bọt khí bám vào điện cực nên cần máy tách có nhiều bộ phận chuyển động dễ hỏng; nghiên cứu MOGA không có bộ phận chuyển động cho sứ mệnh Sao Hỏa. Video tiếng Anh, có phụ đề tự động."
+      },
+      {
+        "platform": "YouTube · Ấn tượng VTV",
+        "title": "Cuộc sống không trọng lực của phi hành đoàn Artemis II bên trong tàu vũ trụ Orion",
+        "url": "https://www.youtube.com/watch?v=lJJ_tpiclcc",
+        "note": "Vietnamese video. Checked 2026-11-21 on the YouTube watch page: Ấn tượng VTV, 5:37 (337 s), 25,854 views, oEmbed 200, playable in embeds, Vietnamese narration (auto captions vi). Transcript read in full: the Artemis II crew live in about 9 m³ on Orion (00:35); food is rehydrated from packets (01:16); a water drop forms a sphere in microgravity (02:07); the waste-management fan jammed and the crew fixed it with mission control's help (03:11-03:55); when the toilet blocked again the crew used folding backup urine bags (03:55-04:17); the cabin was colder than expected and mission control adjusted fan speed and temperature (04:35-05:00); every problem on a test flight is a lesson for later missions (05:00-05:16). A news feature rather than a classroom lesson, so it supports the failure-planning ideas, not the numbers.",
+        "noteVi": "Video tiếng Việt. Đã kiểm tra ngày 21/11/2026: kênh Ấn tượng VTV, 5:37, 25.854 lượt xem, nhúng được, lời bình tiếng Việt. Đã đọc toàn bộ phụ đề: phi hành đoàn Artemis II sống trong khoảng 9 m³; quạt của hệ thống xử lý chất thải bị kẹt và được sửa với sự hướng dẫn của trung tâm điều khiển; khi nhà vệ sinh lại tắc, phi hành đoàn dùng túi đựng nước tiểu dự phòng; khoang tàu lạnh hơn dự kiến nên trung tâm điều khiển chỉnh tốc độ quạt và nhiệt độ; mỗi sự cố trong chuyến bay thử là bài học cho các sứ mệnh sau."
+      }
+    ],
     "visualModel": {
-      "description": "Trạm vũ trụ là một hệ gần như kín: mọi thứ đi vào phải được tính bằng thứ đi ra. Mỗi người dùng khoảng 0,8 kg oxy và thải khoảng 1 kg CO₂ mỗi ngày, cần khoảng 3,8 L nước. Bằng mô phỏng, em thay đổi số phi hành gia, tỉ lệ tái chế và tốc độ tạo oxy để xem dự trữ thay đổi theo ngày. Kỹ sư luôn thêm dự trữ khẩn cấp vì thiết bị có thể hỏng và tàu tiếp tế có thể bị trễ.",
-      "glossary": []
+      "description": "A space station is a nearly closed loop: water and oxygen are used, recycled and used again. Each astronaut uses about 0.8 kg of oxygen and 3.8 L of water and breathes out about 1 kg of CO₂ per day. The recycling rate decides how fast the water stock falls: at 90%, 4 astronauts lose 1.5 L a day; at 98% only 0.3 L. Real systems break and supply ships can be late, so engineers plan an emergency reserve (enough supplies for a number of days) and backups such as spare urine bags or a second machine, and they practise fixing faults with mission control.",
+      "descriptionVi": "Trạm vũ trụ là một vòng gần như kín: nước và oxy được dùng, tái chế rồi dùng lại. Mỗi phi hành gia dùng khoảng 0,8 kg oxy và 3,8 L nước, thở ra khoảng 1 kg CO₂ mỗi ngày. Tỉ lệ tái chế quyết định dự trữ nước giảm nhanh hay chậm: ở 90%, 4 phi hành gia mất 1,5 L mỗi ngày; ở 98% chỉ còn 0,3 L. Thiết bị thật có thể hỏng và tàu tiếp tế có thể trễ, nên kỹ sư lên kế hoạch dự trữ khẩn cấp (đủ vật tư cho một số ngày) và thiết bị dự phòng như túi đựng nước tiểu dự phòng hay máy thứ hai, đồng thời luyện tập sửa lỗi cùng trung tâm điều khiển.",
+      "glossary": [
+        {
+          "en": "closed loop",
+          "vi": "vòng kín",
+          "note": "a system that reuses its materials again and again, with very little coming in from outside"
+        },
+        {
+          "en": "recycling rate",
+          "vi": "tỉ lệ tái chế",
+          "note": "the percentage of used water that is cleaned and used again"
+        },
+        {
+          "en": "emergency reserve",
+          "vi": "dự trữ khẩn cấp",
+          "note": "extra supplies, counted in days, for when something goes wrong"
+        },
+        {
+          "en": "redundancy",
+          "vi": "dự phòng",
+          "note": "a backup that takes over if the main equipment fails"
+        },
+        {
+          "en": "mission control",
+          "vi": "trung tâm điều khiển sứ mệnh",
+          "note": "the team on Earth that monitors the spacecraft and helps the crew fix problems"
+        }
+      ]
     },
     "conceptCheck": {
       "multipleChoice": [
         {
-          "id": "w6-sat-s2-closed-loop-lab-cc-2",
-          "prompt": "Tăng số phi hành gia không ảnh hưởng đến lượng nước cần mang theo nếu hệ thống tái chế 98%. Đúng hay Sai?",
+          "id": "w6-sat-s2-closed-loop-lab-cc-4",
+          "prompt": "In both videos a system breaks during a mission. Who helps the crew find and fix the problem?",
+          "promptVi": "Trong cả hai video, một hệ thống bị hỏng giữa sứ mệnh. Ai giúp phi hành đoàn tìm và sửa lỗi?",
           "options": [
-            "Đúng",
-            "Sai"
+            "Mission control on Earth, working with the crew",
+            "Nobody: the crew waits for the next mission",
+            "A robot that is launched from Earth",
+            "The crew must return to Earth at once"
           ],
-          "correctIndex": 1,
-          "explanation": "Thêm người thì tổng nước dùng tăng nên phần 2% mất đi cũng tăng."
-        }
-      ],
-      "flashcards": [],
-      "openChecks": [
-        {
-          "id": "w6-sat-s2-closed-loop-lab-cc-1",
-          "question": "Trong mô hình kín, nếu tốc độ tạo O₂ nhỏ hơn tốc độ tiêu thụ thì điều gì xảy ra?",
-          "answer": "Lượng O₂ dự trữ giảm dần theo từng ngày.",
-          "insight": "Đọc hiểu mô hình cân bằng vào – ra."
+          "optionsVi": [
+            "Trung tâm điều khiển trên Trái Đất, cùng làm việc với phi hành đoàn",
+            "Không ai cả: phi hành đoàn chờ sứ mệnh sau",
+            "Một robot được phóng lên từ Trái Đất",
+            "Phi hành đoàn phải trở về Trái Đất ngay"
+          ],
+          "correctIndex": 0,
+          "explanation": "In the TED-Ed story the crew works with mission control to fix the air supply; in the VTV report mission control guides the Artemis II crew to fix the toilet fan and adjust the cabin temperature.",
+          "explanationVi": "Trong câu chuyện của TED-Ed, phi hành đoàn cùng trung tâm điều khiển sửa hệ thống cấp khí; trong phóng sự VTV, trung tâm điều khiển hướng dẫn phi hành đoàn Artemis II sửa quạt nhà vệ sinh và chỉnh nhiệt độ khoang.",
+          "hint": "Who watches the spacecraft from the ground all the time?",
+          "hintVi": "Ai theo dõi tàu từ mặt đất suốt thời gian bay?",
+          "teacherNote": "\"Return to Earth at once\" shows the student does not yet see that crews are trained to fix faults in flight.",
+          "teacherNoteVi": "Chọn \"trở về ngay\" là chưa thấy phi hành đoàn được huấn luyện để sửa lỗi ngay khi đang bay."
         },
         {
+          "id": "w6-sat-s2-closed-loop-lab-cc-5",
+          "prompt": "Both videos show that liquids behave differently in microgravity. Which is true?",
+          "promptVi": "Cả hai video cho thấy chất lỏng hoạt động khác đi trong vi trọng lực. Câu nào đúng?",
+          "options": [
+            "Bubbles do not float up and water drops pull into spheres, so equipment must be designed differently",
+            "Water falls faster in space",
+            "Liquids freeze instantly in space",
+            "Bubbles rise faster in space"
+          ],
+          "optionsVi": [
+            "Bọt khí không nổi lên và giọt nước co thành hình cầu, nên thiết bị phải được thiết kế khác",
+            "Nước rơi nhanh hơn trong không gian",
+            "Chất lỏng đóng băng ngay lập tức trong không gian",
+            "Bọt khí nổi lên nhanh hơn trong không gian"
+          ],
+          "correctIndex": 0,
+          "explanation": "TED-Ed shows bubbles clinging to the electrodes, so the oxygen machine needs a spinning separator; VTV shows a water drop forming a perfect sphere.",
+          "explanationVi": "TED-Ed cho thấy bọt khí bám vào điện cực nên máy tạo oxy cần bộ tách quay; VTV cho thấy giọt nước co lại thành hình cầu hoàn hảo.",
+          "hint": "Without gravity, what makes bubbles rise?",
+          "hintVi": "Không có trọng lực thì điều gì làm bọt khí nổi lên?",
+          "teacherNote": "\"Bubbles rise faster\" applies Earth thinking: bubbles rise only because gravity pulls the denser liquid down.",
+          "teacherNoteVi": "Chọn \"bọt nổi nhanh hơn\" là suy nghĩ theo Trái Đất: bọt chỉ nổi vì trọng lực kéo chất lỏng nặng hơn xuống."
+        },
+        {
+          "id": "w6-sat-s2-closed-loop-lab-cc-6",
+          "prompt": "Why do engineers study every breakdown on the ISS and on test flights like Artemis II?",
+          "promptVi": "Vì sao kỹ sư nghiên cứu mọi sự cố trên ISS và trong các chuyến bay thử như Artemis II?",
+          "options": [
+            "To design more reliable systems for long missions to the Moon and Mars",
+            "To stop all space missions",
+            "Because broken parts can be sold",
+            "To make the spacecraft heavier"
+          ],
+          "optionsVi": [
+            "Để thiết kế hệ thống đáng tin cậy hơn cho các sứ mệnh dài tới Mặt Trăng và Sao Hỏa",
+            "Để dừng mọi sứ mệnh không gian",
+            "Vì có thể bán các bộ phận hỏng",
+            "Để làm tàu nặng hơn"
+          ],
+          "correctIndex": 0,
+          "explanation": "TED-Ed explains that repairs on the ISS pushed engineers towards systems with no moving parts (MOGA); VTV says every problem on the test flight is a lesson for future missions.",
+          "explanationVi": "TED-Ed giải thích rằng việc sửa chữa trên ISS thúc đẩy kỹ sư làm hệ thống không có bộ phận chuyển động (MOGA); VTV nói mỗi sự cố trong chuyến bay thử là bài học cho các sứ mệnh sau.",
+          "hint": "Where is it much harder to get spare parts: the ISS or a trip to Mars?",
+          "hintVi": "Ở đâu khó nhận phụ tùng hơn nhiều: ISS hay chuyến đi Sao Hỏa?",
+          "teacherNote": "Any option other than reliability suggests the student sees failures as only bad news, not as information.",
+          "teacherNoteVi": "Chọn phương án khác cho thấy học sinh chỉ coi sự cố là tin xấu, chưa coi đó là thông tin để cải tiến."
+        }
+      ],
+      "openChecks": [
+        {
           "id": "w6-sat-s2-closed-loop-lab-cc-3",
-          "question": "Máy tạo oxy hỏng. Dự trữ còn 60 kg O₂, có 6 người, mỗi người dùng 0,8 kg/ngày. Còn bao nhiêu ngày để sửa?",
-          "answer": "60 ÷ (6 × 0,8) = 12,5 ngày, tức khoảng 12 ngày (nên làm tròn xuống cho an toàn).",
-          "insight": "Tính toán và làm tròn theo hướng an toàn."
+          "question": "The oxygen generator breaks. 60 kg of oxygen is left, there are 6 astronauts, and each uses 0.8 kg a day (the figure in the TED-Ed video). How many days do they have to repair it?",
+          "questionVi": "Máy tạo oxy hỏng. Còn 60 kg oxy, có 6 phi hành gia, mỗi người dùng 0,8 kg mỗi ngày (con số trong video TED-Ed). Họ còn bao nhiêu ngày để sửa?",
+          "answer": "60 ÷ (6 × 0.8) = 60 ÷ 4.8 = 12.5 days. Plan for 12 full days: round down to stay safe.",
+          "answerVi": "60 : (6 × 0,8) = 60 : 4,8 = 12,5 ngày. Lên kế hoạch cho 12 ngày trọn: làm tròn xuống để an toàn.",
+          "insight": "In safety planning, round towards the safe side.",
+          "freeText": true,
+          "teacherNote": "Answers of 75 days divide by 0.8 only and forget the crew of 6; 13 days rounds the wrong way for safety.",
+          "teacherNoteVi": "Trả lời 75 ngày là chỉ chia cho 0,8 mà quên 6 người; 13 ngày là làm tròn sai hướng an toàn."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "w6-sat-s2-fc-1",
+          "front": "Closed loop",
+          "frontVi": "Vòng kín",
+          "back": "Materials are reused again and again; very little comes from outside",
+          "backVi": "Vật chất được dùng lại nhiều lần; rất ít được đưa từ bên ngoài vào"
+        },
+        {
+          "id": "w6-sat-s2-fc-2",
+          "front": "Water lost per day",
+          "frontVi": "Nước mất mỗi ngày",
+          "back": "water used × (100% − recycling rate)",
+          "backVi": "nước dùng × (100% − tỉ lệ tái chế)"
+        },
+        {
+          "id": "w6-sat-s2-fc-3",
+          "front": "Days a reserve lasts",
+          "frontVi": "Dự trữ đủ dùng bao nhiêu ngày",
+          "back": "reserve ÷ amount used per day (round down)",
+          "backVi": "dự trữ : lượng dùng mỗi ngày (làm tròn xuống)"
         }
       ]
     },
     "breakMinutes": 5,
     "practice": {
       "kind": "textbook",
-      "description": "",
+      "description": "Work out how long water and oxygen last in a closed loop, and plan for failures. Check your answers in the lab.",
+      "descriptionVi": "Tính xem nước và oxy đủ dùng bao lâu trong một vòng kín, và lên kế hoạch cho sự cố. Kiểm tra đáp số bằng phòng thí nghiệm ảo.",
       "items": [
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-01",
-          "prompt": "'Hệ kín' trên trạm vũ trụ có nghĩa là gì?",
+          "prompt": "What does a \"closed system\" on a space station mean?",
+          "promptVi": "'Hệ kín' trên trạm vũ trụ có nghĩa là gì?",
           "options": [
+            "The station has no windows",
+            "Nobody may enter or leave the station",
+            "Materials are reused as much as possible, with very little exchange with the outside",
+            "The hatches are always locked"
+          ],
+          "optionsVi": [
             "Trạm không có cửa sổ",
             "Không ai được ra vào trạm",
             "Vật chất được tái sử dụng tối đa, rất ít trao đổi với bên ngoài",
             "Cửa trạm luôn khóa"
           ],
           "correctIndex": 2,
-          "explanation": "Nước, oxy được tái chế lặp lại; chỉ một phần nhỏ phải bổ sung từ Trái Đất.\n\nĐây là khái niệm về dòng vật chất, không phải về cửa hay cửa sổ.",
-          "hint": "Vật chất 'đi vòng tròn' bên trong trạm."
+          "explanation": "Water and oxygen are recycled again and again; only a small amount has to be sent from Earth.",
+          "explanationVi": "Nước, oxy được tái chế lặp lại; chỉ một phần nhỏ phải bổ sung từ Trái Đất.",
+          "hint": "Materials \"go round in a circle\" inside the station.",
+          "hintVi": "Vật chất 'đi vòng tròn' bên trong trạm.",
+          "wrongAnswerNote": "It is about how materials flow, not about doors or windows.",
+          "wrongAnswerNoteVi": "Đây là khái niệm về dòng vật chất, không phải về cửa hay cửa sổ."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-02",
-          "prompt": "Khi tăng số phi hành gia, lượng CO₂ thải ra mỗi ngày thay đổi thế nào?",
+          "prompt": "When the crew gets bigger, how does the amount of CO₂ breathed out each day change?",
+          "promptVi": "Khi tăng số phi hành gia, lượng CO₂ thải ra mỗi ngày thay đổi thế nào?",
           "options": [
+            "It becomes 0",
+            "It stays the same",
+            "It goes down",
+            "It goes up"
+          ],
+          "optionsVi": [
             "Bằng 0",
             "Không đổi",
             "Giảm",
             "Tăng"
           ],
           "correctIndex": 3,
-          "explanation": "Tổng CO₂ = số người × 1 kg/ngày, tăng theo số người.\n\nMỗi người đều thở ra CO₂ nên thêm người thì thêm CO₂.",
-          "hint": "Mỗi người thải khoảng 1 kg CO₂ mỗi ngày."
+          "explanation": "Total CO₂ = number of people × 1 kg a day, so it rises with the crew.",
+          "explanationVi": "Tổng CO₂ = số người × 1 kg/ngày, tăng theo số người.",
+          "hint": "Each person breathes out about 1 kg of CO₂ a day.",
+          "hintVi": "Mỗi người thải khoảng 1 kg CO₂ mỗi ngày.",
+          "wrongAnswerNote": "Every person breathes out CO₂, so more people means more CO₂.",
+          "wrongAnswerNoteVi": "Mỗi người đều thở ra CO₂ nên thêm người thì thêm CO₂."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-03",
-          "prompt": "Nếu tắt hệ thống tái chế nước, dự trữ nước sẽ thế nào?",
+          "prompt": "If the water recycling system is switched off, what happens to the water stock?",
+          "promptVi": "Nếu tắt hệ thống tái chế nước, dự trữ nước sẽ thế nào?",
           "options": [
+            "It falls more slowly",
+            "It stays the same",
+            "It goes up",
+            "It falls much faster"
+          ],
+          "optionsVi": [
             "Giảm chậm hơn",
             "Không đổi",
             "Tăng lên",
             "Giảm nhanh hơn nhiều"
           ],
           "correctIndex": 3,
-          "explanation": "Toàn bộ nước dùng bị mất nên dự trữ cạn nhanh hơn rất nhiều.\n\nKhông tái chế thì mọi lít nước dùng đều mất đi.",
-          "hint": "So sánh mất 2% với mất 100% mỗi ngày."
+          "explanation": "All the water used is lost, so the stock runs out much faster.",
+          "explanationVi": "Toàn bộ nước dùng bị mất nên dự trữ cạn nhanh hơn rất nhiều.",
+          "hint": "Compare losing 2% with losing 100% each day.",
+          "hintVi": "So sánh mất 2% với mất 100% mỗi ngày.",
+          "wrongAnswerNote": "Without recycling, every litre used is gone.",
+          "wrongAnswerNoteVi": "Không tái chế thì mọi lít nước dùng đều mất đi."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-04",
-          "prompt": "3 phi hành gia, mỗi người dùng 0,8 kg O₂/ngày. Trong 7 ngày cần tổng cộng bao nhiêu oxy?",
+          "prompt": "3 astronauts each use 0.8 kg of O₂ a day. How much oxygen do they need in 7 days?",
+          "promptVi": "3 phi hành gia, mỗi người dùng 0,8 kg O₂/ngày. Trong 7 ngày cần tổng cộng bao nhiêu oxy?",
           "options": [
+            "16.8 kg",
+            "2.4 kg",
+            "5.6 kg",
+            "21 kg"
+          ],
+          "optionsVi": [
             "16,8 kg",
             "2,4 kg",
             "5,6 kg",
             "21 kg"
           ],
           "correctIndex": 0,
-          "explanation": "3 × 0,8 × 7 = 16,8 kg.\n\n2,4 kg là chỉ một ngày; 5,6 kg là chỉ một người; 21 kg là dùng 1 kg/người/ngày (số của CO₂).",
-          "hint": "Nhân: người × kg × ngày."
+          "explanation": "3 × 0.8 × 7 = 16.8 kg.",
+          "explanationVi": "3 × 0,8 × 7 = 16,8 kg.",
+          "hint": "Multiply: people × kg × days.",
+          "hintVi": "Nhân: người × kg × ngày.",
+          "wrongAnswerNote": "2.4 kg is one day only; 5.6 kg is one person only; 21 kg uses 1 kg per person per day (the CO₂ figure).",
+          "wrongAnswerNoteVi": "2,4 kg là chỉ một ngày; 5,6 kg là chỉ một người; 21 kg là dùng 1 kg/người/ngày (số của CO₂)."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-05",
-          "prompt": "3 phi hành gia, mỗi người thải 1 kg CO₂/ngày. Trong 7 ngày, hệ thống phải loại bỏ bao nhiêu CO₂?",
+          "prompt": "3 astronauts each breathe out 1 kg of CO₂ a day. How much CO₂ must be removed in 7 days?",
+          "promptVi": "3 phi hành gia, mỗi người thải 1 kg CO₂/ngày. Trong 7 ngày, hệ thống phải loại bỏ bao nhiêu CO₂?",
           "options": [
             "21 kg",
             "3 kg",
             "10 kg",
             "7 kg"
           ],
+          "optionsVi": [
+            "21 kg",
+            "3 kg",
+            "10 kg",
+            "7 kg"
+          ],
           "correctIndex": 0,
-          "explanation": "3 × 1 × 7 = 21 kg.\n\n7 kg là một người; 3 kg là một ngày; 10 kg là cộng 3 + 7.",
-          "hint": "Nhân số người, khối lượng mỗi ngày và số ngày."
+          "explanation": "3 × 1 × 7 = 21 kg.",
+          "explanationVi": "3 × 1 × 7 = 21 kg.",
+          "hint": "Multiply the people, the mass per day and the days.",
+          "hintVi": "Nhân số người, khối lượng mỗi ngày và số ngày.",
+          "wrongAnswerNote": "7 kg is one person; 3 kg is one day; 10 kg adds 3 + 7.",
+          "wrongAnswerNoteVi": "7 kg là một người; 3 kg là một ngày; 10 kg là cộng 3 + 7."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-06",
-          "prompt": "Dự trữ 24 kg O₂, 4 người, mỗi người 0,8 kg/ngày. Dự trữ đủ dùng bao nhiêu ngày?",
+          "prompt": "There is 24 kg of O₂ in reserve, 4 astronauts, and each uses 0.8 kg a day. How many days does the reserve last?",
+          "promptVi": "Dự trữ 24 kg O₂, 4 người, mỗi người 0,8 kg/ngày. Dự trữ đủ dùng bao nhiêu ngày?",
           "options": [
+            "30 days",
+            "7.5 days",
+            "8 days",
+            "6 days"
+          ],
+          "optionsVi": [
             "30 ngày",
             "7,5 ngày",
             "8 ngày",
             "6 ngày"
           ],
           "correctIndex": 1,
-          "explanation": "4 × 0,8 = 3,2 kg/ngày; 24 ÷ 3,2 = 7,5 ngày.\n\n6 ngày là chia 24 cho 4 mà quên 0,8; 30 ngày là chia 24 cho 0,8 mà quên số người.",
-          "hint": "Tính tổng O₂ dùng mỗi ngày trước."
+          "explanation": "4 × 0.8 = 3.2 kg a day; 24 ÷ 3.2 = 7.5 days.",
+          "explanationVi": "4 × 0,8 = 3,2 kg/ngày; 24 ÷ 3,2 = 7,5 ngày.",
+          "hint": "Work out the total O₂ used per day first.",
+          "hintVi": "Tính tổng O₂ dùng mỗi ngày trước.",
+          "wrongAnswerNote": "6 days divides 24 by 4 and forgets the 0.8; 30 days divides 24 by 0.8 and forgets the crew.",
+          "wrongAnswerNoteVi": "6 ngày là chia 24 cho 4 mà quên 0,8; 30 ngày là chia 24 cho 0,8 mà quên số người."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-07",
-          "prompt": "Trạm dùng 15 L nước/ngày, tái chế 90%. Mỗi ngày mất đi bao nhiêu nước?",
+          "prompt": "The station uses 15 L of water a day and recycles 90%. How much water is lost each day?",
+          "promptVi": "Trạm dùng 15 L nước/ngày, tái chế 90%. Mỗi ngày mất đi bao nhiêu nước?",
           "options": [
+            "1.5 L",
+            "0.15 L",
+            "13.5 L",
+            "15 L"
+          ],
+          "optionsVi": [
             "1,5 L",
             "0,15 L",
             "13,5 L",
             "15 L"
           ],
           "correctIndex": 0,
-          "explanation": "15 × 0,10 = 1,5 L mỗi ngày.\n\n13,5 L là phần tái chế được; 0,15 L là tính 1%.",
-          "hint": "Phần mất là 10%."
+          "explanation": "15 × 0.10 = 1.5 L a day.",
+          "explanationVi": "15 × 0,10 = 1,5 L mỗi ngày.",
+          "hint": "The lost part is 10%.",
+          "hintVi": "Phần mất là 10%.",
+          "wrongAnswerNote": "13.5 L is the part that is recycled; 0.15 L would be 1%.",
+          "wrongAnswerNoteVi": "13,5 L là phần tái chế được; 0,15 L là tính 1%."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-08",
-          "prompt": "Tiếp câu trước: dự trữ còn 30 L. Không có tiếp tế, trạm duy trì được bao nhiêu ngày?",
+          "prompt": "Continuing: 30 L is left in reserve. With no supply ship, how many days can the station last?",
+          "promptVi": "Tiếp câu trước: dự trữ còn 30 L. Không có tiếp tế, trạm duy trì được bao nhiêu ngày?",
           "options": [
+            "200 days",
+            "2 days",
+            "30 days",
+            "20 days"
+          ],
+          "optionsVi": [
             "200 ngày",
             "2 ngày",
             "30 ngày",
             "20 ngày"
           ],
           "correctIndex": 3,
-          "explanation": "30 ÷ 1,5 = 20 ngày.\n\n2 ngày là dùng 15 L/ngày (quên tái chế); 30 ngày là dùng 1 L/ngày.",
-          "hint": "Chia dự trữ cho lượng mất mỗi ngày."
+          "explanation": "30 ÷ 1.5 = 20 days.",
+          "explanationVi": "30 ÷ 1,5 = 20 ngày.",
+          "hint": "Divide the reserve by the amount lost each day.",
+          "hintVi": "Chia dự trữ cho lượng mất mỗi ngày.",
+          "wrongAnswerNote": "2 days uses 15 L a day (forgets recycling); 30 days uses 1 L a day.",
+          "wrongAnswerNoteVi": "2 ngày là dùng 15 L/ngày (quên tái chế); 30 ngày là dùng 1 L/ngày."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-09",
-          "prompt": "Nâng tái chế từ 90% lên 98% (vẫn dùng 15 L/ngày, dự trữ 30 L). Trạm duy trì được bao nhiêu ngày?",
+          "prompt": "The recycling rate goes up from 90% to 98% (still 15 L a day, 30 L in reserve). How many days can the station last now?",
+          "promptVi": "Nâng tái chế từ 90% lên 98% (vẫn dùng 15 L/ngày, dự trữ 30 L). Trạm duy trì được bao nhiêu ngày?",
           "options": [
+            "300 days",
+            "20 days",
+            "50 days",
+            "100 days"
+          ],
+          "optionsVi": [
             "300 ngày",
             "20 ngày",
             "50 ngày",
             "100 ngày"
           ],
           "correctIndex": 3,
-          "explanation": "15 × 0,02 = 0,3 L/ngày; 30 ÷ 0,3 = 100 ngày, gấp 5 lần.\n\n20 ngày là kết quả với 90%; 300 ngày là dùng 0,1 L/ngày.",
-          "hint": "Mất mỗi ngày bây giờ là 2% của 15 L."
+          "explanation": "15 × 0.02 = 0.3 L a day; 30 ÷ 0.3 = 100 days, five times longer.",
+          "explanationVi": "15 × 0,02 = 0,3 L/ngày; 30 ÷ 0,3 = 100 ngày, gấp 5 lần.",
+          "hint": "The daily loss is now 2% of 15 L.",
+          "hintVi": "Mất mỗi ngày bây giờ là 2% của 15 L.",
+          "wrongAnswerNote": "20 days is the answer for 90%; 300 days uses 0.1 L a day.",
+          "wrongAnswerNoteVi": "20 ngày là kết quả với 90%; 300 ngày là dùng 0,1 L/ngày."
         },
         {
           "id": "w6-sat-s2-closed-loop-lab-pq-10",
-          "prompt": "Vì sao kỹ sư luôn thiết kế dự trữ khẩn cấp lớn hơn kết quả tính toán?",
+          "prompt": "Why do engineers always design an emergency reserve bigger than the calculation says?",
+          "promptVi": "Vì sao kỹ sư luôn thiết kế dự trữ khẩn cấp lớn hơn kết quả tính toán?",
           "options": [
+            "Equipment can break and supply ships can be late",
+            "Because calculations are always wrong",
+            "Because extra looks nicer",
+            "Because astronauts drink more when they are happy"
+          ],
+          "optionsVi": [
             "Thiết bị có thể hỏng và tàu tiếp tế có thể bị trễ",
             "Vì tính toán luôn sai",
             "Vì dư thừa thì đẹp hơn",
             "Vì phi hành gia uống nhiều hơn khi vui"
           ],
           "correctIndex": 0,
-          "explanation": "Biên an toàn giúp trạm sống sót qua sự cố và chậm trễ.\n\nTính toán đúng nhưng thực tế có rủi ro không lường trước.",
-          "hint": "Điều gì xảy ra nếu tàu tiếp tế bị hoãn phóng?"
+          "explanation": "A safety margin lets the station survive breakdowns and delays.",
+          "explanationVi": "Biên an toàn giúp trạm sống sót qua sự cố và chậm trễ.",
+          "hint": "What happens if the supply ship's launch is delayed?",
+          "hintVi": "Điều gì xảy ra nếu tàu tiếp tế bị hoãn phóng?",
+          "wrongAnswerNote": "The calculations are right, but real missions have risks nobody can predict exactly.",
+          "wrongAnswerNoteVi": "Tính toán đúng nhưng thực tế có rủi ro không lường trước."
         }
       ]
     },
@@ -2214,56 +2757,31 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "media": [
       {
         "language": "en",
-        "platform": "ESA Paxi",
-        "title": "Paxi on the ISS: Closed loop system",
-        "url": "https://www.esa.int/ESA_Multimedia/Videos/2025/07/Paxi_on_the_ISS_Closed_loop_system",
-        "searchQuery": "Paxi on the ISS: Closed loop system",
-        "timestampRange": "full",
+        "platform": "YouTube · TED-Ed",
+        "title": "How does the space station never run out of oxygen?",
+        "url": "https://www.youtube.com/watch?v=5ljV0Vxu00M",
+        "searchQuery": "TED-Ed How does the space station never run out of oxygen",
+        "timestampRange": "00:00 - 06:11",
         "verified": true,
-        "visualFocus": "Paxi cùng phi hành gia NASA Stephen Bowen tìm hiểu hệ tái chế khí và nước khép kín."
+        "visualFocus": "The failure alert at the start (00:06) and the bubble separator in microgravity (02:57-03:55).",
+        "visualFocusVi": "Cảnh báo sự cố ở đầu video (00:06) và bộ tách bọt khí trong vi trọng lực (02:57-03:55).",
+        "verification": "Checked 2026-11-21 on the YouTube watch page: TED-Ed, 6:11 (371 s), 431,454 views, oEmbed 200, playable in embeds. Transcript read in full: an air-supply failure that the crew fixes with mission control (00:06-00:36); each astronaut needs about 0.8 kg of oxygen a day and Apollo 11 carried about 50 kg for 3 astronauts (01:11-01:36); a 6-8 month station expedition would need over 1,000 kg, so stations make oxygen by electrolysis of recycled water (02:01-02:57); in microgravity bubbles cling to the electrodes, so the water is spun in a separator with many moving parts that can break (02:57-03:55); hydrogen is vented or combined with CO₂ to make methane and water; MOGA, a magnet-based design with no moving parts, is being researched for Mars (04:21-05:41).",
+        "verificationVi": "Đã kiểm tra ngày 21/11/2026: kênh TED-Ed, 6:11, 431.454 lượt xem, nhúng được. Đã đọc toàn bộ phụ đề: hệ thống tạo không khí bị hỏng và phi hành đoàn sửa cùng trung tâm điều khiển; mỗi người cần khoảng 0,8 kg oxy mỗi ngày; trạm tạo oxy bằng điện phân nước tái chế; trong vi trọng lực bọt khí bám vào điện cực nên cần máy tách có nhiều bộ phận chuyển động dễ hỏng; nghiên cứu MOGA không có bộ phận chuyển động cho sứ mệnh Sao Hỏa. Video tiếng Anh, có phụ đề tự động."
       },
       {
         "language": "vi",
-        "platform": "YouTube (tìm kiếm)",
-        "title": "Trạm vũ trụ ISS tái chế nước và oxy như thế nào",
-        "url": null,
-        "searchQuery": "Trạm vũ trụ ISS tái chế nước và oxy như thế nào",
-        "timestampRange": "full",
-        "verified": false,
-        "visualFocus": "Video tiếng Việt về đời sống và hỗ trợ sự sống trên ISS."
+        "platform": "YouTube · Ấn tượng VTV",
+        "title": "Cuộc sống không trọng lực của phi hành đoàn Artemis II bên trong tàu vũ trụ Orion",
+        "url": "https://www.youtube.com/watch?v=lJJ_tpiclcc",
+        "searchQuery": "Ấn tượng VTV Artemis II tàu Orion cuộc sống không trọng lực",
+        "timestampRange": "00:00 - 05:37",
+        "verified": true,
+        "visualFocus": "The jammed waste-system fan fixed with mission control (03:11) and the backup urine bags (03:55).",
+        "visualFocusVi": "Quạt hệ thống xử lý chất thải bị kẹt được sửa cùng trung tâm điều khiển (03:11) và túi đựng nước tiểu dự phòng (03:55).",
+        "verification": "Vietnamese video. Checked 2026-11-21 on the YouTube watch page: Ấn tượng VTV, 5:37 (337 s), 25,854 views, oEmbed 200, playable in embeds, Vietnamese narration (auto captions vi). Transcript read in full: the Artemis II crew live in about 9 m³ on Orion (00:35); food is rehydrated from packets (01:16); a water drop forms a sphere in microgravity (02:07); the waste-management fan jammed and the crew fixed it with mission control's help (03:11-03:55); when the toilet blocked again the crew used folding backup urine bags (03:55-04:17); the cabin was colder than expected and mission control adjusted fan speed and temperature (04:35-05:00); every problem on a test flight is a lesson for later missions (05:00-05:16). A news feature rather than a classroom lesson, so it supports the failure-planning ideas, not the numbers.",
+        "verificationVi": "Video tiếng Việt. Đã kiểm tra ngày 21/11/2026: kênh Ấn tượng VTV, 5:37, 25.854 lượt xem, nhúng được, lời bình tiếng Việt. Đã đọc toàn bộ phụ đề: phi hành đoàn Artemis II sống trong khoảng 9 m³; quạt của hệ thống xử lý chất thải bị kẹt và được sửa với sự hướng dẫn của trung tâm điều khiển; khi nhà vệ sinh lại tắc, phi hành đoàn dùng túi đựng nước tiểu dự phòng; khoang tàu lạnh hơn dự kiến nên trung tâm điều khiển chỉnh tốc độ quạt và nhiệt độ; mỗi sự cố trong chuyến bay thử là bài học cho các sứ mệnh sau."
       }
-    ],
-    "simulator": {
-      "kind": "custom",
-      "name": "ECLSS Balance Simulator (tự xây trong app)",
-      "platform": "Crab Pulsar (custom)",
-      "url": null,
-      "verified": false,
-      "tasks": [
-        "Kịch bản 1: 3 người, 7 ngày, ghi lượng O₂ và CO₂.",
-        "Kịch bản 2: máy tạo oxy hỏng, dự trữ 24 kg, 4 người: còn bao nhiêu ngày?",
-        "Kịch bản 3: thay đổi tái chế nước từ 90% lên 98% và so sánh số ngày tồn tại."
-      ],
-      "spec": {
-        "summary": "Mô phỏng cân bằng oxy, CO₂ và nước theo ngày cho một trạm vũ trụ kín.",
-        "inputs": {
-          "crew": "1–8 người",
-          "days": "1–365",
-          "recycle_rate": "0–98% (nước)",
-          "o2_generation_kg_per_day": "0–8",
-          "o2_reserve_kg": "0–200",
-          "water_reserve_l": "0–2000"
-        },
-        "constants": {
-          "o2_per_person_kg_day": 0.8,
-          "co2_per_person_kg_day": 1.0,
-          "water_per_person_l_day": 3.8
-        },
-        "loop": "Mỗi ngày: o2 += o2_generation - crew*0.8; water -= crew*3.8*(1-recycle_rate). Dừng và cảnh báo khi o2 hoặc water < 0.",
-        "outputs": "Biểu đồ đường dự trữ O₂ và nước theo ngày; số ngày tới khi cạn.",
-        "python_link": "Có thể giao làm bài Python cho W5 Fri (vòng lặp + mẫu tích lũy)."
-      }
-    }
+    ]
   },
   {
     "id": "w6-sun-s2-mars-habitat",
@@ -2275,180 +2793,474 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "subject": "stem",
     "title": "Hands-on Engineer: Designing a Habitat for a Long Mission",
     "titleVi": "Kỹ sư thực chiến: Thiết kế trạm cho sứ mệnh dài ngày",
-    "learningIntentions": [],
+    "learningIntentions": [
+      "Explain why a Mars crew cannot depend on supply ships the way the ISS crew does.",
+      "Use the lab to size a greenhouse and a water recycler for a 210-day trip.",
+      "Weigh trade-offs: plants, backup equipment and reserves all add launch mass."
+    ],
+    "learningIntentionsVi": [
+      "Giải thích vì sao phi hành đoàn Sao Hỏa không thể trông vào tàu tiếp tế như phi hành đoàn ISS.",
+      "Dùng phòng thí nghiệm ảo để tính diện tích nhà kính và tỉ lệ tái chế nước cho hành trình 210 ngày.",
+      "Cân nhắc đánh đổi: cây trồng, thiết bị dự phòng và dự trữ đều làm tăng khối lượng phóng."
+    ],
     "video": {
-      "title": "Kỹ sư thực chiến: Thiết kế trạm cho sứ mệnh dài ngày",
-      "videoUrlEn": "",
+      "title": "Samantha Cristoforetti interviews MELiSSA scientists from space (ESA)",
+      "titleVi": "Samantha Cristoforetti phỏng vấn các nhà khoa học MELiSSA từ vũ trụ (ESA, tiếng Anh)",
+      "videoUrlEn": "ynv60pm6QdU",
       "videoUrlVi": "",
-      "durationMinutes": 0
+      "durationMinutes": 9
     },
+    "requireSimulator": true,
+    "virtualLab": {
+      "src": "/simulator/space_station_lab.html?mode=mars",
+      "missions": [
+        {
+          "id": "w6-sun-s2-sim-1",
+          "task": "4 astronauts and 5 reserve days. Set the water recycling rate to 90%: on which day does the water run out? Now try 98%.",
+          "taskVi": "4 phi hành gia và 5 ngày dự trữ. Đặt tỉ lệ tái chế nước 90%: nước cạn vào ngày nào? Sau đó thử 98%.",
+          "expected": "At 90% the water runs out on day 50. At 98% it lasts all 210 days, with about 12 L left.",
+          "expectedVi": "Ở 90%, nước cạn vào ngày 50. Ở 98%, nước đủ dùng cả 210 ngày, còn khoảng 12 L."
+        },
+        {
+          "id": "w6-sun-s2-sim-2",
+          "task": "Turn the oxygen generator down to 0. How many m² of plants keep the oxygen steady for 4 astronauts?",
+          "taskVi": "Giảm máy tạo oxy xuống 0. Cần bao nhiêu m² cây trồng để oxy của 4 phi hành gia không đổi?",
+          "expected": "80 m² (4 × 0.8 kg ÷ 0.04 kg per m²). With 75 m² the oxygen runs out on day 80.",
+          "expectedVi": "80 m² (4 × 0,8 kg : 0,04 kg mỗi m²). Với 75 m², oxy cạn vào ngày 80."
+        },
+        {
+          "id": "w6-sun-s2-sim-3",
+          "task": "Choose \"Main oxygen generator breaks\" (generator back at 3.2). With no backup and 5 reserve days, when does the oxygen run out? Then put a backup generator on board.",
+          "taskVi": "Chọn \"Máy tạo oxy chính hỏng\" (máy tạo oxy đặt lại 3,2). Không có máy dự phòng và 5 ngày dự trữ, oxy cạn vào ngày nào? Sau đó mang theo máy dự phòng.",
+          "expected": "Without a backup the oxygen runs out on day 65, five days after the failure. With the backup it lasts all 210 days.",
+          "expectedVi": "Không có máy dự phòng, oxy cạn vào ngày 65, năm ngày sau khi máy hỏng. Có máy dự phòng, oxy đủ dùng cả 210 ngày."
+        }
+      ],
+      "assumptions": "Simplified teaching values: oxygen 0.8 kg, CO₂ 1.0 kg and water 3.8 L per astronaut per day. Plants make 0.04 kg of oxygen per m² per day. No supply ship for 210 days.",
+      "assumptionsVi": "Số liệu đơn giản hóa để dạy học: mỗi phi hành gia dùng 0,8 kg oxy, thải 1,0 kg CO₂ và cần 3,8 L nước mỗi ngày. Cây tạo 0,04 kg oxy trên mỗi m² mỗi ngày. Không có tàu tiếp tế trong 210 ngày.",
+      "extensions": []
+    },
+    "teacherResources": [
+      {
+        "platform": "YouTube · European Space Agency, ESA",
+        "title": "Samantha Cristoforetti interviews Melissa scientists from space",
+        "url": "https://www.youtube.com/watch?v=ynv60pm6QdU",
+        "note": "Checked 2026-11-21 on the YouTube watch page: European Space Agency, ESA, 8:39 (519 s), 6,530 views, oEmbed 200, playable in embeds. Transcript read in full: Samantha Cristoforetti explains how the ISS protects the crew from vacuum, temperature extremes and radiation (00:00-01:08); the ISS gets oxygen partly from supply ships and partly from electrolysis, food completely from supply ships, and recycles condensate and urine (01:08-01:57); deep-space crews cannot rely on resupply (01:57); MELiSSA scientists use the bacterium spirulina to take in CO₂ and produce oxygen (02:22-04:39); higher plants such as lettuce, tomatoes, soybean and wheat would provide food, oxygen and water in an artificial ecosystem (07:05-07:33).",
+        "noteVi": "Đã kiểm tra ngày 21/11/2026: kênh European Space Agency, ESA, 8:39, 6.530 lượt xem, nhúng được. Đã đọc toàn bộ phụ đề: ISS nhận thức ăn hoàn toàn từ tàu tiếp tế, oxy một phần từ tàu tiếp tế và một phần từ điện phân, tái chế hơi nước và nước tiểu; trong không gian xa không thể trông vào tiếp tế; dự án MELiSSA dùng vi khuẩn spirulina hấp thụ CO₂ và tạo oxy; cây trồng (rau diếp, cà chua, đậu tương, lúa mì) sẽ cung cấp thức ăn, oxy và nước trong một hệ sinh thái nhân tạo. Video tiếng Anh, chưa có phiên bản tiếng Việt."
+      }
+    ],
     "visualModel": {
-      "description": "Trạm trên Mặt Trăng hay Sao Hỏa không thể chờ tiếp tế mỗi vài tháng như ISS. Kỹ sư dùng tài nguyên tại chỗ (ISRU), ví dụ băng nước ở các hố tối vùng cực Mặt Trăng. Cây trồng giúp hấp thụ CO₂, tạo O₂ và thức ăn. Nước và đất có thể làm lớp chắn bức xạ. Mỗi lựa chọn là một sự đánh đổi giữa khối lượng, chi phí và độ an toàn, và thiết bị quan trọng luôn có dự phòng.",
-      "glossary": []
+      "description": "A Moon or Mars base cannot wait for a supply ship every few months like the ISS. On the 210-day trip to Mars everything must be carried, recycled or grown. Plants and algae such as spirulina take in CO₂ and give out oxygen, and plants also make food and help recycle water. Engineers use local resources where they can (ISRU), such as water ice in dark craters on the Moon, and use water or soil as radiation shielding. Every choice is a trade-off: a greenhouse, a backup machine or a bigger reserve keeps the crew safer but adds mass to the launch.",
+      "descriptionVi": "Trạm trên Mặt Trăng hay Sao Hỏa không thể chờ tàu tiếp tế vài tháng một lần như ISS. Trên hành trình 210 ngày tới Sao Hỏa, mọi thứ phải được mang theo, tái chế hoặc tự trồng. Cây xanh và vi tảo như spirulina hấp thụ CO₂ và thải ra oxy; cây còn tạo thức ăn và giúp tái chế nước. Kỹ sư tận dụng tài nguyên tại chỗ (ISRU) khi có thể, như băng nước trong các hố tối trên Mặt Trăng, và dùng nước hoặc đất làm lớp chắn bức xạ. Mỗi lựa chọn là một sự đánh đổi: nhà kính, máy dự phòng hay dự trữ lớn hơn giúp phi hành đoàn an toàn hơn nhưng làm tàu nặng hơn khi phóng.",
+      "glossary": [
+        {
+          "en": "ISRU",
+          "vi": "sử dụng tài nguyên tại chỗ",
+          "note": "In-Situ Resource Utilization: using materials found at the destination instead of bringing everything from Earth"
+        },
+        {
+          "en": "photosynthesis",
+          "vi": "quang hợp",
+          "note": "plants use CO₂, water and light to make sugar and give out oxygen"
+        },
+        {
+          "en": "spirulina",
+          "vi": "tảo xoắn spirulina",
+          "note": "a green microorganism that MELiSSA uses to turn CO₂ into oxygen"
+        },
+        {
+          "en": "redundancy",
+          "vi": "dự phòng",
+          "note": "a backup that takes over if the main equipment fails"
+        },
+        {
+          "en": "trade-off",
+          "vi": "sự đánh đổi",
+          "note": "gaining one thing by giving up another, such as safety versus launch mass"
+        }
+      ]
     },
     "conceptCheck": {
       "multipleChoice": [
         {
-          "id": "w6-sun-s2-mars-habitat-cc-2",
-          "prompt": "Nước có thể dùng làm lớp chắn bức xạ quanh khu ngủ của phi hành gia. Đúng hay Sai?",
+          "id": "w6-sun-s2-mars-habitat-cc-4",
+          "prompt": "Samantha Cristoforetti says the ISS crew relies on supply ships for some things. Which do they rely on completely?",
+          "promptVi": "Samantha Cristoforetti nói phi hành đoàn ISS trông vào tàu tiếp tế cho một số thứ. Họ hoàn toàn phụ thuộc vào tàu tiếp tế về thứ gì?",
           "options": [
-            "Đúng",
-            "Sai"
+            "Food",
+            "Water",
+            "Oxygen",
+            "Air pressure"
+          ],
+          "optionsVi": [
+            "Thức ăn",
+            "Nước",
+            "Oxy",
+            "Áp suất không khí"
           ],
           "correctIndex": 0,
-          "explanation": "Nước giàu hydro, cản hạt năng lượng cao hiệu quả."
-        }
-      ],
-      "flashcards": [],
-      "openChecks": [
-        {
-          "id": "w6-sun-s2-mars-habitat-cc-1",
-          "question": "Cây trồng trong trạm giúp ích gì cho hệ thống hỗ trợ sự sống?",
-          "answer": "Quang hợp hấp thụ CO₂ và thải O₂, đồng thời tạo thức ăn và tham gia tái sử dụng nước.",
-          "insight": "Nối sinh học với kỹ thuật hỗ trợ sự sống."
+          "explanation": "All the food comes from Earth. Oxygen is partly made on board by electrolysis, and most water is recycled from condensate and urine.",
+          "explanationVi": "Toàn bộ thức ăn được gửi từ Trái Đất. Oxy được tạo một phần trên trạm bằng điện phân, còn phần lớn nước được tái chế từ hơi nước ngưng tụ và nước tiểu.",
+          "hint": "Which of these does the ISS not make or recycle at all?",
+          "hintVi": "Thứ nào ISS hoàn toàn không tự tạo hay tái chế được?",
+          "teacherNote": "Choosing water or oxygen shows the student has missed that both are partly made or recycled on board.",
+          "teacherNoteVi": "Chọn nước hoặc oxy là chưa nhớ rằng cả hai đều được tạo hoặc tái chế một phần trên trạm."
         },
         {
+          "id": "w6-sun-s2-mars-habitat-cc-5",
+          "prompt": "What does the green microorganism spirulina do in the MELiSSA research?",
+          "promptVi": "Vi sinh vật màu xanh spirulina làm gì trong nghiên cứu MELiSSA?",
+          "options": [
+            "It takes in CO₂ and produces oxygen",
+            "It filters urine into drinking water",
+            "It shields the station from radiation",
+            "It makes rocket fuel"
+          ],
+          "optionsVi": [
+            "Hấp thụ CO₂ và tạo ra oxy",
+            "Lọc nước tiểu thành nước uống",
+            "Che chắn bức xạ cho trạm",
+            "Tạo nhiên liệu tên lửa"
+          ],
+          "correctIndex": 0,
+          "explanation": "The scientists show spirulina using the CO₂ we breathe out and making bubbles of pure oxygen. It is also nutritious.",
+          "explanationVi": "Các nhà khoa học cho thấy spirulina dùng CO₂ con người thở ra và tạo bọt oxy tinh khiết. Nó cũng rất bổ dưỡng.",
+          "hint": "It does the same job as plants in photosynthesis.",
+          "hintVi": "Nó làm cùng việc với cây xanh trong quang hợp.",
+          "teacherNote": "\"Filters urine\" mixes up spirulina with the water recovery system.",
+          "teacherNoteVi": "Chọn \"lọc nước tiểu\" là nhầm spirulina với hệ thống thu hồi nước."
+        },
+        {
+          "id": "w6-sun-s2-mars-habitat-cc-6",
+          "prompt": "Why must a crew in deep space, for example on the way to Mars, depend much less on resupply than the ISS crew?",
+          "promptVi": "Vì sao phi hành đoàn ở không gian xa, ví dụ trên đường tới Sao Hỏa, phải ít phụ thuộc vào tiếp tế hơn nhiều so với phi hành đoàn ISS?",
+          "options": [
+            "Supply ships cannot reach them quickly or often",
+            "Mars has plenty of food ready to eat",
+            "Astronauts need less oxygen on long trips",
+            "Supply ships are not allowed to fly beyond the Moon"
+          ],
+          "optionsVi": [
+            "Tàu tiếp tế không thể đến nhanh hay thường xuyên",
+            "Sao Hỏa có sẵn nhiều thức ăn",
+            "Phi hành gia cần ít oxy hơn trong chuyến đi dài",
+            "Tàu tiếp tế không được phép bay xa hơn Mặt Trăng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Far from Earth there is no constant resupply, so the crew must recycle and grow what they need.",
+          "explanationVi": "Ở xa Trái Đất không có tiếp tế thường xuyên, nên phi hành đoàn phải tái chế và tự trồng những gì cần.",
+          "hint": "How long does a supply ship take to reach the ISS, and how long to reach Mars?",
+          "hintVi": "Tàu tiếp tế đến ISS mất bao lâu, đến Sao Hỏa mất bao lâu?",
+          "teacherNote": "\"Need less oxygen\" is false: each astronaut needs about the same every day, wherever they are.",
+          "teacherNoteVi": "Chọn \"cần ít oxy hơn\" là sai: mỗi phi hành gia cần lượng oxy gần như nhau mỗi ngày dù ở đâu."
+        },
+        {
+          "id": "w6-sun-s2-mars-habitat-cc-7",
+          "prompt": "MELiSSA's final goal is an artificial ecosystem with plants such as lettuce, tomatoes and wheat. What three things can these plants provide?",
+          "promptVi": "Mục tiêu cuối cùng của MELiSSA là một hệ sinh thái nhân tạo với các loại cây như rau diếp, cà chua và lúa mì. Những cây này cung cấp ba thứ gì?",
+          "options": [
+            "Food, oxygen and water",
+            "Electricity, fuel and metal",
+            "Radiation, heat and light",
+            "Only decoration"
+          ],
+          "optionsVi": [
+            "Thức ăn, oxy và nước",
+            "Điện, nhiên liệu và kim loại",
+            "Bức xạ, nhiệt và ánh sáng",
+            "Chỉ để trang trí"
+          ],
+          "correctIndex": 0,
+          "explanation": "The project coordinator says higher plants can produce food, oxygen and water for the crew.",
+          "explanationVi": "Điều phối viên dự án nói các loại cây có thể tạo thức ăn, oxy và nước cho phi hành đoàn.",
+          "hint": "Think about what you eat, breathe and drink.",
+          "hintVi": "Nghĩ về những gì em ăn, thở và uống.",
+          "teacherNote": "Any other choice shows the student has not linked plants with the three life-support needs.",
+          "teacherNoteVi": "Chọn phương án khác là chưa nối cây trồng với ba nhu cầu hỗ trợ sự sống."
+        }
+      ],
+      "openChecks": [
+        {
           "id": "w6-sun-s2-mars-habitat-cc-3",
-          "question": "Chọn mang 2 máy lọc nhỏ giống nhau hay 1 máy lớn? Vì sao?",
-          "answer": "Mang 2 máy (dự phòng): nếu một máy hỏng, máy còn lại vẫn giữ phi hành gia an toàn.",
-          "insight": "Hiểu nguyên tắc dự phòng (redundancy)."
+          "question": "For the Mars trip, would you take two identical small CO₂ scrubbers or one big one that does the same job? Explain, using what you saw in the lab when the generator broke.",
+          "questionVi": "Cho chuyến đi Sao Hỏa, em sẽ mang hai máy lọc CO₂ nhỏ giống nhau hay một máy lớn làm cùng việc? Giải thích, dựa vào điều em thấy trong phòng thí nghiệm khi máy tạo oxy hỏng.",
+          "answer": "Two small ones (redundancy): if one breaks, the other keeps working while it is repaired. In the lab, without a backup generator the oxygen ran out 5 days after the failure; with a backup it lasted all 210 days. The cost is extra launch mass.",
+          "answerVi": "Hai máy nhỏ (dự phòng): nếu một máy hỏng, máy kia vẫn hoạt động trong lúc sửa. Trong phòng thí nghiệm, không có máy dự phòng thì oxy cạn 5 ngày sau khi máy hỏng; có máy dự phòng thì đủ dùng cả 210 ngày. Cái giá là tàu nặng hơn khi phóng.",
+          "insight": "Redundancy trades launch mass for safety.",
+          "freeText": true,
+          "teacherNote": "\"One big one\" answers often focus on simplicity; ask what happens on day 61 if it breaks.",
+          "teacherNoteVi": "Học sinh chọn \"một máy lớn\" thường nghĩ đến sự đơn giản; hãy hỏi chuyện gì xảy ra vào ngày 61 nếu nó hỏng."
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "w6-sun-s2-fc-1",
+          "front": "ISRU",
+          "frontVi": "ISRU",
+          "back": "In-Situ Resource Utilization: use what you find at the destination",
+          "backVi": "Sử dụng tài nguyên tại chỗ: tận dụng những gì có ở nơi đến"
+        },
+        {
+          "id": "w6-sun-s2-fc-2",
+          "front": "Photosynthesis",
+          "frontVi": "Quang hợp",
+          "back": "CO₂ + water + light → sugar + oxygen",
+          "backVi": "CO₂ + nước + ánh sáng → đường + oxy"
+        },
+        {
+          "id": "w6-sun-s2-fc-3",
+          "front": "Redundancy",
+          "frontVi": "Dự phòng",
+          "back": "A backup ready to take over when the main equipment fails",
+          "backVi": "Thiết bị thay thế sẵn sàng khi thiết bị chính hỏng"
         }
       ]
     },
     "breakMinutes": 5,
     "practice": {
       "kind": "textbook",
-      "description": "",
+      "description": "Design choices for a long mission: plants, water, backups and their cost. Check the numbers in the Mars lab.",
+      "descriptionVi": "Các lựa chọn thiết kế cho sứ mệnh dài ngày: cây trồng, nước, thiết bị dự phòng và chi phí. Kiểm tra các con số trong phòng thí nghiệm Sao Hỏa.",
       "items": [
         {
           "id": "w6-sun-s2-mars-habitat-pq-01",
-          "prompt": "ISRU nghĩa là gì?",
+          "prompt": "What does ISRU mean?",
+          "promptVi": "ISRU nghĩa là gì?",
           "options": [
+            "International Space Station",
+            "In-Situ Resource Utilization (using local resources)",
+            "The name of a rocket",
+            "A radio communication system"
+          ],
+          "optionsVi": [
             "Trạm vũ trụ quốc tế",
             "Sử dụng tài nguyên tại chỗ (In-Situ Resource Utilization)",
             "Tên một tên lửa",
             "Hệ thống liên lạc vô tuyến"
           ],
           "correctIndex": 1,
-          "explanation": "Dùng tài nguyên có sẵn ở nơi đến thay vì mang hết từ Trái Đất.\n\nTrạm vũ trụ quốc tế là ISS; ISRU không phải tên tên lửa.",
-          "hint": "'In-situ' nghĩa là 'tại chỗ'."
+          "explanation": "Using the resources available at the destination instead of bringing everything from Earth.",
+          "explanationVi": "Dùng tài nguyên có sẵn ở nơi đến thay vì mang hết từ Trái Đất.",
+          "hint": "\"In situ\" means \"in place\".",
+          "hintVi": "'In-situ' nghĩa là 'tại chỗ'.",
+          "wrongAnswerNote": "The International Space Station is the ISS; ISRU is not the name of a rocket.",
+          "wrongAnswerNoteVi": "Trạm vũ trụ quốc tế là ISS; ISRU không phải tên tên lửa."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-02",
-          "prompt": "Nguồn nước tiềm năng trên Mặt Trăng ở đâu?",
+          "prompt": "Where might water be found on the Moon?",
+          "promptVi": "Nguồn nước tiềm năng trên Mặt Trăng ở đâu?",
           "options": [
+            "In salty seas",
+            "As ice in permanently dark craters near the poles",
+            "In rain",
+            "In underground rivers"
+          ],
+          "optionsVi": [
             "Biển nước mặn",
             "Băng trong các hố luôn tối ở vùng cực",
             "Mưa",
             "Sông ngầm"
           ],
           "correctIndex": 1,
-          "explanation": "Đáy các hố ở vùng cực luôn trong bóng tối, đủ lạnh để giữ băng nước.\n\nMặt Trăng không có sông, mưa hay biển nước lỏng.",
-          "hint": "Nơi nào trên Mặt Trăng không bao giờ được chiếu sáng?"
+          "explanation": "The floors of craters near the poles are always in shadow and cold enough to keep water ice.",
+          "explanationVi": "Đáy các hố ở vùng cực luôn trong bóng tối, đủ lạnh để giữ băng nước.",
+          "hint": "Which places on the Moon never get any sunlight?",
+          "hintVi": "Nơi nào trên Mặt Trăng không bao giờ được chiếu sáng?",
+          "wrongAnswerNote": "The Moon has no rivers, rain or liquid seas.",
+          "wrongAnswerNoteVi": "Mặt Trăng không có sông, mưa hay biển nước lỏng."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-03",
-          "prompt": "Phương trình chữ của quang hợp là gì?",
+          "prompt": "What is the word equation for photosynthesis?",
+          "promptVi": "Phương trình chữ của quang hợp là gì?",
           "options": [
+            "CO₂ + water + light → sugar + O₂",
+            "Water → hydrogen + oxygen",
+            "O₂ + sugar → CO₂ + water",
+            "CO₂ → carbon + oxygen"
+          ],
+          "optionsVi": [
             "CO₂ + nước + ánh sáng → đường + O₂",
             "Nước → hydro + oxy",
             "O₂ + đường → CO₂ + nước",
             "CO₂ → carbon + oxy"
           ],
           "correctIndex": 0,
-          "explanation": "Cây dùng CO₂, nước và ánh sáng để tạo đường và thải O₂.\n\nPhương án đầu là hô hấp (ngược quang hợp); nước → H₂ + O₂ là điện phân.",
-          "hint": "Cây 'ăn' gì và 'thải' gì?"
+          "explanation": "Plants use CO₂, water and light to make sugar and give out O₂.",
+          "explanationVi": "Cây dùng CO₂, nước và ánh sáng để tạo đường và thải O₂.",
+          "hint": "What do plants take in, and what do they give out?",
+          "hintVi": "Cây 'ăn' gì và 'thải' gì?",
+          "wrongAnswerNote": "O₂ + sugar → CO₂ + water is respiration (the reverse); water → H₂ + O₂ is electrolysis.",
+          "wrongAnswerNoteVi": "Phương án đầu là hô hấp (ngược quang hợp); nước → H₂ + O₂ là điện phân."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-04",
-          "prompt": "Một người cần 0,8 kg O₂/ngày. Giả sử 1 m² cây tạo 0,04 kg O₂/ngày. Cần bao nhiêu m² cây để đủ cho 1 người?",
+          "prompt": "One person needs 0.8 kg of O₂ a day. Suppose 1 m² of plants makes 0.04 kg of O₂ a day. How many m² of plants does one person need?",
+          "promptVi": "Một người cần 0,8 kg O₂/ngày. Giả sử 1 m² cây tạo 0,04 kg O₂/ngày. Cần bao nhiêu m² cây để đủ cho 1 người?",
           "options": [
+            "32 m²",
+            "20 m²",
+            "2 m²",
+            "0.8 m²"
+          ],
+          "optionsVi": [
             "32 m²",
             "20 m²",
             "2 m²",
             "0,8 m²"
           ],
           "correctIndex": 1,
-          "explanation": "0,8 ÷ 0,04 = 20 m².\n\n2 m² là chia sai dấu phẩy; 32 là nhân thay vì chia.",
-          "hint": "Chia nhu cầu cho lượng tạo ra trên mỗi m²."
+          "explanation": "0.8 ÷ 0.04 = 20 m².",
+          "explanationVi": "0,8 ÷ 0,04 = 20 m².",
+          "hint": "Divide the need by the amount made per m².",
+          "hintVi": "Chia nhu cầu cho lượng tạo ra trên mỗi m².",
+          "wrongAnswerNote": "2 m² misplaces the decimal point; 32 multiplies instead of dividing.",
+          "wrongAnswerNoteVi": "2 m² là chia sai dấu phẩy; 32 là nhân thay vì chia."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-05",
-          "prompt": "Với giả định ở câu trước, đội 4 người cần bao nhiêu m² cây?",
+          "prompt": "Using the same assumption, how many m² of plants does a crew of 4 need?",
+          "promptVi": "Với giả định ở câu trước, đội 4 người cần bao nhiêu m² cây?",
           "options": [
             "160 m²",
             "80 m²",
             "40 m²",
             "20 m²"
           ],
+          "optionsVi": [
+            "160 m²",
+            "80 m²",
+            "40 m²",
+            "20 m²"
+          ],
           "correctIndex": 1,
-          "explanation": "20 × 4 = 80 m², bằng khoảng một lớp học lớn.\n\n20 m² chỉ đủ 1 người; 160 m² là nhân đôi thừa.",
-          "hint": "Nhân diện tích cho 1 người với số người."
+          "explanation": "20 × 4 = 80 m², about the size of a large classroom. The Mars lab shows the same answer.",
+          "explanationVi": "20 × 4 = 80 m², bằng khoảng một lớp học lớn.",
+          "hint": "Multiply the area for one person by the number of people.",
+          "hintVi": "Nhân diện tích cho 1 người với số người.",
+          "wrongAnswerNote": "20 m² is enough for only 1 person; 160 m² doubles it again for no reason.",
+          "wrongAnswerNoteVi": "20 m² chỉ đủ 1 người; 160 m² là nhân đôi thừa."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-06",
-          "prompt": "Hành trình tới Sao Hỏa khoảng 210 ngày. 4 người, 3,8 L nước/người/ngày, không tái chế. Cần bao nhiêu nước?",
+          "prompt": "The trip to Mars takes about 210 days. With 4 people, 3.8 L of water per person per day and no recycling, how much water is needed?",
+          "promptVi": "Hành trình tới Sao Hỏa khoảng 210 ngày. 4 người, 3,8 L nước/người/ngày, không tái chế. Cần bao nhiêu nước?",
           "options": [
+            "15,960 L",
+            "3,192 L",
+            "840 L",
+            "798 L"
+          ],
+          "optionsVi": [
             "15 960 L",
             "3 192 L",
             "840 L",
             "798 L"
           ],
           "correctIndex": 1,
-          "explanation": "3,8 × 4 = 15,2 L/ngày; 15,2 × 210 = 3 192 L.\n\n798 L là chỉ một người; 840 L là quên nhân 3,8.",
-          "hint": "Nhân ba số: 3,8 × 4 × 210."
+          "explanation": "3.8 × 4 = 15.2 L a day; 15.2 × 210 = 3,192 L.",
+          "explanationVi": "3,8 × 4 = 15,2 L/ngày; 15,2 × 210 = 3 192 L.",
+          "hint": "Multiply three numbers: 3.8 × 4 × 210.",
+          "hintVi": "Nhân ba số: 3,8 × 4 × 210.",
+          "wrongAnswerNote": "798 L is one person only; 840 L forgets to multiply by 3.8.",
+          "wrongAnswerNoteVi": "798 L là chỉ một người; 840 L là quên nhân 3,8."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-07",
-          "prompt": "Với tái chế 98%, phần nước mất đi trong 3 192 L là bao nhiêu (chưa tính lượng nước ban đầu để hệ thống vận hành)?",
+          "prompt": "With 98% recycling, how much of the 3,192 L is lost (not counting the starting water the system needs)?",
+          "promptVi": "Với tái chế 98%, phần nước mất đi trong 3 192 L là bao nhiêu (chưa tính lượng nước ban đầu để hệ thống vận hành)?",
           "options": [
+            "About 319 L",
+            "About 64 L",
+            "About 3,128 L",
+            "About 6.4 L"
+          ],
+          "optionsVi": [
             "Khoảng 319 L",
             "Khoảng 64 L",
             "Khoảng 3 128 L",
             "Khoảng 6,4 L"
           ],
           "correctIndex": 1,
-          "explanation": "3 192 × 0,02 ≈ 64 L.\n\n3 128 L là phần được thu hồi; 319 L là tính 10%.",
-          "hint": "Tính 2% của 3 192."
+          "explanation": "3,192 × 0.02 ≈ 64 L.",
+          "explanationVi": "3 192 × 0,02 ≈ 64 L.",
+          "hint": "Work out 2% of 3,192.",
+          "hintVi": "Tính 2% của 3 192.",
+          "wrongAnswerNote": "3,128 L is the part that is recovered; 319 L would be 10%.",
+          "wrongAnswerNoteVi": "3 128 L là phần được thu hồi; 319 L là tính 10%."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-08",
-          "prompt": "'Dự phòng' (redundancy) trong thiết kế trạm nghĩa là gì?",
+          "prompt": "What does \"redundancy\" mean in habitat design?",
+          "promptVi": "'Dự phòng' (redundancy) trong thiết kế trạm nghĩa là gì?",
           "options": [
+            "Having replacement equipment ready when the main equipment breaks",
+            "Taking lots of snacks",
+            "Repeating every experiment twice",
+            "Making the habitat very big"
+          ],
+          "optionsVi": [
             "Có thiết bị thay thế sẵn sàng khi thiết bị chính hỏng",
             "Mang theo nhiều đồ ăn vặt",
             "Lặp lại mọi thí nghiệm hai lần",
             "Thiết kế trạm thật to"
           ],
           "correctIndex": 0,
-          "explanation": "Hệ thống sống còn luôn có bản sao hoặc phương án thay thế.\n\nDự phòng là về hệ thống quan trọng, không phải kích thước hay đồ ăn.",
-          "hint": "Máy bay có mấy động cơ?"
+          "explanation": "Every life-critical system has a copy or another way to do its job.",
+          "explanationVi": "Hệ thống sống còn luôn có bản sao hoặc phương án thay thế.",
+          "hint": "How many engines does an aeroplane have?",
+          "hintVi": "Máy bay có mấy động cơ?",
+          "wrongAnswerNote": "Redundancy is about critical systems, not size or snacks.",
+          "wrongAnswerNoteVi": "Dự phòng là về hệ thống quan trọng, không phải kích thước hay đồ ăn."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-09",
-          "prompt": "Vì sao trạm trên Sao Hỏa cần che chắn bức xạ tốt hơn ISS?",
+          "prompt": "Why does a habitat on Mars need better radiation shielding than the ISS?",
+          "promptVi": "Vì sao trạm trên Sao Hỏa cần che chắn bức xạ tốt hơn ISS?",
           "options": [
+            "Mars has no global magnetic field and a very thin atmosphere",
+            "Because Mars is closer to the Sun",
+            "Because Mars has many active volcanoes",
+            "Because Mars is hotter"
+          ],
+          "optionsVi": [
             "Sao Hỏa không có từ trường toàn cầu và khí quyển rất mỏng",
             "Vì Sao Hỏa gần Mặt Trời hơn",
             "Vì Sao Hỏa có nhiều núi lửa hoạt động",
             "Vì Sao Hỏa nóng hơn"
           ],
           "correctIndex": 0,
-          "explanation": "ISS nằm trong từ quyển Trái Đất; Sao Hỏa thiếu tấm khiên này (sẽ học kỹ ở W8).\n\nSao Hỏa xa Mặt Trời hơn Trái Đất và lạnh hơn; núi lửa hiện không hoạt động mạnh.",
-          "hint": "ISS được tấm khiên gì của Trái Đất bảo vệ?"
+          "explanation": "The ISS sits inside Earth's magnetic shield (as Samantha says in the video); Mars lacks this shield (more in Week 8).",
+          "explanationVi": "ISS nằm trong từ quyển Trái Đất; Sao Hỏa thiếu tấm khiên này (sẽ học kỹ ở W8).",
+          "hint": "What part of Earth protects the ISS?",
+          "hintVi": "ISS được tấm khiên gì của Trái Đất bảo vệ?",
+          "wrongAnswerNote": "Mars is further from the Sun than Earth and colder; its volcanoes are not strongly active today.",
+          "wrongAnswerNoteVi": "Sao Hỏa xa Mặt Trời hơn Trái Đất và lạnh hơn; núi lửa hiện không hoạt động mạnh."
         },
         {
           "id": "w6-sun-s2-mars-habitat-pq-10",
-          "prompt": "Mang thêm một máy lọc dự phòng nặng 100 kg, giá phóng giả định 3 000 USD/kg. Chi phí phóng thêm là bao nhiêu?",
+          "prompt": "A backup scrubber weighs 100 kg, and launching costs an assumed US$3,000 per kg. How much extra does the launch cost?",
+          "promptVi": "Mang thêm một máy lọc dự phòng nặng 100 kg, giá phóng giả định 3 000 USD/kg. Chi phí phóng thêm là bao nhiêu?",
           "options": [
+            "US$3,100",
+            "US$300,000",
+            "US$30,000",
+            "US$3,000,000"
+          ],
+          "optionsVi": [
             "3 100 USD",
             "300 000 USD",
             "30 000 USD",
             "3 000 000 USD"
           ],
           "correctIndex": 1,
-          "explanation": "100 × 3 000 = 300 000 USD, đắt nhưng rẻ hơn rất nhiều so với mất một sứ mệnh.\n\nCác phương án khác là sai số chữ số 0 hoặc cộng thay vì nhân.",
-          "hint": "Nhân khối lượng với giá mỗi kg."
+          "explanation": "100 × 3,000 = US$300,000: expensive, but far cheaper than losing the mission.",
+          "explanationVi": "100 × 3 000 = 300 000 USD, đắt nhưng rẻ hơn rất nhiều so với mất một sứ mệnh.",
+          "hint": "Multiply the mass by the price per kg.",
+          "hintVi": "Nhân khối lượng với giá mỗi kg.",
+          "wrongAnswerNote": "The other options have the wrong number of zeros or add instead of multiplying.",
+          "wrongAnswerNoteVi": "Các phương án khác là sai số chữ số 0 hoặc cộng thay vì nhân."
         }
       ]
     },
@@ -2462,61 +3274,31 @@ export const MODULES_5_7_LESSONS: Lesson[] = [
     "media": [
       {
         "language": "en",
-        "platform": "NASA eClips",
-        "title": "Our World: Recycling on the International Space Station",
-        "url": "https://science.nasa.gov/eclips/videos/recycling-on-the-international-space-station",
-        "searchQuery": "Our World: Recycling on the International Space Station",
-        "timestampRange": "full",
+        "platform": "YouTube · European Space Agency, ESA",
+        "title": "Samantha Cristoforetti interviews Melissa scientists from space",
+        "url": "https://www.youtube.com/watch?v=ynv60pm6QdU",
+        "searchQuery": "ESA Samantha Cristoforetti interviews Melissa scientists from space",
+        "timestampRange": "00:00 - 08:39",
         "verified": true,
-        "visualFocus": "Hệ thống thu hồi nước (Water Recovery System) trên ISS."
+        "visualFocus": "Spirulina making oxygen bubbles from exhaled CO₂ (04:14) and the plan for a plant-based ecosystem (07:05).",
+        "visualFocusVi": "Spirulina tạo bọt oxy từ CO₂ thở ra (04:14) và kế hoạch hệ sinh thái dựa trên cây trồng (07:05).",
+        "verification": "Checked 2026-11-21 on the YouTube watch page: European Space Agency, ESA, 8:39 (519 s), 6,530 views, oEmbed 200, playable in embeds. Transcript read in full: Samantha Cristoforetti explains how the ISS protects the crew from vacuum, temperature extremes and radiation (00:00-01:08); the ISS gets oxygen partly from supply ships and partly from electrolysis, food completely from supply ships, and recycles condensate and urine (01:08-01:57); deep-space crews cannot rely on resupply (01:57); MELiSSA scientists use the bacterium spirulina to take in CO₂ and produce oxygen (02:22-04:39); higher plants such as lettuce, tomatoes, soybean and wheat would provide food, oxygen and water in an artificial ecosystem (07:05-07:33).",
+        "verificationVi": "Đã kiểm tra ngày 21/11/2026: kênh European Space Agency, ESA, 8:39, 6.530 lượt xem, nhúng được. Đã đọc toàn bộ phụ đề: ISS nhận thức ăn hoàn toàn từ tàu tiếp tế, oxy một phần từ tàu tiếp tế và một phần từ điện phân, tái chế hơi nước và nước tiểu; trong không gian xa không thể trông vào tiếp tế; dự án MELiSSA dùng vi khuẩn spirulina hấp thụ CO₂ và tạo oxy; cây trồng (rau diếp, cà chua, đậu tương, lúa mì) sẽ cung cấp thức ăn, oxy và nước trong một hệ sinh thái nhân tạo. Video tiếng Anh, chưa có phiên bản tiếng Việt."
       },
       {
         "language": "vi",
-        "platform": "YouTube (tìm kiếm)",
-        "title": "Trạm vũ trụ ISS tái chế nước và oxy như thế nào",
+        "platform": "YouTube (search)",
+        "title": "Sự sống trên trạm Sao Hỏa: nhà kính và tái chế",
         "url": null,
-        "searchQuery": "Trạm vũ trụ ISS tái chế nước và oxy như thế nào",
+        "searchQuery": "sự sống trên sao hỏa nhà kính khoa học",
         "timestampRange": "full",
         "verified": false,
-        "visualFocus": "Video tiếng Việt về đời sống và hỗ trợ sự sống trên ISS."
+        "visualFocus": "A Vietnamese explanation of life support for a Mars base.",
+        "visualFocusVi": "Video tiếng Việt về hỗ trợ sự sống cho trạm Sao Hỏa.",
+        "verification": "No Vietnamese video qualified (checked 2026-11-21). Searches \"hệ thống hỗ trợ sự sống trạm vũ trụ\", \"trạm vũ trụ quốc tế ISS tái chế nước tiểu\", \"VTV24 trạm vũ trụ quốc tế\" and \"sự sống trên sao hỏa nhà kính khoa học\" found only VTV/VTV24 news clips under 3 minutes or long videos from unverified channels.",
+        "verificationVi": "Chưa tìm được video tiếng Việt đạt chuẩn (kiểm tra ngày 21/11/2026): chỉ có các bản tin VTV/VTV24 dưới 3 phút hoặc video dài từ các kênh chưa được kiểm chứng."
       }
-    ],
-    "simulator": {
-      "kind": "custom",
-      "name": "ECLSS Balance Simulator – chế độ Sao Hỏa (tự xây trong app)",
-      "platform": "Crab Pulsar (custom)",
-      "url": null,
-      "verified": false,
-      "tasks": [
-        "Đặt 4 người, 210 ngày (hành trình một chiều tới Sao Hỏa).",
-        "Thêm 'vườn cây' (m²) để tạo O₂ và quan sát thay đổi.",
-        "Bật/tắt máy lọc dự phòng và mô phỏng một lần hỏng máy."
-      ],
-      "spec": {
-        "summary": "Mô phỏng cân bằng oxy, CO₂ và nước theo ngày cho một trạm vũ trụ kín.",
-        "inputs": {
-          "crew": "1–8 người",
-          "days": "1–365",
-          "recycle_rate": "0–98% (nước)",
-          "o2_generation_kg_per_day": "0–8",
-          "o2_reserve_kg": "0–200",
-          "water_reserve_l": "0–2000"
-        },
-        "constants": {
-          "o2_per_person_kg_day": 0.8,
-          "co2_per_person_kg_day": 1.0,
-          "water_per_person_l_day": 3.8
-        },
-        "loop": "Mỗi ngày: o2 += o2_generation - crew*0.8; water -= crew*3.8*(1-recycle_rate). Dừng và cảnh báo khi o2 hoặc water < 0.",
-        "outputs": "Biểu đồ đường dự trữ O₂ và nước theo ngày; số ngày tới khi cạn.",
-        "python_link": "Có thể giao làm bài Python cho W5 Fri (vòng lặp + mẫu tích lũy).",
-        "extra_inputs": {
-          "garden_m2": "0–200 (giả định 0,04 kg O₂/m²/ngày)",
-          "backup_unit": "on | off",
-          "failure_day": "ngày máy chính hỏng"
-        }
-      }
-    }
+    ]
   },
   {
     "id": "w7-fri-s2-space-weather-intro",

@@ -2,6 +2,7 @@ import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types
 import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
 import { W6_SUN_STANDARD, W6_THU_STANDARD, W6_WED_STANDARD } from "./week6Geometry";
 import { W6_SAT_ENGLISH, W6_TUE_ENGLISH } from "./week6English";
+import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
 import { W7_SUN_STANDARD, W7_THU_STANDARD, W7_WED_STANDARD } from "./week7Quadrilaterals";
@@ -5215,12 +5216,6 @@ const WEEK6_LESSONS: Lesson[] = [
       "Dùng vòng lặp `for` lồng nhau để in ra một hình lưới hoặc tam giác ký tự đơn giản.",
       "Giải thích cách vòng lặp trong hoàn thành tất cả các lần lặp của nó ứng với mỗi lần lặp của vòng lặp ngoài.",
     ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
     visualModel: {
       description:
         "A nested loop is a loop placed inside the body of another loop. The outer loop runs once per row; for each of those rows, the inner loop runs completely, once per column. For example:\n```\nfor row in range(3):\n    for col in range(3):\n        print(\"*\", end=\"\")\n    print()\n```\nprints a $3\\times3$ grid of stars: the outer loop runs $3$ times (one per row), and for each of those, the inner loop runs $3$ times (one per star in that row).",
@@ -5232,84 +5227,9 @@ const WEEK6_LESSONS: Lesson[] = [
         { en: "inner loop", vi: "vòng lặp trong", note: "the loop that runs completely for every single iteration of the outer loop" },
       ],
     },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w6-fri-mc-1",
-          prompt:
-            "How many times does the inner loop's body run in total for:\n```\nfor row in range(3):\n    for col in range(3):\n        print(\"*\", end=\"\")\n```",
-          promptVi:
-            "Thân vòng lặp trong chạy tổng cộng bao nhiêu lần với đoạn mã:\n```\nfor row in range(3):\n    for col in range(3):\n        print(\"*\", end=\"\")\n```",
-          options: ["$3$", "$6$", "$9$", "$12$"],
-          correctIndex: 2,
-          explanation: "The outer loop runs $3$ times, and for each of those, the inner loop runs $3$ times: $3 \\times 3 = 9$.",
-          explanationVi: "Vòng lặp ngoài chạy $3$ lần, và với mỗi lần đó, vòng lặp trong chạy $3$ lần: $3 \\times 3 = 9$.",
-        },
-        {
-          id: "w6-fri-mc-2",
-          prompt:
-            "What does this code print?\n```\nfor row in range(2):\n    for col in range(4):\n        print(\"#\", end=\"\")\n    print()\n```",
-          promptVi:
-            "Đoạn mã sau in ra gì?\n```\nfor row in range(2):\n    for col in range(4):\n        print(\"#\", end=\"\")\n    print()\n```",
-          options: ["Two lines of 4 `#` symbols each", "Four lines of 2 `#` symbols each", "One line of 8 `#` symbols", "Two lines of 2 `#` symbols each"],
-          correctIndex: 0,
-          explanation: "The outer loop runs $2$ times (2 rows); for each row, the inner loop prints $4$ `#` symbols before `print()` starts a new line.",
-          explanationVi: "Vòng lặp ngoài chạy $2$ lần (2 dòng); với mỗi dòng, vòng lặp trong in ra $4$ ký tự `#` trước khi `print()` xuống dòng mới.",
-        },
-        {
-          id: "w6-fri-mc-3",
-          prompt: "In a nested loop that prints a triangle where row `i` (starting at $0$) prints `i + 1` stars, how many stars are printed on row `2`?",
-          promptVi: "Trong vòng lặp lồng nhau in ra hình tam giác, với hàng `i` (bắt đầu từ $0$) in ra `i + 1` ngôi sao, hàng `2` in ra bao nhiêu ngôi sao?",
-          options: ["$1$", "$2$", "$3$", "$4$"],
-          correctIndex: 2,
-          explanation: "Row `i = 2` prints `i + 1 = 3` stars.",
-          explanationVi: "Hàng `i = 2` in ra `i + 1 = 3` ngôi sao.",
-        },
-      ],
-      flashcards: [
-        { id: "w6-fri-fc-1", front: "Nested loop", frontVi: "Vòng lặp lồng nhau", back: "A loop placed inside another loop's body.", backVi: "Một vòng lặp được đặt bên trong thân của vòng lặp khác." },
-        { id: "w6-fri-fc-2", front: "Total iterations of a nested loop", frontVi: "Tổng số lần lặp của vòng lặp lồng nhau", back: "outer iterations × inner iterations", backVi: "số lần lặp ngoài × số lần lặp trong" },
-        { id: "w6-fri-fc-3", front: "`print()` with no arguments", frontVi: "`print()` không có đối số", back: "Starts a new line.", backVi: "Xuống dòng mới." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right STEM 7",
-      pageNumber: 16,
-      exerciseNumber: "Exercise 1B — Nested Loops",
-      description:
-        "Trace each nested loop by hand, row by row, then write a nested loop of your own to produce the given pattern.",
-      descriptionVi:
-        "Theo dõi từng vòng lặp lồng nhau bằng tay, theo từng hàng, rồi viết một vòng lặp lồng nhau của riêng bạn để tạo ra hình mẫu đã cho.",
-      items: [
-        {
-          id: "w6-fri-ta-1",
-          prompt:
-            "Trace this nested loop and state how many times `print(\"*\", end=\"\")` runs in total:\n```\nfor row in range(3):\n    for col in range(2):\n        print(\"*\", end=\"\")\n    print()\n```",
-          promptVi:
-            "Theo dõi vòng lặp lồng nhau sau và nêu tổng số lần `print(\"*\", end=\"\")` được chạy:\n```\nfor row in range(3):\n    for col in range(2):\n        print(\"*\", end=\"\")\n    print()\n```",
-          multiline: true,
-          placeholder: "Outer iterations: ...\nInner iterations per row: ...\nTotal: ...",
-        },
-        {
-          id: "w6-fri-ta-2",
-          prompt:
-            "Trace this nested loop row by row and write exactly what is printed:\n```\nfor row in range(3):\n    for col in range(row + 1):\n        print(\"*\", end=\"\")\n    print()\n```",
-          promptVi:
-            "Theo dõi vòng lặp lồng nhau sau theo từng hàng và viết chính xác những gì được in ra:\n```\nfor row in range(3):\n    for col in range(row + 1):\n        print(\"*\", end=\"\")\n    print()\n```",
-          multiline: true,
-          placeholder: "Row 0: ...\nRow 1: ...\nRow 2: ...",
-        },
-        {
-          id: "w6-fri-ta-3",
-          prompt: "Write a nested loop (in Python-style pseudocode) that prints a $4\\times4$ grid of the character `#`, with each row on its own line.",
-          promptVi: "Viết một vòng lặp lồng nhau (theo mã giả kiểu Python) để in ra một lưới $4\\times4$ gồm ký tự `#`, mỗi hàng trên một dòng riêng.",
-          multiline: true,
-          placeholder: "for row in range(4):\n    for col in range(4):\n        ...\n    ...",
-        },
-      ],
-    },
+    // Video, simulator, concept check and practice: see src/data/week6NestedLoops.ts.
+    ...W6_FRI_NESTED_LOOPS,
   },
 
   {

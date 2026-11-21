@@ -9,7 +9,7 @@ import { extractYouTubeId } from "@/lib/youtube";
  * paper for maths). Add a lesson id here when you finish migrating it. Older lessons are not held
  * to these rules until they are migrated.
  */
-const MIGRATED = ["w2-wed-powers-of-ten", "w6-mon-verb-tense-consistency", "w6-tue-compare-contrast", "w6-sat-show-dont-tell", "w6-wed-regular-hexagon", "w6-thu-shape-properties", "w6-sun-review", "w7-wed-parallelogram", "w7-thu-quadrilateral-compare", "w7-sun-review", "w8-wed-area-parallelogram-rhombus", "w8-thu-area-trapezoid", "w8-sun-review", "w9-wed-real-world", "w9-thu-nz-practice", "w9-sun-review"];
+const MIGRATED = ["w2-wed-powers-of-ten", "w6-mon-verb-tense-consistency", "w6-tue-compare-contrast", "w6-sat-show-dont-tell", "w6-fri-nested-loops", "w6-sat-s2-closed-loop-lab", "w6-wed-regular-hexagon", "w6-thu-shape-properties", "w6-sun-review", "w7-wed-parallelogram", "w7-thu-quadrilateral-compare", "w7-sun-review", "w8-wed-area-parallelogram-rhombus", "w8-thu-area-trapezoid", "w8-sun-review", "w9-wed-real-world", "w9-thu-nz-practice", "w9-sun-review"];
 
 const lessons = LESSONS.filter((l) => MIGRATED.includes(l.id));
 
