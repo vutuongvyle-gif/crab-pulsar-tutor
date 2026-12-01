@@ -156,7 +156,3 @@ npm test
 npm run typecheck
 npm run lint
 ```
-
-## Portfolio Showcase
-
-A compact recruiter-facing summary and drop-in HTML/React project card snippet are available in [`PORTFOLIO_SHOWCASE.md`](PORTFOLIO_SHOWCASE.md).
