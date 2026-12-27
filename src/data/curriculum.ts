@@ -2,7 +2,13 @@ import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types
 import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
 import { W6_SUN_STANDARD, W6_THU_STANDARD, W6_WED_STANDARD } from "./week6Geometry";
 import { W6_SAT_ENGLISH, W6_TUE_ENGLISH } from "./week6English";
-import { W7_MON_ENGLISH, W7_TUE_ENGLISH } from "./week7English";
+import { W7_MON_ENGLISH, W7_SAT_ENGLISH, W7_TUE_ENGLISH } from "./week7English";
+import {
+  W7_FRI_S2_SPACE_WEATHER,
+  W7_FRI_STRING_METHODS,
+  W7_SAT_S2_SPACE_WEATHER_LAB,
+  W7_SUN_S2_GRID_SATELLITE,
+} from "./week7Stem";
 import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
@@ -5389,112 +5395,9 @@ const WEEK7_LESSONS: Lesson[] = [
     date: "2026-11-20",
     subject: "stem",
     title: "String Methods & Formatting",
-    titleVi: "Phương thức chuỗi & Định dạng văn bản",
-    learningIntentions: [
-      "Use `.upper()` and `.lower()` to change the case of a string.",
-      "Use `.strip()` to remove extra whitespace from the start and end of a string.",
-      "Build formatted output text using f-strings, e.g. `f\"Hello, {name}!\"`.",
-    ],
-    learningIntentionsVi: [
-      "Dùng `.upper()` và `.lower()` để đổi chữ hoa/chữ thường của chuỗi.",
-      "Dùng `.strip()` để xoá khoảng trắng thừa ở đầu và cuối chuỗi.",
-      "Tạo văn bản đầu ra có định dạng bằng f-string, ví dụ `f\"Hello, {name}!\"`.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A string method is a built-in action you call on a string with a dot: `name.upper()` returns a NEW string in capital letters (it does not change `name` itself). `.lower()` converts to lowercase. `.strip()` removes leading/trailing spaces (and newlines) but leaves inner spaces alone, e.g. `\"  hi  \".strip()` gives `\"hi\"`. An f-string lets you drop variables straight into text using curly braces: `f\"Hello, {name}!\"` builds the string by substituting the current value of `name`.",
-      descriptionVi:
-        "Phương thức chuỗi là một hành động có sẵn, gọi bằng dấu chấm: `name.upper()` trả về một chuỗi MỚI viết hoa (không thay đổi `name` gốc). `.lower()` chuyển thành chữ thường. `.strip()` xoá khoảng trắng ở đầu/cuối (và ký tự xuống dòng) nhưng giữ nguyên khoảng trắng bên trong, ví dụ `\"  hi  \".strip()` cho ra `\"hi\"`. F-string cho phép chèn biến trực tiếp vào văn bản bằng dấu ngoặc nhọn: `f\"Hello, {name}!\"` tạo chuỗi bằng cách thay giá trị hiện tại của `name` vào.",
-      glossary: [
-        { en: "string method", vi: "phương thức chuỗi", note: "a built-in action called on a string with dot notation, e.g. `.upper()`" },
-        { en: "`.upper()` / `.lower()`", vi: "`.upper()` / `.lower()`", note: "return a new string in all capitals or all lowercase" },
-        { en: "`.strip()`", vi: "`.strip()`", note: "returns a new string with leading and trailing whitespace removed" },
-        { en: "f-string", vi: "f-string", note: "a string prefixed with `f` that substitutes `{variable}` placeholders with their values" },
-        { en: "immutable", vi: "bất biến", note: "strings cannot be changed in place — methods always return a new string" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-fri-mc-1",
-          prompt: "What does `\"hello\".upper()` return?",
-          promptVi: "`\"hello\".upper()` trả về gì?",
-          options: ["\"hello\"", "\"HELLO\"", "\"Hello\"", "An error"],
-          correctIndex: 1,
-          explanation: "`.upper()` returns a new string with every letter converted to uppercase.",
-          explanationVi: "`.upper()` trả về một chuỗi mới với mọi chữ cái được chuyển thành chữ hoa.",
-        },
-        {
-          id: "w7-fri-mc-2",
-          prompt: "What does `\"  Python  \".strip()` return?",
-          promptVi: "`\"  Python  \".strip()` trả về gì?",
-          options: ["\"  Python  \"", "\"Python\"", "\"Python  \"", "\"  Python\""],
-          correctIndex: 1,
-          explanation: "`.strip()` removes the whitespace from both the start and the end, leaving just \"Python\".",
-          explanationVi: "`.strip()` xoá khoảng trắng ở cả đầu và cuối, chỉ còn lại \"Python\".",
-        },
-        {
-          id: "w7-fri-mc-3",
-          prompt: "If `name = \"Maya\"`, what does `f\"Hi, {name}!\"` produce?",
-          promptVi: "Nếu `name = \"Maya\"`, `f\"Hi, {name}!\"` tạo ra gì?",
-          options: ["\"Hi, {name}!\"", "\"Hi, name!\"", "\"Hi, Maya!\"", "An error"],
-          correctIndex: 2,
-          explanation: "The f-string substitutes the current value of `name` (\"Maya\") into the curly braces.",
-          explanationVi: "F-string thay giá trị hiện tại của `name` (\"Maya\") vào vị trí dấu ngoặc nhọn.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-fri-fc-1", front: "`.upper()`", frontVi: "`.upper()`", back: "Returns a new string in ALL CAPS.", backVi: "Trả về chuỗi mới viết HOA." },
-        { id: "w7-fri-fc-2", front: "`.strip()`", frontVi: "`.strip()`", back: "Removes leading/trailing whitespace only.", backVi: "Chỉ xoá khoảng trắng ở đầu/cuối." },
-        { id: "w7-fri-fc-3", front: "f-string syntax", frontVi: "Cú pháp f-string", back: "`f\"text {variable} text\"`", backVi: "`f\"text {variable} text\"`" },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right STEM 7",
-      pageNumber: 12,
-      exerciseNumber: "Exercise 1B — String Methods & Formatting",
-      description:
-        "Trace each snippet by hand, write down the value of every variable, then state the final printed output.",
-      descriptionVi:
-        "Theo dõi từng đoạn mã bằng tay, ghi lại giá trị của mỗi biến, rồi nêu kết quả in ra cuối cùng.",
-      items: [
-        {
-          id: "w7-fri-ta-1",
-          prompt:
-            "Trace this code and state what is printed:\n```\nword = \"python\"\nshout = word.upper()\nprint(shout)\n```",
-          promptVi:
-            "Theo dõi đoạn mã sau và nêu kết quả in ra:\n```\nword = \"python\"\nshout = word.upper()\nprint(shout)\n```",
-          multiline: true,
-          placeholder: "word = ...\nshout = ...\nPrinted: ...",
-        },
-        {
-          id: "w7-fri-ta-2",
-          prompt:
-            "Trace this code and state the final printed value. Remember `.strip()` only removes OUTER whitespace:\n```\nraw = \"   New Zealand   \"\nclean = raw.strip()\nprint(clean)\n```",
-          promptVi:
-            "Theo dõi đoạn mã sau và nêu giá trị in ra cuối cùng. Nhớ rằng `.strip()` chỉ xoá khoảng trắng BÊN NGOÀI:\n```\nraw = \"   New Zealand   \"\nclean = raw.strip()\nprint(clean)\n```",
-          multiline: true,
-          placeholder: "raw = ...\nclean = ...\nPrinted: ...",
-        },
-        {
-          id: "w7-fri-ta-3",
-          prompt:
-            "Trace this f-string and state exactly what is printed:\n```\nname = \"Steve\"\nscore = 18\nprint(f\"{name} scored {score} points!\")\n```",
-          promptVi:
-            "Theo dõi f-string sau và nêu chính xác kết quả in ra:\n```\nname = \"Steve\"\nscore = 18\nprint(f\"{name} scored {score} points!\")\n```",
-          multiline: true,
-          placeholder: "Substituted values: ...\nPrinted: ...",
-        },
-      ],
-    },
+    // Bilingual EN/VI video, interactive lab, concept check, and 10 MC practice: see src/data/week7Stem.ts.
+    ...W7_FRI_STRING_METHODS,
   },
 
   {
@@ -5506,91 +5409,9 @@ const WEEK7_LESSONS: Lesson[] = [
     date: "2026-11-21",
     subject: "english",
     title: "Narrative Dialogue Conventions & Punctuation",
-    learningIntentions: ["Punctuate dialogue correctly, including commas before closing quotation marks.", "Start a new paragraph each time the speaker changes.", "Choose context-appropriate speech tags beyond 'said'."],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "Spoken dialogue sits inside quotation marks, with the punctuation before the closing quote: \"I'm leaving,\" she said. A new paragraph begins every time the speaker changes. Vary \"said\" with precise speech tags (whispered, demanded, admitted) that match the tone.",
-      glossary: [
-        { en: "dialogue tag", vi: "", note: "the words identifying who is speaking, e.g. \"she said\"" },
-        { en: "quotation marks", vi: "", note: "punctuation marks that enclose a speaker's exact words" },
-        { en: "paragraph break", vi: "", note: "a new paragraph started each time the speaker changes" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-sat-dialogue-punctuation-mc-1",
-          prompt: "Which sentence is punctuated correctly?",
-          options: ["\"I'm leaving\" she said.", "\"I'm leaving,\" she said.", "\"I'm leaving.\" she said.", "\"I'm leaving\", she said."],
-          correctIndex: 1,
-          explanation: "The comma sits before the closing quotation mark, followed by the lowercase speech tag.",
-        },
-        {
-          id: "w7-sat-dialogue-punctuation-mc-2",
-          prompt: "When does a new paragraph begin in dialogue?",
-          options: ["Every sentence", "Every time the speaker changes", "Only at the end of the scene", "Never"],
-          correctIndex: 1,
-          explanation: "A new paragraph signals to the reader that a different character is now speaking.",
-        },
-        {
-          id: "w7-sat-dialogue-punctuation-mc-3",
-          prompt: "Which speech tag best suits an angry character?",
-          options: ["whispered", "said", "snapped", "wondered"],
-          correctIndex: 2,
-          explanation: "\"Snapped\" conveys sudden anger, unlike the neutral tags.",
-        },
-        {
-          id: "w7-sat-dialogue-punctuation-mc-4",
-          prompt: "Which sentence correctly punctuates a split quotation?",
-          options: ["\"I think,\" he said, \"we should leave now.\"", "\"I think\" he said \"we should leave now.\"", "\"I think,\" he said. \"We should leave now\"", "\"I think, he said, we should leave now.\""],
-          correctIndex: 0,
-          explanation: "Each part of the split quotation keeps its own quotation marks, with commas separating the tag.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-sat-dialogue-punctuation-fc-1", front: "Comma before closing quote", back: "\"I'm leaving,\" she said." },
-        { id: "w7-sat-dialogue-punctuation-fc-2", front: "New paragraph rule", back: "Start a new paragraph every time the speaker changes" },
-        { id: "w7-sat-dialogue-punctuation-fc-3", front: "Strong speech tags", back: "whispered, demanded, admitted, snapped" },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 66,
-      exerciseNumber: "Exercise 9A — Dialogue Punctuation",
-      description:
-        "Correctly format and punctuate each unpunctuated dialogue exchange, including paragraph breaks for speaker changes.",
-      items: [
-      {
-        id: "w7-sat-dialogue-punctuation-ta-1",
-        prompt: "Add correct punctuation: 'I cant believe it she shouted'",
-        placeholder: "Type the corrected sentence...",
-      },
-      {
-        id: "w7-sat-dialogue-punctuation-ta-2",
-        prompt: "Punctuate this split quotation: 'Wait he said dont go yet'",
-        placeholder: "Type the corrected sentence...",
-      },
-      {
-        id: "w7-sat-dialogue-punctuation-ta-3",
-        prompt: "Rewrite this exchange with a new paragraph for each speaker change: 'Are you coming asked Maya Steve said yes Ill be right there'",
-        multiline: true,
-        placeholder: "Your formatted dialogue...",
-      },
-      {
-        id: "w7-sat-dialogue-punctuation-ta-4",
-        prompt: "Replace the weak tag 'said' with a stronger, context-appropriate tag: 'Get out of my room!' he said.",
-        placeholder: "Type your improved sentence...",
-      },
-      ],
-    },
+    // Khan Academy video, interactive lab, and Oxford-aligned practice: see src/data/week7English.ts.
+    ...W7_SAT_ENGLISH,
   },
 
   {
@@ -6709,7 +6530,16 @@ LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESS
 // Modules 5–7: second sessions (Weeks 3–9 Fri/Sat/Sun) and Week 10. Sorted so every week stays in
 // Monday–Sunday order with session 2 right after session 1 (Array.sort is stable, so existing
 // lessons keep their relative order).
-LESSONS.push(...MODULES_5_7_LESSONS);
+const W7_S2_OVERRIDES: Record<string, Partial<Lesson>> = {
+  "w7-fri-s2-space-weather-intro": { ...W7_FRI_S2_SPACE_WEATHER, simulator: undefined, media: undefined },
+  "w7-sat-s2-space-weather-lab": { ...W7_SAT_S2_SPACE_WEATHER_LAB, simulator: undefined, media: undefined },
+  "w7-sun-s2-grid-satellite-protection": { ...W7_SUN_S2_GRID_SATELLITE, media: undefined },
+};
+LESSONS.push(
+  ...MODULES_5_7_LESSONS.map((lesson) =>
+    W7_S2_OVERRIDES[lesson.id] ? { ...lesson, ...W7_S2_OVERRIDES[lesson.id] } : lesson
+  )
+);
 LESSONS.sort(
   (a, b) =>
     a.week - b.week || DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day) || (a.session ?? 1) - (b.session ?? 1)

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Weather &amp; Magnetosphere Console</title>
+<style>
+:root{--bg:#0b1120;--card:#111827;--ink:#f8fafc;--mut:#94a3b8;--line:#1e293b;--cyan:#22d3ee;--em:#34d399;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:920px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut);font-size:.94rem}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1rem;margin:0 0 8px;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.ctrl{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:10px}
+label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input[type=range]{width:100%;height:36px;accent-color:var(--cyan);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{border:1.5px solid var(--cyan);background:#0f172a;color:var(--ink);padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.88rem;font-family:inherit}
+button.active{background:var(--cyan);color:#0f172a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat small{display:block;color:var(--mut);font-size:.75rem}
+.stat strong{font-size:1.05rem}
+.alert{border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.92rem;border:1.5px solid var(--line);background:#0f172a}
+.g0{border-color:var(--em);color:var(--em)}.g1{border-color:#a3e635;color:#a3e635}.g3{border-color:var(--warn);color:var(--warn)}.g5{border-color:var(--bad);color:var(--bad)}
+svg{width:100%;height:auto;display:block;border-radius:10px;background:#020617;border:1px solid var(--line)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+
+<section class="card">
+ <h2 id="hControls"></h2>
+ <div class="row" style="margin-bottom:10px" id="presets"></div>
+ <div class="grid">
+  <div class="ctrl">
+   <label><span id="lSpeed"></span><span id="vSpeed"></span></label>
+   <input id="speed" type="range" min="350" max="2400" step="50" value="450">
+  </div>
+  <div class="ctrl">
+   <label><span id="lBz"></span><span id="vBz"></span></label>
+   <input id="bz" type="range" min="-25" max="10" step="1" value="4">
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><small id="sTransit"></small><strong id="vTransit"></strong></div>
+  <div class="stat"><small id="sKp"></small><strong id="vKp"></strong></div>
+  <div class="stat"><small id="sMag"></small><strong id="vMag"></strong></div>
+  <div class="stat"><small id="sAurora"></small><strong id="vAurora"></strong></div>
+ </div>
+ <div class="alert" id="engAlert" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2 id="hViz"></h2>
+ <svg viewBox="0 0 760 220" role="img" aria-label="Sun CME and Earth magnetosphere diagram">
+  <defs>
+   <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#fef08a"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/>
+   </radialGradient>
+  </defs>
+  <circle cx="55" cy="110" r="46" fill="url(#sunG)"/>
+  <text x="55" y="176" fill="#fde047" font-size="12" text-anchor="middle" font-weight="bold">SUN</text>
+  <ellipse id="cmeCloud" cx="250" cy="110" rx="52" ry="34" fill="#fb923c" fill-opacity="0.35" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 4"/>
+  <text id="cmeTxt" x="250" y="114" fill="#fed7aa" font-size="12" text-anchor="middle" font-weight="bold">Solar Wind</text>
+  <!-- Magnetopause bow -->
+  <path id="magBow" d="M 470 110 C 470 30, 620 20, 740 35 M 470 110 C 470 190, 620 200, 740 185" fill="none" stroke="#22d3ee" stroke-width="3"/>
+  <!-- GEO orbit ring (6.6 RE) -->
+  <circle cx="585" cy="110" r="64" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="585" y="38" fill="#94a3b8" font-size="11" text-anchor="middle">GEO Satellites (6.6 R_E)</text>
+  <!-- Earth -->
+  <circle cx="585" cy="110" r="18" fill="#2563eb" stroke="#34d399" stroke-width="2"/>
+  <text x="585" y="144" fill="#e2e8f0" font-size="12" text-anchor="middle" font-weight="bold">EARTH</text>
+  <!-- Aurora glow -->
+  <ellipse id="auroraN" cx="585" cy="94" rx="10" ry="3" fill="#34d399" opacity="0.2"/>
+  <ellipse id="auroraS" cx="585" cy="126" rx="10" ry="3" fill="#34d399" opacity="0.2"/>
+ </svg>
+</section>
+</div>
+<script>
+const vi = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = vi ? {
+  title: "Bảng điều khiển Khí tượng Không gian & Từ quyển",
+  intro: "Điều chỉnh tốc độ CME (vụ phun trào nhật hoa) và hướng từ trường liên hành tinh Bz để mô phỏng thời gian truyền 150 triệu km, chỉ số Kp, cực quang Nam (New Zealand) và biện pháp bảo vệ vệ tinh/lưới điện.",
+  hControls: "Thông số Mặt Trời & Từ trường",
+  hViz: "Mô phỏng Từ quyển Trái Đất & Vành đai Vệ tinh GEO",
+  lSpeed: "Tốc độ gió Mặt Trời / CME",
+  lBz: "Từ trường IMF Bz (+ Bắc / - Nam)",
+  sTransit: "Thời gian đến Trái Đất (1 AU)",
+  sKp: "Chỉ số Kp & Thang NOAA",
+  sMag: "Khoảng cách từ quyển",
+  sAurora: "Cực quang Nam tại NZ",
+  presets: [
+    ["Mặt Trời yên tĩnh", 400, 5],
+    ["Bão G2 trung bình", 850, -10],
+    ["Siêu bão Tháng 5/2024 (G5)", 1550, -20],
+    ["Sự kiện Carrington 1859", 2300, -25]
+  ]
+} : {
+  title: "Space Weather & Magnetosphere Mission Console",
+  intro: "Adjust CME speed and interplanetary magnetic field orientation (IMF Bz) to simulate 1 AU transit time, NOAA Kp storm scale, Aurora Australis reach across New Zealand, and spacecraft/grid protection actions.",
+  hControls: "Solar Wind & Magnetic Controls",
+  hViz: "Live Magnetosphere & GEO Satellite Ring",
+  lSpeed: "Solar Wind / CME Speed",
+  lBz: "IMF Orientation Bz (+ North / - South)",
+  sTransit: "Sun-to-Earth Transit (1 AU)",
+  sKp: "Kp Index & NOAA Scale",
+  sMag: "Magnetopause Stand-off",
+  sAurora: "NZ Aurora Australis Reach",
+  presets: [
+    ["Quiet Sun", 400, 5],
+    ["Moderate G2 Storm", 850, -10],
+    ["May 2024 G5 Storm", 1550, -20],
+    ["1859 Carrington Class", 2300, -25]
+  ]
+};
+
+const $=id=>document.getElementById(id);
+let interactions=0,sent=false;
+function engage(){
+  interactions++;
+  if(interactions>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}
+}
+
+function update(){
+  const v = Number($("speed").value);
+  const bz = Number($("bz").value);
+  $("vSpeed").textContent = v + " km/s";
+  $("vBz").textContent = (bz > 0 ? "+" : "") + bz + " nT";
+
+  const hrs = Math.round(149600000 / v / 3600);
+  $("vTransit").textContent = vi ? ("~" + hrs + " giờ") : ("~" + hrs + " hrs");
+
+  // Compute Kp (0-9): southward Bz (-nT) drives magnetic reconnection strongly.
+  const south = Math.max(0, -bz);
+  const speedScore = Math.max(0, (v - 350) / 350);
+  const kp = Math.min(9, Math.max(1, Math.round(1.2 + speedScore * 0.85 + south * 0.24)));
+
+  let g = "Quiet", cls = "g0", nz, advice;
+  if(kp < 5){
+    g = vi ? "Yên tĩnh (G0)" : "Quiet (G0)"; cls = "g0";
+    nz = vi ? "Chỉ vùng Nam Cực" : "Antarctica only";
+    advice = vi ? "Vệ tinh và lưới điện hoạt động bình thường. Từ trường hướng Bắc (+Bz) giúp lá chắn từ quyển đẩy lùi phần lớn hạt tích điện." : "Nominal operations. Northward Bz keeps Earth's magnetic shield tightly closed against incoming plasma.";
+  } else if(kp === 5){
+    g = "G1 Minor"; cls = "g1";
+    nz = vi ? "Đảo Stewart / Invercargill" : "Stewart Island / Invercargill";
+    advice = vi ? "Cảnh báo nhẹ: dao động nhỏ trên lưới điện vĩ độ cao; theo dõi sai số GPS." : "Minor G1 watch: weak high-latitude power fluctuations; monitor GPS precision and polar HF radio.";
+  } else if(kp === 6){
+    g = "G2 Moderate"; cls = "g1";
+    nz = vi ? "Dunedin / Queenstown" : "Dunedin / Queenstown";
+    advice = vi ? "G2 Trung bình: lực cản khí quyển tăng lên vệ tinh quỹ đạo thấp (LEO); điều chỉnh quỹ đạo nếu cần." : "Moderate G2: upper atmosphere heats and expands, increasing drag on LEO satellites (like ISS/Starlink).";
+  } else if(kp === 7){
+    g = "G3 Strong"; cls = "g3";
+    nz = vi ? "Christchurch / Canterbury" : "Christchurch / Canterbury";
+    advice = vi ? "G3 Mạnh: hiệu chỉnh điện áp lưới điện; gián đoạn tín hiệu GPS và sóng vô tuyến HF hàng không vùng cực." : "Strong G3: voltage corrections on power grids, intermittent GPS lock, and HF radio blackouts on polar flights.";
+  } else if(kp === 8){
+    g = "G4 Severe"; cls = "g5";
+    nz = vi ? "Wellington / Đảo Bắc" : "Wellington / Lower North Island";
+    advice = vi ? "G4 Nghiêm trọng: chuyển vệ tinh sang chế độ an toàn (Safe Mode); cảnh báo dòng cảm ứng địa từ (GIC) trên máy biến áp." : "Severe G4: command sensitive satellites into Safe Mode; power operators manage geomagnetically induced currents (GICs).";
+  } else {
+    g = "G5 Extreme"; cls = "g5";
+    nz = vi ? "Auckland / Northland!" : "Auckland / Northland!";
+    advice = vi ? "G5 Cực đại (như Tháng 5/2024): Transpower NZ kích hoạt chế độ bảo vệ lưới điện, tạm ngắt đường dây dự phòng; vệ tinh GEO có thể nằm ngoài từ quyển nén!" : "Extreme G5 (like May 2024): Transpower NZ activates grid protection protocols to shield transformers from GICs; compressed magnetopause exposes GEO satellites!";
+  }
+
+  // Magnetopause stand-off distance in Earth radii (normal ~10 RE, compressed to ~5.2 RE at extreme speed)
+  const re = Math.max(5.0, (11.2 - (v - 350) * 0.0024 - south * 0.05)).toFixed(1);
+  $("vKp").textContent = "Kp " + kp + " (" + g + ")";
+  $("vMag").textContent = re + " R_E" + (Number(re) < 6.6 ? (vi ? " (Dưới GEO!)" : " (< GEO!)") : "");
+  $("vAurora").textContent = nz;
+  $("engAlert").className = "alert " + cls;
+  $("engAlert").textContent = advice;
+
+  // Update SVG bow shock compression (585 - stand-off pixels; GEO ring is r=64 => 6.6 RE => ~9.7 px/RE)
+  const bowX = Math.round(585 - Number(re) * 9.7);
+  $("magBow").setAttribute("d", `M ${bowX} 110 C ${bowX} 30, 620 20, 740 35 M ${bowX} 110 C ${bowX} 190, 620 200, 740 185`);
+  $("magBow").setAttribute("stroke", Number(re) < 6.6 ? "#f87171" : "#22d3ee");
+  $("cmeCloud").setAttribute("rx", Math.round(36 + (v - 350) / 45));
+  $("cmeCloud").setAttribute("fill-opacity", Math.min(0.8, 0.2 + (v - 350) / 2800).toFixed(2));
+  $("cmeTxt").textContent = v >= 900 ? "Fast CME!" : (vi ? "Gió Mặt Trời" : "Solar Wind");
+  const auOp = Math.min(1, 0.15 + kp * 0.095).toFixed(2);
+  $("auroraN").setAttribute("opacity", auOp);
+  $("auroraS").setAttribute("opacity", auOp);
+}
+
+$("title").textContent = T.title;
+$("intro").textContent = T.intro;
+$("hControls").textContent = T.hControls;
+$("hViz").textContent = T.hViz;
+$("lSpeed").textContent = T.lSpeed;
+$("lBz").textContent = T.lBz;
+$("sTransit").textContent = T.sTransit;
+$("sKp").textContent = T.sKp;
+$("sMag").textContent = T.sMag;
+$("sAurora").textContent = T.sAurora;
+
+$("presets").innerHTML = T.presets.map((p, i) => '<button data-i="'+i+'">'+p[0]+'</button>').join("");
+document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
+  engage();
+  const p = T.presets[Number(b.dataset.i)];
+  $("speed").value = p[1];
+  $("bz").value = p[2];
+  document.querySelectorAll("#presets button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  update();
+}));
+
+$("speed").addEventListener("input", update);
+$("bz").addEventListener("input", update);
+// Count slider release once (not per pixel) per curriculum rules.
+$("speed").addEventListener("change", engage);
+$("bz").addEventListener("change", engage);
+update();
+</script>
+</body>
+</html>

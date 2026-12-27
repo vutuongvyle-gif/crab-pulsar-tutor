@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogue Punctuation &amp; Reported Speech Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--hi:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.box{background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:1.05rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:7px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.93rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.prog{font-size:.82rem;color:var(--mut);font-weight:700}
+.note{font-size:.85rem;color:var(--mut);margin-top:8px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Dialogue Punctuation &amp; Reported Speech Lab</h1>
+<p class="intro">Part 1: punctuate direct speech using the "runway" comma rule and quotation marks (Oxford App. p. 302). Part 2: convert direct speech into reported speech (Oxford S16, pp. 218-219).</p>
+
+<section class="card" aria-labelledby="h1x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h1x">Part 1. Punctuate the Direct Speech</h2>
+  <span class="prog" id="p1Prog"></span>
+ </div>
+ <div class="box" id="p1Prompt"></div>
+ <div class="col" id="p1Choices"></div>
+ <div class="msg" id="p1Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextP1">Next sentence</button></div>
+ <p class="note">Remember the Khan Academy runway rule: a tag before speech takes a comma to "take off" (Aria said, "..."); a statement before a tag ends with a comma inside the quotes to "land" ("...," said Aria).</p>
+</section>
+
+<section class="card" aria-labelledby="h2x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h2x">Part 2. Direct Speech to Reported (Indirect) Speech</h2>
+  <span class="prog" id="p2Prog"></span>
+ </div>
+ <div class="box" id="p2Prompt"></div>
+ <div class="col" id="p2Choices"></div>
+ <div class="msg" id="p2Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextP2">Next conversion</button></div>
+ <p class="note">When reporting past speech: remove quotation marks, shift the pronoun (I -&gt; he/she), and shift the verb tense one step back (am -&gt; was, will -&gt; would, have -&gt; had).</p>
+</section>
+</div>
+<script>
+const P1=[
+ {prompt:"Tag BEFORE speech (statement): Maia said + the ferry leaves in five minutes",
+  choices:[
+   'Maia said, "The ferry leaves in five minutes."',
+   'Maia said "the ferry leaves in five minutes."',
+   'Maia said, "the ferry leaves in five minutes".',
+   'Maia, said "The ferry leaves in five minutes."'
+  ],ans:0,why:"Put a comma after 'said' (takeoff runway), capitalise 'The', and place the full stop inside the closing quotation mark."},
+ {prompt:"Tag AFTER speech (statement): We can finish the rocket model before lunch + said Steve",
+  choices:[
+   '"We can finish the rocket model before lunch," said Steve.',
+   '"We can finish the rocket model before lunch." said Steve.',
+   '"We can finish the rocket model before lunch", Said Steve.',
+   '"We can finish the rocket model before lunch" said Steve.'
+  ],ans:0,why:"A statement followed by a dialogue tag uses a landing comma inside the closing quotes, and 'said' stays lowercase."},
+ {prompt:"Question BEFORE tag: Did you pack the compass + asked Tama",
+  choices:[
+   '"Did you pack the compass?" asked Tama.',
+   '"Did you pack the compass?," asked Tama.',
+   '"Did you pack the compass," asked Tama?',
+   '"Did you pack the compass?" Asked Tama.'
+  ],ans:0,why:"Keep the question mark inside the quotes, do NOT add a comma, and keep 'asked' lowercase."},
+ {prompt:"Exclamation BEFORE tag: Watch out for the tidal wave + shouted Kiri",
+  choices:[
+   '"Watch out for the tidal wave!" shouted Kiri.',
+   '"Watch out for the tidal wave!," shouted Kiri.',
+   '"Watch out for the tidal wave", shouted Kiri!',
+   '"Watch out for the tidal wave!" Shouted Kiri.'
+  ],ans:0,why:"The exclamation mark replaces the comma inside the quotes, and 'shouted' stays lowercase."},
+ {prompt:"Interrupted (split) single sentence: If the sky clears + whispered Leo + we might see the aurora",
+  choices:[
+   '"If the sky clears," whispered Leo, "we might see the aurora."',
+   '"If the sky clears," whispered Leo, "We might see the aurora."',
+   '"If the sky clears." whispered Leo, "we might see the aurora."',
+   '"If the sky clears" whispered Leo "we might see the aurora."'
+  ],ans:0,why:"Because 'we might see the aurora' continues the same sentence, put a comma after 'Leo' and keep 'we' lowercase."}
+];
+
+const P2=[
+ {prompt:'Direct: Aria said, "I am ready for the science fair."',
+  choices:[
+   'Aria said that she was ready for the science fair.',
+   'Aria said that "she was ready for the science fair."',
+   'Aria said that I am ready for the science fair.',
+   'Aria said that she were ready for the science fair.'
+  ],ans:0,why:"Drop the quotation marks, shift 'I' -> 'she', and shift 'am' -> 'was'."},
+ {prompt:'Direct: Coach Wiremu said, "We will practise on the top field."',
+  choices:[
+   'Coach Wiremu said that they would practise on the top field.',
+   'Coach Wiremu said that we will practise on the top field.',
+   'Coach Wiremu said, "that they would practise on the top field."',
+   'Coach Wiremu said that they are practise on the top field.'
+  ],ans:0,why:"'We' shifts to 'they' and 'will' shifts back to 'would', with no quotation marks."},
+ {prompt:'Direct: Sam told me, "I have finished the coding challenge."',
+  choices:[
+   'Sam told me that he had finished the coding challenge.',
+   'Sam told me that I have finished the coding challenge.',
+   'Sam told me that he has finished the coding challenge.',
+   'Sam told me, "he had finished the coding challenge."'
+  ],ans:0,why:"Present perfect ('have finished') shifts back to past perfect ('had finished'), and 'I' becomes 'he'."},
+ {prompt:'Direct: The librarian asked, "Where is your library card?"',
+  choices:[
+   'The librarian asked where my library card was.',
+   'The librarian asked where was my library card?',
+   'The librarian asked, "where my library card was."',
+   'The librarian asked where is your library card.'
+  ],ans:0,why:"Reported questions use normal statement word order ('where my library card was') and end with a full stop, not a question mark."},
+ {prompt:'Direct: Zara said, "I can bring the poster tomorrow."',
+  choices:[
+   'Zara said that she could bring the poster the next day.',
+   'Zara said that she can bring the poster tomorrow.',
+   'Zara said that I could bring the poster tomorrow.',
+   'Zara said, "that she could bring the poster the next day."'
+  ],ans:0,why:"'Can' shifts to 'could', 'I' shifts to 'she', and 'tomorrow' shifts to 'the next day'."}
+];
+
+const $=id=>document.getElementById(id);
+let i1=0,i2=0,interactions=0,sent=false;
+function engage(){
+  interactions++;
+  if(interactions>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}
+}
+function renderP1(){
+  const q=P1[i1];$("p1Prog").textContent=(i1+1)+" / "+P1.length;$("p1Prompt").textContent=q.prompt;$("p1Msg").textContent="";$("p1Msg").className="msg";
+  $("p1Choices").innerHTML=q.choices.map((c,idx)=>'<button data-i="'+idx+'">'+c+'</button>').join("");
+  document.querySelectorAll("#p1Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const idx=Number(b.dataset.i);
+    if(idx===q.ans){b.classList.add("right");$("p1Msg").textContent="Correct! "+q.why;$("p1Msg").className="msg ok";}
+    else{b.classList.add("wrong");$("p1Msg").textContent="Check quotation marks, comma placement, and capital letters.";$("p1Msg").className="msg bad";}
+  }));
+}
+function renderP2(){
+  const q=P2[i2];$("p2Prog").textContent=(i2+1)+" / "+P2.length;$("p2Prompt").textContent=q.prompt;$("p2Msg").textContent="";$("p2Msg").className="msg";
+  $("p2Choices").innerHTML=q.choices.map((c,idx)=>'<button data-i="'+idx+'">'+c+'</button>').join("");
+  document.querySelectorAll("#p2Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const idx=Number(b.dataset.i);
+    if(idx===q.ans){b.classList.add("right");$("p2Msg").textContent="Clear! "+q.why;$("p2Msg").className="msg ok";}
+    else{b.classList.add("wrong");$("p2Msg").textContent="Check quotation marks, pronoun shift, tense backshift, and word order.";$("p2Msg").className="msg bad";}
+  }));
+}
+$("nextP1").addEventListener("click",()=>{engage();i1=(i1+1)%P1.length;renderP1();});
+$("nextP2").addEventListener("click",()=>{engage();i2=(i2+1)%P2.length;renderP2();});
+renderP1();renderP2();
+</script>
+</body>
+</html>

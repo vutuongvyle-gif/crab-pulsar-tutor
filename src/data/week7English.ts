@@ -641,3 +641,322 @@ export const W7_TUE_ENGLISH: EnglishStandard = {
     ],
   },
 };
+
+// ---------------------------------------------------------------------------------------------
+// Saturday: Narrative Dialogue Conventions & Punctuation (Oxford App. p. 302 & S16 pp. 218-219)
+// ---------------------------------------------------------------------------------------------
+
+export const W7_SAT_ENGLISH: EnglishStandard = {
+  learningIntentions: [
+    "Punctuate direct speech accurately with quotation marks, commas, question marks, and exclamation marks (Oxford App. p. 302).",
+    "Start a new paragraph every time a different speaker begins talking in a narrative.",
+    "Punctuate split (interrupted) dialogue correctly with lowercase continuations.",
+    "Convert direct speech into reported (indirect) speech by shifting pronouns, tenses, and question word order (Oxford S16, pp. 218-219).",
+  ],
+  // Khan Academy, verified 2026-12-27: ~3:00 (180 s), ~269K views on watch page, oEmbed HTTP 200.
+  video: {
+    title: "Commas in dialogue (Khan Academy)",
+    videoUrlEn: "uYoX_Qyknao",
+    videoUrlVi: "",
+    durationMinutes: 3,
+  },
+  requireSimulator: true,
+  virtualLab: {
+    src: "/sims/dialogue-lab.html",
+    missions: [
+      {
+        id: "w7-sat-sim-1",
+        task: "In Part 1, solve all 5 direct-speech punctuation sentences (tag before, tag after, question, exclamation, and split dialogue).",
+        expected: "Statement before tag takes a landing comma inside quotes; questions and exclamations keep ? or ! without adding a comma; tags stay lowercase.",
+      },
+      {
+        id: "w7-sat-sim-2",
+        task: "In Part 2, convert at least 3 direct quotes into reported (indirect) speech, including the reported question from the librarian.",
+        expected: "Drop quotation marks, shift pronouns and tenses back (am -> was, will -> would, have -> had), and use statement word order for reported questions.",
+      },
+    ],
+    extensions: [],
+  },
+  teacherResources: [
+    {
+      platform: "YouTube · Khan Academy",
+      title: "Commas in dialogue | Punctuation | Grammar | Khan Academy",
+      url: "https://www.youtube.com/watch?v=uYoX_Qyknao",
+      note:
+        "Primary lesson video. Checked 2026-12-27: ~3:00 (180 s), ~269K views on watch page, oEmbed 200. David and Paige explain commas in dialogue using the 'runway' analogy: takeoff comma after the dialogue tag before speech, and landing comma inside the closing quotation marks when a statement is followed by a tag (while ? and ! replace the comma).",
+    },
+  ],
+  visualModel: {
+    description:
+      "1. Direct speech punctuation (Oxford App. p. 302): Think of dialogue commas like an airport runway. Tag BEFORE speech = takeoff comma outside quotes: Maia said, \"The ferry leaves soon.\" Statement BEFORE tag = landing comma inside quotes: \"The ferry leaves soon,\" said Maia. Keep 'said' lowercase.\n2. Questions & exclamations: Keep ? or ! inside the closing quotes and do NOT add a comma: \"Did you pack it?\" asked Tama.\n3. Split dialogue & new speakers: If a tag interrupts one sentence, keep the second part lowercase (\"If it rains,\" whispered Leo, \"we will wait.\"). Start a NEW paragraph every time the speaker changes.\n4. Reported / indirect speech (Oxford S16, pp. 218-219): Drop quotation marks, shift pronouns (I -> he/she), backshift verb tenses (am -> was, will -> would, have -> had), and turn reported questions into normal statement word order (She asked where my bag was.).",
+    glossary: [
+      { en: "direct speech", vi: "", note: "a speaker's exact words placed inside quotation marks" },
+      { en: "dialogue tag", vi: "", note: "the words identifying who spoke and how, e.g. 'said Maia', 'whispered Leo'" },
+      { en: "split dialogue", vi: "", note: "a single spoken sentence interrupted in the middle by a dialogue tag" },
+      { en: "reported speech", vi: "", note: "indirect speech telling what someone said without quotation marks (backshifted tense)" },
+      { en: "tense backshift", vi: "", note: "moving a verb one step into the past in reported speech (am -> was, will -> would)" },
+    ],
+  },
+  conceptCheck: {
+    multipleChoice: [
+      {
+        id: "w7-sat-dialogue-punctuation-mc-1",
+        prompt: "In the Khan Academy video, what metaphor do David and Paige use to explain commas in dialogue?",
+        options: [
+          "A runway — a comma helps you 'take off' into dialogue or 'land' out of dialogue into a tag",
+          "A traffic light — commas mean stop completely",
+          "A bridge that replaces all quotation marks",
+          "A fence that goes only outside the sentence",
+        ],
+        correctIndex: 0,
+        explanation: "David and Paige compare dialogue commas to a runway: takeoff after a leading tag ('said, \"...\"') and landing inside the closing quotes before a trailing tag ('\"...,\" said').",
+        hint: "Think of the airplane metaphor near the end of the video.",
+        teacherNote: "Directly rewards watching the Khan Academy video.",
+      },
+      {
+        id: "w7-sat-dialogue-punctuation-mc-2",
+        prompt: "According to the video, when a spoken statement is followed by a dialogue tag (like 'said Paige'), what punctuation replaces the normal full stop inside the quotes?",
+        options: ["A comma", "A semicolon", "A colon", "No punctuation at all"],
+        correctIndex: 0,
+        explanation: "When a statement would normally end with a period/full stop and is followed by a tag, use a comma inside the closing quotation marks instead.",
+        hint: "Paige jokes it is almost the only time you can end a sentence with this mark.",
+        teacherNote: "Targets the most common Year 7 error: putting a full stop before 'said'.",
+      },
+      {
+        id: "w7-sat-dialogue-punctuation-mc-3",
+        prompt: "True or False: If a spoken line is a question or exclamation followed by a tag, you should replace the '?' or '!' with a comma.",
+        options: [
+          "False — keep '?' or '!' inside the closing quotes and do not add a comma",
+          "True — always use a comma before 'asked' or 'shouted'",
+          "False — put BOTH '?' and ',' together inside the quotes",
+          "True — put the '?' after the dialogue tag instead",
+        ],
+        correctIndex: 0,
+        explanation: "Only a statement's full stop turns into a comma; question marks and exclamation marks stay inside the quotes without an extra comma.",
+        hint: "What does David say happens when the dialogue uses other punctuation marks?",
+        teacherNote: "Prevents the double-punctuation bug ('\"Really?,\" asked Sam.').",
+      },
+      {
+        id: "w7-sat-dialogue-punctuation-mc-4",
+        prompt: "Which sentence follows the video's 'takeoff' runway rule correctly?",
+        options: [
+          'Paige said, "They are probably pirates."',
+          'Paige said "They are probably pirates."',
+          'Paige, said "They are probably pirates."',
+          'Paige said, "they are probably pirates."',
+        ],
+        correctIndex: 0,
+        explanation: "Put the comma right after 'said', open the quotation marks, capitalise the first spoken word, and close with the full stop inside the quotes.",
+        hint: "Check where the comma sits and whether the first spoken word is capitalised.",
+        teacherNote: "Tests tag-before-quote punctuation.",
+      },
+    ],
+    openChecks: [
+      {
+        id: "w7-sat-dialogue-punctuation-oc-1",
+        question:
+          "Fix ALL punctuation and capitalisation errors in this line of dialogue: \"we missed the ferry.\" Said Tama.",
+        answer:
+          "\"We missed the ferry,\" said Tama. (Capitalise 'We', change the full stop to a landing comma inside the quotes, and make 'said' lowercase.)",
+        insight: "Checking three spots — opening capital, landing punctuation, and lowercase tag — catches almost every dialogue error.",
+        freeText: true,
+        teacherNote: "Verify all three fixes: 'We', comma inside quotes, lowercase 'said'.",
+      },
+    ],
+    flashcards: [
+      { id: "w7-sat-dialogue-punctuation-fc-1", front: "New speaker = new paragraph", back: "Start a new indented/separated paragraph every time a different character speaks." },
+      { id: "w7-sat-dialogue-punctuation-fc-2", front: "Tag before speech", back: 'Maia said, "The bus is here." (comma after tag, capital first word).' },
+      { id: "w7-sat-dialogue-punctuation-fc-3", front: "Tag after statement", back: '"The bus is here," said Maia. (comma inside quotes, lowercase tag).' },
+      { id: "w7-sat-dialogue-punctuation-fc-4", front: "Questions & exclamations", back: '"Are you ready?" asked Leo. (keep ? or ! inside quotes; no extra comma; lowercase tag).' },
+      { id: "w7-sat-dialogue-punctuation-fc-5", front: "Reported speech (Oxford S16)", back: 'Drop quotes, shift pronouns & backshift tense: "I will help" -> She said she would help.' },
+    ],
+  },
+  practice: {
+    kind: "textbook",
+    textbookName: "Oxford English Grammar Course: Advanced",
+    pageNumber: 302,
+    exerciseNumber: "App. p. 302 (Quotation marks) & S16 pp. 218-219 (Indirect speech) — PDF pp. 314 & 230-231",
+    description:
+      "Original Year 7 practice on punctuating narrative dialogue (Oxford Appendix, p. 302) and converting direct speech to reported speech (Oxford Section 16, pp. 218-219). For extra printable paper practice from your copy of the book, print book pages 218-219 and 302 (PDF pages 230-231 and 314).",
+    items: [
+      // --- Direct Speech Punctuation (Oxford App. p. 302) ---
+      {
+        id: "w7-sat-pq-1",
+        prompt: "Which sentence punctuates a spoken statement followed by a dialogue tag correctly?",
+        options: [
+          '"The tide is coming in fast," warned Kiri.',
+          '"The tide is coming in fast." warned Kiri.',
+          '"The tide is coming in fast," Warned Kiri.',
+          '"The tide is coming in fast", warned Kiri.',
+        ],
+        correctIndex: 0,
+        explanation: "Use a comma inside the closing quotation marks and keep the dialogue tag 'warned' lowercase.",
+        hint: "Check both the punctuation inside the quotes and the capitalisation of 'warned'.",
+        wrongAnswerNote: "Do not use a full stop before a tag, do not capitalise 'warned', and keep the comma inside the closing quote.",
+      },
+      {
+        id: "w7-sat-pq-2",
+        prompt: "Which sentence punctuates a spoken question correctly?",
+        options: [
+          '"Have you seen my library book?" asked Ben.',
+          '"Have you seen my library book?," asked Ben.',
+          '"Have you seen my library book," asked Ben?',
+          '"Have you seen my library book?" Asked Ben.',
+        ],
+        correctIndex: 0,
+        explanation: "The question mark belongs inside the quotes, no comma is added, and 'asked' remains lowercase.",
+        hint: "A question mark already ends the spoken words — does it need a comma too?",
+        wrongAnswerNote: "Never combine '?,' and never capitalise 'asked' after a question mark inside dialogue.",
+      },
+      {
+        id: "w7-sat-pq-3",
+        prompt: "Which sentence correctly punctuates a tag placed BEFORE the spoken words?",
+        options: [
+          'Mrs Patel announced, "Our science expo starts at noon."',
+          'Mrs Patel announced "Our science expo starts at noon."',
+          'Mrs Patel announced, "our science expo starts at noon."',
+          'Mrs Patel, announced "Our science expo starts at noon."',
+        ],
+        correctIndex: 0,
+        explanation: "Place a comma after 'announced', open the quotation marks, and capitalise 'Our'.",
+        hint: "Use the takeoff comma right after the reporting verb.",
+        wrongAnswerNote: "Missing the comma after 'announced' or forgetting the capital 'O' breaks standard dialogue punctuation.",
+      },
+      {
+        id: "w7-sat-pq-4",
+        prompt: "Which sentence correctly punctuates an exclamation followed by a dialogue tag?",
+        options: [
+          '"Look at the green aurora!" gasped Zara.',
+          '"Look at the green aurora!," gasped Zara.',
+          '"Look at the green aurora!" Gasped Zara.',
+          '"Look at the green aurora," gasped Zara!',
+        ],
+        correctIndex: 0,
+        explanation: "Keep '!' inside the closing quotes (no comma) and keep 'gasped' lowercase.",
+        hint: "Exclamation marks follow the same rule as question marks in dialogue.",
+        wrongAnswerNote: "'Gasped' is part of the same sentence as the quote, so it stays lowercase.",
+      },
+      {
+        id: "w7-sat-pq-5",
+        prompt: "Choose the correctly punctuated SPLIT dialogue (one sentence interrupted by a tag):",
+        options: [
+          '"When the bell rings," reminded Mr Hemi, "stack your chairs neatly."',
+          '"When the bell rings," reminded Mr Hemi, "Stack your chairs neatly."',
+          '"When the bell rings." reminded Mr Hemi, "stack your chairs neatly."',
+          '"When the bell rings," reminded Mr Hemi. "stack your chairs neatly."',
+        ],
+        correctIndex: 0,
+        explanation: "Because 'stack your chairs neatly' continues the same sentence, put a comma after 'Mr Hemi' and keep 'stack' lowercase.",
+        hint: "Is 'When the bell rings' a complete sentence on its own, or only the first half?",
+        wrongAnswerNote: "Capitalising 'Stack' or putting a full stop after 'Mr Hemi' splits one grammatical sentence incorrectly.",
+      },
+      {
+        id: "w7-sat-pq-6",
+        prompt: "Now check a tag between TWO separate spoken sentences. Which one is correct?",
+        options: [
+          '"We finished the map," said Leo. "Now let us test the route."',
+          '"We finished the map," said Leo, "now let us test the route."',
+          '"We finished the map." said Leo. "Now let us test the route."',
+          '"We finished the map," Said Leo. "Now let us test the route."',
+        ],
+        correctIndex: 0,
+        explanation: "'We finished the map' is a complete sentence, so put a full stop after 'said Leo' and start the new sentence with a capital 'Now'.",
+        hint: "Are the two spoken parts one sentence or two complete sentences?",
+        wrongAnswerNote: "Using a comma after 'Leo' between two complete sentences creates a comma splice.",
+      },
+      {
+        id: "w7-sat-pq-7",
+        prompt: "When writing a narrative conversation between two characters, when must you start a new paragraph?",
+        options: [
+          "Every time a different character starts speaking",
+          "Only when the setting or time changes",
+          "After every five lines of text",
+          "Only when someone asks a question",
+        ],
+        correctIndex: 0,
+        explanation: "Starting a new paragraph for each new speaker lets readers track who is talking without repeating 'he said / she said' on every line.",
+        hint: "Think of the golden rule: 'New speaker, ...'",
+        wrongAnswerNote: "Keeping two speakers inside one paragraph makes dialogue confusing to follow.",
+      },
+      // --- Reported / Indirect Speech (Oxford S16, pp. 218-219) ---
+      {
+        id: "w7-sat-pq-8",
+        prompt: "Convert to reported speech (Oxford S16, pp. 218-219): Maia said, \"I am building a solar oven.\"",
+        options: [
+          "Maia said that she was building a solar oven.",
+          "Maia said that I am building a solar oven.",
+          'Maia said that "she was building a solar oven."',
+          "Maia said that she were building a solar oven.",
+        ],
+        correctIndex: 0,
+        explanation: "Remove quotation marks, change 'I' to 'she', and backshift 'am' to 'was'.",
+        hint: "Check three things: no quotation marks, pronoun shift, and past-tense verb.",
+        wrongAnswerNote: "Reported speech never keeps quotation marks around the indirect clause.",
+      },
+      {
+        id: "w7-sat-pq-9",
+        prompt: "Convert to reported speech: Coach Wiremu said, \"We will train inside if it rains.\"",
+        options: [
+          "Coach Wiremu said that they would train inside if it rained.",
+          "Coach Wiremu said that we will train inside if it rains.",
+          "Coach Wiremu said that they will rained inside.",
+          'Coach Wiremu said, "they would train inside if it rained."',
+        ],
+        correctIndex: 0,
+        explanation: "In reported past speech, 'we' shifts to 'they', 'will' shifts to 'would', and 'rains' shifts to 'rained'.",
+        hint: "What is the past backshift of 'will'?",
+        wrongAnswerNote: "'Will' backshifts to 'would' when the reporting verb ('said') is in the past.",
+      },
+      {
+        id: "w7-sat-pq-10",
+        prompt: "Convert to reported speech: Steve told Sam, \"I have solved the last geometry problem.\"",
+        options: [
+          "Steve told Sam that he had solved the last geometry problem.",
+          "Steve told Sam that I have solved the last geometry problem.",
+          "Steve told Sam that he has solved the last geometry problem.",
+          "Steve told Sam that he solving the last geometry problem.",
+        ],
+        correctIndex: 0,
+        explanation: "Present perfect ('have solved') backshifts to past perfect ('had solved'), and 'I' becomes 'he'.",
+        hint: "Shift 'have solved' one step further into the past.",
+        wrongAnswerNote: "'Has solved' is still present perfect; past reporting needs 'had solved'.",
+      },
+      {
+        id: "w7-sat-pq-11",
+        prompt: "Convert this direct question into a reported question: The teacher asked, \"Where is your workbook?\"",
+        options: [
+          "The teacher asked where my workbook was.",
+          "The teacher asked where was my workbook?",
+          "The teacher asked where is your workbook.",
+          'The teacher asked, "where my workbook was."',
+        ],
+        correctIndex: 0,
+        explanation: "Reported questions use normal statement word order (subject 'my workbook' before verb 'was') and end with a full stop.",
+        hint: "In a reported question, put the subject BEFORE the verb and drop the question mark.",
+        wrongAnswerNote: "'Where was my workbook?' keeps inverted question word order and a question mark.",
+      },
+      {
+        id: "w7-sat-pq-12",
+        prompt: "Convert this yes/no question into reported speech: Aroha asked, \"Can you come to robotics club?\"",
+        options: [
+          "Aroha asked if I could come to robotics club.",
+          "Aroha asked could I come to robotics club?",
+          "Aroha asked that I can come to robotics club.",
+          'Aroha asked if "I could come to robotics club."',
+        ],
+        correctIndex: 0,
+        explanation: "Yes/no reported questions use 'if' or 'whether', normal statement word order ('I could'), and backshift 'can' to 'could'.",
+        hint: "Yes/no reported questions need 'if' or 'whether' instead of 'that'.",
+        wrongAnswerNote: "Do not use 'that' for questions, and do not keep inverted 'could I' order.",
+      },
+      // --- Open rewrite challenge ---
+      {
+        id: "w7-sat-pq-13",
+        prompt:
+          "Rewrite this short exchange with correct dialogue punctuation AND paragraphing (new speaker = new paragraph): Did you see the southern lights last night asked Tama yes they turned the whole sky green replied Maia",
+        multiline: true,
+        placeholder: "Paragraph 1 (Tama): ...\nParagraph 2 (Maia): ...",
+      },
+    ],
+  },
+};

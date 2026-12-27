@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python String Methods Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--code-bg:#0f172a;--code-ink:#e2e8f0;--accent:#0284c7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.9rem;font-family:inherit}
+button.primary{background:var(--ink);color:#fff}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.code{background:var(--code-bg);color:var(--code-ink);font-family:"Courier New",Courier,monospace;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.95rem;overflow-x:auto;white-space:pre-wrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700;background:#e0f2fe;color:#0369a1;margin-left:6px}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.note{font-size:.85rem;color:var(--mut);margin-top:8px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+
+<section class="card" aria-labelledby="h1x">
+ <h2 id="h1x"></h2>
+ <div class="row" id="presets"></div>
+ <div class="code" id="exprBox"></div>
+ <div class="row" id="methods" style="margin-top:8px"></div>
+ <div class="row" style="margin-top:8px">
+  <button class="primary" id="resetBtn"></button>
+  <span class="badge" id="typeBadge"></span>
+ </div>
+ <p class="note" id="immutNote"></p>
+</section>
+
+<section class="card" aria-labelledby="h2x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h2x"></h2>
+  <span class="badge" id="cProg"></span>
+ </div>
+ <div class="code" id="cPrompt"></div>
+ <div class="row" id="cChoices"></div>
+ <div class="msg" id="cMsg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextC"></button></div>
+</section>
+</div>
+<script>
+const vi = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = vi ? {
+  title: "Phòng thí nghiệm Phương thức Chuỗi Python",
+  intro: "Phần 1: xâu chuỗi các phương thức xử lý văn bản và quan sát kết quả + kiểu dữ liệu. Phần 2: giải 4 thử thách lập trình Python.",
+  h1: "Phần 1. Thử nghiệm phương thức chuỗi (Chaining)",
+  h2: "Phần 2. Dự đoán kết quả Python",
+  reset: "Đặt lại chuỗi gốc",
+  next: "Câu tiếp theo",
+  immut: "Lưu ý quan trọng: chuỗi (str) trong Python là bất biến (immutable). Các phương thức trả về chuỗi mới và không tự sửa chuỗi gốc trừ khi bạn gán lại.",
+  orig: "Chuỗi gốc",
+  expr: "Biểu thức",
+  out: "Kết quả",
+  ok: "Chính xác! ",
+  bad: "Chưa đúng. Hãy chú ý dấu cách, chữ hoa/thường và kiểu dữ liệu trả về."
+} : {
+  title: "Python String Methods Lab",
+  intro: "Part 1: chain Python string methods and inspect the output and return type. Part 2: predict the exact output in 4 mini challenges.",
+  h1: "Part 1. String Method Sandbox (Chaining)",
+  h2: "Part 2. Predict the Python Output",
+  reset: "Reset string",
+  next: "Next challenge",
+  immut: "Key rule: Python strings are immutable. String methods return a brand-new string (or int/list) without changing the original variable unless you reassign it.",
+  orig: "Original",
+  expr: "Expression",
+  out: "Output",
+  ok: "Correct! ",
+  bad: "Not quite. Check spaces, letter case, and what type the method returns."
+};
+
+const PRESETS = [
+  "  kia ora, auckland!  ",
+  "  crab_pulsar_07  ",
+  "  Year 7 NZ and VN  "
+];
+
+const CHALLENGES = vi ? [
+  {code:'s = "  hello world  "\nprint(s.strip().upper())', choices:['"HELLO WORLD"','"  HELLO WORLD  "','"Hello World"','"hello world"'], ans:0, why:".strip() xóa khoảng trắng hai đầu, sau đó .upper() chuyển toàn bộ sang chữ hoa."},
+  {code:'code = "nz-2026-yr7"\nprint(code.replace("-", "_"))', choices:['"nz_2026_yr7"','"nz-2026-yr7"','"NZ_2026_YR7"','["nz", "2026", "yr7"]'], ans:0, why:".replace('-', '_') thay thế mọi dấu gạch nối thành dấu gạch dưới."},
+  {code:'tags = "maths,english,stem"\nprint(len(tags.split(",")))', choices:['3','18','1','2'], ans:0, why:".split(',') tách chuỗi thành danh sách 3 phần tử ['maths', 'english', 'stem'], nên len() bằng 3."},
+  {code:'name = "Steve"\nname.upper()\nprint(name)', choices:['"Steve"','"STEVE"','"steve"','Error'], ans:0, why:"Chuỗi bất biến! name.upper() tạo chuỗi mới nhưng không gán lại vào biến name."}
+] : [
+  {code:'s = "  hello world  "\nprint(s.strip().upper())', choices:['"HELLO WORLD"','"  HELLO WORLD  "','"Hello World"','"hello world"'], ans:0, why:".strip() removes leading/trailing spaces first, then .upper() converts every letter to uppercase."},
+  {code:'code = "nz-2026-yr7"\nprint(code.replace("-", "_"))', choices:['"nz_2026_yr7"','"nz-2026-yr7"','"NZ_2026_YR7"','["nz", "2026", "yr7"]'], ans:0, why:".replace('-', '_') substitutes every hyphen with an underscore."},
+  {code:'tags = "maths,english,stem"\nprint(len(tags.split(",")))', choices:['3','18','1','2'], ans:0, why:".split(',') creates a 3-item list ['maths', 'english', 'stem'], so len() returns 3."},
+  {code:'name = "Steve"\nname.upper()\nprint(name)', choices:['"Steve"','"STEVE"','"steve"','Error'], ans:0, why:"Strings are immutable! name.upper() returns a new string, but name itself was never reassigned."}
+];
+
+const $=id=>document.getElementById(id);
+let base = PRESETS[0], cur = base, chain = "text", curType = "str", ci = 0, interactions = 0, sent = false;
+function engage(){
+  interactions++;
+  if(interactions >= 5 && !sent){
+    sent = true;
+    try{window.parent.postMessage({type:"sim-engaged"}, window.location.origin);}catch(e){}
+  }
+}
+
+function renderSandbox(){
+  const shown = typeof cur === "string" ? JSON.stringify(cur) : Array.isArray(cur) ? JSON.stringify(cur) : String(cur);
+  $("exprBox").textContent = T.orig + ': text = ' + JSON.stringify(base) + '\n' + T.expr + ': ' + chain + '\n' + T.out + ':  ' + shown;
+  $("typeBadge").textContent = "type: " + curType;
+}
+
+function applyMethod(m){
+  engage();
+  if(curType !== "str"){ cur = base; chain = "text"; curType = "str"; }
+  if(m === "strip"){ cur = cur.trim(); chain += ".strip()"; }
+  else if(m === "upper"){ cur = cur.toUpperCase(); chain += ".upper()"; }
+  else if(m === "lower"){ cur = cur.toLowerCase(); chain += ".lower()"; }
+  else if(m === "title"){ cur = cur.replace(/\b\w/g, c => c.toUpperCase()); chain += ".title()"; }
+  else if(m === "replace"){ cur = cur.replace(/ /g, "_"); chain += '.replace(" ", "_")'; }
+  else if(m === "split"){ cur = cur.trim().split(/\s+/); chain += ".split()"; curType = "list"; }
+  else if(m === "len"){ cur = cur.length; chain = "len(" + chain + ")"; curType = "int"; }
+  else if(m === "find"){ cur = cur.indexOf("a"); chain += '.find("a")'; curType = "int"; }
+  renderSandbox();
+}
+
+function renderChallenge(){
+  const q = CHALLENGES[ci];
+  $("cProg").textContent = (ci + 1) + " / " + CHALLENGES.length;
+  $("cPrompt").textContent = q.code;
+  $("cMsg").textContent = ""; $("cMsg").className = "msg";
+  $("cChoices").innerHTML = q.choices.map((c, idx) => '<button data-i="'+idx+'">'+c+'</button>').join("");
+  document.querySelectorAll("#cChoices button").forEach(b => b.addEventListener("click", () => {
+    engage();
+    const idx = Number(b.dataset.i);
+    if(idx === q.ans){ b.classList.add("right"); $("cMsg").textContent = T.ok + q.why; $("cMsg").className = "msg ok"; }
+    else { b.classList.add("wrong"); $("cMsg").textContent = T.bad; $("cMsg").className = "msg bad"; }
+  }));
+}
+
+$("title").textContent = T.title;
+$("intro").textContent = T.intro;
+$("h1x").textContent = T.h1;
+$("h2x").textContent = T.h2;
+$("resetBtn").textContent = T.reset;
+$("nextC").textContent = T.next;
+$("immutNote").textContent = T.immut;
+
+$("presets").innerHTML = PRESETS.map((p, i) => '<button data-p="'+i+'">'+JSON.stringify(p)+'</button>').join("");
+document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
+  engage(); base = PRESETS[Number(b.dataset.p)]; cur = base; chain = "text"; curType = "str"; renderSandbox();
+}));
+
+const METHODS = [[".strip()","strip"],[".upper()","upper"],[".lower()","lower"],[".title()","title"],['.replace(" ","_")',"replace"],[".split()","split"],["len()","len"],['.find("a")',"find"]];
+$("methods").innerHTML = METHODS.map(m => '<button data-m="'+m[1]+'">'+m[0]+'</button>').join("");
+document.querySelectorAll("#methods button").forEach(b => b.addEventListener("click", () => applyMethod(b.dataset.m)));
+
+$("resetBtn").addEventListener("click", () => { engage(); cur = base; chain = "text"; curType = "str"; renderSandbox(); });
+$("nextC").addEventListener("click", () => { engage(); ci = (ci + 1) % CHALLENGES.length; renderChallenge(); });
+
+renderSandbox();
+renderChallenge();
+</script>
+</body>
+</html>

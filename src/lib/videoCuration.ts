@@ -6,7 +6,7 @@ const MAX_DURATION_SECONDS = 15 * 60;
  * Examples named in the spec, plus the handful of real channels our seeded lessons actually use.
  * Matching is substring/case-insensitive, so e.g. "HOCMAI THCS" still matches "HOCMAI".
  */
-const TRUSTED_CHANNELS = ["math antics", "mathantics", "khan academy", "don't memorise", "vtv7", "hocmai", "ted-ed", "scribbr"];
+const TRUSTED_CHANNELS = ["math antics", "mathantics", "khan academy", "don't memorise", "vtv", "hocmai", "ted-ed", "scribbr", "bro code", "kurzgesagt", "noaa", "national weather service", "nasa"];
 
 function isTrustedChannel(channelTitle: string | null): boolean {
   if (!channelTitle) return false;
@@ -294,6 +294,63 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     channelTitle: "Scribbr",
     viewCount: 745_000,
     durationSeconds: 230,
+  },
+  // w7-fri-string-methods, checked 2026-12-27 (oEmbed 200).
+  tb6EYiHtcXU: {
+    title: "String methods in Python are easy! 〰️",
+    channelTitle: "Bro Code",
+    viewCount: 316_000,
+    durationSeconds: 726,
+  },
+  TOSpEvVM1OY: {
+    title: "Lập trình Python - 20. Kiểu dữ liệu String trong Lập trình Python",
+    channelTitle: "TITV",
+    viewCount: 41_000,
+    durationSeconds: null,
+  },
+  // w7-sat-dialogue-punctuation, checked 2026-12-27 (oEmbed 200, watch page ~269K views, ~3:00).
+  uYoX_Qyknao: {
+    title: "Commas in dialogue | Punctuation | Grammar | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 269_000,
+    durationSeconds: 180,
+  },
+  // Week 7 S2 Aerospace & Space Weather (Fri/Sat/Sun), checked 2026-12-27 (all oEmbed 200).
+  oHHSSJDJ4oo: {
+    title: "Could Solar Storms Destroy Civilization? Solar Flares & Coronal Mass Ejections",
+    channelTitle: "Kurzgesagt – In a Nutshell",
+    viewCount: 15_000_000,
+    durationSeconds: 558,
+  },
+  lr0wkANIC7c: {
+    title: "Bão Mặt Trời và những điều KỲ LẠ | Kiến Thức Thú Vị | Hoạt Hình Giáo Dục",
+    channelTitle: "Hoạt Hình Khám Phá Khoa Học Cùng Dr.Binocs",
+    viewCount: 30_000,
+    durationSeconds: null,
+  },
+  OxJJdyPmC3Y: {
+    title: "NCEP: Space Weather Prediction Center",
+    channelTitle: "NOAA Weather Partners",
+    viewCount: null,
+    durationSeconds: 516,
+  },
+  Pzsw6j2i5UU: {
+    title: "Hiện tượng cực quang hiếm gặp là dấu vết của 1 cơn bão mặt trời rất mạnh | VTV24",
+    channelTitle: "VTV24",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  caHYgTf6tO8: {
+    title: "Space Weather Impacts: Power",
+    channelTitle: "National Weather Service (NWS)",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  R2PyHSPi9aY: {
+    title: "Bão mặt trời mạnh nhất 20 năm tấn công Trái Đất | VTVWDB",
+    channelTitle: "VTV Thời Tiết",
+    viewCount: 1_900,
+    durationSeconds: null,
   },
 };
 
