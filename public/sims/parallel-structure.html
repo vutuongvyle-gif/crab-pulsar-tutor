@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Structure Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--hi:#e0f2fe;--hi-ink:#0369a1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.sent{font-size:1.08rem;background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+.hi{background:var(--hi);color:var(--hi-ink);padding:1px 6px;border-radius:6px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:7px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.93rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.prog{font-size:.82rem;color:var(--mut);font-weight:700}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Parallel Structure Lab</h1>
+<p class="intro">Part 1: match grammatical forms in lists and comparisons. Part 2: balance double conjunctions (both...and, either...or, not only...but also).</p>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2>Part 1. Match the Pattern in Lists</h2><span class="prog" id="p1Prog"></span></div>
+ <div class="sent" id="p1Sent"></div>
+ <div class="row" id="p1Choices"></div>
+ <div class="msg" id="p1Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextP1">Next sentence</button></div>
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2>Part 2. Balance Paired Conjunctions</h2><span class="prog" id="p2Prog"></span></div>
+ <div class="sent" id="p2Sent"></div>
+ <div class="col" id="p2Choices"></div>
+ <div class="msg" id="p2Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextP2">Next pair</button></div>
+</section>
+</div>
+<script>
+const P1=[
+ {s:'On camp we spent the afternoon <span class="hi">kayaking</span>, <span class="hi">hiking</span>, and ___.',
+  c:["stargazing","to stargaze","we watched stars","stared at stars"],a:0,
+  w:"All three items are -ing gerunds: kayaking, hiking, and stargazing."},
+ {s:'A good lab report should be <span class="hi">clear</span>, <span class="hi">accurate</span>, and ___.',
+  c:["concise","written concisely","it is concise","with conciseness"],a:0,
+  w:"All three items are plain adjectives: clear, accurate, and concise."},
+ {s:'Coach Wiremu told us <span class="hi">to warm up</span>, <span class="hi">to pass early</span>, and ___.',
+  c:["to communicate clearly","communicating clearly","communication","we must communicate"],a:0,
+  w:"Matches the 'to + verb' infinitive pattern: to warm up, to pass early, and to communicate clearly."},
+ {s:'The rover <span class="hi">collected dust</span>, <span class="hi">tested soil</span>, and ___.',
+  c:["transmitted photos","transmitting photos","to transmit photos","photos were transmitted"],a:0,
+  w:"All three predicates use simple past verbs: collected, tested, and transmitted."},
+ {s:'Maia prefers <span class="hi">coding games</span> to ___.',
+  c:["playing them","play them","to play them","she plays them"],a:0,
+  w:"Comparisons with 'prefer X to Y' need matching forms: coding (-ing) to playing (-ing)."}
+];
+const P2=[
+ {s:"Fix the broken 'not only ... but also' balance: \"The storm not only damaged satellites but also power lines were tripped.\"",
+  c:[
+   "The storm damaged not only satellites but also power lines.",
+   "The storm not only damaged satellites but also tripping power lines.",
+   "The storm damaged not only satellites but also to trip power lines.",
+   "Not only the storm damaged satellites but also power lines."
+  ],a:0,w:"Place 'not only' right before 'satellites' so both sides are plain nouns: 'not only satellites but also power lines'."},
+ {s:"Fix the 'either ... or' balance: \"You can either submit the poster online or bringing it to class.\"",
+  c:[
+   "You can either submit the poster online or bring it to class.",
+   "You can either submit the poster online or to bring it to class.",
+   "You can either submitting the poster online or bring it to class.",
+   "You can either submit the poster online or it is brought to class."
+  ],a:0,w:"Both sides after 'either' and 'or' are bare base verbs: 'submit ... or bring ...'."},
+ {s:"Fix the 'both ... and' balance: \"The new library is both spacious and has plenty of light.\"",
+  c:[
+   "The new library is both spacious and bright.",
+   "The new library is both spacious and brightly.",
+   "The new library is both spacious and lighting.",
+   "The new library is both having space and bright."
+  ],a:0,w:"Pair two adjectives after 'both ... and': 'both spacious and bright'."}
+];
+const $=id=>document.getElementById(id);
+let i1=0,i2=0,n=0,sent=false;
+function engage(){n++;if(n>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+function r1(){
+  const q=P1[i1];$("p1Prog").textContent=(i1+1)+" / "+P1.length;$("p1Sent").innerHTML=q.s;$("p1Msg").textContent="";$("p1Msg").className="msg";
+  $("p1Choices").innerHTML=q.c.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join("");
+  document.querySelectorAll("#p1Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=Number(b.dataset.i)===q.a;
+    b.classList.add(ok?"right":"wrong");$("p1Msg").textContent=(ok?"Parallel! "+q.w:"Not parallel — match the highlighted grammatical pattern.");$("p1Msg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+function r2(){
+  const q=P2[i2];$("p2Prog").textContent=(i2+1)+" / "+P2.length;$("p2Sent").textContent=q.s;$("p2Msg").textContent="";$("p2Msg").className="msg";
+  $("p2Choices").innerHTML=q.c.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join("");
+  document.querySelectorAll("#p2Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=Number(b.dataset.i)===q.a;
+    b.classList.add(ok?"right":"wrong");$("p2Msg").textContent=(ok?"Balanced! "+q.w:"Check that the words right after each conjunction share the same grammatical form.");$("p2Msg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+$("nextP1").addEventListener("click",()=>{engage();i1=(i1+1)%P1.length;r1();});
+$("nextP2").addEventListener("click",()=>{engage();i2=(i2+1)%P2.length;r2();});
+r1();r2();
+</script>
+</body>
+</html>

@@ -9,6 +9,13 @@ import {
   W7_SAT_S2_SPACE_WEATHER_LAB,
   W7_SUN_S2_GRID_SATELLITE,
 } from "./week7Stem";
+import { W8_MON_ENGLISH, W8_SAT_ENGLISH, W8_TUE_ENGLISH } from "./week8English";
+import {
+  W8_FRI_DEBUGGING,
+  W8_FRI_S2_MAGNETOSPHERE,
+  W8_SAT_S2_MAGNET_LAB,
+  W8_SUN_S2_AURORA_FORECAST,
+} from "./week8Stem";
 import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
@@ -5460,98 +5467,8 @@ const WEEK8_LESSONS: Lesson[] = [
     date: "2026-11-23",
     subject: "english",
     title: "Parallel Structure",
-    learningIntentions: [
-      "Recognise parallel structure: matching grammatical form across items in a list or series.",
-      "Identify faulty parallelism in lists, comparisons, and sentences with correlative conjunctions (e.g. both...and, either...or).",
-      "Rewrite sentences to fix broken parallel structure by matching verb forms, noun forms, or phrase types.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "Parallel structure means using the same grammatical form for each item in a list or series. Non-parallel: \"I like running, swimming, and to bike.\" Parallel: \"I like running, swimming, and biking.\" The same rule applies to comparisons (\"faster than reading\" not \"faster than to read\") and to correlative conjunctions (\"both quick and thorough\").",
-      glossary: [
-        { en: "parallel structure", vi: "", note: "using the same grammatical form for each item in a list or series" },
-        { en: "faulty parallelism", vi: "", note: "when items in a list or series do not share the same grammatical form" },
-        { en: "correlative conjunctions", vi: "", note: "paired linking words such as both...and, either...or, not only...but also" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-mon-parallel-structure-mc-1",
-          prompt: "Which sentence uses correct parallel structure?",
-          options: ["I like running, swimming, and to bike.", "I like running, swimming, and biking.", "I like to run, swimming, and biking.", "I like run, swim, and biking."],
-          correctIndex: 1,
-          explanation: "All three items match the same \"-ing\" form: running, swimming, biking.",
-        },
-        {
-          id: "w8-mon-parallel-structure-mc-2",
-          prompt: "Which sentence has faulty parallelism?",
-          options: ["She enjoys reading, writing, and painting.", "The coach is strict, fair, and encouraging.", "He wanted to win the race, to break the record, and celebrating with his team.", "They walked, talked, and laughed together."],
-          correctIndex: 2,
-          explanation: "The first two items use \"to + verb\" but the third switches to \"-ing\" (celebrating) — it should be \"to celebrate\".",
-        },
-        {
-          id: "w8-mon-parallel-structure-mc-3",
-          prompt: "Which correction fixes the faulty parallelism in: 'The job requires typing, filing, and to answer phones.'?",
-          options: ["The job requires typing, filing, and answering phones.", "The job requires to type, filing, and answering phones.", "The job requires typing, to file, and to answer phones.", "The job requires type, file, and answer phones."],
-          correctIndex: 0,
-          explanation: "All three duties should share the same \"-ing\" form: typing, filing, answering.",
-        },
-        {
-          id: "w8-mon-parallel-structure-mc-4",
-          prompt: "Which sentence correctly uses a correlative conjunction with parallel structure?",
-          options: ["She is both talented and hardworking.", "She is both talented and she works hard.", "She is both talented as well as hardworking.", "She is both talent and hardworking."],
-          correctIndex: 0,
-          explanation: "\"Both...and\" should join two matching grammatical forms — here, two adjectives: talented and hardworking.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-mon-parallel-structure-fc-1", front: "Parallel structure", back: "Using the same grammatical form for every item in a list or series." },
-        { id: "w8-mon-parallel-structure-fc-2", front: "Faulty parallelism example", back: "\"I like running, swimming, and to bike\" — mixes -ing and to + verb forms." },
-        { id: "w8-mon-parallel-structure-fc-3", front: "Correlative conjunctions", back: "Paired words like both...and, either...or, not only...but also — must join matching forms." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 74,
-      exerciseNumber: "Exercise 10B — Parallel Structure",
-      description:
-        "Identify and correct faulty parallel structure in lists, comparisons, and sentences with correlative conjunctions.",
-      items: [
-      {
-        id: "w8-mon-parallel-structure-ta-1",
-        prompt: "Rewrite this sentence to fix the faulty parallelism: 'My hobbies are reading, hiking, and to cook.'",
-        multiline: true,
-        placeholder: "Type your corrected sentence...",
-      },
-      {
-        id: "w8-mon-parallel-structure-ta-2",
-        prompt: "Rewrite this sentence to fix the faulty parallelism: 'The manager asked us to arrive early, finishing our tasks, and to clean the office.'",
-        multiline: true,
-        placeholder: "Type your corrected sentence...",
-      },
-      {
-        id: "w8-mon-parallel-structure-ta-3",
-        prompt: "Rewrite this sentence to fix the faulty parallelism: 'She is not only intelligent but also she is kind.'",
-        multiline: true,
-        placeholder: "Type your corrected sentence...",
-      },
-      {
-        id: "w8-mon-parallel-structure-ta-4",
-        prompt: "Rewrite this sentence to fix the faulty parallelism: 'The recipe says to chop the onions, dicing the tomatoes, and mix the sauce.'",
-        multiline: true,
-        placeholder: "Type your corrected sentence...",
-      },
-      ],
-    },
+    ...W8_MON_ENGLISH,
   },
   {
     id: "w8-tue-introductions-hooks",
@@ -5562,98 +5479,8 @@ const WEEK8_LESSONS: Lesson[] = [
     date: "2026-11-24",
     subject: "english",
     title: "Introductions & Hooks",
-    learningIntentions: [
-      "Identify three common hook types: a question, a surprising statistic, and a short anecdote.",
-      "Explain the purpose of a hook: to grab the reader's attention in the opening sentence(s).",
-      "Locate the thesis statement's typical position at the end of an introduction.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "An introduction has three jobs: hook the reader, give background context, and state the thesis. A hook can be a question (\"Have you ever wondered...?\"), a surprising statistic (\"Nearly 90% of...\"), or a short anecdote (a brief story). The thesis statement — the essay's main argument — usually comes last, as the final sentence of the introduction, after the hook and context have prepared the reader for it.",
-      glossary: [
-        { en: "hook", vi: "", note: "the opening sentence(s) designed to grab the reader's attention" },
-        { en: "anecdote", vi: "", note: "a short, relevant story used to draw the reader in" },
-        { en: "thesis statement", vi: "", note: "the sentence that states the essay's main argument, usually at the end of the introduction" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-tue-introductions-hooks-mc-1",
-          prompt: "Which opening sentence uses a question hook?",
-          options: ["Have you ever wondered why the sky turns orange at sunset?", "The sky turns orange because of light scattering.", "Sunsets are beautiful.", "In conclusion, sunsets are caused by scattering."],
-          correctIndex: 0,
-          explanation: "It opens with a direct question aimed at the reader.",
-        },
-        {
-          id: "w8-tue-introductions-hooks-mc-2",
-          prompt: "Which opening sentence uses a surprising-statistic hook?",
-          options: ["Once upon a time, I visited the beach.", "Nearly 90% of marine litter is plastic.", "The beach was sunny.", "This essay will discuss ocean pollution."],
-          correctIndex: 1,
-          explanation: "It opens with a striking number to grab the reader's attention.",
-        },
-        {
-          id: "w8-tue-introductions-hooks-mc-3",
-          prompt: "Which opening sentence uses an anecdote hook?",
-          options: ["Studies show exercise improves memory.", "Is exercise really good for your brain?", "Last winter, I ran my first marathon shakily but proudly.", "This essay will explain the benefits of exercise."],
-          correctIndex: 2,
-          explanation: "It opens with a short personal story, which is an anecdote.",
-        },
-        {
-          id: "w8-tue-introductions-hooks-mc-4",
-          prompt: "Where does the thesis statement usually appear in an introduction?",
-          options: ["As the very first sentence", "In the middle, before the hook", "As the final sentence, after the hook and context", "It is never included in the introduction"],
-          correctIndex: 2,
-          explanation: "The thesis usually comes last, after the hook and background context have prepared the reader for the essay's main argument.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-tue-introductions-hooks-fc-1", front: "Hook", back: "The opening sentence(s) that grab the reader's attention." },
-        { id: "w8-tue-introductions-hooks-fc-2", front: "Three hook types", back: "A question, a surprising statistic, or a short anecdote." },
-        { id: "w8-tue-introductions-hooks-fc-3", front: "Thesis statement position", back: "Usually the final sentence of the introduction, after the hook and context." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 75,
-      exerciseNumber: "Exercise 10C — Introductions & Hooks",
-      description:
-        "Write hooks of different types and place a thesis statement correctly within an introduction.",
-      items: [
-      {
-        id: "w8-tue-introductions-hooks-ta-1",
-        prompt: "Write a question hook for an essay about recycling.",
-        multiline: true,
-        placeholder: "Type your hook...",
-      },
-      {
-        id: "w8-tue-introductions-hooks-ta-2",
-        prompt: "Write a surprising-statistic hook for an essay about screen time.",
-        multiline: true,
-        placeholder: "Type your hook...",
-      },
-      {
-        id: "w8-tue-introductions-hooks-ta-3",
-        prompt: "Write a short anecdote hook (2-3 sentences) for an essay about overcoming a challenge.",
-        multiline: true,
-        placeholder: "Type your hook...",
-      },
-      {
-        id: "w8-tue-introductions-hooks-ta-4",
-        prompt: "Write a complete introduction (a hook, one sentence of context, and a thesis statement) for an essay about the importance of sleep.",
-        multiline: true,
-        placeholder: "Type your introduction...",
-      },
-      ],
-    },
+    ...W8_TUE_ENGLISH,
   },
   {
     id: "w8-wed-area-parallelogram-rhombus",
@@ -5735,110 +5562,8 @@ const WEEK8_LESSONS: Lesson[] = [
     subject: "stem",
     title: "Debugging & Reading Error Messages",
     titleVi: "Gỡ lỗi & Đọc thông báo lỗi",
-    learningIntentions: [
-      "Identify common Python error types: SyntaxError, NameError, and IndentationError.",
-      "Read a traceback to find the line number where an error occurred.",
-      "Fix simple bugs by matching the error message to the broken line of code.",
-    ],
-    learningIntentionsVi: [
-      "Nhận biết các loại lỗi Python phổ biến: SyntaxError, NameError và IndentationError.",
-      "Đọc traceback để tìm ra dòng lệnh xảy ra lỗi.",
-      "Sửa các lỗi đơn giản bằng cách đối chiếu thông báo lỗi với dòng mã bị lỗi.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A traceback shows the chain of events that led to an error, with the most useful information at the bottom: the error type, a short message, and the line number where Python stopped. Read it bottom-up: find the last line of your own code it mentions, then match that line against the error type. A `SyntaxError` means the code breaks Python's grammar (e.g. a missing colon). A `NameError` means a name was used before it existed. An `IndentationError` means the spacing before a line is inconsistent with the block it belongs to.",
-      descriptionVi:
-        "Traceback hiển thị chuỗi sự kiện dẫn đến lỗi, với thông tin hữu ích nhất ở phía dưới cùng: loại lỗi, một thông báo ngắn, và số dòng nơi Python dừng lại. Hãy đọc từ dưới lên: tìm dòng mã của bạn được nhắc đến cuối cùng, rồi đối chiếu dòng đó với loại lỗi. `SyntaxError` nghĩa là mã vi phạm ngữ pháp của Python (ví dụ thiếu dấu hai chấm). `NameError` nghĩa là một tên được dùng trước khi nó tồn tại. `IndentationError` nghĩa là khoảng cách thụt lề trước một dòng không khớp với khối lệnh mà nó thuộc về.",
-      glossary: [
-        { en: "SyntaxError", vi: "Lỗi cú pháp", note: "raised when code breaks Python's grammar rules, e.g. a missing colon" },
-        { en: "NameError", vi: "Lỗi tên chưa định nghĩa", note: "raised when a variable or function name is used before it exists" },
-        { en: "IndentationError", vi: "Lỗi thụt lề", note: "raised when code blocks are not indented consistently" },
-        { en: "traceback", vi: "dấu vết lỗi", note: "the report Python prints showing where and why an error happened" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-fri-mc-1",
-          prompt: "Which error does this code raise?\n```\nif x > 5\n    print(\"big\")\n```",
-          promptVi: "Đoạn mã sau gây ra lỗi gì?\n```\nif x > 5\n    print(\"big\")\n```",
-          options: ["SyntaxError", "NameError", "IndentationError", "No error"],
-          correctIndex: 0,
-          explanation: "The `if` line is missing a colon `:` at the end, which breaks Python's grammar rules — a SyntaxError.",
-          explanationVi: "Dòng `if` thiếu dấu hai chấm `:` ở cuối, vi phạm ngữ pháp của Python — đây là SyntaxError.",
-        },
-        {
-          id: "w8-fri-mc-2",
-          prompt: "Which error does this code raise?\n```\nprint(total)\ntotal = 5\n```",
-          promptVi: "Đoạn mã sau gây ra lỗi gì?\n```\nprint(total)\ntotal = 5\n```",
-          options: ["SyntaxError", "NameError", "IndentationError", "No error"],
-          correctIndex: 1,
-          explanation: "`total` is used in `print(total)` before it has been assigned a value, so Python raises a NameError.",
-          explanationVi: "`total` được dùng trong `print(total)` trước khi được gán giá trị, nên Python báo lỗi NameError.",
-        },
-        {
-          id: "w8-fri-mc-3",
-          prompt: "Which error does this code raise?\n```\nfor i in range(3):\nprint(i)\n```",
-          promptVi: "Đoạn mã sau gây ra lỗi gì?\n```\nfor i in range(3):\nprint(i)\n```",
-          options: ["SyntaxError", "NameError", "IndentationError", "No error"],
-          correctIndex: 2,
-          explanation: "The body of the `for` loop must be indented; `print(i)` has no indentation, so Python raises an IndentationError.",
-          explanationVi: "Thân vòng lặp `for` phải được thụt lề; `print(i)` không có thụt lề, nên Python báo lỗi IndentationError.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-fri-fc-1", front: "SyntaxError", frontVi: "SyntaxError", back: "Code breaks Python's grammar rules (e.g. a missing colon or bracket).", backVi: "Mã vi phạm ngữ pháp của Python (ví dụ thiếu dấu hai chấm hoặc dấu ngoặc)." },
-        { id: "w8-fri-fc-2", front: "NameError", frontVi: "NameError", back: "A variable or function name is used before it is defined.", backVi: "Một tên biến hoặc hàm được dùng trước khi nó được định nghĩa." },
-        { id: "w8-fri-fc-3", front: "Reading a traceback", frontVi: "Đọc traceback", back: "Start at the bottom: note the error type and line number, then check that line in your code.", backVi: "Bắt đầu từ dưới lên: ghi lại loại lỗi và số dòng, rồi kiểm tra dòng đó trong mã của bạn." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right STEM 7",
-      pageNumber: 56,
-      exerciseNumber: "Exercise 8B — Debugging & Tracebacks",
-      description:
-        "Read each buggy program, identify the error type and the broken line, then write the corrected code.",
-      descriptionVi:
-        "Đọc từng chương trình bị lỗi, xác định loại lỗi và dòng bị lỗi, sau đó viết lại mã đã sửa.",
-      items: [
-        {
-          id: "w8-fri-ta-1",
-          prompt:
-            "This code has a bug. Identify the error type, the line number, and write the corrected code:\n```\n1: x = 10\n2: if x > 5\n3:     print(\"big\")\n```",
-          promptVi:
-            "Đoạn mã sau có lỗi. Xác định loại lỗi, số dòng, và viết lại mã đã sửa:\n```\n1: x = 10\n2: if x > 5\n3:     print(\"big\")\n```",
-          multiline: true,
-          placeholder: "Error type: ...\nLine: ...\nCorrected code: ...",
-        },
-        {
-          id: "w8-fri-ta-2",
-          prompt:
-            "This code has a bug. Identify the error type, the line number, and write the corrected code:\n```\n1: print(score)\n2: score = 90\n```",
-          promptVi:
-            "Đoạn mã sau có lỗi. Xác định loại lỗi, số dòng, và viết lại mã đã sửa:\n```\n1: print(score)\n2: score = 90\n```",
-          multiline: true,
-          placeholder: "Error type: ...\nLine: ...\nCorrected code: ...",
-        },
-        {
-          id: "w8-fri-ta-3",
-          prompt:
-            "This code has a bug. Identify the error type, the line number, and write the corrected code:\n```\n1: for i in range(3):\n2: print(i)\n```",
-          promptVi:
-            "Đoạn mã sau có lỗi. Xác định loại lỗi, số dòng, và viết lại mã đã sửa:\n```\n1: for i in range(3):\n2: print(i)\n```",
-          multiline: true,
-          placeholder: "Error type: ...\nLine: ...\nCorrected code: ...",
-        },
-      ],
-    },
+    ...W8_FRI_DEBUGGING,
   },
 
   {
@@ -5850,91 +5575,8 @@ const WEEK8_LESSONS: Lesson[] = [
     date: "2026-11-28",
     subject: "english",
     title: "Cohesion, Transitions & Sentence Variety",
-    learningIntentions: ["Use semicolons to join two closely related independent clauses.", "Use em-dashes for emphasis or a sudden break in thought.", "Avoid repetitive sentence openers and keep pronoun references clear."],
-    video: {
-      title: "Introduction to the semicolon | The Colon and semicolon | Punctuation | Khan Academy",
-      videoUrlEn: "41XNKfR56OY",
-      videoUrlVi: "",
-      durationMinutes: 4,
-    },
-    visualModel: {
-      description:
-        "A semicolon joins two independent clauses that are closely related, without a conjunction: \"The storm passed; the sun returned.\" An em-dash (—) creates a sudden break or adds emphasis: \"She opened the door — and froze.\" Varying sentence openers and keeping pronouns clearly linked to their nouns keeps writing cohesive.",
-      glossary: [
-        { en: "semicolon", vi: "", note: "joins two closely related independent clauses without a conjunction" },
-        { en: "em-dash", vi: "", note: "a long dash (—) used for emphasis or a sudden break in thought" },
-        { en: "pronoun reference", vi: "", note: "a pronoun must clearly refer back to one specific noun" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w8-sat-cohesion-and-transitions-mc-1",
-          prompt: "Which sentence uses a semicolon correctly?",
-          options: ["The storm passed; the sun returned.", "The storm passed; because the sun returned.", "The storm; passed the sun returned.", "The storm passed the sun; returned."],
-          correctIndex: 0,
-          explanation: "It joins two closely related independent clauses without a conjunction.",
-        },
-        {
-          id: "w8-sat-cohesion-and-transitions-mc-2",
-          prompt: "Which sentence uses an em-dash for emphasis?",
-          options: ["She opened the door, and froze.", "She opened the door — and froze.", "She opened the door; and froze.", "She opened the door, froze."],
-          correctIndex: 1,
-          explanation: "The em-dash creates a sudden, emphatic break before \"and froze.\"",
-        },
-        {
-          id: "w8-sat-cohesion-and-transitions-mc-3",
-          prompt: "Which sentence has an unclear pronoun reference?",
-          options: ["Steve told Maya that he was late.", "Steve told his brother that he was late.", "Steve was late, so he apologised.", "Steve apologised for being late."],
-          correctIndex: 1,
-          explanation: "\"He\" could refer to Steve or his brother — it is unclear.",
-        },
-        {
-          id: "w8-sat-cohesion-and-transitions-mc-4",
-          prompt: "Which paragraph opener shows the LEAST sentence variety?",
-          options: ["The team trained. The team won. The team celebrated.", "After training hard, the team won and celebrated.", "The team, who trained hard, won and celebrated.", "Having trained hard, the team won and celebrated."],
-          correctIndex: 0,
-          explanation: "Starting every sentence with \"The team\" is repetitive.",
-        },
-      ],
-      flashcards: [
-        { id: "w8-sat-cohesion-and-transitions-fc-1", front: "Semicolon rule", back: "Joins two closely related independent clauses, no conjunction needed" },
-        { id: "w8-sat-cohesion-and-transitions-fc-2", front: "Em-dash use", back: "Creates emphasis or a sudden break in thought" },
-        { id: "w8-sat-cohesion-and-transitions-fc-3", front: "Pronoun clarity", back: "Every pronoun must clearly point back to one specific noun" },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 72,
-      exerciseNumber: "Exercise 10A — Cohesion & Transitions",
-      description:
-        "Apply semicolons correctly, rewrite repetitive sentence openers, and fix unclear pronoun references.",
-      items: [
-      {
-        id: "w8-sat-cohesion-and-transitions-ta-1",
-        prompt: "Join these two sentences with a semicolon: 'The library was quiet. Steve could finally concentrate.'",
-        placeholder: "Type your joined sentence...",
-      },
-      {
-        id: "w8-sat-cohesion-and-transitions-ta-2",
-        prompt: "Rewrite this paragraph opener so each sentence starts differently: 'Steve ran to school. Steve was late. Steve apologised to his teacher.'",
-        multiline: true,
-        placeholder: "Your rewritten paragraph...",
-      },
-      {
-        id: "w8-sat-cohesion-and-transitions-ta-3",
-        prompt: "Fix the unclear pronoun reference: 'When Steve met his father at the shop, he bought some bread.'",
-        placeholder: "Type the corrected sentence...",
-      },
-      {
-        id: "w8-sat-cohesion-and-transitions-ta-4",
-        prompt: "Add an em-dash to this sentence for emphasis: 'She looked inside the box and found something she never expected a letter from her sister.'",
-        placeholder: "Type your sentence with an em-dash...",
-      },
-      ],
-    },
+    ...W8_SAT_ENGLISH,
   },
 
   {
@@ -6530,14 +6172,17 @@ LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESS
 // Modules 5–7: second sessions (Weeks 3–9 Fri/Sat/Sun) and Week 10. Sorted so every week stays in
 // Monday–Sunday order with session 2 right after session 1 (Array.sort is stable, so existing
 // lessons keep their relative order).
-const W7_S2_OVERRIDES: Record<string, Partial<Lesson>> = {
+const S2_OVERRIDES: Record<string, Partial<Lesson>> = {
   "w7-fri-s2-space-weather-intro": { ...W7_FRI_S2_SPACE_WEATHER, simulator: undefined, media: undefined },
   "w7-sat-s2-space-weather-lab": { ...W7_SAT_S2_SPACE_WEATHER_LAB, simulator: undefined, media: undefined },
   "w7-sun-s2-grid-satellite-protection": { ...W7_SUN_S2_GRID_SATELLITE, media: undefined },
+  "w8-fri-s2-magnetosphere": { ...W8_FRI_S2_MAGNETOSPHERE, media: undefined },
+  "w8-sat-s2-magnet-lab": { ...W8_SAT_S2_MAGNET_LAB, media: undefined },
+  "w8-sun-s2-aurora-forecast": { ...W8_SUN_S2_AURORA_FORECAST, simulator: undefined, media: undefined },
 };
 LESSONS.push(
   ...MODULES_5_7_LESSONS.map((lesson) =>
-    W7_S2_OVERRIDES[lesson.id] ? { ...lesson, ...W7_S2_OVERRIDES[lesson.id] } : lesson
+    S2_OVERRIDES[lesson.id] ? { ...lesson, ...S2_OVERRIDES[lesson.id] } : lesson
   )
 );
 LESSONS.sort(

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Decoder &amp; NZ Forecaster</title>
+<style>
+:root{--bg:#0b1120;--card:#111827;--ink:#f8fafc;--mut:#94a3b8;--line:#1e293b;--cyan:#22d3ee;--em:#34d399;--pink:#f472b6;--red:#f87171}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:920px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut);font-size:.94rem}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1rem;margin:0 0 8px;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.ctrl{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:10px}
+label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input[type=range]{width:100%;height:36px;accent-color:var(--em);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{border:1.5px solid var(--cyan);background:#0f172a;color:var(--ink);padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.88rem;font-family:inherit}
+button.active{background:var(--cyan);color:#0f172a}
+.swatch{border-radius:10px;padding:12px;margin-top:8px;font-weight:700;border:2px solid var(--line);background:#020617}
+.cities{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+@media(max-width:640px){.cities{grid-template-columns:repeat(2,1fr)}}
+.city{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.city small{display:block;color:var(--mut);font-size:.75rem}
+.city strong{font-size:.95rem}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+
+<section class="card">
+ <h2 id="h1x"></h2>
+ <div class="grid">
+  <div class="ctrl">
+   <label><span id="lAlt"></span><span id="vAlt"></span></label>
+   <input id="alt" type="range" min="85" max="280" step="5" value="105">
+  </div>
+  <div class="ctrl">
+   <div style="font-weight:700;font-size:.9rem;margin-bottom:6px" id="lGas"></div>
+   <div class="row" id="gasBtns"></div>
+  </div>
+ </div>
+ <div class="swatch" id="colourBox" aria-live="polite"></div>
+</section>
+
+<section class="card">
+ <h2 id="h2x"></h2>
+ <div class="grid">
+  <div class="ctrl">
+   <label><span id="lGw"></span><span id="vGw"></span></label>
+   <input id="gw" type="range" min="15" max="150" step="5" value="45">
+  </div>
+  <div class="ctrl">
+   <label><span id="lCloud"></span><span id="vCloud"></span></label>
+   <input id="cloud" type="range" min="0" max="100" step="10" value="20">
+  </div>
+ </div>
+ <div class="cities" id="cities"></div>
+ <div class="swatch" id="fcNote" aria-live="polite"></div>
+</section>
+</div>
+<script>
+const vi = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = vi ? {
+  title: "Phòng thí nghiệm Giải mã & Dự báo Cực quang Nam (NZ)",
+  intro: "Phần 1: chọn độ cao va chạm và loại khí (Oxy/Nitơ) để giải mã màu sắc cực quang. Phần 2: điều chỉnh công suất bán cầu OVATION (GW) và độ che phủ mây để dự báo khả năng ngắm cực quang tại New Zealand.",
+  h1: "Phần 1. Giải mã Quang phổ Cực quang (Độ cao & Khí quyển)",
+  h2: "Phần 2. Dự báo Cực quang 30 phút (Mô phỏng NOAA OVATION cho NZ)",
+  lAlt: "Độ cao va chạm",
+  lGas: "Khí bị hạt Mặt Trời kích thích",
+  lGw: "Công suất bán cầu (Hemispheric Power)",
+  lCloud: "Độ che phủ mây bầu trời đêm",
+  oxy: "Oxy (O)",
+  nit: "Nitơ (N2)"
+} : {
+  title: "Aurora Decoder & New Zealand OVATION Forecaster",
+  intro: "Part 1: vary collision altitude and atmospheric gas (Oxygen vs. Nitrogen) to decode aurora colours. Part 2: adjust NOAA OVATION Hemispheric Power (GW) and cloud cover to forecast viewing odds across New Zealand.",
+  h1: "Part 1. Aurora Colour & Altitude Decoder",
+  h2: "Part 2. 30-Minute Aurora Australis Forecast (Aotearoa / NZ)",
+  lAlt: "Collision Altitude",
+  lGas: "Excited Atmospheric Gas",
+  lGw: "Hemispheric Power (OVATION)",
+  lCloud: "Night Sky Cloud Cover",
+  oxy: "Oxygen (O)",
+  nit: "Nitrogen (N2)"
+};
+
+const $=id=>document.getElementById(id);
+let gas="O",n=0,sent=false;
+function engage(){n++;if(n>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+
+function updSpec(){
+  const a=Number($("alt").value);
+  $("vAlt").textContent=a+" km";
+  let col="#34d399",txt="";
+  if(gas==="O"){
+    if(a>=190){
+      col="#f87171";
+      txt=vi?("Đỏ thẫm (630,0 nm) ở độ cao "+a+" km — nguyên tử Oxy loãng ở tầng cao phát sáng đỏ chậm (đỉnh rèm cực quang, thường thấy từ vĩ độ trung bình như Auckland!)."):
+             ("Crimson Red (630.0 nm) at "+a+" km — sparse high-altitude Oxygen emits red light at the top of the aurora curtain (often the colour seen from mid-latitudes like Auckland!).");
+    } else if(a>=100){
+      col="#34d399";
+      txt=vi?("Xanh lục rực rỡ (557,7 nm) ở độ cao "+a+" km — màu cực quang phổ biến nhất, mắt người nhạy nhất với ánh sáng xanh lục của Oxy."):
+             ("Bright Green (557.7 nm) at "+a+" km — the most common aurora colour; human eyes are most sensitive to this Oxygen emission.");
+    } else {
+      col="#94a3b8";
+      txt=vi?("Dưới 100 km, mật độ không khí dày hơn nên Oxy ít phát sáng kịp; hãy chuyển sang Nitơ (N2) để thấy viền hồng/tím!"):
+             ("Below 100 km, denser air quenches Oxygen before it can emit; switch to Nitrogen (N2) to see the pink/purple lower edge!");
+    }
+  } else {
+    if(a<=110){
+      col="#f472b6";
+      txt=vi?("Hồng / Tím (Nitơ N2) ở độ cao "+a+" km — các hạt Mặt Trời năng lượng cực cao xuyên sâu xuống dưới 100 km tạo viền tím/hồng rực rỡ ở chân rèm cực quang."):
+             ("Pink / Violet (Nitrogen N2) at "+a+" km — ultra-energetic solar electrons plunge below 100 km, lighting up dancing pink/purple fringes at the base.");
+    } else {
+      col="#a78bfa";
+      txt=vi?("Tím xanh mờ (Ion Nitơ N2+) ở độ cao "+a+" km — thường thấy ở phần rèm cực quang được ánh nắng rọi nhẹ."):
+             ("Faint Blue-Violet (Ionised Nitrogen N2+) at "+a+" km — seen in sunlit upper aurora rays.");
+    }
+  }
+  $("colourBox").style.borderColor=col;
+  $("colourBox").style.color=col;
+  $("colourBox").textContent=txt;
+}
+
+const CITIES=[
+  {name:"Invercargill",need:35},
+  {name:"Dunedin",need:50},
+  {name:"Christchurch",need:75},
+  {name:"Wellington",need:100},
+  {name:"Auckland",need:125}
+];
+
+function updFc(){
+  const gw=Number($("gw").value),cl=Number($("cloud").value);
+  $("vGw").textContent=gw+" GW";
+  $("vCloud").textContent=cl+"%";
+  const skyFactor=Math.max(0,(100-cl)/100);
+  $("cities").innerHTML=CITIES.map(c=>{
+    const raw=gw>=c.need?Math.min(95,Math.round(45+(gw-c.need)*1.2)):Math.max(0,Math.round((gw/c.need)*25));
+    const prob=Math.round(raw*skyFactor);
+    const col=prob>=60?"#34d399":prob>=25?"#f59e0b":"#94a3b8";
+    return '<div class="city"><small>'+c.name+'</small><strong style="color:'+col+'">'+prob+'%</strong></div>';
+  }).join("");
+  if(cl>=80){
+    $("fcNote").textContent=vi?"Mây dày che kín bầu trời đêm — dù công suất cực quang cao vẫn không thể nhìn thấy từ mặt đất!":"Heavy cloud cover blocks the sky — even a strong geomagnetic storm cannot be seen through thick clouds!";
+  } else if(gw>=125){
+    $("fcNote").textContent=vi?"Cảnh báo G5 Cực đại (>125 GW): Cực quang Nam có thể nhìn thấy tận Auckland và Northland, nhìn về hướng Nam tránh ánh đèn thành phố!":"Extreme G5 (>125 GW): Aurora Australis visible all the way to Auckland & Northland! Look South away from city light pollution.";
+  } else if(gw>=75){
+    $("fcNote").textContent=vi?"Bão mạnh (75–120 GW): Rất sáng tại Đảo Nam (Invercargill, Dunedin, Christchurch) và chân trời phía Nam Wellington.":"Strong storm (75–120 GW): Bright across the South Island and visible low on the southern horizon from Wellington.";
+  } else {
+    $("fcNote").textContent=vi?"Hoạt động trung bình/yếu (<75 GW): Chủ yếu quan sát tốt từ Đảo Stewart, Invercargill hoặc Dunedin bằng máy ảnh phơi sáng.":"Quiet to moderate (<75 GW): Best chances in Stewart Island, Invercargill, or Dunedin (especially with long-exposure camera).";
+  }
+}
+
+$("title").textContent=T.title;$("intro").textContent=T.intro;$("h1x").textContent=T.h1;$("h2x").textContent=T.h2;
+$("lAlt").textContent=T.lAlt;$("lGas").textContent=T.lGas;$("lGw").textContent=T.lGw;$("lCloud").textContent=T.lCloud;
+$("gasBtns").innerHTML='<button id="bO" class="active">'+T.oxy+'</button><button id="bN">'+T.nit+'</button>';
+$("bO").addEventListener("click",()=>{engage();gas="O";$("bO").classList.add("active");$("bN").classList.remove("active");updSpec();});
+$("bN").addEventListener("click",()=>{engage();gas="N";$("bN").classList.add("active");$("bO").classList.remove("active");updSpec();});
+$("alt").addEventListener("input",updSpec);$("alt").addEventListener("change",engage);
+$("gw").addEventListener("input",updFc);$("gw").addEventListener("change",engage);
+$("cloud").addEventListener("input",updFc);$("cloud").addEventListener("change",engage);
+updSpec();updFc();
+</script>
+</body>
+</html>

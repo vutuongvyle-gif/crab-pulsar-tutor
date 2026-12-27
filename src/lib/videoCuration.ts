@@ -352,6 +352,75 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     viewCount: 1_900,
     durationSeconds: null,
   },
+  // Week 8 English (Mon/Tue/Sat), checked 2026-12-27 (all oEmbed 200).
+  "2l2FgUrln1A": {
+    title: "Parallel structure | Syntax | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 647_000,
+    durationSeconds: 305,
+  },
+  msaynBwwxkA: {
+    title: "How to Write an Eye-Catching Essay Introduction | Scribbr 🎓",
+    channelTitle: "Scribbr",
+    viewCount: 1_600_000,
+    durationSeconds: 273,
+  },
+  CpDTxvxuFpM: {
+    title: "How to use Transition Words and Sentences in Essays | Scribbr 🎓",
+    channelTitle: "Scribbr",
+    viewCount: 326_000,
+    durationSeconds: null,
+  },
+  // w8-fri-debugging (Python debugging & exceptions, EN + VI), checked 2026-12-27 (oEmbed 200).
+  "V_NXT2-QIlE": {
+    title: "Learn Python EXCEPTION HANDLING in 5 minutes! 🚦",
+    channelTitle: "Bro Code",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  "gaYm8EUCQ-k": {
+    title: "Python 13 - Các lỗi trong python",
+    channelTitle: "JMaster IO",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  // Week 8 S2 Aerospace & Magnetosphere/Aurora (Fri/Sat/Sun, EN + VI), checked 2026-12-27 (all oEmbed 200).
+  "o4FSg-90XlA": {
+    title: "NASA ScienceCasts: Earth's Magnetosphere",
+    channelTitle: "NASA Science",
+    viewCount: 275_000,
+    durationSeconds: null,
+  },
+  "51VunCosKII": {
+    title: "Từ trường của Trái Đất đến từ đâu? Tại sao từ trường Trái Đất là chìa khóa cho sự sống? - Thiên Văn",
+    channelTitle: "Together with Physics",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  GgRCkduKCLE: {
+    title: "Magnetic field lines (& their properties)",
+    channelTitle: "Khan Academy India - English",
+    viewCount: 379_000,
+    durationSeconds: null,
+  },
+  fKZw8QbcxAY: {
+    title: "Từ Trường Của Nam Châm Là Gì? 🔍 Kiến Thức Trọng Tâm & Thí Nghiệm Thực Tế | KHTN 7",
+    channelTitle: "HOCMAI THCS",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  czMh3BnHFHQ: {
+    title: "What is an aurora? - Michael Molina",
+    channelTitle: "TED-Ed",
+    viewCount: 3_700_000,
+    durationSeconds: null,
+  },
+  dvuFg6EJVng: {
+    title: "Vì sao có cực quang? Giải thích bằng từ trường Trái Đất | KHTN 7",
+    channelTitle: "Minh Tường Đoàn",
+    viewCount: null,
+    durationSeconds: null,
+  },
 };
 
 /**

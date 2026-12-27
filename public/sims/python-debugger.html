@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Bug Hunter Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--term:#0f172a;--err:#fca5a5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.code{background:var(--term);color:#e2e8f0;font-family:"Courier New",Courier,monospace;border-radius:10px;padding:10px 12px;margin:6px 0;font-size:.92rem;white-space:pre-wrap;overflow-x:auto}
+.tb{background:#1e1b24;color:var(--err);font-family:"Courier New",Courier,monospace;border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:.88rem;white-space:pre-wrap;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:7px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.91rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.prog{font-size:.82rem;color:var(--mut);font-weight:700}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="title"></h1>
+<p class="intro" id="intro"></p>
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2 id="h1x"></h2><span class="prog" id="prog"></span></div>
+ <div class="code" id="codeBox"></div>
+ <div class="tb" id="tbBox"></div>
+ <div style="font-weight:700;margin:6px 0" id="qLabel"></div>
+ <div class="col" id="choices"></div>
+ <div class="msg" id="msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextBtn"></button></div>
+</section>
+</div>
+<script>
+const vi = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = vi ? {
+  title: "Phòng thí nghiệm Săn Lỗi Python (Bug Hunter)",
+  intro: "Đọc thông báo lỗi (Traceback) từ dưới lên trên: xem tên lỗi, số dòng và chọn đúng dòng mã sửa lỗi.",
+  h1: "Chẩn đoán & Sửa lỗi Python",
+  q: "Chọn cách sửa đúng nhất:",
+  next: "Lỗi tiếp theo",
+  ok: "Sửa thành công! ",
+  bad: "Chưa đúng. Hãy đọc kỹ tên lỗi (TypeError, NameError, IndexError...) và số dòng trong Traceback."
+} : {
+  title: "Python Bug Hunter Lab",
+  intro: "Read Python tracebacks from the bottom up: spot the error type, line number, and choose the exact 1-line fix.",
+  h1: "Diagnose & Fix the Python Bug",
+  q: "Pick the exact fix:",
+  next: "Next bug",
+  ok: "Bug squashed! ",
+  bad: "Not quite. Read the error name and line number at the bottom of the traceback."
+};
+const BUGS = vi ? [
+  {code:'1: score = 10\n2: print("Score: " + score)', tb:'Traceback (most recent call last):\n  File "app.py", line 2\nTypeError: can only concatenate str (not "int") to str',
+   c:['print("Score: " + str(score))  # hoặc f"Score: {score}"','score = "ten"','print(score + "Score")','del score'], a:0,
+   w:"TypeError xảy ra vì không thể cộng chuỗi (str) với số nguyên (int) nếu không đổi sang str() hoặc dùng f-string."},
+  {code:'1: total = 50\n2: print(totl)', tb:'Traceback (most recent call last):\n  File "app.py", line 2\nNameError: name \'totl\' is not defined',
+   c:['print(total)','print("totl")','total = 0','import totl'], a:0,
+   w:"NameError báo biến 'totl' chưa được khai báo — do viết sai chính tả của 'total'."},
+  {code:'1: if kp >= 5\n2:     print("Storm!")', tb:'  File "app.py", line 1\n    if kp >= 5\n              ^\nSyntaxError: expected \':\'',
+   c:['if kp >= 5:','if kp == 5','if (kp >= 5)','print("Storm!"):'], a:0,
+   w:"SyntaxError: câu lệnh if trong Python luôn phải kết thúc bằng dấu hai chấm (:)."},
+  {code:'1: planets = ["Mercury", "Venus", "Earth"]\n2: print(planets[3])', tb:'Traceback (most recent call last):\n  File "app.py", line 2\nIndexError: list index out of range',
+   c:['print(planets[2])  # chỉ số hợp lệ là 0, 1, 2','print(planets[4])','planets.clear()','print(planets[-4])'], a:0,
+   w:"IndexError: danh sách 3 phần tử có chỉ số 0, 1, 2 — phần tử cuối là planets[2] (hoặc planets[-1])."},
+  {code:'1: distance = 150000000\n2: speed = 0\n3: time = distance / speed', tb:'Traceback (most recent call last):\n  File "app.py", line 3\nZeroDivisionError: division by zero',
+   c:['Kiểm tra if speed != 0: (hoặc dùng try/except ZeroDivisionError)','time = speed / distance','distance = 0','speed = "0"'], a:0,
+   w:"ZeroDivisionError xảy ra khi chia cho 0; cần kiểm tra mẫu số khác 0 hoặc bắt lỗi bằng try/except."}
+] : [
+  {code:'1: score = 10\n2: print("Score: " + score)', tb:'Traceback (most recent call last):\n  File "app.py", line 2\nTypeError: can only concatenate str (not "int") to str',
+   c:['print("Score: " + str(score))  # or f"Score: {score}"','score = "ten"','print(score + "Score")','del score'], a:0,
+   w:"TypeError happens when joining a str and an int with '+'; convert with str() or use an f-string."},
+  {code:'1: total = 50\n2: print(totl)', tb:'Traceback (most recent call last):\n  File "app.py", line 2\nNameError: name \'totl\' is not defined',
+   c:['print(total)','print("totl")','total = 0','import totl'], a:0,
+   w:"NameError means Python cannot find a variable named 'totl' — a typo for 'total'."},
+  {code:'1: if kp >= 5\n2:     print("Storm!")', tb:'  File "app.py", line 1\n    if kp >= 5\n              ^\nSyntaxError: expected \':\'',
+   c:['if kp >= 5:','if kp == 5','if (kp >= 5)','print("Storm!"):'], a:0,
+   w:"SyntaxError: Python if-statements must end with a colon ':'."},
+  {code:'1: planets = ["Mercury", "Venus", "Earth"]\n2: print(planets[3])', tb:'Traceback (most recent call last):\n  File "app.py", line 2\nIndexError: list index out of range',
+   c:['print(planets[2])  # valid indices are 0, 1, 2','print(planets[4])','planets.clear()','print(planets[-4])'], a:0,
+   w:"IndexError: a 3-item list has indices 0, 1, 2 — the last item is planets[2] (or planets[-1])."},
+  {code:'1: distance = 150000000\n2: speed = 0\n3: time = distance / speed', tb:'Traceback (most recent call last):\n  File "app.py", line 3\nZeroDivisionError: division by zero',
+   c:['Guard with if speed != 0: (or try/except ZeroDivisionError)','time = speed / distance','distance = 0','speed = "0"'], a:0,
+   w:"ZeroDivisionError occurs when dividing by 0; guard the divisor or handle it with try/except."}
+];
+const $=id=>document.getElementById(id);
+let bi=0,n=0,sent=false;
+function engage(){n++;if(n>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+$("title").textContent=T.title;$("intro").textContent=T.intro;$("h1x").textContent=T.h1;$("qLabel").textContent=T.q;$("nextBtn").textContent=T.next;
+function render(){
+  const b=BUGS[bi];$("prog").textContent=(bi+1)+" / "+BUGS.length;$("codeBox").textContent=b.code;$("tbBox").textContent=b.tb;$("msg").textContent="";$("msg").className="msg";
+  $("choices").innerHTML=b.c.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join("");
+  document.querySelectorAll("#choices button").forEach(btn=>btn.addEventListener("click",()=>{
+    engage();const ok=Number(btn.dataset.i)===b.a;
+    btn.classList.add(ok?"right":"wrong");$("msg").textContent=(ok?T.ok+b.w:T.bad);$("msg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+$("nextBtn").addEventListener("click",()=>{engage();bi=(bi+1)%BUGS.length;render();});
+render();
+</script>
+</body>
+</html>

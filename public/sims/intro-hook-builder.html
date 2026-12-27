@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction &amp; Hook Builder</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--hi:#ecfeff;--hi-line:#0891b2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.box{background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+.step{font-size:.82rem;font-weight:700;text-transform:uppercase;color:#0369a1;margin:10px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:7px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.92rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.preview{border:2px solid var(--hi-line);background:var(--hi);border-radius:10px;padding:10px 12px;margin-top:10px;min-height:3em}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.prog{font-size:.82rem;color:var(--mut);font-weight:700}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Introduction &amp; Hook Builder</h1>
+<p class="intro">Build an upside-down triangle (funnel) introduction: 1. Engaging Hook -> 2. Context Bridge -> 3. Specific, Arguable Thesis.</p>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2>Part 1. Assemble the 3-Step Introduction</h2><span class="prog" id="p1Prog"></span></div>
+ <div class="box" id="topic"></div>
+ <div id="steps"></div>
+ <div class="preview" id="preview" aria-live="polite"></div>
+ <div class="msg" id="p1Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextT">Next essay topic</button></div>
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2>Part 2. Rate the Hook</h2><span class="prog" id="p2Prog"></span></div>
+ <div class="box" id="hText"></div>
+ <div class="row" id="hChoices"></div>
+ <div class="msg" id="p2Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextH">Next hook</button></div>
+</section>
+</div>
+<script>
+const TOPICS=[
+ {title:"Should intermediate schools have longer lunch breaks?",
+  moves:[
+   {l:"Step 1: Hook (grab attention)",c:[
+    {t:"Across New Zealand, thousands of Year 7 students wolf down a sandwich in ten minutes just to grab a basketball court before the bell rings.",ok:true,w:"Vivid, relatable scene that pulls the reader straight into the issue."},
+    {t:"According to the dictionary, lunch is a meal eaten in the middle of the day.",ok:false,w:"Dictionary-definition hooks are cliched and tell readers what they already know."},
+    {t:"In this essay I will write about why lunch breaks should be longer.",ok:false,w:"Flat announcement instead of an engaging hook."}
+   ]},
+   {l:"Step 2: Context Bridge (narrow toward the debate)",c:[
+    {t:"While packed timetables aim to protect classroom hours, teachers and parents increasingly debate whether rushed breaks actually hurt afternoon focus.",ok:true,w:"Connects the hook smoothly to the real debate."},
+    {t:"Pizza is my favourite lunch food on Fridays.",ok:false,w:"Off-topic personal preference instead of background context."}
+   ]},
+   {l:"Step 3: Thesis Statement (clear, arguable claim)",c:[
+    {t:"Extending lunch breaks to fifty minutes improves student concentration, encourages physical activity, and strengthens friendships.",ok:true,w:"Specific, arguable claim with a clear roadmap for the body paragraphs."},
+    {t:"Lunch breaks are a very interesting topic with many opinions.",ok:false,w:"Too vague — takes no clear position."}
+   ]}
+  ]},
+ {title:"Should every Auckland student learn basic Te Reo Māori greetings and place names?",
+  moves:[
+   {l:"Step 1: Hook (grab attention)",c:[
+    {t:"Every morning, Auckland commuters pass Tāmaki Makaurau, Maungakiekie, and Waitematā — yet many never learn the stories held inside those names.",ok:true,w:"Concrete local detail that sparks curiosity immediately."},
+    {t:"Since the dawn of time, humans have spoken languages.",ok:false,w:"'Since the dawn of time' is overly broad and generic."}
+   ]},
+   {l:"Step 2: Context Bridge (narrow toward the debate)",c:[
+    {t:"As Aotearoa's schools work to honour Te Tiriti o Waitangi and celebrate local identity, everyday language use in classrooms has become a practical starting point.",ok:true,w:"Provides focused context linking local place names to school learning."},
+    {t:"There are over 7,000 languages in the world today.",ok:false,w:"Too broad; does not bridge toward Auckland schools."}
+   ]},
+   {l:"Step 3: Thesis Statement (clear, arguable claim)",c:[
+    {t:"Teaching Te Reo Māori greetings and local place names across intermediate schools deepens cultural respect, sharpens language skills, and builds a stronger sense of belonging.",ok:true,w:"Clear, defensible thesis naming the three supporting reasons."},
+    {t:"This essay is about Te Reo Māori.",ok:false,w:"Announcement, not an arguable thesis."}
+   ]}
+  ]}
+];
+const HOOKS=[
+ {t:'"In May 2024, the night sky over Auckland glowed neon pink and green — powered by an eruption 150 million kilometres away."',a:"Strong (vivid fact/scene)",w:"Specific, surprising real-world fact that creates instant curiosity."},
+ {t:'"Webster\'s Dictionary defines space as a continuous area or expanse."',a:"Weak (dictionary cliche)",w:"Dictionary definitions bore readers and waste your opening sentence."},
+ {t:'"In this essay, I am going to tell you three facts about space weather."',a:"Weak (flat announcement)",w:"Never announce 'In this essay I am going to...' — jump into a compelling idea."},
+ {t:'"What if a single storm on the Sun could knock out a city\'s power grid without dropping a single raindrop?"',a:"Strong (thought-provoking question)",w:"An intriguing 'what if' question makes the reader want to find out how."}
+];
+const LABELS=["Strong (vivid fact/scene)","Strong (thought-provoking question)","Weak (dictionary cliche)","Weak (flat announcement)"];
+const $=id=>document.getElementById(id);
+let ti=0,hi=0,picked=[null,null,null],n=0,sent=false;
+function engage(){n++;if(n>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+function upd(){$("preview").innerHTML="<b>Introduction Preview:</b><br>"+picked.map((x,i)=>x||"[Step "+(i+1)+"]").join(" ");}
+function r1(){
+  const t=TOPICS[ti];picked=[null,null,null];$("p1Prog").textContent="Topic "+(ti+1)+" / "+TOPICS.length;$("topic").innerHTML="<b>Prompt:</b> "+t.title;$("p1Msg").textContent="";$("p1Msg").className="msg";
+  $("steps").innerHTML=t.moves.map((m,mi)=>'<div class="step">'+m.l+'</div><div class="col" id="m'+mi+'">'+m.c.map((c,ci)=>'<button data-m="'+mi+'" data-c="'+ci+'">'+c.t+'</button>').join("")+'</div>').join("");
+  document.querySelectorAll("#steps button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const mi=Number(b.dataset.m),ch=t.moves[mi].c[Number(b.dataset.c)];
+    document.querySelectorAll("#m"+mi+" button").forEach(x=>x.classList.remove("right","wrong"));
+    b.classList.add(ch.ok?"right":"wrong");if(ch.ok)picked[mi]=ch.t;
+    $("p1Msg").textContent=(ch.ok?"Great choice! ":"Try again: ")+ch.w;$("p1Msg").className="msg "+(ch.ok?"ok":"bad");upd();
+  }));upd();
+}
+function r2(){
+  const h=HOOKS[hi];$("p2Prog").textContent=(hi+1)+" / "+HOOKS.length;$("hText").textContent=h.t;$("p2Msg").textContent="";$("p2Msg").className="msg";
+  $("hChoices").innerHTML=LABELS.map(l=>'<button data-l="'+l+'">'+l+'</button>').join("");
+  document.querySelectorAll("#hChoices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=b.dataset.l===h.a;
+    b.classList.add(ok?"right":"wrong");$("p2Msg").textContent=(ok?"Spot on! "+h.w:"Look closely at what makes this opening strong or cliched.");$("p2Msg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+$("nextT").addEventListener("click",()=>{engage();ti=(ti+1)%TOPICS.length;r1();});
+$("nextH").addEventListener("click",()=>{engage();hi=(hi+1)%HOOKS.length;r2();});
+r1();r2();
+</script>
+</body>
+</html>

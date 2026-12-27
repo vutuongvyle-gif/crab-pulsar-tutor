@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohesion &amp; Transitions Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.box{background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:1.03rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:7px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.93rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.prog{font-size:.82rem;color:var(--mut);font-weight:700}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Cohesion &amp; Transitions Lab</h1>
+<p class="intro">Part 1: pick the exact transition word that matches the logical link (Oxford P2, pp. 254-256). Part 2: smooth out choppy sentences with variety and clear pronoun links.</p>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2>Part 1. Match the Logical Link</h2><span class="prog" id="p1Prog"></span></div>
+ <div class="box" id="p1Q"></div>
+ <div class="row" id="p1C"></div>
+ <div class="msg" id="p1Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextP1">Next sentence</button></div>
+</section>
+
+<section class="card">
+ <div class="row" style="justify-content:space-between"><h2>Part 2. Fix Choppy Drafts (Sentence Variety)</h2><span class="prog" id="p2Prog"></span></div>
+ <div class="box" id="p2Q"></div>
+ <div class="col" id="p2C"></div>
+ <div class="msg" id="p2Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:8px"><button class="primary" id="nextP2">Next draft</button></div>
+</section>
+</div>
+<script>
+const P1=[
+ {q:'The wind gusts hit 80 km/h on the harbour. ___, the ferry operator cancelled the 4 pm sailing.',
+  c:["Consequently,","However,","For example,","Meanwhile,"],a:0,w:"'Consequently,' signals cause -> effect (wind caused the cancellation)."},
+ {q:'Mars has a thin carbon-dioxide atmosphere. ___, Earth has a thick, oxygen-rich atmosphere shielded by a magnetic field.',
+  c:["In contrast,","Therefore,","Furthermore,","As a result,"],a:0,w:"'In contrast,' highlights a sharp difference between Mars and Earth."},
+ {q:'Walking to school boosts morning energy. ___, it cuts down traffic congestion outside the school gate.',
+  c:["Furthermore,","Nevertheless,","Instead,","Otherwise,"],a:0,w:"'Furthermore,' adds a second supporting point in the same direction."},
+ {q:'The solar storm was rated G5 Extreme. ___, New Zealand\'s power grid stayed online thanks to Transpower\'s preparation.',
+  c:["Nevertheless,","Therefore,","For instance,","Similarly,"],a:0,w:"'Nevertheless,' introduces a surprising result that contrasts with the first sentence."},
+ {q:'Several native birds have recovered on Tiritiri Matangi Island — ___, the takahē and the saddleback.',
+  c:["for instance","however","consequently","meanwhile"],a:0,w:"'for instance' introduces concrete examples of native birds."}
+];
+const P2=[
+ {q:'Choppy draft: "We reached the summit. We saw the crater. We took photos. We ate lunch."',
+  c:[
+   "After reaching the summit, we admired the crater, snapped photos, and shared lunch.",
+   "We reached the summit and we saw the crater and we took photos and we ate lunch.",
+   "Reaching the summit. Seeing the crater. Taking photos. Eating lunch.",
+   "However, we reached the summit. Therefore, we saw the crater. Furthermore, we ate lunch."
+  ],a:0,w:"Starts with a subordinate phrase and combines the remaining actions cleanly — no 'and...and' pileup or overused transitions."},
+ {q:'Choppy draft: "The robot sensor failed. The robot stopped moving. The team checked the robot\'s battery."',
+  c:[
+   "When the sensor failed, the robot stopped moving, so the team immediately checked its battery.",
+   "The robot sensor failed, however the robot stopped moving, therefore the team checked it.",
+   "The robot sensor failed. The robot stopped. The battery was checked by the robot team.",
+   "Sensor failed, robot stopped, battery checked."
+  ],a:0,w:"Links cause and result with 'When' and 'so', and replaces repeated 'the robot\'s' with clear pronoun 'its'."},
+ {q:'Overstuffed transitions: "First, pack water. Second, pack a map. Third, pack a raincoat. Fourth, tell someone your route."',
+  c:[
+   "Before setting out, pack water, a map, and a raincoat — and always tell someone your route.",
+   "First, pack water. Furthermore, pack a map. However, pack a raincoat. Consequently, tell someone.",
+   "Pack water, pack a map, pack a raincoat, tell someone.",
+   "In addition, pack water. Moreover, pack a map. Also, pack a raincoat."
+  ],a:0,w:"Avoids mechanical 'First/Second/Third/Fourth' repetition by grouping related items into one smooth sentence."}
+];
+const $=id=>document.getElementById(id);
+let i1=0,i2=0,n=0,sent=false;
+function engage(){n++;if(n>=5&&!sent){sent=true;try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}}}
+function r1(){
+  const q=P1[i1];$("p1Prog").textContent=(i1+1)+" / "+P1.length;$("p1Q").textContent=q.q;$("p1Msg").textContent="";$("p1Msg").className="msg";
+  $("p1C").innerHTML=q.c.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join("");
+  document.querySelectorAll("#p1C button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=Number(b.dataset.i)===q.a;
+    b.classList.add(ok?"right":"wrong");$("p1Msg").textContent=(ok?"Smooth link! "+q.w:"Check the logical relationship: addition, contrast, example, or cause/effect?");$("p1Msg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+function r2(){
+  const q=P2[i2];$("p2Prog").textContent=(i2+1)+" / "+P2.length;$("p2Q").textContent=q.q;$("p2Msg").textContent="";$("p2Msg").className="msg";
+  $("p2C").innerHTML=q.c.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join("");
+  document.querySelectorAll("#p2C button").forEach(b=>b.addEventListener("click",()=>{
+    engage();const ok=Number(b.dataset.i)===q.a;
+    b.classList.add(ok?"right":"wrong");$("p2Msg").textContent=(ok?"Much smoother! "+q.w:"Watch for comma splices, fragments, or overused transitions.");$("p2Msg").className="msg "+(ok?"ok":"bad");
+  }));
+}
+$("nextP1").addEventListener("click",()=>{engage();i1=(i1+1)%P1.length;r1();});
+$("nextP2").addEventListener("click",()=>{engage();i2=(i2+1)%P2.length;r2();});
+r1();r2();
+</script>
+</body>
+</html>
