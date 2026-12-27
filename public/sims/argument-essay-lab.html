@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Argument Essay Blueprint Lab</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.primary { background: var(--ok); color: #052e16; border-color: var(--ok); text-align: center; }
+  .slot { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #0f172a; }
+  .slot-title { font-weight: 700; color: var(--accent); margin-bottom: 6px; font-size: 0.95rem; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice { width: 100%; font-weight: 500; }
+  .choice.selected { border-color: var(--accent); background: #0c4a6e; color: #e0f2fe; }
+  .choice.good { border-color: var(--ok); background: #14532d; color: #dcfce7; }
+  .choice.bad { border-color: var(--bad); background: #7f1d1d; color: #fee2e2; }
+  .meter { height: 12px; background: #0f172a; border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+  .meter-fill { height: 100%; background: var(--ok); transition: width 0.25s; }
+  .feedback { padding: 12px; border-radius: 8px; background: #0f172a; border-left: 4px solid var(--accent); margin-top: 10px; font-size: 0.94rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Argument Essay Blueprint Lab</h1>
+    <span id="status" class="badge">Actions: 0 / 5</span>
+  </header>
+
+  <div class="card">
+    <div style="color:var(--muted); font-size:0.9rem; margin-bottom:10px;">
+      Pick a topic, then select the strongest sentence for each part of the argument (Claim, Evidence, Counterargument, Rebuttal) and click <strong>Evaluate Argument</strong>.
+    </div>
+    <div class="tabs" id="topicTabs"></div>
+    <div id="slots"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+      <button class="primary" id="evalBtn">Evaluate Argument</button>
+      <button id="resetBtn">Reset Choices</button>
+    </div>
+    <div class="meter"><div class="meter-fill" id="meterFill" style="width:0%"></div></div>
+    <div id="feedback" class="feedback" hidden></div>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  {
+    name: "Topic 1: School Uniforms",
+    parts: [
+      {
+        title: "1. Debatable Claim (Thesis)",
+        options: [
+          { t: "Some schools in New Zealand have uniforms and others do not.", ok: false, why: "That is a neutral fact, not a debatable claim." },
+          { t: "Secondary schools should keep affordable uniforms because they reduce peer pressure and save families time each morning.", ok: true, why: "Clear, debatable position with two previewed reasons." },
+          { t: "Uniforms are bad and everyone hates them.", ok: false, why: "Too vague and uses an unsupported exaggeration ('everyone')." }
+        ]
+      },
+      {
+        title: "2. Specific Evidence",
+        options: [
+          { t: "My cousin said uniforms are fine.", ok: false, why: "A single casual opinion is weak evidence." },
+          { t: "A 2023 survey of 400 Year 7–8 students found 68% reported less clothing-based teasing at uniform schools.", ok: true, why: "Concrete, measurable data directly supporting the claim." },
+          { t: "Clothes come in many colours and sizes.", ok: false, why: "Irrelevant fact that does not prove the reason." }
+        ]
+      },
+      {
+        title: "3. Fair Counterargument",
+        options: [
+          { t: "Critics argue that uniforms limit students' self-expression and can be expensive for large families.", ok: true, why: "Fairly states the strongest opposing concern using neutral attribution." },
+          { t: "People who dislike uniforms just want to break school rules.", ok: false, why: "Unfair straw-man attack instead of addressing the real objection." },
+          { t: "Uniforms are usually navy blue or grey.", ok: false, why: "This is not an opposing argument at all." }
+        ]
+      },
+      {
+        title: "4. Logical Rebuttal",
+        options: [
+          { t: "Therefore, critics are totally wrong.", ok: false, why: "Dismisses the objection without answering it." },
+          { t: "However, schools can offer second-hand uniform swaps to cut costs while letting students express individuality through clubs, writing, and art.", ok: true, why: "Directly answers both cost and self-expression with practical solutions." },
+          { t: "Also, school lunches should be healthier.", ok: false, why: "Switches to an unrelated topic." }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Topic 2: Later School Start Times",
+    parts: [
+      {
+        title: "1. Debatable Claim (Thesis)",
+        options: [
+          { t: "Intermediate schools should start at 9:15 am instead of 8:30 am because extra sleep improves memory and reduces tardiness.", ok: true, why: "Specific, arguable claim with clear reasons." },
+          { t: "Most schools currently start around 8:30 am.", ok: false, why: "Fact only — takes no position." },
+          { t: "Waking up early is annoying.", ok: false, why: "Personal complaint rather than a formal thesis." }
+        ]
+      },
+      {
+        title: "2. Specific Evidence",
+        options: [
+          { t: "Sleep researchers report that when Seattle schools shifted start times 55 minutes later, students gained 34 minutes of sleep and grades rose by 4.5%.", ok: true, why: "Real study with specific figures tied to the claim." },
+          { t: "Everyone loves sleeping in on Sundays.", ok: false, why: "Generalisation without evidence." },
+          { t: "Beds have pillows and blankets.", ok: false, why: "Off-topic." }
+        ]
+      },
+      {
+        title: "3. Fair Counterargument",
+        options: [
+          { t: "Opponents worry that a later finish could clash with after-school sports and parents' work schedules.", ok: true, why: "Acknowledges a genuine logistical concern fairly." },
+          { t: "Only lazy people argue against later starts.", ok: false, why: "Insulting the other side weakens credibility." },
+          { t: "Buses run on roads every morning.", ok: false, why: "Not an opposing argument." }
+        ]
+      },
+      {
+        title: "4. Logical Rebuttal",
+        options: [
+          { t: "Even so, sports practices can shift by 30 minutes and schools can open supervised library study from 8:15 am for families needing early drop-off.", ok: true, why: "Solves the exact objection raised in the counterargument." },
+          { t: "Parents can figure it out themselves.", ok: false, why: "Dismissive and unpersuasive." },
+          { t: "Sleep is important for cats too.", ok: false, why: "Irrelevant." }
+        ]
+      }
+    ]
+  }
+];
+
+let tIdx = 0;
+let picks = [-1, -1, -1, -1];
+let evaluated = false;
+let actions = 0;
+let engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = "Lab Engaged (" + actions + " actions)";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = "Actions: " + actions + " / 5";
+  }
+}
+
+function render() {
+  const tabs = document.getElementById("topicTabs");
+  tabs.innerHTML = "";
+  TOPICS.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.textContent = t.name;
+    if (i === tIdx) b.classList.add("active");
+    b.addEventListener("click", () => {
+      tIdx = i; picks = [-1, -1, -1, -1]; evaluated = false; bump();
+      document.getElementById("feedback").hidden = true;
+      document.getElementById("meterFill").style.width = "0%";
+      render();
+    });
+    tabs.appendChild(b);
+  });
+
+  const slots = document.getElementById("slots");
+  slots.innerHTML = "";
+  TOPICS[tIdx].parts.forEach((part, pIdx) => {
+    const div = document.createElement("div");
+    div.className = "slot";
+    const h = document.createElement("div");
+    h.className = "slot-title";
+    h.textContent = part.title;
+    div.appendChild(h);
+    const ch = document.createElement("div");
+    ch.className = "choices";
+    part.options.forEach((opt, oIdx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      if (picks[pIdx] === oIdx) b.classList.add("selected");
+      if (evaluated && picks[pIdx] === oIdx) {
+        b.classList.add(opt.ok ? "good" : "bad");
+      }
+      b.textContent = opt.t;
+      b.addEventListener("click", () => {
+        picks[pIdx] = oIdx;
+        evaluated = false;
+        bump();
+        render();
+      });
+      ch.appendChild(b);
+    });
+    div.appendChild(ch);
+    slots.appendChild(div);
+  });
+}
+
+document.getElementById("evalBtn").addEventListener("click", () => {
+  evaluated = true;
+  bump();
+  const parts = TOPICS[tIdx].parts;
+  let score = 0;
+  const notes = [];
+  parts.forEach((p, i) => {
+    if (picks[i] < 0) {
+      notes.push(p.title + ": not selected yet.");
+    } else {
+      const opt = p.options[picks[i]];
+      if (opt.ok) score++;
+      notes.push(p.title + ": " + (opt.ok ? "Strong — " : "Weak — ") + opt.why);
+    }
+  });
+  document.getElementById("meterFill").style.width = (score * 25) + "%";
+  const fb = document.getElementById("feedback");
+  fb.hidden = false;
+  fb.innerHTML = "<strong>Argument Strength: " + score + " / 4</strong><br>" + notes.join("<br>");
+  render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  picks = [-1, -1, -1, -1]; evaluated = false; bump();
+  document.getElementById("feedback").hidden = true;
+  document.getElementById("meterFill").style.width = "0%";
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

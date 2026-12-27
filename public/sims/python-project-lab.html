@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Python Mini-Project Synthesis Lab</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.2rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  pre { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 0.9rem; margin: 0; }
+  .line { display: block; padding: 2px 6px; border-radius: 4px; }
+  .line.hl { background: #0c4a6e; color: #e0f2fe; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.92rem; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--ok); color: #052e16; border-color: var(--ok); }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  input[type="range"] { width: 100%; min-height: 36px; }
+  .out { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.9rem; min-height: 120px; white-space: pre-wrap; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 10px; background: #0f172a; border-radius: 6px; margin-bottom: 6px; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;"></div>
+    <div class="row">
+      <label style="font-weight:700;" id="passLabel"></label>
+      <strong id="passVal" style="color:var(--accent);"></strong>
+    </div>
+    <input type="range" id="passSlider" min="40" max="90" step="10" value="60" />
+
+    <div class="row" style="margin-top:8px;">
+      <span style="font-weight:700;" id="setLabel"></span>
+      <button id="setA" class="active"></button>
+      <button id="setB"></button>
+      <button id="setC"></button>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="stepBtn"></button>
+      <button id="runAllBtn"></button>
+      <button id="resetBtn"></button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:8px;" id="codeHdr"></div>
+      <pre id="codeBox"></pre>
+    </div>
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:8px;" id="stateHdr"></div>
+      <div id="vars"></div>
+      <div style="font-weight:700; margin:10px 0 6px;" id="outHdr"></div>
+      <div class="out" id="consoleOut"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const VI = params.get("lang") === "vi";
+
+const T = VI ? {
+  title: "Phòng thí nghiệm Dự án nhỏ Python (Biến + Vòng lặp + Điều kiện + Hàm)",
+  intro: "Điều chỉnh điểm đạt (pass_mark), chọn bộ điểm kiểm tra, rồi bấm 'Chạy từng bước' hoặc 'Chạy toàn bộ' để theo dõi hàm, vòng lặp for và lệnh if/else phối hợp với nhau.",
+  passLabel: "Ngưỡng điểm đạt (pass_mark):",
+  setLabel: "Bộ điểm đầu vào:",
+  setA: "Bộ A [85, 50, 92, 60]",
+  setB: "Bộ B [40, 55, 70, 80]",
+  setC: "Bộ C [95, 88, 76, 62]",
+  step: "Chạy từng bước →",
+  runAll: "Chạy toàn bộ",
+  reset: "Đặt lại",
+  codeHdr: "Mã nguồn Python (Mini-Project)",
+  stateHdr: "Biến đang hoạt động (Trace)",
+  outHdr: "Kết quả in ra (Output)",
+  actions: "Thao tác",
+  engaged: "Đã hoàn thành thí nghiệm",
+  doneMsg: "Hoàn thành vòng lặp! Đã trả về tổng số bài đạt."
+} : {
+  title: "Python Mini-Project Lab (Variables + Loops + Conditionals + Functions)",
+  intro: "Adjust the pass_mark threshold, switch test score lists, and click 'Step' or 'Run All' to trace how variables, a for loop, if/else conditionals, and a function work together.",
+  passLabel: "Pass threshold (pass_mark):",
+  setLabel: "Input score list:",
+  setA: "Set A [85, 50, 92, 60]",
+  setB: "Set B [40, 55, 70, 80]",
+  setC: "Set C [95, 88, 76, 62]",
+  step: "Step Next →",
+  runAll: "Run All",
+  reset: "Reset",
+  codeHdr: "Python Mini-Project Code",
+  stateHdr: "Live Variable Trace",
+  outHdr: "Program Output",
+  actions: "Actions",
+  engaged: "Lab Engaged",
+  doneMsg: "Loop finished! Function returned the pass count."
+};
+
+const SETS = {
+  A: [85, 50, 92, 60],
+  B: [40, 55, 70, 80],
+  C: [95, 88, 76, 62]
+};
+
+let currentSet = "A";
+let passMark = 60;
+let stepIdx = -1;
+let passed = 0;
+let total = 0;
+let logs = [];
+let hlLine = -1;
+let actions = 0;
+let engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function getLines() {
+  const arr = JSON.stringify(SETS[currentSet]);
+  return [
+    "def grade_scores(scores, pass_mark):",
+    "    passed = 0",
+    "    total = 0",
+    "    for s in scores:",
+    "        total += s",
+    "        if s >= pass_mark:",
+    "            passed += 1",
+    "            print(f'Score {s}: PASS')",
+    "        else:",
+    "            print(f'Score {s}: RETRY')",
+    "    avg = total / len(scores)",
+    "    print(f'Avg: {avg:.1f}, Passed: {passed}/{len(scores)}')",
+    "    return passed",
+    "",
+    "grade_scores(" + arr + ", " + passMark + ")"
+  ];
+}
+
+function resetRun() {
+  stepIdx = -1;
+  passed = 0;
+  total = 0;
+  logs = [];
+  hlLine = -1;
+  render();
+}
+
+function stepOne() {
+  const scores = SETS[currentSet];
+  if (stepIdx < scores.length - 1) {
+    stepIdx++;
+    const s = scores[stepIdx];
+    total += s;
+    if (s >= passMark) {
+      passed++;
+      hlLine = 7;
+      logs.push("Score " + s + ": PASS");
+    } else {
+      hlLine = 9;
+      logs.push("Score " + s + ": RETRY");
+    }
+  } else if (stepIdx === scores.length - 1) {
+    stepIdx++;
+    const avg = (total / scores.length).toFixed(1);
+    hlLine = 11;
+    logs.push("Avg: " + avg + ", Passed: " + passed + "/" + scores.length);
+    logs.push("# " + T.doneMsg);
+  }
+  render();
+}
+
+function runAll() {
+  resetRun();
+  const scores = SETS[currentSet];
+  for (let i = 0; i <= scores.length; i++) stepOne();
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("passLabel").textContent = T.passLabel;
+  document.getElementById("passVal").textContent = passMark;
+  document.getElementById("setLabel").textContent = T.setLabel;
+  document.getElementById("setA").textContent = T.setA;
+  document.getElementById("setB").textContent = T.setB;
+  document.getElementById("setC").textContent = T.setC;
+  document.getElementById("stepBtn").textContent = T.step;
+  document.getElementById("runAllBtn").textContent = T.runAll;
+  document.getElementById("resetBtn").textContent = T.reset;
+  document.getElementById("codeHdr").textContent = T.codeHdr;
+  document.getElementById("stateHdr").textContent = T.stateHdr;
+  document.getElementById("outHdr").textContent = T.outHdr;
+
+  ["A", "B", "C"].forEach(k => {
+    document.getElementById("set" + k).classList.toggle("active", currentSet === k);
+  });
+
+  const codeBox = document.getElementById("codeBox");
+  codeBox.innerHTML = getLines().map((l, i) =>
+    '<span class="line ' + (i === hlLine ? 'hl' : '') + '">' + String(i + 1).padStart(2, " ") + " | " + l.replace(/</g, "&lt;") + "</span>"
+  ).join("");
+
+  const scores = SETS[currentSet];
+  const curS = (stepIdx >= 0 && stepIdx < scores.length) ? scores[stepIdx] : "-";
+  document.getElementById("vars").innerHTML =
+    '<div class="kv"><span>pass_mark</span><span>' + passMark + '</span></div>' +
+    '<div class="kv"><span>current s</span><span>' + curS + '</span></div>' +
+    '<div class="kv"><span>total</span><span>' + total + '</span></div>' +
+    '<div class="kv"><span>passed</span><span>' + passed + '</span></div>';
+
+  document.getElementById("consoleOut").textContent = logs.join("\n") || (VI ? "(Chưa chạy)" : "(Not run yet)");
+}
+
+document.getElementById("passSlider").addEventListener("change", (e) => {
+  passMark = Number(e.target.value);
+  bump();
+  resetRun();
+});
+document.getElementById("passSlider").addEventListener("input", (e) => {
+  passMark = Number(e.target.value);
+  document.getElementById("passVal").textContent = passMark;
+});
+
+["A", "B", "C"].forEach(k => {
+  document.getElementById("set" + k).addEventListener("click", () => {
+    currentSet = k;
+    bump();
+    resetRun();
+  });
+});
+
+document.getElementById("stepBtn").addEventListener("click", () => { bump(); stepOne(); });
+document.getElementById("runAllBtn").addEventListener("click", () => { bump(); runAll(); });
+document.getElementById("resetBtn").addEventListener("click", () => { bump(); resetRun(); });
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

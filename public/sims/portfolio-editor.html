@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio Polishing &amp; Editing Desk</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.55; }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .draft { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 1.02rem; margin-bottom: 12px; }
+  .fix-chip {
+    display: inline-block; padding: 2px 6px; border-radius: 6px; font-weight: 700;
+    background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444;
+  }
+  .fix-chip.fixed { background: #14532d; color: #bbf7d0; border-color: #22c55e; }
+  .pass-list { display: flex; flex-direction: column; gap: 10px; }
+  .pass-row { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .pass-title { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: #1e293b; color: var(--text);
+    font-size: 0.92rem; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.ok { background: #14532d; border-color: var(--ok); color: #dcfce7; }
+  button.bad { background: #7f1d1d; border-color: var(--bad); color: #fee2e2; }
+  .note { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Portfolio Polishing &amp; Editing Desk</h1>
+    <span id="status" class="badge">Actions: 0 / 5</span>
+  </header>
+
+  <div class="card">
+    <div style="font-weight:700; margin-bottom:8px;">Live Draft Paragraph (watch each red issue turn green as you polish it):</div>
+    <div class="draft" id="draft"></div>
+    <div style="font-size:0.9rem; color:var(--muted);" id="scoreLine">Polished 0 / 5 issues</div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700; margin-bottom:10px;">Five-Pass Editing Checklist</div>
+    <div class="pass-list" id="passes"></div>
+  </div>
+</div>
+
+<script>
+const ISSUES = [
+  {
+    id: "tense",
+    pass: "Pass 1 — Verb Tense Consistency",
+    bad: "walks into the lab",
+    good: "walked into the lab",
+    options: [
+      { text: "Keep 'walks into the lab'", ok: false, note: "The surrounding verbs ('opened', 'checked') are past tense, so present-tense 'walks' creates a tense shift." },
+      { text: "Change to 'walked into the lab'", ok: true, note: "Matches the past-tense narrative consistently." }
+    ]
+  },
+  {
+    id: "pronoun",
+    pass: "Pass 2 — Pronoun-Antecedent Agreement",
+    bad: "their notebook",
+    good: "his or her notebook",
+    options: [
+      { text: "Change 'Each student ... their' to 'Each student ... his or her' (or make subject plural: 'All students ... their')", ok: true, note: "'Each student' is singular in formal academic writing, so matching singular or plural keeps agreement crisp." },
+      { text: "Change to 'its notebook'", ok: false, note: "'its' refers to objects or animals, not students." }
+    ]
+  },
+  {
+    id: "parallel",
+    pass: "Pass 3 — Parallel Structure",
+    bad: "measuring temperature, recording data, and to draw graphs",
+    good: "measuring temperature, recording data, and drawing graphs",
+    options: [
+      { text: "Change to 'measuring temperature, recording data, and drawing graphs'", ok: true, note: "All three items now share the '-ing' gerund form." },
+      { text: "Change to 'to measure temperature, recording data, and draw graphs'", ok: false, note: "Still mixes three different verb forms." }
+    ]
+  },
+  {
+    id: "caps",
+    pass: "Pass 4 — Capitalisation & Proper Nouns",
+    bad: "in wellington during winter",
+    good: "in Wellington during winter",
+    options: [
+      { text: "Change to 'in Wellington during winter'", ok: true, note: "Capitalise the proper city name (Wellington), but keep the season (winter) lowercase." },
+      { text: "Change to 'in Wellington during Winter'", ok: false, note: "Seasons like winter stay lowercase." }
+    ]
+  },
+  {
+    id: "concise",
+    pass: "Pass 5 — Cut Wordiness & Fix Punctuation",
+    bad: "The results were really very surprising, we shared them immediately.",
+    good: "The results were astonishing; we shared them immediately.",
+    options: [
+      { text: "Replace with 'The results were astonishing; we shared them immediately.'", ok: true, note: "Replaces weak intensifiers ('really very') with a stronger adjective and fixes the comma splice with a semicolon." },
+      { text: "Keep 'really very surprising, we shared them'", ok: false, note: "Leaves both wordy filler and a comma splice." }
+    ]
+  }
+];
+
+const fixed = {};
+const notes = {};
+let actions = 0;
+let engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = "Lab Engaged (" + actions + " actions)";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = "Actions: " + actions + " / 5";
+  }
+}
+
+function chip(id) {
+  const item = ISSUES.find(x => x.id === id);
+  const ok = !!fixed[id];
+  return '<span class="fix-chip ' + (ok ? 'fixed' : '') + '">' + (ok ? item.good : item.bad) + '</span>';
+}
+
+function render() {
+  document.getElementById("draft").innerHTML =
+    "Yesterday morning, Maya opened the door and " + chip("tense") + ". " +
+    "Each student checked " + chip("pronoun") + " before " + chip("parallel") + " for our weather project " + chip("caps") + ". " +
+    chip("concise");
+
+  const doneCount = Object.values(fixed).filter(Boolean).length;
+  document.getElementById("scoreLine").textContent = "Polished " + doneCount + " / " + ISSUES.length + " issues" + (doneCount === ISSUES.length ? " — Ready for portfolio submission!" : "");
+
+  const list = document.getElementById("passes");
+  list.innerHTML = "";
+  ISSUES.forEach(issue => {
+    const row = document.createElement("div");
+    row.className = "pass-row";
+    const title = document.createElement("div");
+    title.className = "pass-title";
+    title.textContent = issue.pass;
+    row.appendChild(title);
+    const btns = document.createElement("div");
+    btns.className = "btns";
+    issue.options.forEach(opt => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = opt.text;
+      if (fixed[issue.id] && opt.ok) b.classList.add("ok");
+      if (notes[issue.id] === opt.note && !opt.ok) b.classList.add("bad");
+      b.addEventListener("click", () => {
+        bump();
+        if (opt.ok) fixed[issue.id] = true;
+        notes[issue.id] = opt.note;
+        render();
+      });
+      btns.appendChild(b);
+    });
+    row.appendChild(btns);
+    if (notes[issue.id]) {
+      const n = document.createElement("div");
+      n.className = "note";
+      n.textContent = notes[issue.id];
+      row.appendChild(n);
+    }
+    list.appendChild(row);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

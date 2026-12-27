@@ -1,0 +1,797 @@
+import type { Lesson } from "@/types/curriculum";
+
+type UpgradedEnglishFields = Pick<
+  Lesson,
+  | "learningIntentions"
+  | "video"
+  | "visualModel"
+  | "virtualLab"
+  | "requireSimulator"
+  | "conceptCheck"
+  | "practice"
+  | "teacherResources"
+>;
+
+export const W9_MON_ENGLISH: UpgradedEnglishFields = {
+  learningIntentions: [
+    "Distinguish common nouns (general names) from proper nouns (specific names of people, places, days, months, holidays, and languages).",
+    "Apply capitalisation rules accurately to titles before names, book titles, compass regions vs directions, and the pronoun I.",
+    "Avoid over-capitalising common nouns, seasons (spring, summer, autumn, winter), and general school subjects.",
+  ],
+  video: {
+    title: "Common and proper nouns | The parts of speech | Grammar | Khan Academy",
+    videoUrlEn: "bGz1acC3Wew",
+    videoUrlVi: "",
+    durationMinutes: 4,
+  },
+  visualModel: {
+    description:
+      "Capitalisation separates specific names (proper nouns) from general categories (common nouns). Compare 'a tall mountain' (common) with 'Mount Kilimanjaro' (proper), 'drive south' (direction) with 'the South Island' (region), and 'a prime minister' (common title) with 'Prime Minister Luxon' (title before a name). Days, months, holidays, languages, and the pronoun I are always capitalised; seasons (summer, winter) and general school subjects (science, maths) stay lowercase.",
+    glossary: [
+      { en: "proper noun", vi: "", note: "the specific name of a person, place, organisation, day, month, holiday, or language — always capitalised" },
+      { en: "common noun", vi: "", note: "a general name for a person, place, or thing (river, school, doctor) — lowercase unless starting a sentence" },
+      { en: "title case", vi: "", note: "capitalising the first word and major words of a book or article title while keeping short inner words (of, the, in) lowercase" },
+      { en: "compass region vs direction", vi: "", note: "capitalise a named geographic region (South Island), but lowercase a travel direction (head south)" },
+    ],
+  },
+  virtualLab: {
+    src: "/sims/capitalisation-lab.html",
+    missions: [
+      {
+        id: "w9-mon-sim-1",
+        task: "Fix Case 1 (Places & Seasons): capitalise the specific river and month while keeping the season lowercase.",
+        expected: "Last, Waikato River, and January are capitalised; summer stays lowercase.",
+      },
+      {
+        id: "w9-mon-sim-2",
+        task: "Fix Case 2 (Titles & Pronoun I): capitalise the title directly before a name, but leave the standalone job title lowercase.",
+        expected: "On, Tuesday, Principal Patel, and I are capitalised; professor stays lowercase.",
+      },
+      {
+        id: "w9-mon-sim-3",
+        task: "Fix Case 4 (Compass vs Region): distinguish 'drove south' from 'the South Island'.",
+        expected: "south (direction) is lowercase; Wellington and South Island are capitalised; winter is lowercase.",
+      },
+    ],
+    extensions: [],
+  },
+  requireSimulator: true,
+  conceptCheck: {
+    multipleChoice: [
+      {
+        id: "w9-mon-cap-mc-1",
+        prompt: "In the Khan Academy video, why is 'Kilimanjaro' capitalised while 'mountain' in 'Kilimanjaro is my favorite mountain' is lowercase?",
+        options: [
+          "Kilimanjaro is a specific proper noun, whereas mountain is a general common noun.",
+          "Kilimanjaro is longer than mountain.",
+          "Nouns at the end of a sentence are always lowercase.",
+          "Mountain is an adjective, not a noun.",
+        ],
+        correctIndex: 0,
+        explanation: "Proper nouns name one specific thing (Kilimanjaro) and take a capital letter; common nouns name a general category (mountain) and stay lowercase.",
+        hint: "Ask: is the word naming one specific landmark or any landmark of that type?",
+        teacherNote: "Checks the core distinction shown in the Khan Academy video.",
+      },
+      {
+        id: "w9-mon-cap-mc-2",
+        prompt: "True or false: Seasons like 'summer' and 'winter' should be capitalised in the middle of a sentence, just like months.",
+        options: [
+          "False — months (January, July) are proper nouns, but seasons (summer, winter) stay lowercase unless starting a sentence.",
+          "True — all calendar words, including seasons, take capital letters.",
+          "True — seasons are capitalised in New Zealand English only.",
+          "False — neither months nor seasons are ever capitalised.",
+        ],
+        correctIndex: 0,
+        explanation: "Months and days of the week are proper nouns (capitalised), whereas seasons are common nouns (lowercase).",
+        hint: "Compare 'in January' with 'in summer'.",
+        teacherNote: "Targets the most frequent Year 7 over-capitalisation mistake.",
+      },
+      {
+        id: "w9-mon-cap-mc-3",
+        prompt: "Which sentence uses capitals correctly for titles and directions?",
+        options: [
+          "We drove south to visit Mayor Chen in Christchurch.",
+          "We drove South to visit mayor Chen in Christchurch.",
+          "We drove south to visit Mayor Chen in christchurch.",
+          "We drove South to visit Mayor Chen in Christchurch.",
+        ],
+        correctIndex: 0,
+        explanation: "'south' is a direction (lowercase), 'Mayor Chen' puts a title directly before a name (capitalised), and 'Christchurch' is a proper city name.",
+        hint: "Check each word: direction, title before a name, and city.",
+        teacherNote: "Assesses combined rule application across direction, title, and place.",
+      },
+    ],
+    openChecks: [
+      {
+        id: "w9-mon-cap-oc-1",
+        question: "A classmate writes: 'In Winter, my brother and i study Science and french at our School.' Name three capitalisation errors and explain the rule for each.",
+        answer: "Winter -> winter (seasons stay lowercase); i -> I (pronoun I is always capitalised); Science/School -> science/school (general subject and common noun); french -> French (languages are proper nouns).",
+        insight: "Spotting both missing capitals (I, French) and unnecessary capitals (winter, science, school) prevents over-capitalisation.",
+        freeText: true,
+      },
+    ],
+    flashcards: [
+      { id: "w9-mon-cap-fc-1", front: "Common vs Proper Noun", back: "Common noun = general category (river, teacher); proper noun = specific name (Waikato River, Ms Patel)." },
+      { id: "w9-mon-cap-fc-2", front: "Days, Months vs Seasons", back: "Capitalise days (Monday) and months (March); keep seasons (autumn, winter) lowercase." },
+      { id: "w9-mon-cap-fc-3", front: "Titles with Names", back: "Capitalise a title directly before a name (Doctor Rao); lowercase when it stands alone (the doctor)." },
+      { id: "w9-mon-cap-fc-4", front: "Languages vs School Subjects", back: "Capitalise languages (English, Māori, Vietnamese); keep general subjects lowercase (maths, science)." },
+    ],
+  },
+  practice: {
+    kind: "textbook",
+    description:
+      "Master proper nouns, titles, seasons, languages, compass words, and book titles with 10 graded questions plus 1 editing rewrite.",
+    items: [
+      {
+        id: "w9-mon-cap-p1",
+        prompt: "Which word in this sentence is a proper noun that MUST be capitalised?\n'My cousin sailed across lake taupo on a wooden boat.'",
+        options: ["Lake Taupo", "Cousin", "Wooden", "Boat"],
+        correctIndex: 0,
+        explanation: "Lake Taupo is the specific name of a lake, so both words are capitalised.",
+        hint: "Look for the specific geographic name.",
+        wrongAnswerNote: "'cousin', 'wooden', and 'boat' are general common words, not specific names.",
+      },
+      {
+        id: "w9-mon-cap-p2",
+        prompt: "Which sentence capitalises days, months, and seasons correctly?",
+        options: [
+          "School starts on Monday in February during late summer.",
+          "School starts on monday in February during late Summer.",
+          "School starts on Monday in february during late Summer.",
+          "School starts on Monday in February during late Summer.",
+        ],
+        correctIndex: 0,
+        explanation: "Capitalise Monday (day) and February (month), but keep summer (season) lowercase.",
+        hint: "Days and months = capital; seasons = lowercase.",
+        wrongAnswerNote: "Watch out for capitalising 'Summer' — seasons are common nouns.",
+      },
+      {
+        id: "w9-mon-cap-p3",
+        prompt: "Which sentence capitalises school subjects and languages correctly?",
+        options: [
+          "This year I take maths, science, English, and Japanese.",
+          "This year I take Maths, Science, English, and Japanese.",
+          "This year I take maths, science, english, and japanese.",
+          "This year I take Maths, science, english, and Japanese.",
+        ],
+        correctIndex: 0,
+        explanation: "Languages (English, Japanese) are always capitalised; general subjects (maths, science) stay lowercase.",
+        hint: "Only language names are proper nouns here.",
+        wrongAnswerNote: "Do not capitalise general school subjects unless they are official numbered course titles.",
+      },
+      {
+        id: "w9-mon-cap-p4",
+        prompt: "Choose the sentence that capitalises the job title correctly.",
+        options: [
+          "We interviewed Captain Reyes, who has been a captain for twelve years.",
+          "We interviewed captain Reyes, who has been a Captain for twelve years.",
+          "We interviewed Captain Reyes, who has been a Captain for twelve years.",
+          "We interviewed captain Reyes, who has been a captain for twelve years.",
+        ],
+        correctIndex: 0,
+        explanation: "Capitalise 'Captain' directly before the name Reyes, and lowercase 'a captain' when used generally.",
+        hint: "Check whether a person's name immediately follows the title.",
+        wrongAnswerNote: "A title after 'a' or 'the' without a name is a common noun.",
+      },
+      {
+        id: "w9-mon-cap-p5",
+        prompt: "Which sentence handles compass words correctly?",
+        options: [
+          "The ferry sailed south from the North Island to Picton.",
+          "The ferry sailed South from the North Island to Picton.",
+          "The ferry sailed south from the north island to Picton.",
+          "The ferry sailed South from the north Island to Picton.",
+        ],
+        correctIndex: 0,
+        explanation: "'sailed south' is a compass direction (lowercase), while 'North Island' is a proper geographic region (capitalised).",
+        hint: "Direction of travel = lowercase; named place = capital.",
+        wrongAnswerNote: "Capitalise compass words only when they are part of a recognised place name.",
+      },
+      {
+        id: "w9-mon-cap-p6",
+        prompt: "Which sentence uses the pronoun 'I' and family titles correctly?",
+        options: [
+          "Yesterday, my mum and I baked a cake for Aunt Mei.",
+          "Yesterday, my Mum and i baked a cake for aunt Mei.",
+          "Yesterday, my mum and i baked a cake for Aunt Mei.",
+          "Yesterday, my Mum and I baked a cake for aunt Mei.",
+        ],
+        correctIndex: 0,
+        explanation: "'my mum' has a possessive before it so 'mum' stays lowercase; 'I' is always capitalised; 'Aunt Mei' puts a title directly before a name.",
+        hint: "When 'my' comes before 'mum', 'mum' acts like a common noun.",
+        wrongAnswerNote: "Always capitalise 'I' and a family title directly before a name (Aunt Mei).",
+      },
+      {
+        id: "w9-mon-cap-p7",
+        prompt: "Which book title is capitalised correctly in title case?",
+        options: [
+          "The Lion, the Witch and the Wardrobe",
+          "The lion, the witch and the wardrobe",
+          "The Lion, The Witch And The Wardrobe",
+          "the Lion, the Witch and the Wardrobe",
+        ],
+        correctIndex: 0,
+        explanation: "Title case capitalises the first word and all major nouns/verbs/adjectives while leaving short inner articles and conjunctions ('the', 'and') lowercase.",
+        hint: "Keep short connecting words inside the title lowercase, except the very first word.",
+        wrongAnswerNote: "Do not capitalise every short article ('the') or conjunction ('and') inside a title.",
+      },
+      {
+        id: "w9-mon-cap-p8",
+        prompt: "Which sentence capitalises a holiday and nationality correctly?",
+        options: [
+          "During Matariki, we watched a Māori astronomy presentation.",
+          "During matariki, we watched a Māori astronomy presentation.",
+          "During Matariki, we watched a māori Astronomy presentation.",
+          "During Matariki, we watched a Māori Astronomy presentation.",
+        ],
+        correctIndex: 0,
+        explanation: "Holidays (Matariki) and nationalities/peoples (Māori) are proper nouns; 'astronomy' is a general subject (lowercase).",
+        hint: "Check the holiday, the cultural name, and the science subject.",
+        wrongAnswerNote: "'astronomy' is a common noun, not a proper noun.",
+      },
+      {
+        id: "w9-mon-cap-p9",
+        prompt: "Find the sentence with ZERO capitalisation errors.",
+        options: [
+          "We visited the Auckland War Memorial Museum before walking to a nearby park.",
+          "We visited the Auckland War Memorial Museum before walking to a nearby Park.",
+          "We visited the auckland war memorial museum before walking to a nearby park.",
+          "We visited the Auckland war memorial museum before walking to a nearby Park.",
+        ],
+        correctIndex: 0,
+        explanation: "The full official name 'Auckland War Memorial Museum' is capitalised, while 'a nearby park' is a general common noun.",
+        hint: "Contrast the named institution with the unnamed park.",
+        wrongAnswerNote: "Only specific named places take capitals; 'a nearby park' stays lowercase.",
+      },
+      {
+        id: "w9-mon-cap-p10",
+        prompt: "Which sentence correctly capitalises a direct quotation?",
+        options: [
+          "The coach shouted, \"Run faster towards the finish line!\"",
+          "The coach shouted, \"run faster towards the finish line!\"",
+          "The Coach shouted, \"Run faster towards the finish line!\"",
+          "The coach shouted, \"Run faster towards the Finish Line!\"",
+        ],
+        correctIndex: 0,
+        explanation: "Capitalise the first word of a full quoted sentence ('Run'), and keep common nouns ('coach', 'finish line') lowercase.",
+        hint: "A complete sentence inside quotation marks starts with a capital letter.",
+        wrongAnswerNote: "'coach' without a name and 'finish line' are common nouns.",
+      },
+      {
+        id: "w9-mon-cap-p11",
+        prompt: "Rewrite this short paragraph with correct capitalisation:\n'in august, uncle tuan and i flew north from auckland to visit the bay of islands. we read the hobbit on the plane and practised our vietnamese.'",
+        multiline: true,
+        placeholder: "Type your corrected paragraph here...",
+      },
+    ],
+  },
+  teacherResources: [
+    {
+      platform: "YouTube · Khan Academy",
+      title: "Common and proper nouns | The parts of speech | Grammar | Khan Academy",
+      url: "https://www.youtube.com/watch?v=bGz1acC3Wew",
+      note: "Checked 2026-12-27 (oEmbed 200). Oxford English Grammar Course: Advanced does not cover basic capitalisation rules (outside textbook scope), so all 10 graded practice items are authored specifically for Year 7 NZ/international English.",
+    },
+  ],
+};
+
+export const W9_TUE_ENGLISH: UpgradedEnglishFields = {
+  learningIntentions: [
+    "Structure an argument essay into Introduction (hook + context + debatable claim), Body Paragraphs (reason + evidence + explanation), Counterargument + Rebuttal, and Conclusion.",
+    "Distinguish a debatable claim from a neutral fact or an unsupported opinion.",
+    "Address an opposing viewpoint fairly with a counterargument and answer it logically with a rebuttal.",
+  ],
+  video: {
+    title: "What is an argument? | Reading | Khan Academy",
+    videoUrlEn: "NXO3KT8bne4",
+    videoUrlVi: "",
+    durationMinutes: 5,
+  },
+  visualModel: {
+    description:
+      "A persuasive argument essay is built like a legal case: (1) a clear, debatable Claim (thesis) at the end of the introduction, (2) Body paragraphs that pair each reason with specific Evidence (facts, studies, or examples) and Reasoning, (3) a Counterargument that fairly states the strongest objection followed by a Rebuttal that answers it with logic, and (4) a Conclusion that restates the claim in fresh words without adding brand-new evidence.",
+    glossary: [
+      { en: "claim (thesis)", vi: "", note: "the writer's debatable main position that the essay sets out to prove" },
+      { en: "evidence", vi: "", note: "facts, statistics, studies, or concrete examples that back up a reason" },
+      { en: "counterargument", vi: "", note: "an opposing point of view acknowledged fairly to show balanced thinking" },
+      { en: "rebuttal", vi: "", note: "the writer's logical response explaining why the main claim still holds despite the counterargument" },
+    ],
+  },
+  virtualLab: {
+    src: "/sims/argument-essay-lab.html",
+    missions: [
+      {
+        id: "w9-tue-sim-1",
+        task: "Build a 4/4 argument for Topic 1 (School Uniforms) and note why the straw-man counterargument fails.",
+        expected: "Select the debatable thesis, 400-student survey evidence, fair cost/expression counterargument, and practical swap/clubs rebuttal.",
+      },
+      {
+        id: "w9-tue-sim-2",
+        task: "Switch to Topic 2 (Later School Start Times) and assemble a 4/4 argument with specific study evidence and a practical rebuttal.",
+        expected: "Select the 9:15 am thesis, Seattle sleep study evidence, sports/work-schedule counterargument, and supervised early-library rebuttal.",
+      },
+    ],
+    extensions: [],
+  },
+  requireSimulator: true,
+  conceptCheck: {
+    multipleChoice: [
+      {
+        id: "w9-tue-arg-mc-1",
+        prompt: "In the Khan Academy video, what should a critical reader look for right after identifying an author's claim?",
+        options: [
+          "Whether the claim is backed up with data, evidence, and sound reasoning — and whether it anticipates objections.",
+          "Whether the author used lots of exclamation marks.",
+          "Whether the essay is at least ten pages long.",
+          "Whether every sentence begins with 'I think'.",
+        ],
+        correctIndex: 0,
+        explanation: "Strong arguments support claims with evidence and logic, and anticipate counterarguments or critiques.",
+        hint: "Think about what turns an opinion into a convincing argument.",
+        teacherNote: "Checks comprehension of the Khan Academy 'What is an argument?' criteria.",
+      },
+      {
+        id: "w9-tue-arg-mc-2",
+        prompt: "True or false: Including a counterargument weakens your essay because it gives the other side space.",
+        options: [
+          "False — acknowledging a fair counterargument and answering it with a rebuttal makes your essay more credible and persuasive.",
+          "True — you should pretend no one disagrees with your claim.",
+          "True — counterarguments belong only in science reports.",
+          "False — you should agree with the counterargument and abandon your thesis.",
+        ],
+        correctIndex: 0,
+        explanation: "Readers trust writers who consider objections fairly and show why their claim still stands.",
+        hint: "What happens if a reader thinks of an objection you never mentioned?",
+        teacherNote: "Addresses the common student fear that mentioning an opposing view hurts their essay.",
+      },
+      {
+        id: "w9-tue-arg-mc-3",
+        prompt: "Which statement is a DEBATABLE claim suitable for an argument essay thesis?",
+        options: [
+          "Schools should ban single-use plastic bottles because refill stations cut waste and save students money.",
+          "Plastic bottles are made from petroleum.",
+          "Many schools have water fountains.",
+          "In 2024, our school had 500 students.",
+        ],
+        correctIndex: 0,
+        explanation: "A claim takes a clear stand ('should ban...') that reasonable people could debate, backed by reasons.",
+        hint: "Could two reasonable people argue 'yes' and 'no' about this sentence?",
+        teacherNote: "Distinguishes debatable claims from factual statements.",
+      },
+    ],
+    openChecks: [
+      {
+        id: "w9-tue-arg-oc-1",
+        question: "Your thesis is: 'Intermediate schools should teach basic cooking to all Year 7 students.' Write one fair counterargument (1 sentence) and one logical rebuttal (1 sentence).",
+        answer: "Counterargument: Critics argue that school timetables are already crowded and kitchen labs can be expensive to run. Rebuttal: However, a six-week rotation using simple, low-cost cold or single-burner recipes teaches lifelong health skills without major equipment costs.",
+        insight: "A strong pair states a real concern fairly and answers that exact concern directly.",
+        freeText: true,
+      },
+    ],
+    flashcards: [
+      { id: "w9-tue-arg-fc-1", front: "Claim (Thesis)", back: "A clear, debatable position that the essay argues for." },
+      { id: "w9-tue-arg-fc-2", front: "Reason + Evidence", back: "A reason explains WHY; evidence gives concrete facts, data, or examples that PROVE it." },
+      { id: "w9-tue-arg-fc-3", front: "Counterargument", back: "A fair summary of the main objection from someone who disagrees." },
+      { id: "w9-tue-arg-fc-4", front: "Rebuttal", back: "Your logical reply showing why your claim remains stronger than the objection." },
+    ],
+  },
+  practice: {
+    kind: "textbook",
+    description:
+      "Practise identifying debatable claims, strong evidence, fair counterarguments, rebuttals, and discourse markers (optional extension: Oxford English Grammar Course: Advanced, Part 2 discourse markers, pp. 262–269).",
+    items: [
+      {
+        id: "w9-tue-arg-p1",
+        prompt: "Which sentence is a strong, debatable thesis statement?",
+        options: [
+          "Cities should invest in protected bike lanes because they lower carbon emissions and make school commutes safer.",
+          "Bicycles have two wheels and pedals.",
+          "I like riding my bike on weekends.",
+          "This essay is about bicycles.",
+        ],
+        correctIndex: 0,
+        explanation: "It states a clear, debatable action ('should invest') and previews two logical reasons.",
+        hint: "Avoid bare facts, personal preferences, or 'This essay is about...'.",
+        wrongAnswerNote: "A thesis must take an arguable stance, not just announce a topic or state an obvious fact.",
+      },
+      {
+        id: "w9-tue-arg-p2",
+        prompt: "Which piece of evidence best supports the reason: 'Reading daily expands vocabulary'?",
+        options: [
+          "A literacy study found that students who read 20 minutes a day encounter over 1.8 million words per year.",
+          "Books are sold in bookstores and online.",
+          "My friend read a comic yesterday.",
+          "Reading is something people do with their eyes.",
+        ],
+        correctIndex: 0,
+        explanation: "Specific research data directly quantifies how daily reading increases word exposure.",
+        hint: "Look for concrete, verifiable data tied to vocabulary.",
+        wrongAnswerNote: "General observations or single casual anecdotes are much weaker than study data.",
+      },
+      {
+        id: "w9-tue-arg-p3",
+        prompt: "Which sentence introduces a counterargument with a fair, academic tone?",
+        options: [
+          "Critics point out that banning smartphones during lunch could make it harder for parents to reach children in an emergency.",
+          "People who want phones at school are completely wrong and irresponsible.",
+          "Smartphones have touchscreens and cameras.",
+          "Everyone agrees phones should be banned.",
+        ],
+        correctIndex: 0,
+        explanation: "It uses neutral attribution ('Critics point out') and states a genuine, reasonable concern.",
+        hint: "A good counterargument respects the opposing side instead of insulting it.",
+        wrongAnswerNote: "Attacking opponents ('irresponsible') or claiming 'everyone agrees' weakens credibility.",
+      },
+      {
+        id: "w9-tue-arg-p4",
+        prompt: "Which rebuttal best answers the counterargument: 'Banning phones during lunch makes parent contact harder in an emergency'?",
+        options: [
+          "However, urgent messages can still reach students quickly through the school office while keeping break times screen-free.",
+          "Therefore, parents should not call their children.",
+          "On the other hand, phones are expensive.",
+          "In conclusion, lunch is thirty minutes long.",
+        ],
+        correctIndex: 0,
+        explanation: "It directly addresses the emergency-contact concern with a workable alternative.",
+        hint: "A rebuttal must answer the exact objection just raised.",
+        wrongAnswerNote: "Changing the subject or dismissing parents' concerns fails to refute the counterargument.",
+      },
+      {
+        id: "w9-tue-arg-p5",
+        prompt: "Which transition word best signals the shift from a counterargument to your rebuttal?",
+        options: ["However,", "For example,", "Similarly,", "Firstly,"],
+        correctIndex: 0,
+        explanation: "'However,' signals contrast and pivots the reader back to your main argument.",
+        hint: "You need a contrast marker, not an addition or example marker.",
+        wrongAnswerNote: "'For example' adds an illustration; 'Similarly' compares; 'Firstly' lists.",
+      },
+      {
+        id: "w9-tue-arg-p6",
+        prompt: "What is the role of 'reasoning' (explanation) inside a body paragraph?",
+        options: [
+          "It explains HOW your evidence proves your reason and links back to the thesis.",
+          "It repeats the exact same statistic twice.",
+          "It introduces an unrelated personal story.",
+          "It lists the bibliography in alphabetical order.",
+        ],
+        correctIndex: 0,
+        explanation: "Evidence does not speak for itself — reasoning connects the facts to your claim.",
+        hint: "Think of the 'E' and 'L' in PEEL.",
+        wrongAnswerNote: "Dropping a quote or number without explaining why it matters leaves the argument incomplete.",
+      },
+      {
+        id: "w9-tue-arg-p7",
+        prompt: "Which of these is a logical flaw (hasty generalisation)?",
+        options: [
+          "Two students forgot their homework, so teenagers clearly do not care about school.",
+          "A national survey of 5,000 students showed 72% prefer project-based assessments.",
+          "Some students struggle with long homework assignments after sports practice.",
+          "Extending library hours by one hour helped 40 students finish assignments.",
+        ],
+        correctIndex: 0,
+        explanation: "Drawing a sweeping conclusion about all teenagers from just two students is a hasty generalisation.",
+        hint: "Look for a huge conclusion built on a tiny sample.",
+        wrongAnswerNote: "Large surveys and carefully qualified claims ('Some students...') avoid over-generalising.",
+      },
+      {
+        id: "w9-tue-arg-p8",
+        prompt: "Where is the most standard place for a counterargument + rebuttal in a 5-paragraph argument essay?",
+        options: [
+          "In the final body paragraph, right before the conclusion.",
+          "As the very first sentence of the introduction, before the hook.",
+          "Hidden inside the reference list.",
+          "After the final sentence of the conclusion.",
+        ],
+        correctIndex: 0,
+        explanation: "Placing the counterargument and rebuttal in the final body paragraph lets you establish your own reasons first, then dismantle the main objection before concluding.",
+        hint: "You want to present your case first, then answer the objection before wrapping up.",
+        wrongAnswerNote: "Never save new counterarguments for after the conclusion.",
+      },
+      {
+        id: "w9-tue-arg-p9",
+        prompt: "Which sentence best fits the CONCLUSION of an argument essay?",
+        options: [
+          "By combining refill stations with reusable bottles, schools can cut plastic waste immediately and model practical environmental leadership.",
+          "Furthermore, a new 2025 study shows aluminium cans take 200 years to break down.",
+          "Have you ever seen a plastic bottle on the beach?",
+          "In this essay I will argue against plastic bottles.",
+        ],
+        correctIndex: 0,
+        explanation: "It synthesises the argument and ends with a forward-looking takeaway without adding brand-new evidence.",
+        hint: "Conclusions synthesise and look ahead; they do not introduce new studies or hooks.",
+        wrongAnswerNote: "Avoid introducing brand-new statistics or opening hooks in the conclusion.",
+      },
+      {
+        id: "w9-tue-arg-p10",
+        prompt: "Which discourse marker best introduces a concession (admitting part of the opposing view is true before countering)?",
+        options: [
+          "Admittedly, solar panels require an upfront investment; nevertheless, they pay for themselves within six years.",
+          "Because solar panels require an upfront investment, they pay for themselves.",
+          "For instance, solar panels require an upfront investment.",
+          "Meanwhile, solar panels require an upfront investment.",
+        ],
+        correctIndex: 0,
+        explanation: "'Admittedly... nevertheless...' concedes a fair point and smoothly pivots to the stronger rebuttal.",
+        hint: "Look for a pair of words meaning 'yes, that part is true' + 'even so'.",
+        wrongAnswerNote: "'Because', 'For instance', and 'Meanwhile' do not express concession + contrast.",
+      },
+      {
+        id: "w9-tue-arg-p11",
+        prompt: "Outline a mini argument essay on the topic: 'Should intermediate schools have a 4-day school week?' Write:\n1. Thesis (claim + 2 reasons)\n2. One piece of evidence or concrete example\n3. One counterargument + rebuttal.",
+        multiline: true,
+        placeholder: "1. Thesis: ...\n2. Evidence: ...\n3. Counterargument & Rebuttal: ...",
+      },
+    ],
+  },
+  teacherResources: [
+    {
+      platform: "YouTube · Khan Academy",
+      title: "What is an argument? | Reading | Khan Academy",
+      url: "https://www.youtube.com/watch?v=NXO3KT8bne4",
+      note: "Checked 2026-12-27 (oEmbed 200). Optional printable extension for stronger writers: Oxford English Grammar Course: Advanced, Part 2 Discourse Markers (Book pp. 262–269 / PDF pp. 274–281).",
+    },
+  ],
+};
+
+export const W9_SAT_ENGLISH: UpgradedEnglishFields = {
+  learningIntentions: [
+    "Separate big-picture revision (structure, clarity, argument flow) from sentence-level editing (grammar, wordiness) and final proofreading (spelling, punctuation, capitalisation).",
+    "Apply a systematic multi-pass editing checklist covering verb tense, pronoun agreement, parallel structure, capitalisation, and punctuation.",
+    "Polish drafts by cutting wordy filler and strengthening vague verbs and adjectives.",
+  ],
+  video: {
+    title: "5 Steps of the Academic Writing Process | Scribbr 🎓",
+    videoUrlEn: "xM7sAD_oEDk",
+    videoUrlVi: "",
+    durationMinutes: 4,
+  },
+  visualModel: {
+    description:
+      "Strong writers never try to fix everything in one read. Polish in three focused stages: (1) Revise for structure, clear claims, and smooth transitions; (2) Edit sentences for verb tense consistency, pronoun clarity, parallel structure, and concise wording; (3) Proofread line by line for spelling, punctuation, and capitalisation consistency. Reading your draft aloud catches awkward rhythm and missing words faster than silent reading.",
+    glossary: [
+      { en: "revising", vi: "", note: "improving big-picture ideas, paragraph order, evidence, and flow" },
+      { en: "editing", vi: "", note: "tightening sentences, fixing grammar (tense, pronouns, parallelism), and cutting wordiness" },
+      { en: "proofreading", vi: "", note: "the final check for typos, spelling consistency, punctuation, and capitalisation" },
+      { en: "wordiness (redundancy)", vi: "", note: "using extra filler words ('really very', 'due to the fact that') when a single precise word is clearer" },
+    ],
+  },
+  virtualLab: {
+    src: "/sims/portfolio-editor.html",
+    missions: [
+      {
+        id: "w9-sat-sim-1",
+        task: "Complete Pass 1 (Verb Tense) and Pass 2 (Pronoun Agreement) on the live draft.",
+        expected: "Change 'walks' -> 'walked' and fix singular pronoun agreement ('Each student ... his or her notebook').",
+      },
+      {
+        id: "w9-sat-sim-2",
+        task: "Complete Pass 3 (Parallel Structure), Pass 4 (Capitalisation), and Pass 5 (Cut Wordiness & Comma Splice) to reach 5/5.",
+        expected: "Match all -ing forms ('drawing graphs'), capitalise Wellington only (keep winter lowercase), and fix the comma splice with a semicolon.",
+      },
+    ],
+    extensions: [],
+  },
+  requireSimulator: true,
+  conceptCheck: {
+    multipleChoice: [
+      {
+        id: "w9-sat-pol-mc-1",
+        prompt: "According to the Scribbr writing-process video, what is the main difference between editing and proofreading?",
+        options: [
+          "Editing improves clarity, conciseness, and grammar; proofreading is the final pass for typos and stylistic consistency (spelling, punctuation, capitalisation).",
+          "Editing only checks spelling; proofreading rewrites the whole essay.",
+          "Editing and proofreading are the exact same step done before outlining.",
+          "Proofreading happens before you write your first draft.",
+        ],
+        correctIndex: 0,
+        explanation: "Editing refines language, grammar, and redundancy; proofreading catches surface typos and consistency errors at the very end.",
+        hint: "Which step comes last and checks typos and spelling consistency?",
+        teacherNote: "Directly checks the Scribbr video's final step ('Editing and proofreading').",
+      },
+      {
+        id: "w9-sat-pol-mc-2",
+        prompt: "True or false: Reading your draft aloud is an effective way to catch missing words, run-on sentences, and clunky transitions.",
+        options: [
+          "True — your ear notices pauses, repetition, and awkward phrasing that your eyes often skim past.",
+          "False — silent skimming is always more accurate.",
+          "False — reading aloud only helps with poetry.",
+          "True — but only if you read as fast as possible.",
+        ],
+        correctIndex: 0,
+        explanation: "Reading aloud forces you to process every word at speaking pace, revealing run-ons and missing words.",
+        hint: "Why do our eyes sometimes skip over a doubled word like 'the the'?",
+        teacherNote: "Reinforces a practical self-editing habit for Year 7 portfolios.",
+      },
+      {
+        id: "w9-sat-pol-mc-3",
+        prompt: "Which revision best eliminates wordiness without losing meaning?\nOriginal: 'Due to the fact that it was raining very heavily, the match was postponed until a later time.'",
+        options: [
+          "Because of heavy rain, the match was postponed.",
+          "Due to the fact that rain fell heavily, the match was postponed until later.",
+          "It was raining very heavily, and the match was postponed until a later time.",
+          "The match was postponed because of the fact that it rained.",
+        ],
+        correctIndex: 0,
+        explanation: "'Due to the fact that' -> 'Because of', and 'postponed' already means 'until a later time'.",
+        hint: "Cut 'due to the fact that' and redundant 'until a later time'.",
+        teacherNote: "Tests conciseness and redundancy removal.",
+      },
+    ],
+    openChecks: [
+      {
+        id: "w9-sat-pol-oc-1",
+        question: "Spot and fix ALL three errors in this portfolio sentence: 'Last friday, Mia packed her bag, grabbed her notebook, and was running to catch the bus, she barely made it.'",
+        answer: "Last Friday, Mia packed her bag, grabbed her notebook, and ran to catch the bus; she barely made it.",
+        insight: "1) friday -> Friday (capitalisation); 2) was running -> ran (parallel verb form with packed/grabbed); 3) bus, she -> bus; she (or 'bus, and she') to fix the comma splice.",
+        freeText: true,
+      },
+    ],
+    flashcards: [
+      { id: "w9-sat-pol-fc-1", front: "Three-Stage Polish", back: "1. Revise (ideas & structure) -> 2. Edit (grammar & conciseness) -> 3. Proofread (typos & consistency)." },
+      { id: "w9-sat-pol-fc-2", front: "Comma Splice", back: "Joining two complete sentences with only a comma. Fix with a full stop, semicolon, or comma + FANBOYS." },
+      { id: "w9-sat-pol-fc-3", front: "Redundancy", back: "Words that repeat meaning already carried by another word (e.g. 'past history', 'revert back', 'postponed until later')." },
+      { id: "w9-sat-pol-fc-4", front: "Stylistic Consistency", back: "Keeping one spelling system (e.g. NZ/UK 'colour, realise') and consistent heading capitalisation throughout a piece." },
+    ],
+  },
+  practice: {
+    kind: "textbook",
+    description:
+      "Cumulative Term 4 editing review across tense consistency, pronouns, parallel structure, punctuation, capitalisation, and conciseness.",
+    items: [
+      {
+        id: "w9-sat-pol-p1",
+        prompt: "Which sentence fixes the tense shift?\nOriginal: 'The rover landed on Mars and immediately begins taking photos.'",
+        options: [
+          "The rover landed on Mars and immediately began taking photos.",
+          "The rover lands on Mars and immediately began taking photos.",
+          "The rover landed on Mars and immediately will begin taking photos.",
+          "The rover landing on Mars and immediately began taking photos.",
+        ],
+        correctIndex: 0,
+        explanation: "Both verbs ('landed' and 'began') stay in the simple past tense.",
+        hint: "Match the second verb to the past-tense verb 'landed'.",
+        wrongAnswerNote: "Avoid switching between past and present tense within the same completed event.",
+      },
+      {
+        id: "w9-sat-pol-p2",
+        prompt: "Which sentence fixes the faulty parallelism?\nOriginal: 'Good editors check spelling, verify facts, and they are cutting filler words.'",
+        options: [
+          "Good editors check spelling, verify facts, and cut filler words.",
+          "Good editors check spelling, verifying facts, and cut filler words.",
+          "Good editors checking spelling, verify facts, and cut filler words.",
+          "Good editors check spelling, to verify facts, and cut filler words.",
+        ],
+        correctIndex: 0,
+        explanation: "All three items use matching base verbs: check, verify, cut.",
+        hint: "Match 'check' and 'verify' with a third base verb.",
+        wrongAnswerNote: "Do not switch to a full clause ('they are cutting') on the final list item.",
+      },
+      {
+        id: "w9-sat-pol-p3",
+        prompt: "Which sentence fixes the comma splice?\nOriginal: 'The wind howled all night, the power stayed on.'",
+        options: [
+          "The wind howled all night, yet the power stayed on.",
+          "The wind howled all night, the power stayed on anyway.",
+          "The wind howled all night the power stayed on.",
+          "The wind howled, all night, the power stayed on.",
+        ],
+        correctIndex: 0,
+        explanation: "Adding a coordinating conjunction ('yet') after the comma joins the two independent clauses cleanly.",
+        hint: "Use a semicolon, full stop, or comma + FANBOYS conjunction.",
+        wrongAnswerNote: "Removing the comma creates a fused run-on sentence.",
+      },
+      {
+        id: "w9-sat-pol-p4",
+        prompt: "Which sentence removes the ambiguous pronoun?\nOriginal: 'When Leo handed Sam his helmet, he dropped it.'",
+        options: [
+          "When Leo handed Sam the helmet, Sam dropped it.",
+          "When Leo handed Sam his helmet, he dropped the helmet.",
+          "When he handed Sam his helmet, he dropped it.",
+          "Leo handed Sam his helmet, and he dropped it.",
+        ],
+        correctIndex: 0,
+        explanation: "Naming 'Sam' as the person who dropped it removes all doubt about who 'he' is.",
+        hint: "Replace the unclear 'he' with a specific name.",
+        wrongAnswerNote: "Keeping 'he' still leaves the reader guessing whether Leo or Sam dropped it.",
+      },
+      {
+        id: "w9-sat-pol-p5",
+        prompt: "Which revision is the most concise and vivid?\nOriginal: 'She walked very slowly and quietly across the dark room.'",
+        options: [
+          "She crept across the dark room.",
+          "She walked in a very slow and quiet manner across the dark room.",
+          "She moved very slowly and also quietly across the dark room.",
+          "She went slowly and quietly across the room that was dark.",
+        ],
+        correctIndex: 0,
+        explanation: "One strong verb ('crept') replaces 'walked very slowly and quietly' with sharper imagery.",
+        hint: "Look for a single precise verb that carries both 'slowly' and 'quietly'.",
+        wrongAnswerNote: "Adding 'in a ... manner' or 'that was dark' increases wordiness.",
+      },
+      {
+        id: "w9-sat-pol-p6",
+        prompt: "Which sentence uses NZ/UK spelling consistently throughout?",
+        options: [
+          "The centre organised a colourful display to honour local volunteers.",
+          "The center organised a colourful display to honor local volunteers.",
+          "The centre organized a colorful display to honour local volunteers.",
+          "The center organized a colourful display to honour local volunteers.",
+        ],
+        correctIndex: 0,
+        explanation: "All four words ('centre', 'organised', 'colourful', 'honour') follow NZ/UK spelling consistently.",
+        hint: "Check '-re' (centre), '-ise' (organised), and '-our' (colourful, honour).",
+        wrongAnswerNote: "Mixing US ('center', 'colorful', 'honor') and NZ/UK ('centre', 'colourful', 'honour') breaks stylistic consistency.",
+      },
+      {
+        id: "w9-sat-pol-p7",
+        prompt: "Which sentence punctuates dialogue correctly?",
+        options: [
+          "\"Check your transitions,\" Ms Lin advised, \"before you print the final copy.\"",
+          "\"Check your transitions\", Ms Lin advised, \"Before you print the final copy.\"",
+          "\"Check your transitions,\" Ms Lin advised. \"before you print the final copy.\"",
+          "\"Check your transitions\" Ms Lin advised, \"before you print the final copy.\"",
+        ],
+        correctIndex: 0,
+        explanation: "The comma goes inside the closing quote, and the continued sentence ('before') starts lowercase.",
+        hint: "Because the dialogue tag interrupts one sentence, the second half does not start with a capital.",
+        wrongAnswerNote: "Watch comma placement and lowercase continuation in interrupted dialogue.",
+      },
+      {
+        id: "w9-sat-pol-p8",
+        prompt: "Which sentence fixes the redundant phrase?\nOriginal: 'In my personal opinion, I think the library should open earlier.'",
+        options: [
+          "The library should open earlier.",
+          "In my own personal opinion, I think the library should open earlier.",
+          "I personally think, in my opinion, the library should open earlier.",
+          "My personal opinion is that I think the library should open earlier.",
+        ],
+        correctIndex: 0,
+        explanation: "'In my personal opinion' and 'I think' both state the obvious — cutting them makes the claim direct and authoritative.",
+        hint: "A formal essay claim is stronger without 'I think' or 'in my personal opinion'.",
+        wrongAnswerNote: "Adding 'own' or 'personally' makes the redundancy worse.",
+      },
+      {
+        id: "w9-sat-pol-p9",
+        prompt: "Which sentence uses an apostrophe correctly?",
+        options: [
+          "The students' portfolios were ready, and it's clear they revised carefully.",
+          "The student's portfolio's were ready, and its clear they revised carefully.",
+          "The students' portfolios were ready, and its clear they revised carefully.",
+          "The students portfolios were ready, and it's clear they revised carefully.",
+        ],
+        correctIndex: 0,
+        explanation: "'students'' shows plural possession (multiple students), 'portfolios' is a plain plural (no apostrophe), and 'it's' means 'it is'.",
+        hint: "Check plural possessive ('students''), plain plural ('portfolios'), and contraction ('it's').",
+        wrongAnswerNote: "Never put an apostrophe in a plain plural noun like 'portfolios', and remember 'it's' = 'it is'.",
+      },
+      {
+        id: "w9-sat-pol-p10",
+        prompt: "In what order should you edit a portfolio essay before handing it in?",
+        options: [
+          "1. Revise big-picture structure and evidence -> 2. Edit sentences for grammar and conciseness -> 3. Proofread for typos, punctuation, and spelling consistency.",
+          "1. Proofread spelling -> 2. Delete half the essay -> 3. Write an outline.",
+          "1. Change the font colour -> 2. Count the words -> 3. Hand it in without reading aloud.",
+          "1. Fix commas -> 2. Add random adjectives -> 3. Check the thesis last.",
+        ],
+        correctIndex: 0,
+        explanation: "Fixing big-picture structure first saves you from polishing sentences you later delete; proofreading comes last.",
+        hint: "Work from largest unit (whole essay) down to smallest unit (individual letters and punctuation).",
+        wrongAnswerNote: "Proofreading before revising structure wastes time if paragraphs change.",
+      },
+      {
+        id: "w9-sat-pol-p11",
+        prompt: "Polish this short portfolio paragraph by fixing all grammar, punctuation, capitalisation, and wordiness issues:\n'Last tuesday, our class visits the museum in wellington. We saw ancient fossils, studied star maps, and were learning about volcanoes, it was really very amazing.'",
+        multiline: true,
+        placeholder: "Type your polished paragraph here...",
+      },
+    ],
+  },
+  teacherResources: [
+    {
+      platform: "YouTube · Scribbr",
+      title: "5 Steps of the Academic Writing Process | Scribbr 🎓",
+      url: "https://www.youtube.com/watch?v=xM7sAD_oEDk",
+      note: "Checked 2026-12-27 (oEmbed 200). Cumulative Term 4 writing & editing review (Weeks 1–9). Optional extension: Oxford English Grammar Course: Advanced, Part 2 mixed structures (Book p. 275 / PDF p. 287).",
+    },
+  ],
+};

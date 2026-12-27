@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Capitalisation &amp; Proper Nouns Lab</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.primary { background: var(--ok); color: #052e16; border-color: var(--ok); }
+  .sentence { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; background: #0f172a; border-radius: 10px; margin: 12px 0; }
+  .word {
+    min-height: 44px; padding: 8px 12px; border-radius: 8px;
+    border: 2px solid var(--border); background: #1e293b; color: var(--text);
+    font-size: 1.05rem; font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .word.cap { border-color: var(--accent); background: #0c4a6e; color: #e0f2fe; }
+  .word.ok { border-color: var(--ok); background: #14532d; color: #dcfce7; }
+  .word.wrong { border-color: var(--bad); background: #7f1d1d; color: #fee2e2; }
+  .feedback { padding: 12px; border-radius: 8px; background: #0f172a; border-left: 4px solid var(--accent); margin-top: 12px; font-size: 0.95rem; }
+  .feedback.ok { border-left-color: var(--ok); }
+  .feedback.bad { border-left-color: var(--bad); }
+  .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .rule { background: #0f172a; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem; }
+  .rule strong { color: var(--accent); display: block; margin-bottom: 4px; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Capitalisation &amp; Proper Nouns Lab</h1>
+    <span id="status" class="badge">Actions: 0 / 5</span>
+  </header>
+
+  <div class="card">
+    <div class="muted">Tap any word to toggle its first letter between lowercase and CAPITAL. Then press <strong>Check Sentence</strong>.</div>
+    <div class="tabs" id="tabs"></div>
+    <div id="prompt" style="font-weight:600; margin-bottom:6px;"></div>
+    <div class="sentence" id="sentence"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="primary" id="checkBtn">Check Sentence</button>
+      <button id="resetBtn">Reset Words</button>
+      <button id="nextBtn">Next Case &rarr;</button>
+    </div>
+    <div id="feedback" class="feedback" hidden></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:700; margin-bottom:8px;">Quick Reference: What Gets Capitalised?</div>
+    <div class="rule-grid">
+      <div class="rule"><strong>Always Capitalise</strong>First word of a sentence, the pronoun <em>I</em>, specific people, places, rivers, mountains, days, months, holidays, languages, nationalities.</div>
+      <div class="rule"><strong>Keep Lowercase</strong>Common nouns (<em>river, mountain, doctor, school</em>), seasons (<em>spring, summer, autumn, winter</em>), compass directions (<em>drive south</em>).</div>
+      <div class="rule"><strong>Titles Before Names</strong>Capitalise <em>Prime Minister Luxon</em> or <em>Mount Cook</em>, but lowercase <em>the prime minister</em> or <em>a tall mountain</em>.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CASES = [
+  {
+    label: "1. Places & Seasons",
+    hint: "Watch the difference between a specific river/month and a season.",
+    words: [
+      { w: "last", cap: true }, { w: "summer,", cap: false }, { w: "my", cap: false },
+      { w: "family", cap: false }, { w: "kayaked", cap: false }, { w: "down", cap: false },
+      { w: "the", cap: false }, { w: "waikato", cap: true }, { w: "river", cap: true },
+      { w: "in", cap: false }, { w: "january.", cap: true }
+    ],
+    explain: "Capitalise the sentence opener (Last), the proper place name (Waikato River), and the month (January). Keep seasons (summer) lowercase."
+  },
+  {
+    label: "2. Titles & Pronoun I",
+    hint: "Compare a title directly before a name with a common job title.",
+    words: [
+      { w: "on", cap: true }, { w: "tuesday,", cap: true }, { w: "principal", cap: true },
+      { w: "patel", cap: true }, { w: "and", cap: false }, { w: "i", cap: true },
+      { w: "spoke", cap: false }, { w: "with", cap: false }, { w: "a", cap: false },
+      { w: "visiting", cap: false }, { w: "professor.", cap: false }
+    ],
+    explain: "Capitalise On, Tuesday, Principal Patel (title before name), and the pronoun I. Keep 'professor' lowercase because no name follows it."
+  },
+  {
+    label: "3. Languages & Subjects",
+    hint: "Languages are always proper nouns; general school subjects are lowercase.",
+    words: [
+      { w: "this", cap: true }, { w: "term,", cap: false }, { w: "we", cap: false },
+      { w: "study", cap: false }, { w: "science,", cap: false }, { w: "maths,", cap: false },
+      { w: "english,", cap: true }, { w: "and", cap: false }, { w: "vietnamese", cap: true },
+      { w: "at", cap: false }, { w: "school.", cap: false }
+    ],
+    explain: "English and Vietnamese are languages (proper nouns). General subjects like science and maths stay lowercase unless they are an official course title."
+  },
+  {
+    label: "4. Compass vs Region",
+    hint: "Is the compass word a direction of travel or a named region?",
+    words: [
+      { w: "we", cap: true }, { w: "drove", cap: false }, { w: "south", cap: false },
+      { w: "from", cap: false }, { w: "wellington", cap: true }, { w: "to", cap: false },
+      { w: "the", cap: false }, { w: "south", cap: true }, { w: "island", cap: true },
+      { w: "during", cap: false }, { w: "winter.", cap: false }
+    ],
+    explain: "'drove south' is a compass direction (lowercase), whereas 'South Island' is a specific proper geographic name (capitalised). 'winter' is a season (lowercase)."
+  },
+  {
+    label: "5. Book Title & Holiday",
+    hint: "Capitalise major words in a book title and official holidays.",
+    words: [
+      { w: "for", cap: true }, { w: "anzac", cap: true }, { w: "day,", cap: true },
+      { w: "i", cap: true }, { w: "read", cap: false }, { w: "the", cap: true },
+      { w: "lord", cap: true }, { w: "of", cap: false }, { w: "the", cap: false },
+      { w: "rings", cap: true }, { w: "in", cap: false }, { w: "april.", cap: true }
+    ],
+    explain: "Capitalise ANZAC Day (holiday), I, April (month), and major words in the title 'The Lord of the Rings' (keeping short inner words 'of' and 'the' lowercase)."
+  }
+];
+
+let idx = 0;
+let state = [];
+let checked = false;
+let actions = 0;
+let engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = "Lab Engaged (" + actions + " actions)";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = "Actions: " + actions + " / 5";
+  }
+}
+
+function formatWord(raw, isCap) {
+  if (!isCap) return raw;
+  if (raw === "anzac") return "ANZAC";
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+function loadCase(i) {
+  idx = i;
+  checked = false;
+  state = CASES[idx].words.map(() => false);
+  renderTabs();
+  renderSentence();
+  document.getElementById("prompt").textContent = CASES[idx].hint;
+  const fb = document.getElementById("feedback");
+  fb.hidden = true;
+}
+
+function renderTabs() {
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  CASES.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.textContent = c.label;
+    if (i === idx) b.classList.add("active");
+    b.addEventListener("click", () => { bump(); loadCase(i); });
+    tabs.appendChild(b);
+  });
+}
+
+function renderSentence() {
+  const box = document.getElementById("sentence");
+  box.innerHTML = "";
+  CASES[idx].words.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "word";
+    if (state[i]) b.classList.add("cap");
+    if (checked) {
+      b.classList.add(state[i] === item.cap ? "ok" : "wrong");
+    }
+    b.textContent = formatWord(item.w, state[i]);
+    b.addEventListener("click", () => {
+      state[i] = !state[i];
+      checked = false;
+      bump();
+      renderSentence();
+    });
+    box.appendChild(b);
+  });
+}
+
+document.getElementById("checkBtn").addEventListener("click", () => {
+  checked = true;
+  bump();
+  renderSentence();
+  const wrong = CASES[idx].words.filter((item, i) => state[i] !== item.cap).length;
+  const fb = document.getElementById("feedback");
+  fb.hidden = false;
+  if (wrong === 0) {
+    fb.className = "feedback ok";
+    fb.textContent = "Spot on! " + CASES[idx].explain;
+  } else {
+    fb.className = "feedback bad";
+    fb.textContent = wrong + " word(s) still need fixing (highlighted in red). " + CASES[idx].explain;
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  bump();
+  loadCase(idx);
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  bump();
+  loadCase((idx + 1) % CASES.length);
+});
+
+loadCase(0);
+</script>
+</body>
+</html>

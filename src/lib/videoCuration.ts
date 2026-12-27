@@ -421,6 +421,83 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     viewCount: null,
     durationSeconds: null,
   },
+  // Week 9 English (Mon/Tue/Sat), checked 2026-12-27 (all oEmbed 200).
+  bGz1acC3Wew: {
+    title: "Common and proper nouns | The parts of speech | Grammar | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: null,
+    durationSeconds: null,
+    fallbackVideoId: "WqK2ArLX8fQ",
+  },
+  NXO3KT8bne4: {
+    title: "What is an argument? | Reading | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: null,
+    durationSeconds: null,
+    fallbackVideoId: "VZKUeEBryOk",
+  },
+  xM7sAD_oEDk: {
+    title: "5 Steps of the Academic Writing Process | Scribbr 🎓",
+    channelTitle: "Scribbr",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  // w9-fri-mini-project (Python synthesis, EN + VI), checked 2026-12-27 (oEmbed 200).
+  zehwgTB0vV8: {
+    title: "Create a QUIZ GAME with Python 💯",
+    channelTitle: "Bro Code",
+    viewCount: 333_000,
+    durationSeconds: 567,
+    fallbackVideoId: "yUrYouDQZL8",
+  },
+  KXBEiDCpPCM: {
+    title: "Bài tập #Python tự luyện -Bài 45: Viết hàm máy tính đơn giản cho hai số thực|#Kteam #Howkteam",
+    channelTitle: "K team",
+    viewCount: 2_600,
+    durationSeconds: null,
+  },
+  // Week 9 S2 Aerospace & Earth Observation (Fri/Sat/Sun, EN + VI), checked 2026-12-27 (all oEmbed 200).
+  "11ZI9aqurfA": {
+    title: "What Does the Atmosphere Do? Crash Course Geography #6",
+    channelTitle: "CrashCourse",
+    viewCount: null,
+    durationSeconds: null,
+  },
+  UqcGJ3cWoro: {
+    title: "Khám Phá Các Tầng Khí Quyển | Phim Hoạt Hình Mới 2020 | Hoạt Hình Khoa Học Hay Nhất",
+    channelTitle: "Hoạt Hình Khám Phá Khoa Học Cùng Dr.Binocs",
+    viewCount: 46_000,
+    durationSeconds: null,
+    fallbackVideoId: "_WE7nltuCp8",
+  },
+  Yn7ICU3Q4mE: {
+    title: "The greenhouse effect | Earth and space science | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 49_000,
+    durationSeconds: null,
+    fallbackVideoId: "SN5-DnOHQmE",
+  },
+  "5RChxUT7Pr8": {
+    title: "Hiệu ứng nhà kính là gì? Trái Đất có đang nóng lên?",
+    channelTitle: "BÀI HỌC THÚ VỊ",
+    viewCount: 3_000,
+    durationSeconds: 420,
+    fallbackVideoId: "Hb7X-kC_MjI",
+  },
+  N0G_3FWOOPA: {
+    title: "ESA's Earth Observation Programmes: an introduction",
+    channelTitle: "European Space Agency, ESA",
+    viewCount: null,
+    durationSeconds: null,
+    fallbackVideoId: "YSh_S2bHrHE",
+  },
+  Pilwogoe2mg: {
+    title: "Vệ tinh VNREDSat-1 tiếp tục hoạt động, cung cấp ảnh trong 1-2 năm tới | Báo Nhân Dân",
+    channelTitle: "Báo Nhân Dân",
+    viewCount: null,
+    durationSeconds: null,
+    fallbackVideoId: "yyWDoFtLo8w",
+  },
 };
 
 /**

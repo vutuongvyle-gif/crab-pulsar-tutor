@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Earth's Atmosphere Altitude Explorer</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 640px) { .layout { grid-template-columns: 1fr; } }
+  .stack {
+    position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    min-height: 300px; display: flex; flex-direction: column;
+  }
+  .band { flex: 1; padding: 6px 10px; font-size: 0.82rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(255,255,255,0.2); }
+  .band.exo { background: linear-gradient(#020617, #0f172a); }
+  .band.thermo { background: linear-gradient(#0f172a, #1e1b4b); }
+  .band.meso { background: linear-gradient(#1e1b4b, #1d4ed8); }
+  .band.strato { background: linear-gradient(#1d4ed8, #0284c7); }
+  .band.tropo { background: linear-gradient(#0284c7, #38bdf8); color: #082f49; }
+  .probe {
+    position: absolute; left: 0; right: 0; height: 3px; background: #facc15;
+    box-shadow: 0 0 8px #facc15; pointer-events: none; transition: bottom 0.15s;
+  }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  input[type="range"] { width: 100%; min-height: 36px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  .stat small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .stat strong { font-size: 1.05rem; color: var(--accent); }
+  .info { background: #0f172a; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; font-size: 0.94rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;"></div>
+    <div class="layout">
+      <div class="stack" id="stack">
+        <div class="band exo"><span id="bExo"></span><span>500+ km</span></div>
+        <div class="band thermo"><span id="bThermo"></span><span>85–500 km</span></div>
+        <div class="band meso"><span id="bMeso"></span><span>50–85 km</span></div>
+        <div class="band strato"><span id="bStrato"></span><span>12–50 km</span></div>
+        <div class="band tropo"><span id="bTropo"></span><span>0–12 km</span></div>
+        <div class="probe" id="probe" style="bottom:2%"></div>
+      </div>
+
+      <div>
+        <label style="font-weight:700;" id="altLabel"></label>
+        <input type="range" id="altSlider" min="0" max="600" step="1" value="5" />
+        <div class="presets" id="presets"></div>
+        <div class="stats">
+          <div class="stat"><small id="sAlt"></small><strong id="vAlt"></strong></div>
+          <div class="stat"><small id="sTemp"></small><strong id="vTemp"></strong></div>
+          <div class="stat"><small id="sPres"></small><strong id="vPres"></strong></div>
+        </div>
+        <div class="info" id="layerInfo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const VI = new URLSearchParams(window.location.search).get("lang") === "vi";
+
+const T = VI ? {
+  title: "Khám phá Các Tầng Khí Quyển Trái Đất",
+  intro: "Kéo thanh độ cao (0–600 km) hoặc chọn các mốc phóng bên dưới để quan sát nhiệt độ, áp suất khí quyển và hiện tượng xảy ra ở từng tầng.",
+  altLabel: "Độ cao tàu thăm dò (km):",
+  sAlt: "Độ cao", sTemp: "Nhiệt độ xấp xỉ", sPres: "Áp suất (so với mặt biển)",
+  actions: "Thao tác", engaged: "Đã hoàn thành thí nghiệm",
+  bands: ["Tầng ngoài (Exosphere)", "Tầng nhiệt (Thermosphere)", "Tầng giữa (Mesosphere)", "Tầng bình lưu (Stratosphere)", "Tầng đối lưu (Troposphere)"],
+  presets: [
+    { label: "Đỉnh Everest (9 km)", km: 9 },
+    { label: "Tầng Ozon (25 km)", km: 25 },
+    { label: "Sao băng (70 km)", km: 70 },
+    { label: "Đường Kármán (100 km)", km: 100 },
+    { label: "Trạm ISS (408 km)", km: 408 },
+    { label: "Vệ tinh quỹ đạo thấp (560 km)", km: 560 }
+  ],
+  layers: [
+    { max: 12, name: "Tầng đối lưu (Troposphere, 0–12 km)", desc: "Chứa khoảng 75–80% khối lượng không khí và hầu hết hơi nước. Mọi hiện tượng thời tiết (mây, mưa, bão) xảy ra tại đây; càng lên cao nhiệt độ càng giảm." },
+    { max: 50, name: "Tầng bình lưu (Stratosphere, 12–50 km)", desc: "Chứa tầng Ozon (O₃) hấp thụ tia cực tím (UV) có hại từ Mặt Trời, làm nhiệt độ tăng dần theo độ cao. Máy bay thương mại thường bay gần đáy tầng này vì không khí ổn định." },
+    { max: 85, name: "Tầng giữa (Mesosphere, 50–85 km)", desc: "Tầng lạnh nhất của khí quyển (xuống tới khoảng -90 °C). Phần lớn thiên thạch nhỏ bốc cháy tạo thành sao băng ở tầng này." },
+    { max: 500, name: "Tầng nhiệt (Thermosphere, 85–500 km)", desc: "Không khí cực kỳ loãng nhưng hấp thụ mạnh bức xạ tia X và UV. Cực quang xuất hiện ở đây và Trạm Vũ trụ Quốc tế (ISS, ~408 km) quay quanh Trái Đất trong tầng này." },
+    { max: 9999, name: "Tầng ngoài (Exosphere, > 500 km)", desc: "Vùng chuyển tiếp ra không gian vũ trụ, các phân tử khí rất thưa thớt và nhiều vệ tinh quan sát Trái Đất hoạt động tại đây." }
+  ]
+} : {
+  title: "Earth's Atmosphere Altitude Explorer",
+  intro: "Drag the altitude slider (0–600 km) or tap a mission preset to see how temperature, air pressure, and space/weather phenomena change across all 5 atmospheric layers.",
+  altLabel: "Probe altitude (km):",
+  sAlt: "Altitude", sTemp: "Approx. Temp", sPres: "Pressure (% sea level)",
+  actions: "Actions", engaged: "Lab Engaged",
+  bands: ["Exosphere", "Thermosphere", "Mesosphere", "Stratosphere", "Troposphere"],
+  presets: [
+    { label: "Mt Everest (9 km)", km: 9 },
+    { label: "Ozone Peak (25 km)", km: 25 },
+    { label: "Meteors (70 km)", km: 70 },
+    { label: "Kármán Line (100 km)", km: 100 },
+    { label: "ISS Orbit (408 km)", km: 408 },
+    { label: "Earth Sat (560 km)", km: 560 }
+  ],
+  layers: [
+    { max: 12, name: "Troposphere (0–12 km)", desc: "Holds ~75–80% of the atmosphere's mass and almost all water vapour. Virtually all weather (clouds, rain, storms) happens here, and temperature drops with altitude." },
+    { max: 50, name: "Stratosphere (12–50 km)", desc: "Contains the ozone layer (O₃), which absorbs harmful ultraviolet (UV) radiation from the Sun and warms the air with height. Jet airliners cruise near its calm base." },
+    { max: 85, name: "Mesosphere (50–85 km)", desc: "The coldest layer of Earth's atmosphere (down to about -90 °C). Most meteoroids burn up here due to air friction, creating shooting stars." },
+    { max: 500, name: "Thermosphere (85–500 km)", desc: "Extremely thin air that absorbs high-energy solar X-rays and UV. Auroras glow here and the International Space Station (ISS, ~408 km) orbits within this layer." },
+    { max: 9999, name: "Exosphere (> 500 km)", desc: "The outermost transition to outer space where gas molecules are sparse and many Earth-observation satellites orbit." }
+  ]
+};
+
+let km = 5;
+let actions = 0;
+let engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function approxTemp(h) {
+  if (h <= 12) return Math.round(15 - (71 / 12) * h);
+  if (h <= 50) return Math.round(-56 + (54 / 38) * (h - 12));
+  if (h <= 85) return Math.round(-2 - (88 / 35) * (h - 50));
+  if (h <= 500) return Math.round(-90 + (900 / 415) * (h - 85));
+  return 1000;
+}
+
+function approxPressurePct(h) {
+  if (h === 0) return "100%";
+  const pct = 100 * Math.exp(-h / 8.5);
+  if (pct >= 1) return pct.toFixed(1) + "%";
+  if (pct >= 0.01) return pct.toFixed(3) + "%";
+  return "< 0.001%";
+}
+
+function visualPct(h) {
+  // Map 5 layers evenly onto 0..100% height
+  if (h <= 12) return (h / 12) * 20;
+  if (h <= 50) return 20 + ((h - 12) / 38) * 20;
+  if (h <= 85) return 40 + ((h - 50) / 35) * 20;
+  if (h <= 500) return 60 + ((h - 85) / 415) * 20;
+  return Math.min(98, 80 + ((h - 500) / 100) * 20);
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("altLabel").textContent = T.altLabel;
+  document.getElementById("sAlt").textContent = T.sAlt;
+  document.getElementById("sTemp").textContent = T.sTemp;
+  document.getElementById("sPres").textContent = T.sPres;
+  ["bExo","bThermo","bMeso","bStrato","bTropo"].forEach((id, i) => {
+    document.getElementById(id).textContent = T.bands[i];
+  });
+
+  document.getElementById("altSlider").value = km;
+  document.getElementById("vAlt").textContent = km + " km";
+  document.getElementById("vTemp").textContent = approxTemp(km) + " °C";
+  document.getElementById("vPres").textContent = approxPressurePct(km);
+  document.getElementById("probe").style.bottom = visualPct(km) + "%";
+
+  const layer = T.layers.find(l => km <= l.max);
+  document.getElementById("layerInfo").innerHTML = "<strong>" + layer.name + "</strong><br>" + layer.desc;
+
+  const box = document.getElementById("presets");
+  box.innerHTML = "";
+  T.presets.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.label;
+    if (km === p.km) b.classList.add("active");
+    b.addEventListener("click", () => { km = p.km; bump(); render(); });
+    box.appendChild(b);
+  });
+}
+
+document.getElementById("altSlider").addEventListener("input", (e) => {
+  km = Number(e.target.value);
+  render();
+});
+document.getElementById("altSlider").addEventListener("change", (e) => {
+  km = Number(e.target.value);
+  bump();
+  render();
+});
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

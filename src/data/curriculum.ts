@@ -16,6 +16,13 @@ import {
   W8_SAT_S2_MAGNET_LAB,
   W8_SUN_S2_AURORA_FORECAST,
 } from "./week8Stem";
+import { W9_MON_ENGLISH, W9_SAT_ENGLISH, W9_TUE_ENGLISH } from "./week9English";
+import {
+  W9_FRI_MINI_PROJECT,
+  W9_FRI_S2_ATMOSPHERE,
+  W9_SAT_S2_GREENHOUSE,
+  W9_SUN_S2_EARTH_OBS,
+} from "./week9Stem";
 import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
@@ -5625,107 +5632,8 @@ const WEEK9_LESSONS: Lesson[] = [
     date: "2026-11-30",
     subject: "english",
     title: "Capitalisation & Proper Nouns Review",
-    learningIntentions: [
-      "Capitalise proper nouns correctly, including names, places, days of the week, and months.",
-      "Capitalise titles correctly, keeping small linking words lowercase unless they open the title.",
-      "Apply the rule that the first word of every sentence and the pronoun 'I' are always capitalised.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A proper noun names a specific person, place, or thing and always starts with a capital letter — e.g. Steve, Auckland, Monday, June. A common noun names a general type of thing and is not capitalised unless it starts a sentence — e.g. boy, city, day, month. Every sentence also begins with a capital letter, and the pronoun 'I' is capitalised wherever it appears. In a title, capitalise the first word, the last word, and every major word, but keep small linking words like 'the', 'and', 'of', and 'a' lowercase unless one of them opens the title.",
-      glossary: [
-        { en: "proper noun", vi: "", note: "the specific name of a person, place, or thing — always capitalised" },
-        { en: "common noun", vi: "", note: "a general name for a type of person, place, or thing — not capitalised unless it starts a sentence" },
-        { en: "title case", vi: "", note: "the capitalisation style for titles: capitalise major words, keep small linking words lowercase" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-mon-capitalisation-review-mc-1",
-          prompt: "Which word needs a capital letter in: 'my aunt lives in auckland.'?",
-          options: ["aunt", "lives", "auckland", "in"],
-          correctIndex: 2,
-          explanation: "\"Auckland\" is a proper noun — the specific name of a place — so it must be capitalised.",
-        },
-        {
-          id: "w9-mon-capitalisation-review-mc-2",
-          prompt: "Which sentence uses capitalisation correctly?",
-          options: [
-            "i am going to Paris in December.",
-            "I am going to paris in December.",
-            "I am going to Paris in December.",
-            "I Am Going To Paris In December.",
-          ],
-          correctIndex: 2,
-          explanation: "The sentence starts with a capital, 'I' is capitalised, and the proper nouns 'Paris' and 'December' are capitalised — but ordinary words like 'am', 'going', 'to', and 'in' stay lowercase.",
-        },
-        {
-          id: "w9-mon-capitalisation-review-mc-3",
-          prompt: "Which type of word is always capitalised, no matter where it appears in a sentence?",
-          options: ["Common noun", "Proper noun", "Verb", "Preposition"],
-          correctIndex: 1,
-          explanation: "A proper noun names something specific and is always capitalised, unlike common nouns, verbs, and prepositions, which are only capitalised at the start of a sentence.",
-        },
-        {
-          id: "w9-mon-capitalisation-review-mc-4",
-          prompt: "Which book title is capitalised correctly?",
-          options: [
-            "the lion, the witch and the wardrobe",
-            "The lion, the Witch and the Wardrobe",
-            "The Lion, the Witch and the Wardrobe",
-            "The LION, The WITCH and The WARDROBE",
-          ],
-          correctIndex: 2,
-          explanation: "In title case, the first word ('The') and every major word ('Lion', 'Witch', 'Wardrobe') are capitalised, while the small linking word 'the' in the middle of the title stays lowercase.",
-        },
-      ],
-      flashcards: [
-        { id: "w9-mon-capitalisation-review-fc-1", front: "Proper noun", back: "A specific name for a person, place, or thing — always capitalised (e.g. Steve, Auckland, Monday)." },
-        { id: "w9-mon-capitalisation-review-fc-2", front: "Capitalise the pronoun...", back: "'I' — always capitalised, wherever it appears in a sentence." },
-        { id: "w9-mon-capitalisation-review-fc-3", front: "Title capitalisation rule", back: "Capitalise the first word, the last word, and all major words; keep small words like 'the', 'and', and 'of' lowercase unless one starts the title." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 80,
-      exerciseNumber: "Exercise 12A — Capitalisation Review",
-      description:
-        "Find and correct every capitalisation error in each sentence or title.",
-      items: [
-        {
-          id: "w9-mon-capitalisation-review-ta-1",
-          prompt: "Rewrite this sentence with correct capitalisation: 'my family went to wellington last monday to visit aunt mary.'",
-          multiline: true,
-          placeholder: "Type the corrected sentence...",
-        },
-        {
-          id: "w9-mon-capitalisation-review-ta-2",
-          prompt: "Rewrite this sentence with correct capitalisation: 'i think the new zealand team will win on saturday.'",
-          multiline: true,
-          placeholder: "Type the corrected sentence...",
-        },
-        {
-          id: "w9-mon-capitalisation-review-ta-3",
-          prompt: "Rewrite this book title using correct title case: 'charlie and the chocolate factory'",
-          placeholder: "Type the corrected title...",
-        },
-        {
-          id: "w9-mon-capitalisation-review-ta-4",
-          prompt: "Explain in one or two sentences why the pronoun 'I' is always capitalised, even in the middle of a sentence.",
-          multiline: true,
-          placeholder: "Type your explanation...",
-        },
-      ],
-    },
+    ...W9_MON_ENGLISH,
   },
   {
     id: "w9-tue-argument-essay-structure",
@@ -5736,113 +5644,8 @@ const WEEK9_LESSONS: Lesson[] = [
     date: "2026-12-01",
     subject: "english",
     title: "Argument Essay Structure",
-    learningIntentions: [
-      "Write a clear thesis statement that states a position on a topic.",
-      "Structure a body paragraph using the PEEL method: Point, Evidence, Explain, Link.",
-      "Address a counterargument and write a conclusion that reinforces the thesis without repeating it word-for-word.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A full argument essay has five parts: an introduction ending in a thesis statement that states your position; three PEEL body paragraphs — each with a Point, Evidence, an Explanation of how the evidence supports the point, and a Link back to the thesis; one paragraph that raises a counterargument and explains why your position still stands; and a conclusion that restates the thesis in new words and reinforces the main points. Everything covered this term — topic sentences, evidence and elaboration, transitions, and conclusions — comes together in this one structure.",
-      glossary: [
-        { en: "thesis statement", vi: "", note: "a sentence, usually at the end of the introduction, that clearly states the essay's position on the topic" },
-        { en: "PEEL paragraph", vi: "", note: "a body paragraph structure: Point, Evidence, Explain, Link" },
-        { en: "counterargument", vi: "", note: "an opposing viewpoint that a writer acknowledges and responds to, to strengthen their own argument" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-tue-argument-essay-structure-mc-1",
-          prompt: "Which sentence is the best thesis statement for an essay arguing schools should start later?",
-          options: [
-            "Schools start at different times in different countries.",
-            "Schools should start later because it improves students' sleep, focus, and academic performance.",
-            "I like sleeping in.",
-            "Some people think schools should start later.",
-          ],
-          correctIndex: 1,
-          explanation: "A strong thesis states a clear position and previews the reasons that will support it, rather than just describing the topic or hedging with 'some people think'.",
-        },
-        {
-          id: "w9-tue-argument-essay-structure-mc-2",
-          prompt: "In the PEEL structure, what does the 'E' right after the Point stand for?",
-          options: ["Ending", "Evidence", "Essay", "Everything"],
-          correctIndex: 1,
-          explanation: "PEEL stands for Point, Evidence, Explain, Link — Evidence comes straight after the Point to back it up.",
-        },
-        {
-          id: "w9-tue-argument-essay-structure-mc-3",
-          prompt: "Why should a strong argument essay address a counterargument?",
-          options: [
-            "To make the essay longer.",
-            "To confuse the reader.",
-            "To show you've considered other views and explain why your position still stands.",
-            "Counterarguments should never appear in an essay.",
-          ],
-          correctIndex: 2,
-          explanation: "Addressing a counterargument shows the writer has thought critically about the issue, which makes their own argument more convincing.",
-        },
-        {
-          id: "w9-tue-argument-essay-structure-mc-4",
-          prompt: "What should a strong conclusion do?",
-          options: [
-            "Introduce a brand new argument that wasn't discussed before.",
-            "Restate the thesis in new words and summarise the main points without repeating them word-for-word.",
-            "Simply stop without any final sentence.",
-            "List unrelated facts about the topic.",
-          ],
-          correctIndex: 1,
-          explanation: "A conclusion reinforces the thesis and main points in fresh wording, giving the essay a sense of closure rather than introducing new ideas.",
-        },
-      ],
-      flashcards: [
-        { id: "w9-tue-argument-essay-structure-fc-1", front: "Thesis statement", back: "A sentence that clearly states the essay's position on the topic, usually at the end of the introduction." },
-        { id: "w9-tue-argument-essay-structure-fc-2", front: "PEEL paragraph", back: "Point, Evidence, Explain, Link — the structure for a body paragraph." },
-        { id: "w9-tue-argument-essay-structure-fc-3", front: "Counterargument", back: "An opposing viewpoint that a writer acknowledges and responds to, to strengthen their own argument." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 82,
-      exerciseNumber: "Exercise 12B — Argument Essay Structure",
-      description:
-        "Build each part of a short argument essay, using everything learned this term about topic sentences, evidence, counterarguments, and conclusions.",
-      items: [
-        {
-          id: "w9-tue-argument-essay-structure-ta-1",
-          prompt: "Write a thesis statement for an essay arguing that students should be allowed to use phones during class breaks.",
-          multiline: true,
-          placeholder: "Type your thesis statement...",
-        },
-        {
-          id: "w9-tue-argument-essay-structure-ta-2",
-          prompt: "Write one PEEL body paragraph (Point, Evidence, Explain, Link) supporting the idea that homework should be reduced for Year 7 students.",
-          multiline: true,
-          placeholder: "Point: ...\nEvidence: ...\nExplain: ...\nLink: ...",
-        },
-        {
-          id: "w9-tue-argument-essay-structure-ta-3",
-          prompt: "Write one or two sentences introducing a counterargument to the claim 'Junk food should be banned from schools,' and explain why your position still stands.",
-          multiline: true,
-          placeholder: "Type your counterargument and response...",
-        },
-        {
-          id: "w9-tue-argument-essay-structure-ta-4",
-          prompt: "Write a concluding paragraph for an essay about why recycling should be mandatory, restating the thesis in new words without repeating it word-for-word.",
-          multiline: true,
-          placeholder: "Type your concluding paragraph...",
-        },
-      ],
-    },
+    ...W9_TUE_ENGLISH,
   },
   {
     id: "w9-wed-real-world",
@@ -5924,113 +5727,8 @@ const WEEK9_LESSONS: Lesson[] = [
     subject: "stem",
     title: "Mini Project Synthesis: Variables, Loops, Conditionals & Functions",
     titleVi: "Tổng hợp dự án nhỏ: Biến, Vòng lặp, Điều kiện & Hàm",
-    learningIntentions: [
-      "Combine a variable, a loop, a conditional, and a function into one working program.",
-      "Trace a multi-step program by hand, tracking what each function call returns.",
-      "Explain how a function call can replace repeated code inside a loop.",
-    ],
-    learningIntentionsVi: [
-      "Kết hợp biến, vòng lặp, điều kiện và hàm vào một chương trình hoàn chỉnh.",
-      "Theo dõi một chương trình nhiều bước bằng tay, ghi lại giá trị trả về của mỗi lần gọi hàm.",
-      "Giải thích cách một lệnh gọi hàm có thể thay thế đoạn mã lặp lại bên trong vòng lặp.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A function is a named, reusable block of code: `def classify(n):` defines it, and `classify(7)` calls it. Inside, an `if`/`elif`/`else` chain picks one branch to run, and `return` sends a value back to the caller. A loop can call the same function once per iteration, storing each result in a variable (here, a list called `results`).",
-      descriptionVi:
-        "Hàm là một khối lệnh có tên, có thể tái sử dụng: `def classify(n):` định nghĩa hàm, và `classify(7)` gọi hàm đó. Bên trong, chuỗi `if`/`elif`/`else` chọn một nhánh để chạy, và `return` gửi giá trị trở về nơi gọi hàm. Vòng lặp có thể gọi cùng một hàm ở mỗi lần lặp, lưu từng kết quả vào một biến (ở đây là danh sách `results`).",
-      glossary: [
-        { en: "function", vi: "hàm", note: "a named, reusable block of code defined with `def`" },
-        { en: "parameter", vi: "tham số", note: "the input a function receives, e.g. `n` in `def classify(n):`" },
-        { en: "return value", vi: "giá trị trả về", note: "the value a function sends back with `return`" },
-        { en: "elif", vi: "else if (elif)", note: "checks another condition only if the earlier ones were false" },
-        { en: "call", vi: "gọi hàm", note: "running a function by writing its name followed by parentheses, e.g. `classify(7)`" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-fri-mc-1",
-          prompt:
-            "Given:\n```\ndef classify(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    else:\n        return str(n)\n```\nWhat does `classify(15)` return?",
-          promptVi:
-            "Cho:\n```\ndef classify(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    else:\n        return str(n)\n```\n`classify(15)` trả về giá trị gì?",
-          options: ["\"Fizz\"", "\"Buzz\"", "\"FizzBuzz\"", "\"15\""],
-          correctIndex: 2,
-          explanation: "$15 \\mod 15 = 0$ is true, so the very first branch runs and returns \"FizzBuzz\" immediately.",
-          explanationVi: "$15 \\mod 15 = 0$ đúng, nên nhánh đầu tiên chạy và trả về \"FizzBuzz\" ngay lập tức.",
-        },
-        {
-          id: "w9-fri-mc-2",
-          prompt: "How many times does the body of `for n in range(1, 16):` run?",
-          promptVi: "Thân vòng lặp `for n in range(1, 16):` chạy bao nhiêu lần?",
-          options: ["$14$", "$15$", "$16$", "$1$"],
-          correctIndex: 1,
-          explanation: "`range(1, 16)` produces $1, 2, \\dots, 15$ — fifteen values, so the body runs $15$ times.",
-          explanationVi: "`range(1, 16)` sinh ra $1, 2, \\dots, 15$ — mười lăm giá trị, nên thân vòng lặp chạy $15$ lần.",
-        },
-        {
-          id: "w9-fri-mc-3",
-          prompt: "Using the same `classify` function, what does `classify(7)` return?",
-          promptVi: "Dùng cùng hàm `classify`, `classify(7)` trả về giá trị gì?",
-          options: ["\"Fizz\"", "\"Buzz\"", "\"FizzBuzz\"", "\"7\""],
-          correctIndex: 3,
-          explanation: "7 is not divisible by 15, 3, or 5, so every condition is false and the `else` branch returns `str(7)`, the text \"7\".",
-          explanationVi: "7 không chia hết cho 15, 3 hay 5, nên mọi điều kiện đều sai và nhánh `else` trả về `str(7)`, tức chuỗi \"7\".",
-        },
-      ],
-      flashcards: [
-        { id: "w9-fri-fc-1", front: "function", frontVi: "hàm", back: "A named, reusable block of code, defined with `def` and run with a call like `classify(7)`.", backVi: "Một khối lệnh có tên, có thể tái sử dụng, định nghĩa bằng `def` và chạy bằng lệnh gọi như `classify(7)`." },
-        { id: "w9-fri-fc-2", front: "return", frontVi: "return", back: "Sends a value back from a function to wherever it was called.", backVi: "Gửi một giá trị trở về từ hàm đến nơi đã gọi hàm đó." },
-        { id: "w9-fri-fc-3", front: "classify(10) returns...", frontVi: "classify(10) trả về...", back: "\"Buzz\", since $10 \\mod 5 = 0$ but $10 \\mod 15 \\neq 0$ and $10 \\mod 3 \\neq 0$.", backVi: "\"Buzz\", vì $10 \\mod 5 = 0$ nhưng $10 \\mod 15 \\neq 0$ và $10 \\mod 3 \\neq 0$." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right STEM 7",
-      pageNumber: 10,
-      exerciseNumber: "Exercise 9A — Mini Project Synthesis",
-      description:
-        "Trace each program by hand, writing down the value of every variable and function call at each step, then state the final output.",
-      descriptionVi:
-        "Theo dõi từng chương trình bằng tay, ghi lại giá trị của mỗi biến và mỗi lần gọi hàm ở từng bước, rồi nêu kết quả cuối cùng.",
-      items: [
-        {
-          id: "w9-fri-ta-1",
-          prompt:
-            "Trace this program and state what is printed:\n```\ndef classify(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    else:\n        return str(n)\n\nprint(classify(6))\n```",
-          promptVi:
-            "Theo dõi chương trình sau và nêu kết quả được in ra:\n```\ndef classify(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"\n    else:\n        return str(n)\n\nprint(classify(6))\n```",
-          multiline: true,
-          placeholder: "Which condition is true first? Printed value = ...",
-        },
-        {
-          id: "w9-fri-ta-2",
-          prompt:
-            "Using the same `classify` function, trace `classify(20)` and state the returned value. Show which conditions are true or false along the way.",
-          promptVi:
-            "Dùng cùng hàm `classify`, theo dõi `classify(20)` và nêu giá trị trả về. Trình bày điều kiện nào đúng, điều kiện nào sai trên đường đi.",
-          multiline: true,
-          placeholder: "n % 15 = ... (true/false)\nn % 3 = ... (true/false)\nn % 5 = ... (true/false)\nReturned value = ...",
-        },
-        {
-          id: "w9-fri-ta-3",
-          prompt:
-            "Trace this full program and write out the final list `results`:\n```\nresults = []\nfor n in range(1, 16):\n    results.append(classify(n))\nprint(results)\n```\n(Use the same `classify` function from above.)",
-          promptVi:
-            "Theo dõi toàn bộ chương trình sau và viết ra danh sách `results` cuối cùng:\n```\nresults = []\nfor n in range(1, 16):\n    results.append(classify(n))\nprint(results)\n```\n(Dùng cùng hàm `classify` ở trên.)",
-          multiline: true,
-          placeholder: "n=1: ...\nn=2: ...\n...\nn=15: ...\nFinal results = [...]",
-        },
-      ],
-    },
+    ...W9_FRI_MINI_PROJECT,
   },
 
   {
@@ -6042,92 +5740,8 @@ const WEEK9_LESSONS: Lesson[] = [
     date: "2026-12-05",
     subject: "english",
     title: "End-of-Term Portfolio & Critical Polishing",
-    learningIntentions: ["Proofread a passage for punctuation, spelling, and sentence-structure errors.", "Self-evaluate writing against the NZ Curriculum Level 3-4 writing rubric.", "Edit a passage comprehensively for clarity, tone, and flow."],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "Proofreading works best in passes: one pass for spelling and punctuation, one for sentence fragments and run-ons, and one for clarity and flow. The NZ Curriculum Level 3-4 rubric asks: is the writing's purpose clear? Is it organised? Is the language precise and varied?",
-      glossary: [
-        { en: "proofread", vi: "", note: "read carefully to find and fix errors before finishing" },
-        { en: "sentence fragment", vi: "", note: "an incomplete sentence missing a subject, verb, or complete thought" },
-        { en: "rubric", vi: "", note: "a set of criteria used to assess the quality of a piece of writing" },
-        { en: "dangling modifier", vi: "", note: "a descriptive phrase that does not clearly attach to the word it is meant to describe" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w9-sat-portfolio-polishing-mc-1",
-          prompt: "Which is a sentence fragment?",
-          options: ["Running late, Steve missed the bus.", "Because he was running late.", "Steve was running late.", "He ran because he was late."],
-          correctIndex: 1,
-          explanation: "\"Because he was running late\" cannot stand alone — it's a dependent clause with no main clause.",
-        },
-        {
-          id: "w9-sat-portfolio-polishing-mc-2",
-          prompt: "Which sentence has a dangling modifier?",
-          options: ["Walking to school, Steve saw a rainbow.", "Walking to school, the rainbow appeared to Steve.", "Steve saw a rainbow while walking to school.", "While walking to school, Steve saw a rainbow."],
-          correctIndex: 1,
-          explanation: "\"Walking to school\" should describe a person, not \"the rainbow.\"",
-        },
-        {
-          id: "w9-sat-portfolio-polishing-mc-3",
-          prompt: "What is the FIRST thing to check in a proofreading pass?",
-          options: ["Spelling and punctuation", "Overall essay topic", "Font size", "Page numbers"],
-          correctIndex: 0,
-          explanation: "A dedicated first pass for mechanical errors catches easy fixes before deeper edits.",
-        },
-        {
-          id: "w9-sat-portfolio-polishing-mc-4",
-          prompt: "According to a writing rubric, which matters MOST?",
-          options: ["Handwriting neatness", "Clear purpose, organisation, and precise language", "Length of the essay", "Number of adjectives used"],
-          correctIndex: 1,
-          explanation: "Rubrics assess the quality of communication, not surface details like length or neatness.",
-        },
-      ],
-      flashcards: [
-        { id: "w9-sat-portfolio-polishing-fc-1", front: "Proofreading pass order", back: "Spelling/punctuation → fragments/run-ons → clarity/flow" },
-        { id: "w9-sat-portfolio-polishing-fc-2", front: "Sentence fragment", back: "An incomplete sentence missing a subject, verb, or complete thought" },
-        { id: "w9-sat-portfolio-polishing-fc-3", front: "Dangling modifier", back: "A descriptive phrase that doesn't clearly attach to the right word" },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 78,
-      exerciseNumber: "Exercise 11A — Portfolio Polishing",
-      description:
-        "Proofread each passage for punctuation, spelling, and structural errors, then rewrite it clearly.",
-      items: [
-      {
-        id: "w9-sat-portfolio-polishing-ta-1",
-        prompt: "Proofread and correct this sentence: 'Me and him was going to the beach yesterday'",
-        placeholder: "Type the corrected sentence...",
-      },
-      {
-        id: "w9-sat-portfolio-polishing-ta-2",
-        prompt: "This sentence is a fragment. Rewrite it as a complete sentence: 'Even though she studied all night.'",
-        placeholder: "Type your complete sentence...",
-      },
-      {
-        id: "w9-sat-portfolio-polishing-ta-3",
-        prompt: "Fix the dangling modifier: 'Running quickly, the bus was missed by Steve.'",
-        placeholder: "Type the corrected sentence...",
-      },
-      {
-        id: "w9-sat-portfolio-polishing-ta-4",
-        prompt: "Proofread and correct this passage: 'There dog ran to they're house, its tail wagging quick.'",
-        multiline: true,
-        placeholder: "Type the corrected passage...",
-      },
-      ],
-    },
+    ...W9_SAT_ENGLISH,
   },
 
   {
@@ -6179,6 +5793,9 @@ const S2_OVERRIDES: Record<string, Partial<Lesson>> = {
   "w8-fri-s2-magnetosphere": { ...W8_FRI_S2_MAGNETOSPHERE, media: undefined },
   "w8-sat-s2-magnet-lab": { ...W8_SAT_S2_MAGNET_LAB, media: undefined },
   "w8-sun-s2-aurora-forecast": { ...W8_SUN_S2_AURORA_FORECAST, simulator: undefined, media: undefined },
+  "w9-fri-s2-atmosphere-layers": { ...W9_FRI_S2_ATMOSPHERE, simulator: undefined, media: undefined },
+  "w9-sat-s2-greenhouse-lab": { ...W9_SAT_S2_GREENHOUSE, media: undefined },
+  "w9-sun-s2-earth-observation": { ...W9_SUN_S2_EARTH_OBS, media: undefined },
 };
 LESSONS.push(
   ...MODULES_5_7_LESSONS.map((lesson) =>
