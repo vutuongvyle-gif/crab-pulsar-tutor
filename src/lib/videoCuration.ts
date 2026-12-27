@@ -6,7 +6,7 @@ const MAX_DURATION_SECONDS = 15 * 60;
  * Examples named in the spec, plus the handful of real channels our seeded lessons actually use.
  * Matching is substring/case-insensitive, so e.g. "HOCMAI THCS" still matches "HOCMAI".
  */
-const TRUSTED_CHANNELS = ["math antics", "mathantics", "khan academy", "don't memorise", "vtv7", "hocmai", "ted-ed"];
+const TRUSTED_CHANNELS = ["math antics", "mathantics", "khan academy", "don't memorise", "vtv7", "hocmai", "ted-ed", "scribbr"];
 
 function isTrustedChannel(channelTitle: string | null): boolean {
   if (!channelTitle) return false;
@@ -287,6 +287,13 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     channelTitle: "Khan Academy",
     viewCount: 580_000,
     durationSeconds: 247,
+  },
+  // w7-tue-strong-conclusions, checked 2026-12-27 (oEmbed 200, watch page ~745K views, 3:50).
+  "2UElC_YZ0Eo": {
+    title: "How to Write a Strong Essay Conclusion | Scribbr 🎓",
+    channelTitle: "Scribbr",
+    viewCount: 745_000,
+    durationSeconds: 230,
   },
 };
 

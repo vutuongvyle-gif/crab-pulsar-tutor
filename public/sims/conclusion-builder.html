@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong Conclusion Builder</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--hi:#ecfeff;--hi-line:#0891b2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.box{background:#f1f5f9;border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:.95rem}
+.box b{color:var(--ink)}
+.step-label{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#0369a1;margin:10px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:7px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.92rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.preview{border:2px solid var(--hi-line);background:var(--hi);border-radius:10px;padding:10px 12px;margin-top:10px;min-height:3.2em;font-size:.98rem}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.progress{font-size:.82rem;color:var(--mut);font-weight:700}
+.note{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Strong Conclusion Builder</h1>
+<p class="intro">Part 1: assemble a 3-move conclusion (Restate Thesis, Synthesise Main Points, Show Why It Matters). Part 2: upgrade weak cliches using sharp discourse markers.</p>
+
+<section class="card" aria-labelledby="h1x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h1x">Part 1. Assemble the 3 Moves</h2>
+  <span class="progress" id="p1Prog"></span>
+ </div>
+ <div class="box" id="topicBox"></div>
+ <div id="steps"></div>
+ <div class="preview" id="preview" aria-live="polite"></div>
+ <div class="msg" id="p1Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextTopic">Next essay topic</button></div>
+</section>
+
+<section class="card" aria-labelledby="h2x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h2x">Part 2. Discourse Marker &amp; Cliche Doctor</h2>
+  <span class="progress" id="p2Prog"></span>
+ </div>
+ <div class="box" id="p2Orig"></div>
+ <div class="col" role="group" aria-label="Upgraded sentences" id="p2Choices"></div>
+ <div class="msg" id="p2Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextP2">Next sentence</button></div>
+ <p class="note">Tip: avoid robotic openers like "In conclusion, I have discussed..." or "That is all I have to say." Jump straight in, or use a sharp marker followed by a comma (Overall, / Ultimately, / Above all,).</p>
+</section>
+</div>
+<script>
+const TOPICS=[
+ {title:"Compulsory School Recycling",
+  thesis:"Recycling should be compulsory in every New Zealand school.",
+  points:"(1) saves raw materials, (2) builds lifelong habits, (3) cuts landfill waste.",
+  moves:[
+   {label:"Move 1: Restate the thesis in fresh words",
+    choices:[
+     {t:"Making recycling a daily requirement across Aotearoa schools is a practical step every campus can take.",ok:true,why:"Restates the core claim in fresh wording without copying the introduction."},
+     {t:"In conclusion, recycling should be compulsory in every New Zealand school.",ok:false,why:"Copies the thesis word for word and starts with a robotic cliché."},
+     {t:"Also, schools should ban plastic drink bottles next year.",ok:false,why:"Introduces a brand-new policy argument instead of restating the thesis."}
+    ]},
+   {label:"Move 2: Synthesise (connect) the main points",
+    choices:[
+     {t:"By conserving resources and cutting landfill waste while training students in responsible habits, a simple bin system protects both today's environment and tomorrow's.",ok:true,why:"Connects all three body points into one linked insight."},
+     {t:"First it saves materials, second it builds habits, and third it cuts landfill waste.",ok:false,why:"Just lists the three points mechanically in the same order."},
+     {t:"My science teacher says glass takes a million years to break down.",ok:false,why:"Adds a brand-new piece of evidence that belongs in a body paragraph."}
+    ]},
+   {label:"Move 3: Show why it matters (closing thought)",
+    choices:[
+     {t:"When every classroom treats waste as a shared responsibility, young people carry that mindset home to their whole community.",ok:true,why:"Leaves a strong, broader real-world implication."},
+     {t:"Thank you for reading my essay about recycling.",ok:false,why:"Flat sign-off that weakens the end of an essay."},
+     {t:"Maybe recycling helps a little, or maybe it does not.",ok:false,why:"Undermines your own argument right at the finish line."}
+    ]}
+  ]},
+ {title:"Learning a Musical Instrument",
+  thesis:"Every Year 7 student benefits from learning a musical instrument.",
+  points:"(1) strengthens memory, (2) teaches patience through practice, (3) builds teamwork in ensembles.",
+  moves:[
+   {label:"Move 1: Restate the thesis in fresh words",
+    choices:[
+     {t:"Picking up an instrument during intermediate school gives students skills that reach far beyond the music room.",ok:true,why:"Fresh wording that keeps the exact same argument."},
+     {t:"To sum up, every Year 7 student benefits from learning a musical instrument.",ok:false,why:"Word-for-word copy plus a generic 'To sum up' opener."},
+     {t:"Learning sport is also very important for Year 7 students.",ok:false,why:"Drifts off-topic into a new argument."}
+    ]},
+   {label:"Move 2: Synthesise (connect) the main points",
+    choices:[
+     {t:"Daily practice sharpens memory and patience at the same time, preparing students to listen closely and collaborate when they play together.",ok:true,why:"Shows how memory, patience, and teamwork reinforce one another."},
+     {t:"I talked about memory, patience, and ensembles in my three paragraphs.",ok:false,why:"Talks about the essay itself instead of synthesising the ideas."},
+     {t:"In addition, violins are expensive to rent in Auckland.",ok:false,why:"Introduces new evidence/counter-detail in the conclusion."}
+    ]},
+   {label:"Move 3: Show why it matters (closing thought)",
+    choices:[
+     {t:"Give a twelve-year-old a guitar or a trumpet today, and you hand them a habit of disciplined creativity for life.",ok:true,why:"Memorable, forward-looking final image."},
+     {t:"That is all I have to say about musical instruments.",ok:false,why:"Weak filler sentence that adds no insight."},
+     {t:"In conclusion, music is nice.",ok:false,why:"Too vague and repetitive."}
+    ]}
+  ]},
+ {title:"Later School Start Times",
+  thesis:"Intermediate schools should start at 9:15 am instead of 8:30 am.",
+  points:"(1) improves sleep, (2) boosts morning focus, (3) reduces rushed traffic drop-offs.",
+  moves:[
+   {label:"Move 1: Restate the thesis in fresh words",
+    choices:[
+     {t:"Shifting the first bell by just forty-five minutes is a small timetable change with major payoffs for intermediate students.",ok:true,why:"Fresh, specific restatement of the thesis."},
+     {t:"Intermediate schools should start at 9:15 am instead of 8:30 am.",ok:false,why:"Exact word-for-word copy of the introduction's thesis."},
+     {t:"Homework should also be banned on weekends.",ok:false,why:"Brand-new claim not in the original essay."}
+    ]},
+   {label:"Move 2: Synthesise (connect) the main points",
+    choices:[
+     {t:"Better-rested students arrive calmer on safer streets and stay sharper through first-period maths and English.",ok:true,why:"Weaves sleep, safer traffic, and morning focus into one coherent picture."},
+     {t:"Point one was sleep, point two was focus, and point three was traffic.",ok:false,why:"Mechanical list rather than synthesis."},
+     {t:"A 2024 study in Finland tested 800 high schoolers.",ok:false,why:"New evidence belongs in a body paragraph, never the conclusion."}
+    ]},
+   {label:"Move 3: Show why it matters (closing thought)",
+    choices:[
+     {t:"If schools want students ready to learn, matching the timetable to how young brains actually rest is the clearest place to begin.",ok:true,why:"Shows why the argument matters in the real world."},
+     {t:"So yeah, starting later is probably okay.",ok:false,why:"Too casual and uncertain — weakens your stance."},
+     {t:"In summary, I hope you liked my points.",ok:false,why:"Generic sign-off with no lasting thought."}
+    ]}
+  ]}
+];
+
+const P2=[
+ {orig:"Weak draft: \"In conclusion, I have discussed three reasons why native bush walks matter.\"",
+  choices:[
+   {t:"Ultimately, protecting local bush tracks preserves both native wildlife and our own wellbeing.",ok:true,why:"Drops the 'I have discussed' cliché and uses 'Ultimately,' + comma to land the main point."},
+   {t:"To sum up in conclusion, native bush walks are good for three reasons.",ok:false,why:"Doubles up generic clichés and says very little."},
+   {t:"Ultimately protecting local bush tracks preserves wildlife.",ok:false,why:"Missing the required comma after the sentence-opening discourse marker 'Ultimately,'."}
+  ]},
+ {orig:"Weak draft: \"Therefore schools should invest in shade sails over playgrounds.\"",
+  choices:[
+   {t:"Therefore, schools should invest in shade sails over playgrounds.",ok:true,why:"Opening discourse markers like 'Therefore,' need a comma before the main clause."},
+   {t:"That is all, therefore schools should invest in shade sails.",ok:false,why:"Comma splice plus a weak 'That is all' filler."},
+   {t:"Schools should, therefore, maybe think about shade sails.",ok:false,why:"'Maybe think about' weakens the writer's confident stance."}
+  ]},
+ {orig:"Weak draft: \"In short I think reading for twenty minutes a day helps everyone.\"",
+  choices:[
+   {t:"Overall, twenty minutes of daily reading builds vocabulary, empathy, and focus across every subject.",ok:true,why:"Correct comma after 'Overall,' and replaces vague 'helps everyone' with a concrete synthesis."},
+   {t:"In short, that is why I wrote this essay about reading.",ok:false,why:"Talks about writing the essay instead of the real-world takeaway."},
+   {t:"Overall twenty minutes of daily reading is good.",ok:false,why:"Missing comma after 'Overall' and too vague."}
+  ]},
+ {orig:"Weak draft: \"Above all else, thank you for reading my essay on cycling to school.\"",
+  choices:[
+   {t:"Above all, safer bike lanes give Auckland families a healthier, greener way to start the school day.",ok:true,why:"'Above all,' highlights the single strongest takeaway instead of thanking the reader."},
+   {t:"In conclusion, thank you for reading my essay on cycling.",ok:false,why:"Still uses a flat thank-you sign-off."},
+   {t:"Above all safer bike lanes are nice.",ok:false,why:"Missing comma after 'Above all' and weak vocabulary ('nice')."}
+  ]}
+];
+
+const $=id=>document.getElementById(id);
+let ti=0,p2i=0,picked=[null,null,null],interactions=0,engagedSent=false;
+function engage(){
+  interactions++;
+  if(interactions>=5&&!engagedSent){
+    engagedSent=true;
+    try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}
+  }
+}
+
+function updatePreview(){
+  const parts=picked.map((x,i)=>x?x:"[Choose Move "+(i+1)+"]");
+  $("preview").innerHTML="<b>Your Conclusion Preview:</b><br>"+parts.join(" ");
+}
+
+function renderTopic(){
+  const t=TOPICS[ti];
+  picked=[null,null,null];
+  $("p1Prog").textContent="Topic "+(ti+1)+" / "+TOPICS.length;
+  $("topicBox").innerHTML="<b>Essay Topic:</b> "+t.title+"<br><b>Intro Thesis:</b> "+t.thesis+"<br><b>Body Points:</b> "+t.points;
+  $("p1Msg").textContent="";$("p1Msg").className="msg";
+  $("steps").innerHTML=t.moves.map((m,mi)=>
+    '<div class="step-label">'+m.label+'</div><div class="col" id="m'+mi+'">'+
+    m.choices.map((c,ci)=>'<button data-m="'+mi+'" data-c="'+ci+'">'+c.t+'</button>').join("")+
+    '</div>'
+  ).join("");
+  document.querySelectorAll("#steps button").forEach(b=>b.addEventListener("click",()=>{
+    engage();
+    const mi=Number(b.dataset.m),ci=Number(b.dataset.c);
+    const ch=t.moves[mi].choices[ci];
+    document.querySelectorAll("#m"+mi+" button").forEach(x=>x.classList.remove("right","wrong"));
+    if(ch.ok){
+      b.classList.add("right");
+      picked[mi]=ch.t;
+      $("p1Msg").textContent="Strong choice! "+ch.why;
+      $("p1Msg").className="msg ok";
+    }else{
+      b.classList.add("wrong");
+      $("p1Msg").textContent="Try again: "+ch.why;
+      $("p1Msg").className="msg bad";
+    }
+    updatePreview();
+  }));
+  updatePreview();
+}
+
+function renderP2(){
+  const q=P2[p2i];
+  $("p2Prog").textContent=(p2i+1)+" / "+P2.length;
+  $("p2Orig").textContent=q.orig;
+  $("p2Msg").textContent="";$("p2Msg").className="msg";
+  $("p2Choices").innerHTML=q.choices.map((c,i)=>'<button data-i="'+i+'">'+c.t+'</button>').join("");
+  document.querySelectorAll("#p2Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();
+    const ch=q.choices[Number(b.dataset.i)];
+    if(ch.ok){
+      b.classList.add("right");
+      $("p2Msg").textContent="Sharp upgrade! "+ch.why;
+      $("p2Msg").className="msg ok";
+    }else{
+      b.classList.add("wrong");
+      $("p2Msg").textContent="Not quite: "+ch.why;
+      $("p2Msg").className="msg bad";
+    }
+  }));
+}
+
+$("nextTopic").addEventListener("click",()=>{engage();ti=(ti+1)%TOPICS.length;renderTopic();});
+$("nextP2").addEventListener("click",()=>{engage();p2i=(p2i+1)%P2.length;renderP2();});
+renderTopic();
+renderP2();
+</script>
+</body>
+</html>

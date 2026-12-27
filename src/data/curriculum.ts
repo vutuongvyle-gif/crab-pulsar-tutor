@@ -2,7 +2,7 @@ import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types
 import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
 import { W6_SUN_STANDARD, W6_THU_STANDARD, W6_WED_STANDARD } from "./week6Geometry";
 import { W6_SAT_ENGLISH, W6_TUE_ENGLISH } from "./week6English";
-import { W7_MON_ENGLISH } from "./week7English";
+import { W7_MON_ENGLISH, W7_TUE_ENGLISH } from "./week7English";
 import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
@@ -5306,112 +5306,9 @@ const WEEK7_LESSONS: Lesson[] = [
     date: "2026-11-17",
     subject: "english",
     title: "Writing a Strong Conclusion",
-    learningIntentions: [
-      "Restate the thesis in fresh words rather than copying it.",
-      "Synthesise the body paragraphs' points instead of simply repeating them.",
-      "End the piece on a memorable closing thought.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A strong conclusion has three moves. First, restate the thesis using new wording — never copy the introduction's sentence word for word. Second, synthesise: show how the body paragraphs' separate points connect and build toward the overall argument, rather than listing them again one by one. Third, close with a memorable final thought — a question, a call to action, or a broader implication — that leaves a lasting impression on the reader.",
-      glossary: [
-        { en: "thesis", vi: "", note: "the main argument or claim of the piece, usually stated in the introduction" },
-        { en: "synthesis", vi: "", note: "combining separate points to show how they connect, rather than listing them again" },
-        { en: "closing thought", vi: "", note: "a final memorable idea, question, or implication that ends the piece" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-tue-strong-conclusions-mc-1",
-          prompt: "What is wrong with a conclusion that copies the introduction's thesis sentence word for word?",
-          options: [
-            "Nothing — it reminds the reader of the argument",
-            "It feels repetitive and shows no new insight was gained",
-            "It is too short",
-            "It uses too many synonyms",
-          ],
-          correctIndex: 1,
-          explanation: "A restated thesis should use fresh wording to show the writer's thinking has developed, not just repeat the same sentence.",
-        },
-        {
-          id: "w7-tue-strong-conclusions-mc-2",
-          prompt: "What does it mean to 'synthesise' body paragraph points in a conclusion?",
-          options: [
-            "List each paragraph's point again in the same order",
-            "Delete the weakest point",
-            "Show how the separate points connect to support one overall argument",
-            "Introduce a brand-new argument",
-          ],
-          correctIndex: 2,
-          explanation: "Synthesis draws connections between points rather than just repeating them in sequence.",
-        },
-        {
-          id: "w7-tue-strong-conclusions-mc-3",
-          prompt: "Which ending is the strongest 'memorable closing thought'?",
-          options: [
-            "In conclusion, I have discussed three reasons.",
-            "That is all I have to say about this topic.",
-            "If every student planted one tree, our school could be a forest within a decade.",
-            "Thank you for reading my essay.",
-          ],
-          correctIndex: 2,
-          explanation: "This ending leaves the reader with a vivid, forward-looking implication rather than a flat summary statement.",
-        },
-        {
-          id: "w7-tue-strong-conclusions-mc-4",
-          prompt: "A conclusion should introduce brand-new evidence or arguments not mentioned in the body paragraphs.",
-          options: ["True", "False", "Only in persuasive essays", "Only if the essay is short"],
-          correctIndex: 1,
-          explanation: "New evidence belongs in the body; a conclusion synthesises and closes the existing argument instead.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-tue-strong-conclusions-fc-1", front: "Restate, don't repeat", back: "Reword the thesis — never copy the introduction's sentence." },
-        { id: "w7-tue-strong-conclusions-fc-2", front: "Synthesis", back: "Show how the body paragraphs' points connect, rather than listing them again." },
-        { id: "w7-tue-strong-conclusions-fc-3", front: "Closing thought", back: "End with a question, call to action, or broader implication." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 78,
-      exerciseNumber: "Exercise 11A — Strong Conclusions",
-      description:
-        "Evaluate and rewrite each weak conclusion so it restates the thesis in fresh words, synthesises the body points, and ends on a memorable thought.",
-      items: [
-        {
-          id: "w7-tue-strong-conclusions-ta-1",
-          prompt: "Explain why this conclusion is weak: 'In conclusion, school uniforms are good because they are fair, affordable, and reduce distraction.'",
-          multiline: true,
-          placeholder: "Why it is weak: ...",
-        },
-        {
-          id: "w7-tue-strong-conclusions-ta-2",
-          prompt: "A thesis states: 'Recycling should be compulsory in every school.' Restate this thesis in fresh wording for a conclusion, without copying it.",
-          placeholder: "Your restated thesis...",
-        },
-        {
-          id: "w7-tue-strong-conclusions-ta-3",
-          prompt: "Body paragraphs cover: (1) recycling saves resources, (2) it builds responsible habits, (3) it reduces landfill waste. Write one or two sentences that SYNTHESISE these points rather than listing them.",
-          multiline: true,
-          placeholder: "Your synthesis...",
-        },
-        {
-          id: "w7-tue-strong-conclusions-ta-4",
-          prompt: "Write a memorable closing thought (a question, call to action, or broader implication) to end an essay arguing that students should learn a musical instrument.",
-          multiline: true,
-          placeholder: "Your closing thought...",
-        },
-      ],
-    },
+    // Video, interactive lab, concept check, and Oxford-aligned practice: see src/data/week7English.ts.
+    ...W7_TUE_ENGLISH,
   },
   {
     id: "w7-wed-parallelogram",

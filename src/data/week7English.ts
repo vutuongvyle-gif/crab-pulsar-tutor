@@ -320,3 +320,324 @@ export const W7_MON_ENGLISH: EnglishStandard = {
     ],
   },
 };
+
+// ---------------------------------------------------------------------------------------------
+// Tuesday: Writing a Strong Conclusion
+// ---------------------------------------------------------------------------------------------
+
+export const W7_TUE_ENGLISH: EnglishStandard = {
+  learningIntentions: [
+    "Restate the essay thesis in fresh words rather than copying the introduction word for word.",
+    "Synthesise the body paragraphs' main points to show how they connect, without adding brand-new evidence.",
+    "End with a memorable closing thought that shows why the argument matters.",
+    "Use sharp summing-up discourse markers (Overall, Ultimately, Therefore, Above all) with accurate commas instead of generic clichés.",
+  ],
+  // Scribbr, verified 2026-12-27: 3:50 (230 s), ~745K views on watch page, oEmbed HTTP 200.
+  video: {
+    title: "How to Write a Strong Essay Conclusion (Scribbr)",
+    videoUrlEn: "2UElC_YZ0Eo",
+    videoUrlVi: "",
+    durationMinutes: 4,
+  },
+  requireSimulator: true,
+  virtualLab: {
+    src: "/sims/conclusion-builder.html",
+    missions: [
+      {
+        id: "w7-tue-sim-1",
+        task: "In Part 1, assemble a complete 3-move conclusion for at least two essay topics (Restate Thesis, Synthesise Main Points, Show Why It Matters).",
+        expected: "Each finished preview avoids word-for-word thesis copying, mechanical listing, new evidence, and flat sign-offs.",
+      },
+      {
+        id: "w7-tue-sim-2",
+        task: "In Part 1, intentionally test one wrong option in Move 2 or Move 3 and note why it weakens the conclusion.",
+        expected: "Common traps: adding brand-new evidence in the conclusion, listing points mechanically, or undermining your own stance.",
+      },
+      {
+        id: "w7-tue-sim-3",
+        task: "In Part 2 (Discourse Marker & Cliché Doctor), fix at least 3 weak conclusion sentences and notice where the comma goes after opening markers.",
+        expected: "Markers like 'Ultimately,', 'Therefore,', 'Overall,' and 'Above all,' take a comma at the start of the sentence and replace weak 'In conclusion, I have discussed...' openers.",
+      },
+    ],
+    extensions: [],
+  },
+  teacherResources: [
+    {
+      platform: "YouTube · Scribbr",
+      title: "How to Write a Strong Essay Conclusion | Scribbr",
+      url: "https://www.youtube.com/watch?v=2UElC_YZ0Eo",
+      note:
+        "Primary lesson video. Checked 2026-12-27: 3:50 (230 s), ~745K views on watch page, oEmbed 200 (embeddable). Chapters: 00:27 Step 1 Return to your thesis; 00:56 Step 2 Review your main points; 01:28 Step 3 Show why it matters; 02:13 Common mistakes to avoid (plus bonus tip: avoid generic phrases like 'to sum up' and 'in conclusion' because they sound weak — jump straight into the conclusion or use sharper phrasing).",
+    },
+  ],
+  visualModel: {
+    description:
+      "A strong conclusion follows 3 clear moves:\n1. Return to your thesis (fresh words): Reword your main claim so it reflects what the essay proved — never copy-paste the introduction.\n2. Synthesise your main points: Tie your body paragraphs together to show how they connect, rather than listing 'first... second... third...' again. Never introduce brand-new evidence or arguments here.\n3. Show why it matters: End confidently on a broader implication, a call to action, or a memorable final thought — never 'Thank you for reading' or 'That is all I have to say.'\n4. Summing-up discourse markers (Oxford P2, pp. 262-269): Skip tired clichés like 'In conclusion, I have discussed...'. Either jump straight into your restated thesis, or use a sharp marker followed by a comma (Overall, / Ultimately, / Therefore, / Above all,).",
+    glossary: [
+      { en: "thesis", vi: "", note: "the central claim or argument of an essay, introduced at the start and restated at the end" },
+      { en: "restate", vi: "", note: "express the same core thesis in fresh words and a new sentence structure" },
+      { en: "synthesis", vi: "", note: "weaving separate body points together to show how they support one bigger idea" },
+      { en: "closing thought", vi: "", note: "a memorable final implication, call to action, or question showing why the topic matters" },
+      { en: "discourse marker", vi: "", note: "a linking word/phrase that guides the reader (e.g. Overall, Ultimately, Therefore, Above all)" },
+      { en: "new-evidence trap", vi: "", note: "dropping a brand-new fact, quote, or argument into the conclusion instead of a body paragraph" },
+    ],
+  },
+  conceptCheck: {
+    multipleChoice: [
+      {
+        id: "w7-tue-strong-conclusions-mc-1",
+        prompt: "In the Scribbr video, what are the 3 main steps of writing a strong essay conclusion (in order)?",
+        options: [
+          "Return to your thesis, review/tie together your main points, and show why it matters",
+          "Add a new quote, list your sources, and thank the reader",
+          "Copy your introduction, add one new argument, and ask a random question",
+          "Write 'In conclusion', repeat every topic sentence word for word, and stop",
+        ],
+        correctIndex: 0,
+        explanation: "The video builds the conclusion in three moves: (1) return to your thesis in fresh words, (2) review how your main points connect, and (3) show why your argument matters.",
+        hint: "Think of the three numbered steps shown in the first two minutes of the video.",
+        teacherNote: "Checks whether the student retained the core 3-step structure from the video.",
+      },
+      {
+        id: "w7-tue-strong-conclusions-mc-2",
+        prompt: "In the 'Common mistakes to avoid' section of the video, what does the presenter advise about generic phrases like 'to sum up' and 'in conclusion'?",
+        options: [
+          "Avoid them — they are not forbidden, but they can make your writing sound weak, so it is better to jump right in",
+          "You must start every essay conclusion with 'In conclusion'",
+          "Use both 'To sum up' and 'In conclusion' together for emphasis",
+          "Only use them in science reports",
+        ],
+        correctIndex: 0,
+        explanation: "The bonus tip at the end warns that generic phrases like 'to sum up' and 'in conclusion' can make a conclusion sound weak; jumping straight into your restated thesis is stronger.",
+        hint: "Listen to the bonus tip near the end of the video.",
+        teacherNote: "Directly rewards watching through the final minute of the video.",
+      },
+      {
+        id: "w7-tue-strong-conclusions-mc-3",
+        prompt: "True or False: Even if your essay explored different points of view, the video says your own position in the conclusion should still come across clearly and confidently.",
+        options: [
+          "True — never undermine your own stance at the end",
+          "False — a conclusion should stay undecided",
+          "False — you should switch sides in the final sentence",
+          "True — but only if you add brand-new statistics",
+        ],
+        correctIndex: 0,
+        explanation: "The video stresses that even after exploring other viewpoints, your own position should come across clearly and confidently at the end.",
+        hint: "What does the presenter say right before the bonus tip about your own position?",
+        teacherNote: "Addresses the common Year 7 mistake of hedging ('maybe it is okay, or maybe not') at the end.",
+      },
+      {
+        id: "w7-tue-strong-conclusions-mc-4",
+        prompt: "Which of these is a mistake the video warns you NOT to make in a conclusion?",
+        options: [
+          "Introducing brand-new arguments or evidence that never appeared in the body",
+          "Restating your thesis in fresh wording",
+          "Showing the broader importance of your argument",
+          "Reviewing how your main points fit together",
+        ],
+        correctIndex: 0,
+        explanation: "New arguments and new evidence belong in the body paragraphs; a conclusion wraps up and synthesises what you already proved.",
+        hint: "One option belongs in a body paragraph, not in the conclusion.",
+        teacherNote: "Checks the new-evidence boundary.",
+      },
+    ],
+    openChecks: [
+      {
+        id: "w7-tue-strong-conclusions-oc-1",
+        question:
+          "A student ends an essay with: \"In conclusion, school gardens are good. Also, carrots have lots of vitamin A. Thank you for reading.\" Name TWO mistakes from the video that this conclusion makes.",
+        answer:
+          "Any two of: (1) opens with the weak generic phrase 'In conclusion'; (2) introduces brand-new evidence ('carrots have lots of vitamin A') in the conclusion; (3) uses a flat sign-off ('Thank you for reading') instead of showing why the argument matters.",
+        insight: "Spotting weak habits in a draft makes it much easier to avoid them in your own writing.",
+        freeText: true,
+        teacherNote: "Look for at least two distinct errors tied to the video's checklist.",
+      },
+    ],
+    flashcards: [
+      { id: "w7-tue-strong-conclusions-fc-1", front: "Move 1: Restate, don't copy", back: "Return to your thesis using fresh words and a new sentence structure." },
+      { id: "w7-tue-strong-conclusions-fc-2", front: "Move 2: Synthesise", back: "Connect how your body points work together instead of listing them one by one." },
+      { id: "w7-tue-strong-conclusions-fc-3", front: "Move 3: Show why it matters", back: "Close with a broader implication, call to action, or memorable final thought." },
+      { id: "w7-tue-strong-conclusions-fc-4", front: "Avoid weak clichés", back: "Skip 'In conclusion, I have discussed...', 'To sum up...', and 'Thank you for reading'." },
+      { id: "w7-tue-strong-conclusions-fc-5", front: "Oxford P2 summing-up markers", back: "Overall, / Ultimately, / Therefore, / Above all, — always followed by a comma at the start of a sentence." },
+    ],
+  },
+  practice: {
+    kind: "textbook",
+    textbookName: "Oxford English Grammar Course: Advanced",
+    pageNumber: 262,
+    exerciseNumber: "P2 pp. 262-269 (PDF pp. 274-281) — Summing-up discourse markers + Writing craft",
+    description:
+      "Original Year 7 writing-craft practice on the 3-move conclusion, combined with summing-up discourse markers from Oxford English Grammar Course: Advanced Part 2 (pp. 262-269). For extra printable paper practice on discourse markers from your copy of the book, print book pages 262-269 (PDF pages 274-281).",
+    items: [
+      // --- Foundation: Move 1 (Restate Thesis) & Structure ---
+      {
+        id: "w7-tue-pq-1",
+        prompt: "Intro thesis: \"Every Year 7 student should learn basic first aid.\" Which opening sentence best RESTATES this thesis in fresh words?",
+        options: [
+          "Equipping twelve-year-olds with practical first-aid skills prepares them to act calmly in an emergency.",
+          "In conclusion, every Year 7 student should learn basic first aid.",
+          "First aid kits usually contain bandages, tape, and antiseptic wipes.",
+          "Also, swimming lessons should be free at every community pool.",
+        ],
+        correctIndex: 0,
+        explanation: "It keeps the exact same argument using fresh vocabulary and structure, without copying the original sentence.",
+        hint: "Look for the sentence that expresses the same claim in new words without adding a new topic.",
+        wrongAnswerNote: "Copying the thesis word for word feels repetitive; listing kit items or switching to swimming lessons changes the claim.",
+      },
+      {
+        id: "w7-tue-pq-2",
+        prompt: "Why is it better to restate a thesis in fresh words rather than copying it verbatim from the introduction?",
+        options: [
+          "Fresh wording reflects the evidence you have now proved and avoids sounding repetitive",
+          "Teachers forbid using any of the same topic words twice",
+          "Copying the thesis makes the paragraph too long",
+          "Fresh wording lets you change your mind about the topic",
+        ],
+        correctIndex: 0,
+        explanation: "By the end of the essay, the reader has seen your evidence, so rephrasing the thesis shows how your argument has developed.",
+        hint: "What has happened between the introduction and the conclusion?",
+        wrongAnswerNote: "You keep the same position (do not change your mind) and key topic nouns are fine — just vary the phrasing.",
+      },
+      {
+        id: "w7-tue-pq-3",
+        prompt: "Which sentence falls into the 'new-evidence trap' and does NOT belong in a conclusion?",
+        options: [
+          "According to a 2025 Auckland Council survey, 68% of residents want more cycleways.",
+          "Together, safer routes and healthier habits make cycling a clear win for local schools.",
+          "When families feel safe on two wheels, morning traffic eases for the entire neighbourhood.",
+          "Investing in bike lanes today shapes how the next generation moves around the city.",
+        ],
+        correctIndex: 0,
+        explanation: "A brand-new survey statistic is fresh evidence that belongs in a body paragraph, not in the conclusion.",
+        hint: "Which sentence introduces a specific fact/number that has not been unpacked?",
+        wrongAnswerNote: "The other three sentences synthesise ideas or show broader significance — all proper conclusion moves.",
+      },
+      // --- Application: Move 2 (Synthesis vs. Listing) & Move 3 (Closing Thought) ---
+      {
+        id: "w7-tue-pq-4",
+        prompt: "Body paragraphs covered: (1) school gardens grow fresh food, (2) students learn science outdoors, (3) classes work together. Which sentence SYNTHESISES these points instead of merely listing them?",
+        options: [
+          "By turning outdoor science lessons into a shared harvest, a school garden connects hands-on learning with healthy eating.",
+          "First it grows food, second it teaches science, and third classes work together.",
+          "In my essay I wrote one paragraph about food, one about science, and one about teamwork.",
+          "Carrots, lettuce, and silverbeet are easy vegetables to grow in Auckland.",
+        ],
+        correctIndex: 0,
+        explanation: "It weaves all three ideas into one connected takeaway instead of reciting them as a numbered list.",
+        hint: "Look for the option that shows how the three points link together.",
+        wrongAnswerNote: "Numbered lists ('first... second... third...') and 'In my essay I wrote...' repeat mechanically instead of synthesising.",
+      },
+      {
+        id: "w7-tue-pq-5",
+        prompt: "Which final sentence is the strongest 'Show why it matters' closing thought for an essay on planting native trees at school?",
+        options: [
+          "If every school planted just twenty native saplings a year, our cities would echo with tūī song within a decade.",
+          "Thank you for reading my persuasive essay about native trees.",
+          "That is all I have to say about planting trees.",
+          "In conclusion, I have explained three reasons to plant trees.",
+        ],
+        correctIndex: 0,
+        explanation: "It leaves the reader with a vivid, forward-looking real-world picture that makes the argument stick.",
+        hint: "Which ending gives the reader something memorable to picture after they finish reading?",
+        wrongAnswerNote: "'Thank you for reading' and 'That is all I have to say' are flat sign-offs that drain the essay's impact.",
+      },
+      {
+        id: "w7-tue-pq-6",
+        prompt: "Read this ending: \"Perhaps reducing screen time before bed might help some students a little, although maybe it does not matter much.\" What is the main flaw?",
+        options: [
+          "It undermines the writer's own argument by sounding unsure at the very end",
+          "It is too formal for Year 7",
+          "It introduces a quotation",
+          "It uses too many discourse markers",
+        ],
+        correctIndex: 0,
+        explanation: "Words like 'perhaps', 'might', and 'maybe it does not matter' undo the confidence built across the body paragraphs.",
+        hint: "Does the writer sound convinced by their own essay?",
+        wrongAnswerNote: "A strong conclusion states the writer's final position clearly and confidently.",
+      },
+      {
+        id: "w7-tue-pq-7",
+        prompt: "A writer uses a 'full-circle' closing thought. What does that mean?",
+        options: [
+          "Connecting the final sentence back to an image or scenario from the introduction's hook with fresh insight",
+          "Copying the introduction paragraph word for word at the end",
+          "Writing the conclusion before planning the body paragraphs",
+          "Ending with a dictionary definition",
+        ],
+        correctIndex: 0,
+        explanation: "Echoing the opening image or question in a new way gives the whole piece a satisfying sense of completion.",
+        hint: "Think of a circle returning to where it started — but now the reader knows more.",
+        wrongAnswerNote: "Full-circle means echoing the idea with new insight, never copy-pasting the introduction.",
+      },
+      {
+        id: "w7-tue-pq-8",
+        prompt: "Which phrase should you AVOID in a formal persuasive conclusion because it talks about the mechanics of your essay instead of the topic itself?",
+        options: [
+          "\"As I have shown in paragraphs one, two, and three...\"",
+          "\"Together, these changes protect both students and staff.\"",
+          "\"When communities invest early, everyone benefits.\"",
+          "\"Small daily habits add up to lasting change.\"",
+        ],
+        correctIndex: 0,
+        explanation: "Referring to 'paragraphs one, two, and three' pulls the reader out of your argument; focus directly on the ideas instead.",
+        hint: "Which option talks about the essay's paragraph numbers instead of the actual topic?",
+        wrongAnswerNote: "The other three options stay focused on the real-world argument.",
+      },
+      // --- Grammar: Oxford P2 Summing-Up Discourse Markers (pp. 262-269) ---
+      {
+        id: "w7-tue-pq-9",
+        prompt: "Choose the sentence that punctuates an opening summing-up discourse marker correctly (Oxford P2, pp. 262-269):",
+        options: [
+          "Ultimately, clear class rules give every student a fairer chance to learn.",
+          "Ultimately clear class rules give every student a fairer chance to learn.",
+          "Ultimately; clear class rules give every student a fairer chance to learn.",
+          "Ultimately, clear class rules, give every student a fairer chance to learn.",
+        ],
+        correctIndex: 0,
+        explanation: "When a discourse marker like 'Ultimately' opens a sentence, put a single comma right after it.",
+        hint: "Where does the comma go after a sentence-opening marker like 'Ultimately' or 'Overall'?",
+        wrongAnswerNote: "Omitting the comma, using a semicolon after one word, or adding an extra comma between subject and verb are punctuation errors.",
+      },
+      {
+        id: "w7-tue-pq-10",
+        prompt: "Which discourse marker best introduces the single MOST important takeaway at the end of a conclusion?",
+        options: ["Above all,", "For example,", "Meanwhile,", "On the other hand,"],
+        correctIndex: 0,
+        explanation: "'Above all,' signals the most important point of all — ideal for a strong final takeaway.",
+        hint: "Which phrase means 'more important than everything else'?",
+        wrongAnswerNote: "'For example,' introduces new evidence; 'Meanwhile,' shows simultaneous time; 'On the other hand,' introduces a contrast.",
+      },
+      {
+        id: "w7-tue-pq-11",
+        prompt: "Choose the best marker to show a logical result from the evidence already given: \"Daily reading expands vocabulary and builds empathy. ___, schools should protect twenty minutes of quiet reading every day.\"",
+        options: ["Therefore,", "However,", "For instance,", "In contrast,"],
+        correctIndex: 0,
+        explanation: "'Therefore,' links the evidence in the first sentence to the logical conclusion/action in the second.",
+        hint: "Is the second sentence a contrast, an example, or a logical result?",
+        wrongAnswerNote: "'However,' and 'In contrast,' signal opposition, not a logical conclusion.",
+      },
+      {
+        id: "w7-tue-pq-12",
+        prompt: "Which sentence best replaces the weak draft \"In conclusion, overall, to sum up, plastic-free lunches are great\"?",
+        options: [
+          "Overall, switching to reusable lunchboxes cuts school waste while saving families money every week.",
+          "In conclusion, to sum up, plastic-free lunches are great.",
+          "Overall switching to reusable lunchboxes is nice.",
+          "To sum up, I have talked about plastic-free lunches.",
+        ],
+        correctIndex: 0,
+        explanation: "It keeps a single sharp marker ('Overall,' + comma) and replaces vague 'great' with a concrete synthesis of waste and cost savings.",
+        hint: "Use at most ONE crisp discourse marker (with a comma) and concrete ideas.",
+        wrongAnswerNote: "Stacking multiple concluding clichés ('In conclusion, overall, to sum up') or missing the comma weakens the sentence.",
+      },
+      // --- Open writing challenge ---
+      {
+        id: "w7-tue-pq-13",
+        prompt:
+          "Draft a 3-sentence conclusion for this essay: Thesis = 'Every intermediate student should learn to swim confidently.' Body points = (1) water safety around NZ beaches, (2) lifelong fitness, (3) confidence in outdoor camps. Include all 3 moves (restate, synthesise, closing thought) and skip 'In conclusion'.",
+        multiline: true,
+        placeholder: "Sentence 1 (Restate thesis): ...\nSentence 2 (Synthesise): ...\nSentence 3 (Why it matters): ...",
+      },
+    ],
+  },
+};
