@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Capstone Space Mission Architect</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .row-hdr { font-weight: 700; color: var(--accent); margin: 10px 0 6px; font-size: 0.95rem; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .meter { height: 14px; background: #0f172a; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .meter-fill { height: 100%; background: var(--ok); transition: width 0.25s; }
+  .review { background: #0f172a; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; font-size: 0.94rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:8px;"></div>
+
+    <div class="row-hdr" id="hTarget"></div>
+    <div class="btns" id="bTarget"></div>
+
+    <div class="row-hdr" id="hPower"></div>
+    <div class="btns" id="bPower"></div>
+
+    <div class="row-hdr" id="hSensor"></div>
+    <div class="btns" id="bSensor"></div>
+
+    <div class="row-hdr" id="hProtect"></div>
+    <div class="btns" id="bProtect"></div>
+
+    <div class="meter"><div class="meter-fill" id="mFill"></div></div>
+    <div class="review" id="review"></div>
+  </div>
+</div>
+
+<script>
+const VI = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = VI ? {
+  title: "Dự án Tổng kết: Kiến trúc sư Sứ mệnh Vũ trụ",
+  intro: "Thiết kế sứ mệnh của riêng bạn bằng cách chọn Mục tiêu, Hệ thống Nguồn điện, Cảm biến chính và Cơ chế Bảo vệ Bão Mặt Trời để xem điểm khả thi kỹ thuật.",
+  hTarget: "1. Chọn Mục tiêu Sứ mệnh:",
+  hPower: "2. Chọn Hệ thống Năng lượng:",
+  hSensor: "3. Chọn Cảm biến / Tải trọng:",
+  hProtect: "4. Chọn Bảo vệ Môi trường Vũ trụ:",
+  actions: "Thao tác",
+  engaged: "Đã hoàn thành thí nghiệm",
+  targets: [
+    { id: "leo", name: "Vệ tinh Quan sát Trái Đất (LEO 600 km)", idealPower: "solar", idealSensor: "sar", idealProtect: "safe" },
+    { id: "mars", name: "Tàu tự hành Sao Hỏa (1.5 AU, bão bụi)", idealPower: "rtg", idealSensor: "spec", idealProtect: "shield" },
+    { id: "titan", name: "Tàu thăm dò Mặt trăng Titan (9.5 AU, sương mù dày)", idealPower: "rtg", idealSensor: "radar", idealProtect: "shield" }
+  ],
+  powers: [
+    { id: "solar", name: "Pin mặt trời + Pin sạc" },
+    { id: "rtg", name: "Nguồn nhiệt điện đồng vị (RTG Pu-238)" }
+  ],
+  sensors: [
+    { id: "sar", name: "Radar SAR + Quang học (lũ lụt & rừng)" },
+    { id: "spec", name: "Máy quang phổ + Khoan đất đá" },
+    { id: "radar", name: "Radar xuyên mây + Cảm biến khí quyển" }
+  ],
+  protects: [
+    { id: "safe", name: "Chế độ An toàn (Safe Mode) + Cắt tải tự động" },
+    { id: "shield", name: "Vỏ chắn bức xạ + Bộ sưởi nhiệt chủ động" }
+  ]
+} : {
+  title: "Capstone Space Mission Architect",
+  intro: "Design your own space mission by choosing a Target, Power System, Primary Payload, and Space-Environment Protection, then inspect your mission readiness score and engineering trade-offs.",
+  hTarget: "1. Choose Mission Target:",
+  hPower: "2. Choose Power System:",
+  hSensor: "3. Choose Primary Payload:",
+  hProtect: "4. Choose Protection Strategy:",
+  actions: "Actions",
+  engaged: "Lab Engaged",
+  targets: [
+    { id: "leo", name: "Earth-Observation Satellite (LEO 600 km)", idealPower: "solar", idealSensor: "sar", idealProtect: "safe" },
+    { id: "mars", name: "Mars Dust-Storm Rover (1.5 AU)", idealPower: "rtg", idealSensor: "spec", idealProtect: "shield" },
+    { id: "titan", name: "Titan Deep-Space Probe (9.5 AU, hazy sky)", idealPower: "rtg", idealSensor: "radar", idealProtect: "shield" }
+  ],
+  powers: [
+    { id: "solar", name: "Solar Arrays + Rechargeable Batteries" },
+    { id: "rtg", name: "Radioisotope Thermoelectric Generator (RTG)" }
+  ],
+  sensors: [
+    { id: "sar", name: "SAR Radar + Optical Camera (floods & forests)" },
+    { id: "spec", name: "Spectrometer + Rock Core Drill" },
+    { id: "radar", name: "Cloud-Penetrating Radar + Atmosphere Probe" }
+  ],
+  protects: [
+    { id: "safe", name: "Automated Safe Mode + Load Shedding" },
+    { id: "shield", name: "Radiation Shielding + Active Thermal Heaters" }
+  ]
+};
+
+let sel = { target: 0, power: "solar", sensor: "sar", protect: "safe" };
+let actions = 0, engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function renderGroup(id, items, activeVal, onPick, getKey) {
+  const box = document.getElementById(id);
+  box.innerHTML = "";
+  items.forEach((it, idx) => {
+    const k = getKey(it, idx);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.name;
+    if (k === activeVal) b.classList.add("active");
+    b.addEventListener("click", () => { onPick(k); bump(); render(); });
+    box.appendChild(b);
+  });
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("hTarget").textContent = T.hTarget;
+  document.getElementById("hPower").textContent = T.hPower;
+  document.getElementById("hSensor").textContent = T.hSensor;
+  document.getElementById("hProtect").textContent = T.hProtect;
+
+  renderGroup("bTarget", T.targets, sel.target, v => sel.target = v, (_, i) => i);
+  renderGroup("bPower", T.powers, sel.power, v => sel.power = v, x => x.id);
+  renderGroup("bSensor", T.sensors, sel.sensor, v => sel.sensor = v, x => x.id);
+  renderGroup("bProtect", T.protects, sel.protect, v => sel.protect = v, x => x.id);
+
+  const tg = T.targets[sel.target];
+  let score = 25;
+  const notes = [];
+  if (sel.power === tg.idealPower) {
+    score += 25;
+    notes.push(VI ? "✓ Nguồn điện khớp hoàn hảo với khoảng cách Mặt Trời và môi trường mục tiêu." : "✓ Power system matches the target's sunlight and environment.");
+  } else {
+    notes.push(VI ? "⚠ Nguồn điện chưa tối ưu: ở 9,5 AU hoặc bão bụi Sao Hỏa, RTG đáng tin cậy hơn; còn ở LEO Trái Đất, pin mặt trời + ắc-quy nhẹ và kinh tế hơn." : "⚠ Suboptimal power choice: RTGs excel in outer-system darkness or Mars dust storms, while Solar + Battery is lighter and cheaper in Earth LEO.");
+  }
+  if (sel.sensor === tg.idealSensor) {
+    score += 25;
+    notes.push(VI ? "✓ Cảm biến phù hợp trực tiếp với mục tiêu khoa học của sứ mệnh." : "✓ Payload directly matches the mission's science goal.");
+  } else {
+    notes.push(VI ? "⚠ Tải trọng chưa tối ưu cho mục tiêu này — hãy ghép cảm biến khớp với môi trường (mây dày, đất đá, hay quan sát Trái Đất)." : "⚠ Payload mismatch — pair the sensor with the target environment (thick haze, surface geology, or Earth floods/forests).");
+  }
+  if (sel.protect === tg.idealProtect) {
+    score += 25;
+    notes.push(VI ? "✓ Chiến lược bảo vệ phù hợp với rủi ro bức xạ và nhiệt độ." : "✓ Protection strategy fits the radiation and thermal profile.");
+  } else {
+    notes.push(VI ? "⚠ Nên điều chỉnh cơ chế bảo vệ cho phù hợp với quỹ đạo hoặc môi trường lạnh/bức xạ sâu." : "⚠ Adjust protection: LEO satellites prioritise automated Safe Mode during solar storms, while deep-space/surface missions need heavy shielding + heaters.");
+  }
+
+  document.getElementById("mFill").style.width = score + "%";
+  document.getElementById("review").innerHTML =
+    "<strong>" + (VI ? "Điểm sẵn sàng phóng (Mission Readiness): " : "Mission Readiness Score: ") + score + " / 100</strong><br>" + notes.join("<br>");
+}
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

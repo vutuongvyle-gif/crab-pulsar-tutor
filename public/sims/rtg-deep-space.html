@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RTG vs Solar Deep-Space Power Lab</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .ctrl { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .ctrl label { display: flex; justify-content: space-between; font-weight: 700; }
+  input[type="range"] { width: 100%; min-height: 36px; margin-top: 6px; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  @media (max-width: 560px) { .bars { grid-template-columns: 1fr; } }
+  .bar-card { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .bar-track { height: 18px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .bar-fill { height: 100%; transition: width 0.2s; }
+  .note { padding: 12px; border-radius: 8px; background: #0f172a; border-left: 4px solid var(--ok); font-size: 0.94rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;"></div>
+    <div class="btns" id="targets"></div>
+
+    <div class="ctrl">
+      <label><span id="lYear"></span><span id="vYear"></span></label>
+      <input type="range" id="sYear" min="0" max="50" step="1" value="0" />
+    </div>
+
+    <div class="bars">
+      <div class="bar-card">
+        <strong id="bSolarTitle"></strong>
+        <div class="bar-track"><div class="bar-fill" id="fSolar" style="background:#38bdf8;"></div></div>
+        <div id="oSolar" style="font-weight:700; color:#38bdf8;"></div>
+      </div>
+      <div class="bar-card">
+        <strong id="bRtgTitle"></strong>
+        <div class="bar-track"><div class="bar-fill" id="fRtg" style="background:#22c55e;"></div></div>
+        <div id="oRtg" style="font-weight:700; color:#22c55e;"></div>
+      </div>
+    </div>
+
+    <div class="note" id="verdict"></div>
+  </div>
+</div>
+
+<script>
+const VI = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = VI ? {
+  title: "So sánh Pin Mặt Trời và Nguồn Nhiệt Điện Đồng Vị (RTG) trong Vũ Trụ Sâu",
+  intro: "Chọn đích đến (từ Trái Đất tới Voyager 1 ở 160 AU) và kéo số năm hoạt động (0–50 năm) để so sánh cánh pin mặt trời 10 m² với bộ RTG Plutoni-238 (chu kỳ bán rã 87,7 năm, công suất ban đầu 470 W giống Voyager).",
+  lYear: "Thời gian hoạt động của sứ mệnh (năm):",
+  bSolarTitle: "Cánh pin mặt trời 10 m² (giảm theo 1/d²)",
+  bRtgTitle: "Bộ nguồn RTG Pu-238 (không phụ thuộc ánh nắng)",
+  actions: "Thao tác",
+  engaged: "Đã hoàn thành thí nghiệm",
+  targets: [
+    { name: "Trái Đất (1 AU)", au: 1 },
+    { name: "Sao Hỏa (1.5 AU)", au: 1.5 },
+    { name: "Sao Mộc (5.2 AU)", au: 5.2 },
+    { name: "Sao Thổ (9.5 AU)", au: 9.5 },
+    { name: "Sao Diêm Vương (39 AU)", au: 39 },
+    { name: "Voyager 1 (160 AU)", au: 160 }
+  ]
+} : {
+  title: "RTG vs Solar Deep-Space Power Lab",
+  intro: "Choose a destination (from Earth out to Voyager 1 at 160 AU) and drag Mission Year (0–50 yr) to compare a 10 m² solar array against a Plutonium-238 RTG (87.7-year half-life, 470 W launch power like Voyager).",
+  lYear: "Mission Year (0–50 years):",
+  bSolarTitle: "10 m² Solar Array (drops as 1/d²)",
+  bRtgTitle: "Pu-238 RTG (independent of sunlight)",
+  actions: "Actions",
+  engaged: "Lab Engaged",
+  targets: [
+    { name: "Earth (1 AU)", au: 1 },
+    { name: "Mars (1.5 AU)", au: 1.5 },
+    { name: "Jupiter (5.2 AU)", au: 5.2 },
+    { name: "Saturn (9.5 AU)", au: 9.5 },
+    { name: "Pluto (39 AU)", au: 39 },
+    { name: "Voyager 1 (160 AU)", au: 160 }
+  ]
+};
+
+let tIdx = 0, years = 0;
+let actions = 0, engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("lYear").textContent = T.lYear;
+  document.getElementById("vYear").textContent = years + (VI ? " năm" : " yr");
+  document.getElementById("bSolarTitle").textContent = T.bSolarTitle;
+  document.getElementById("bRtgTitle").textContent = T.bRtgTitle;
+
+  const box = document.getElementById("targets");
+  box.innerHTML = "";
+  T.targets.forEach((tg, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = tg.name;
+    if (i === tIdx) b.classList.add("active");
+    b.addEventListener("click", () => { tIdx = i; bump(); render(); });
+    box.appendChild(b);
+  });
+
+  const au = T.targets[tIdx].au;
+  // 10 m² at 28% eff in 1361 W/m² = 3811 W at 1 AU; slight radiation degradation ~1%/yr
+  const solarW = (3811 / (au * au)) * Math.pow(0.99, years);
+  // Pu-238 half-life 87.7 yr + thermocouple ageing (~0.8%/yr)
+  const rtgW = 470 * Math.pow(0.5, years / 87.7) * Math.pow(0.992, years);
+
+  document.getElementById("fSolar").style.width = Math.min(100, (solarW / 500) * 100) + "%";
+  document.getElementById("fRtg").style.width = Math.min(100, (rtgW / 500) * 100) + "%";
+  document.getElementById("oSolar").textContent = solarW >= 10 ? Math.round(solarW) + " W" : solarW.toFixed(2) + " W";
+  document.getElementById("oRtg").textContent = Math.round(rtgW) + " W";
+
+  const rec = solarW > rtgW
+    ? (VI
+      ? "Khuyến nghị: Pin mặt trời mạnh hơn ở " + au + " AU (không cần đồng vị phóng xạ), nhưng hãy nhớ pin mặt trời vẫn cần ắc-quy cho ban đêm hoặc bão bụi."
+      : "Recommendation: Solar outperforms an RTG at " + au + " AU without radioisotopes — though solar still needs batteries for eclipses or dust storms.")
+    : (VI
+      ? "Khuyến nghị: Dùng RTG! Tại " + au + " AU ánh nắng quá yếu (" + solarW.toFixed(2) + " W), còn RTG vẫn cung cấp ổn định " + Math.round(rtgW) + " W nhờ hiệu ứng Seebeck từ nhiệt phân rã Pu-238."
+      : "Recommendation: Use an RTG! At " + au + " AU sunlight is far too dim (" + solarW.toFixed(2) + " W), whereas the RTG delivers steady " + Math.round(rtgW) + " W via the Seebeck effect from Pu-238 decay heat.");
+  document.getElementById("verdict").textContent = rec;
+}
+
+document.getElementById("sYear").addEventListener("input", e => { years = Number(e.target.value); render(); });
+document.getElementById("sYear").addEventListener("change", e => { years = Number(e.target.value); bump(); render(); });
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Space Solar Array &amp; Eclipse Lab</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .ctrl { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .ctrl label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; }
+  input[type="range"] { width: 100%; min-height: 36px; margin-top: 6px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  .stat small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .stat strong { font-size: 1.15rem; color: var(--accent); }
+  .note { padding: 12px; border-radius: 8px; background: #0f172a; border-left: 4px solid var(--accent); font-size: 0.94rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;"></div>
+    <div class="btns" id="presets"></div>
+
+    <div class="grid">
+      <div class="ctrl">
+        <label><span id="lArea"></span><span id="vArea"></span></label>
+        <input type="range" id="sArea" min="10" max="2500" step="10" value="400" />
+      </div>
+      <div class="ctrl">
+        <label><span id="lAngle"></span><span id="vAngle"></span></label>
+        <input type="range" id="sAngle" min="0" max="80" step="5" value="0" />
+      </div>
+      <div class="ctrl">
+        <label><span id="lDist"></span><span id="vDist"></span></label>
+        <input type="range" id="sDist" min="10" max="52" step="2" value="10" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small id="kFlux"></small><strong id="oFlux"></strong></div>
+      <div class="stat"><small id="kPeak"></small><strong id="oPeak"></strong></div>
+      <div class="stat"><small id="kAvg"></small><strong id="oAvg"></strong></div>
+      <div class="stat"><small id="kEclipse"></small><strong id="oEclipse"></strong></div>
+    </div>
+    <div class="note" id="summary"></div>
+  </div>
+</div>
+
+<script>
+const VI = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = VI ? {
+  title: "Phòng thí nghiệm Pin Mặt Trời trên Trạm Vũ Trụ & Vệ Tinh",
+  intro: "Thử thay đổi diện tích cánh pin, góc lệch hướng nắng (0° = vuông góc) và khoảng cách tới Mặt Trời (AU) để quan sát định luật nghịch đảo bình phương và ảnh hưởng của bóng tối quỹ đạo (35 phút tối / vòng 90 phút trên ISS).",
+  lArea: "Diện tích cánh pin (m²)",
+  lAngle: "Góc lệch hướng Mặt Trời (°)",
+  lDist: "Khoảng cách tới Mặt Trời (AU)",
+  kFlux: "Cường độ bức xạ Mặt Trời",
+  kPeak: "Công suất khi có nắng",
+  kAvg: "Công suất TB cả vòng quỹ đạo",
+  kEclipse: "Pin cần cho 35 phút bóng tối",
+  actions: "Thao tác",
+  engaged: "Đã hoàn thành thí nghiệm",
+  presets: [
+    { label: "Vệ tinh nhỏ LEO (20 m², 1 AU)", area: 20, angle: 0, dist: 10 },
+    { label: "Trạm ISS (2400 m², 1 AU)", area: 2400, angle: 0, dist: 10 },
+    { label: "Tàu Sao Hỏa (400 m², 1.5 AU)", area: 400, angle: 0, dist: 15 },
+    { label: "Tàu Juno Sao Mộc (400 m², 5.2 AU)", area: 400, angle: 0, dist: 52 }
+  ]
+} : {
+  title: "Space Solar Array & Eclipse Lab",
+  intro: "Adjust solar array area, sun-tracking angle error (0° = directly facing the Sun), and distance from the Sun (AU) to test the inverse-square law and LEO orbital eclipse battery sizing (35 min shadow per 90 min orbit).",
+  lArea: "Solar Array Area (m²)",
+  lAngle: "Sun Angle Error (°)",
+  lDist: "Distance from Sun (AU)",
+  kFlux: "Solar Irradiance",
+  kPeak: "Sunlit Power (28% eff.)",
+  kAvg: "Orbit-Avg Power (61% sun)",
+  kEclipse: "Battery for 35-min Eclipse",
+  actions: "Actions",
+  engaged: "Lab Engaged",
+  presets: [
+    { label: "Small LEO Sat (20 m², 1 AU)", area: 20, angle: 0, dist: 10 },
+    { label: "ISS Arrays (2400 m², 1 AU)", area: 2400, angle: 0, dist: 10 },
+    { label: "Mars Orbiter (400 m², 1.5 AU)", area: 400, angle: 0, dist: 15 },
+    { label: "Juno at Jupiter (400 m², 5.2 AU)", area: 400, angle: 0, dist: 52 }
+  ]
+};
+
+let area = 400, angle = 0, dist10 = 10;
+let actions = 0, engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function fmtW(w) {
+  return w >= 1000 ? (w / 1000).toFixed(1) + " kW" : Math.round(w) + " W";
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("lArea").textContent = T.lArea;
+  document.getElementById("lAngle").textContent = T.lAngle;
+  document.getElementById("lDist").textContent = T.lDist;
+  document.getElementById("kFlux").textContent = T.kFlux;
+  document.getElementById("kPeak").textContent = T.kPeak;
+  document.getElementById("kAvg").textContent = T.kAvg;
+  document.getElementById("kEclipse").textContent = T.kEclipse;
+
+  const au = dist10 / 10;
+  document.getElementById("sArea").value = area;
+  document.getElementById("sAngle").value = angle;
+  document.getElementById("sDist").value = dist10;
+  document.getElementById("vArea").textContent = area + " m²";
+  document.getElementById("vAngle").textContent = angle + "°";
+  document.getElementById("vDist").textContent = au.toFixed(1) + " AU";
+
+  const flux = 1361 / (au * au);
+  const eff = 0.28;
+  const cosA = Math.cos(angle * Math.PI / 180);
+  const peakW = flux * area * eff * cosA;
+  const avgW = peakW * (55 / 90);
+  const eclipseKwh = (avgW * (35 / 60)) / 1000;
+
+  document.getElementById("oFlux").textContent = Math.round(flux) + " W/m²";
+  document.getElementById("oPeak").textContent = fmtW(peakW);
+  document.getElementById("oAvg").textContent = fmtW(avgW);
+  document.getElementById("oEclipse").textContent = eclipseKwh.toFixed(2) + " kWh";
+
+  const box = document.getElementById("presets");
+  box.innerHTML = "";
+  T.presets.forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.label;
+    b.addEventListener("click", () => { area = p.area; angle = p.angle; dist10 = p.dist; bump(); render(); });
+    box.appendChild(b);
+  });
+
+  const ratio = (1 / (au * au) * 100).toFixed(1);
+  document.getElementById("summary").textContent = VI
+    ? "Tại " + au.toFixed(1) + " AU, ánh sáng Mặt Trời chỉ còn " + ratio + "% so với quỹ đạo Trái Đất (1361 W/m²). Xoay lệch " + angle + "° làm công suất còn " + Math.round(cosA * 100) + "% — đó là lý do trạm ISS xoay cánh pin theo 2 trục bám Mặt Trời."
+    : "At " + au.toFixed(1) + " AU, sunlight intensity is " + ratio + "% of Earth orbit (1,361 W/m²). A " + angle + "° pointing error drops output to " + Math.round(cosA * 100) + "% — which is why the ISS rotates its wings on two axes to track the Sun.";
+}
+
+[["sArea", v => area = v], ["sAngle", v => angle = v], ["sDist", v => dist10 = v]].forEach(([id, fn]) => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", e => { fn(Number(e.target.value)); render(); });
+  el.addEventListener("change", e => { fn(Number(e.target.value)); bump(); render(); });
+});
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

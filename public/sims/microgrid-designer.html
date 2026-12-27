@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>School Microgrid Designer</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.25rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .ctrl { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .ctrl label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
+  input[type="range"] { width: 100%; min-height: 36px; margin-top: 6px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  .stat small { display: block; color: var(--muted); font-size: 0.8rem; }
+  .stat strong { font-size: 1.15rem; color: var(--accent); }
+  .banner { padding: 12px; border-radius: 8px; font-weight: 600; background: #0f172a; border-left: 4px solid var(--ok); }
+  .banner.bad { border-left-color: var(--bad); color: #fecaca; }
+  .banner.warn { border-left-color: var(--warn); color: #fde68a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;"></div>
+    <div style="font-weight:700; margin-bottom:6px;" id="scenHdr"></div>
+    <div class="btns" id="scenBtns"></div>
+
+    <div class="grid" style="margin-top:10px;">
+      <div class="ctrl">
+        <label><span id="lSolar"></span><span id="vSolar"></span></label>
+        <input type="range" id="sSolar" min="0" max="120" step="10" value="60" />
+      </div>
+      <div class="ctrl">
+        <label><span id="lWind"></span><span id="vWind"></span></label>
+        <input type="range" id="sWind" min="0" max="80" step="10" value="20" />
+      </div>
+      <div class="ctrl">
+        <label><span id="lBatt"></span><span id="vBatt"></span></label>
+        <input type="range" id="sBatt" min="0" max="200" step="20" value="80" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small id="kDemand"></small><strong id="oDemand"></strong></div>
+      <div class="stat"><small id="kGen"></small><strong id="oGen"></strong></div>
+      <div class="stat"><small id="kNet"></small><strong id="oNet"></strong></div>
+      <div class="stat"><small id="kBackup"></small><strong id="oBackup"></strong></div>
+    </div>
+    <div class="banner" id="verdict"></div>
+  </div>
+</div>
+
+<script>
+const VI = new URLSearchParams(window.location.search).get("lang") === "vi";
+
+const T = VI ? {
+  title: "Thiết kế Lưới điện nhỏ (Microgrid) cho Trường học",
+  intro: "Điều chỉnh công suất điện mặt trời áp mái, tua-bin gió và dung lượng pin lưu trữ để trường học luôn đủ điện trong cả 4 kịch bản thời tiết và mất điện lưới (chế độ Đảo).",
+  scenHdr: "Chọn kịch bản vận hành:",
+  lSolar: "Pin mặt trời áp mái (kW đỉnh)",
+  lWind: "Tua-bin gió (kW đỉnh)",
+  lBatt: "Pin lưu trữ (kWh)",
+  kDemand: "Nhu cầu trường học",
+  kGen: "Sản lượng tái tạo hiện tại",
+  kNet: "Cân bằng công suất",
+  kBackup: "Thời gian dự phòng (pin)",
+  actions: "Thao tác",
+  engaged: "Đã hoàn thành thí nghiệm",
+  scenarios: [
+    { id: "noon", name: "Trưa nắng (Nhu cầu 70 kW)", sun: 0.9, wind: 0.3, demand: 70, island: false },
+    { id: "windy", name: "Chiều gió mây (Nhu cầu 60 kW)", sun: 0.3, wind: 0.85, demand: 60, island: false },
+    { id: "night", name: "Buổi tối (Nhu cầu 40 kW)", sun: 0.0, wind: 0.4, demand: 40, island: false },
+    { id: "storm", name: "Mất điện lưới — Chế độ Đảo (30 kW thiết yếu)", sun: 0.15, wind: 0.5, demand: 30, island: true }
+  ],
+  okSurplus: "Dư công suất tái tạo! Phần điện dư đang nạp vào pin lưu trữ hoặc phát lên lưới.",
+  okBatt: "Ổn định nhờ pin lưu trữ: pin bù phần thiếu hụt và duy trì điện liên tục.",
+  warnLow: "Cảnh báo: Pin chỉ trụ được dưới 2 giờ. Hãy tăng dung lượng pin hoặc nguồn gió/mặt trời.",
+  badBlackout: "Mất điện! Sản lượng nhỏ hơn nhu cầu và không có pin dự phòng."
+} : {
+  title: "School Microgrid Designer",
+  intro: "Tune rooftop solar, wind turbine capacity, and battery storage to keep the school powered across all 4 weather scenarios — including a main-grid blackout (Island Mode).",
+  scenHdr: "Choose operating scenario:",
+  lSolar: "Rooftop Solar (kW peak)",
+  lWind: "Wind Turbine (kW peak)",
+  lBatt: "Battery Storage (kWh)",
+  kDemand: "School Demand",
+  kGen: "Live Renewable Output",
+  kNet: "Power Balance",
+  kBackup: "Battery Backup Time",
+  actions: "Actions",
+  engaged: "Lab Engaged",
+  scenarios: [
+    { id: "noon", name: "Sunny Noon (70 kW load)", sun: 0.9, wind: 0.3, demand: 70, island: false },
+    { id: "windy", name: "Windy Cloudy Afternoon (60 kW)", sun: 0.3, wind: 0.85, demand: 60, island: false },
+    { id: "night", name: "Evening Event (40 kW)", sun: 0.0, wind: 0.4, demand: 40, island: false },
+    { id: "storm", name: "Grid Outage — Island Mode (30 kW critical)", sun: 0.15, wind: 0.5, demand: 30, island: true }
+  ],
+  okSurplus: "Renewable surplus! Extra electricity is charging the battery bank or exporting to the main grid.",
+  okBatt: "Stable with battery support: stored energy covers the deficit cleanly.",
+  warnLow: "Warning: Battery backup is under 2 hours. Increase battery storage or diversify generation.",
+  badBlackout: "Blackout! Generation is below demand with zero battery storage."
+};
+
+let scenIdx = 0;
+let solar = 60, wind = 20, batt = 80;
+let actions = 0, engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("scenHdr").textContent = T.scenHdr;
+  document.getElementById("lSolar").textContent = T.lSolar;
+  document.getElementById("lWind").textContent = T.lWind;
+  document.getElementById("lBatt").textContent = T.lBatt;
+  document.getElementById("kDemand").textContent = T.kDemand;
+  document.getElementById("kGen").textContent = T.kGen;
+  document.getElementById("kNet").textContent = T.kNet;
+  document.getElementById("kBackup").textContent = T.kBackup;
+
+  document.getElementById("vSolar").textContent = solar + " kW";
+  document.getElementById("vWind").textContent = wind + " kW";
+  document.getElementById("vBatt").textContent = batt + " kWh";
+
+  const btns = document.getElementById("scenBtns");
+  btns.innerHTML = "";
+  T.scenarios.forEach((sc, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = sc.name;
+    if (i === scenIdx) b.classList.add("active");
+    b.addEventListener("click", () => { scenIdx = i; bump(); render(); });
+    btns.appendChild(b);
+  });
+
+  const sc = T.scenarios[scenIdx];
+  const gen = Math.round(solar * sc.sun + wind * sc.wind);
+  const net = gen - sc.demand;
+  document.getElementById("oDemand").textContent = sc.demand + " kW";
+  document.getElementById("oGen").textContent = gen + " kW";
+  document.getElementById("oNet").textContent = (net >= 0 ? "+" : "") + net + " kW";
+
+  const v = document.getElementById("verdict");
+  if (net >= 0) {
+    document.getElementById("oBackup").textContent = VI ? "Đang nạp pin" : "Charging";
+    v.className = "banner";
+    v.textContent = T.okSurplus;
+  } else {
+    const deficit = -net;
+    const hrs = batt / deficit;
+    document.getElementById("oBackup").textContent = batt === 0 ? "0 h" : hrs.toFixed(1) + " h";
+    if (batt === 0) {
+      v.className = "banner bad";
+      v.textContent = T.badBlackout;
+    } else if (hrs < 2) {
+      v.className = "banner warn";
+      v.textContent = T.warnLow;
+    } else {
+      v.className = "banner";
+      v.textContent = T.okBatt;
+    }
+  }
+}
+
+[["sSolar", v => solar = v], ["sWind", v => wind = v], ["sBatt", v => batt = v]].forEach(([id, fn]) => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", e => { fn(Number(e.target.value)); render(); });
+  el.addEventListener("change", e => { fn(Number(e.target.value)); bump(); render(); });
+});
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

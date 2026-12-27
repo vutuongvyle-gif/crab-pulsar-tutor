@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Satellite Power Budget &amp; Solar Storm Safe-Mode Lab</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --border: #334155;
+    --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 1.2rem; }
+  .badge { background: #0c4a6e; color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .badge.done { background: #14532d; color: #bbf7d0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  button {
+    min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.on { background: #14532d; border-color: var(--ok); color: #dcfce7; }
+  button.off { background: #1e293b; border-color: var(--border); color: var(--muted); }
+  .loads { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .load-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .stat { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  .stat small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .stat strong { font-size: 1.15rem; color: var(--accent); }
+  .banner { padding: 12px; border-radius: 8px; background: #0f172a; border-left: 4px solid var(--ok); font-weight: 600; }
+  .banner.bad { border-left-color: var(--bad); color: #fecaca; }
+  .banner.warn { border-left-color: var(--warn); color: #fde68a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title"></h1>
+    <span id="status" class="badge"></span>
+  </header>
+
+  <div class="card">
+    <div id="intro" style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;"></div>
+    <div style="font-weight:700; margin-bottom:6px;" id="stormHdr"></div>
+    <div class="btns" id="stormBtns"></div>
+
+    <div style="font-weight:700; margin:10px 0 6px;" id="loadsHdr"></div>
+    <div class="loads" id="loadsBox"></div>
+
+    <div class="stats">
+      <div class="stat"><small id="kSupply"></small><strong id="oSupply"></strong></div>
+      <div class="stat"><small id="kDraw"></small><strong id="oDraw"></strong></div>
+      <div class="stat"><small id="kMargin"></small><strong id="oMargin"></strong></div>
+    </div>
+    <div class="banner" id="verdict"></div>
+  </div>
+</div>
+
+<script>
+const VI = new URLSearchParams(window.location.search).get("lang") === "vi";
+const T = VI ? {
+  title: "Quản lý Ngân sách Điện Vệ tinh & Chế độ An toàn khi Bão Mặt Trời",
+  intro: "Chọn mức bão Mặt Trời (từ yên tĩnh đến G5 cực mạnh) và bật/tắt các phân hệ trên vệ tinh để duy trì ngân sách điện dương và bảo vệ linh kiện điện tử.",
+  stormHdr: "Điều kiện Thời tiết Vũ trụ:",
+  loadsHdr: "Bật / tắt phân hệ (Phân hệ thiết yếu phải luôn BẬT):",
+  kSupply: "Nguồn khả dụng",
+  kDraw: "Tổng công suất tiêu thụ",
+  kMargin: "Biên độ điện (Margin)",
+  actions: "Thao tác",
+  engaged: "Đã hoàn thành thí nghiệm",
+  storms: [
+    { name: "Bình thường (G0 — 220 W)", supply: 220, risk: false },
+    { name: "Bão vừa (G3 — 160 W, giảm pin)", supply: 160, risk: true },
+    { name: "Bão cực mạnh (G5 — 110 W, bức xạ cao)", supply: 110, risk: true }
+  ],
+  loads: [
+    { id: "obc", name: "Máy tính điều khiển (Thiết yếu)", w: 40, essential: true, sensitive: false },
+    { id: "heater", name: "Bộ sưởi nhiệt pin (Thiết yếu)", w: 30, essential: true, sensitive: false },
+    { id: "comms", name: "Ăng-ten liên lạc khẩn (Thiết yếu)", w: 25, essential: true, sensitive: false },
+    { id: "cam", name: "Máy ảnh khoa học (Nhạy bức xạ)", w: 65, essential: false, sensitive: true },
+    { id: "radar", name: "Radar quét bề mặt (Nhạy bức xạ)", w: 50, essential: false, sensitive: true }
+  ],
+  msgOk: "An toàn! Vệ tinh có biên độ điện dương và các thiết bị nhạy bức xạ đã được bảo vệ.",
+  msgRisk: "Cảnh báo bão G3/G5: Hãy TẮT máy ảnh/radar nhạy bức xạ (chuyển sang Chế độ An toàn) để tránh hỏng mạch!",
+  msgDeficit: "Quá tải điện! Tổng tiêu thụ vượt quá nguồn khả dụng — pin sẽ cạn kiệt trong bóng tối quỹ đạo.",
+  msgEssential: "Nguy hiểm! Không được tắt các phân hệ thiết yếu (máy tính, bộ sưởi, liên lạc)."
+} : {
+  title: "Satellite Power Budget & Solar Storm Safe-Mode Lab",
+  intro: "Choose a space-weather level (Quiet G0 to Extreme G5) and toggle satellite subsystems to keep a positive power margin and protect sensitive electronics.",
+  stormHdr: "Space Weather Condition:",
+  loadsHdr: "Toggle Subsystems (Essential systems must stay ON):",
+  kSupply: "Available Power",
+  kDraw: "Total Power Draw",
+  kMargin: "Power Margin",
+  actions: "Actions",
+  engaged: "Lab Engaged",
+  storms: [
+    { name: "Quiet Sun (G0 — 220 W)", supply: 220, risk: false },
+    { name: "Strong Storm (G3 — 160 W, degraded array)", supply: 160, risk: true },
+    { name: "Extreme Storm (G5 — 110 W, high radiation)", supply: 110, risk: true }
+  ],
+  loads: [
+    { id: "obc", name: "Flight Computer (Essential)", w: 40, essential: true, sensitive: false },
+    { id: "heater", name: "Battery Heater (Essential)", w: 30, essential: true, sensitive: false },
+    { id: "comms", name: "Safe-Mode Radio (Essential)", w: 25, essential: true, sensitive: false },
+    { id: "cam", name: "Science Camera (Radiation-sensitive)", w: 65, essential: false, sensitive: true },
+    { id: "radar", name: "Surface Radar (Radiation-sensitive)", w: 50, essential: false, sensitive: true }
+  ],
+  msgOk: "Nominal / Safe Mode OK! Power margin is positive and radiation-sensitive payloads are protected.",
+  msgRisk: "G3/G5 Storm Warning: Power down radiation-sensitive payloads (Camera & Radar) to enter Safe Mode!",
+  msgDeficit: "Power Deficit! Total draw exceeds available power — batteries will drain during orbital eclipse.",
+  msgEssential: "Critical Fault! Keep Flight Computer, Heater, and Safe-Mode Radio ON to prevent loss of mission."
+};
+
+let stormIdx = 0;
+const on = { obc: true, heater: true, comms: true, cam: true, radar: true };
+let actions = 0, engagedSent = false;
+
+function bump() {
+  actions++;
+  const el = document.getElementById("status");
+  if (actions >= 5) {
+    el.textContent = T.engaged + " (" + actions + ")";
+    el.classList.add("done");
+    if (!engagedSent) {
+      engagedSent = true;
+      try { window.parent.postMessage({ type: "sim-engaged" }, window.location.origin); } catch (e) {}
+    }
+  } else {
+    el.textContent = T.actions + ": " + actions + " / 5";
+  }
+}
+
+function render() {
+  document.getElementById("title").textContent = T.title;
+  document.getElementById("intro").textContent = T.intro;
+  document.getElementById("stormHdr").textContent = T.stormHdr;
+  document.getElementById("loadsHdr").textContent = T.loadsHdr;
+  document.getElementById("kSupply").textContent = T.kSupply;
+  document.getElementById("kDraw").textContent = T.kDraw;
+  document.getElementById("kMargin").textContent = T.kMargin;
+
+  const sb = document.getElementById("stormBtns");
+  sb.innerHTML = "";
+  T.storms.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = s.name;
+    if (i === stormIdx) b.classList.add("active");
+    b.addEventListener("click", () => { stormIdx = i; bump(); render(); });
+    sb.appendChild(b);
+  });
+
+  const lb = document.getElementById("loadsBox");
+  lb.innerHTML = "";
+  let draw = 0;
+  let essentialOff = false;
+  let sensitiveOn = false;
+  T.loads.forEach(l => {
+    if (on[l.id]) draw += l.w;
+    if (l.essential && !on[l.id]) essentialOff = true;
+    if (l.sensitive && on[l.id]) sensitiveOn = true;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "load-btn " + (on[l.id] ? "on" : "off");
+    b.innerHTML = "<span>" + l.name + "</span><span>" + (on[l.id] ? "ON (" + l.w + "W)" : "OFF") + "</span>";
+    b.addEventListener("click", () => { on[l.id] = !on[l.id]; bump(); render(); });
+    lb.appendChild(b);
+  });
+
+  const storm = T.storms[stormIdx];
+  const margin = storm.supply - draw;
+  document.getElementById("oSupply").textContent = storm.supply + " W";
+  document.getElementById("oDraw").textContent = draw + " W";
+  document.getElementById("oMargin").textContent = (margin >= 0 ? "+" : "") + margin + " W";
+
+  const v = document.getElementById("verdict");
+  if (essentialOff) {
+    v.className = "banner bad"; v.textContent = T.msgEssential;
+  } else if (margin < 0) {
+    v.className = "banner bad"; v.textContent = T.msgDeficit;
+  } else if (storm.risk && sensitiveOn) {
+    v.className = "banner warn"; v.textContent = T.msgRisk;
+  } else {
+    v.className = "banner"; v.textContent = T.msgOk;
+  }
+}
+
+document.getElementById("status").textContent = T.actions + ": 0 / 5";
+render();
+</script>
+</body>
+</html>

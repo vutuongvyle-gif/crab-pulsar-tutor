@@ -23,6 +23,17 @@ import {
   W9_SAT_S2_GREENHOUSE,
   W9_SUN_S2_EARTH_OBS,
 } from "./week9Stem";
+import {
+  W10_MON_RENEWABLES,
+  W10_TUE_ENERGY_SYSTEMS,
+  W10_WED_MICROGRID,
+} from "./week10Part1";
+import {
+  W10_FRI_RTG,
+  W10_SAT_POWER_STORM,
+  W10_SUN_CAPSTONE,
+  W10_THU_SPACE_SOLAR,
+} from "./week10Part2";
 import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
@@ -5796,6 +5807,13 @@ const S2_OVERRIDES: Record<string, Partial<Lesson>> = {
   "w9-fri-s2-atmosphere-layers": { ...W9_FRI_S2_ATMOSPHERE, simulator: undefined, media: undefined },
   "w9-sat-s2-greenhouse-lab": { ...W9_SAT_S2_GREENHOUSE, media: undefined },
   "w9-sun-s2-earth-observation": { ...W9_SUN_S2_EARTH_OBS, media: undefined },
+  "w10-mon-renewables-intro": { ...W10_MON_RENEWABLES, media: undefined },
+  "w10-tue-energy-systems-lab": { ...W10_TUE_ENERGY_SYSTEMS, media: undefined },
+  "w10-wed-microgrid-design": { ...W10_WED_MICROGRID, simulator: undefined, media: undefined },
+  "w10-thu-space-solar-arrays": { ...W10_THU_SPACE_SOLAR, simulator: undefined, media: undefined },
+  "w10-fri-rtg-deep-space": { ...W10_FRI_RTG, simulator: undefined, media: undefined },
+  "w10-sat-power-budget-storm": { ...W10_SAT_POWER_STORM, simulator: undefined, media: undefined },
+  "w10-sun-capstone-mission": { ...W10_SUN_CAPSTONE, simulator: undefined, media: undefined },
 };
 LESSONS.push(
   ...MODULES_5_7_LESSONS.map((lesson) =>
