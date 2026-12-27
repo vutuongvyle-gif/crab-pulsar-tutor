@@ -2,6 +2,7 @@ import type { CurriculumModule, Lesson, TextAnswerItem, WeekMeta } from "@/types
 import { MODULES_5_7_LESSONS } from "./curriculum_modules_5_7";
 import { W6_SUN_STANDARD, W6_THU_STANDARD, W6_WED_STANDARD } from "./week6Geometry";
 import { W6_SAT_ENGLISH, W6_TUE_ENGLISH } from "./week6English";
+import { W7_MON_ENGLISH } from "./week7English";
 import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
@@ -5292,112 +5293,9 @@ const WEEK7_LESSONS: Lesson[] = [
     date: "2026-11-16",
     subject: "english",
     title: "Pronoun–Antecedent Agreement",
-    learningIntentions: [
-      "Identify the antecedent that a pronoun refers to.",
-      "Match a pronoun to its antecedent in number (singular/plural) and gender.",
-      "Spot and fix ambiguous pronoun references where it is unclear who 'he', 'she', or 'they' means.",
-    ],
-    video: {
-      title: "Coming soon",
-      videoUrlEn: "",
-      videoUrlVi: "",
-      durationMinutes: 0,
-    },
-    visualModel: {
-      description:
-        "A pronoun (he, she, it, they, this) stands in for a noun called its antecedent. The pronoun must agree with its antecedent in number — \"The dog wagged its tail\" (singular 'its' for singular 'dog'), \"The dogs wagged their tails\" (plural 'their' for plural 'dogs') — and in gender, where relevant. A reference is ambiguous when more than one noun could be the antecedent: \"Steve told Sam that he passed.\" Who passed — Steve or Sam? Fix ambiguity by naming the person directly or rewriting the sentence: \"Steve told Sam, 'I passed.'\"",
-      glossary: [
-        { en: "pronoun", vi: "", note: "a word that stands in for a noun, e.g. he, she, it, they" },
-        { en: "antecedent", vi: "", note: "the noun a pronoun refers back to" },
-        { en: "ambiguous reference", vi: "", note: "when a pronoun could refer to more than one possible antecedent" },
-      ],
-    },
-    conceptCheck: {
-      multipleChoice: [
-        {
-          id: "w7-mon-pronoun-agreement-mc-1",
-          prompt: "What is the antecedent of 'it' in: 'Maya dropped the plate and it shattered.'?",
-          options: ["Maya", "the plate", "shattered", "There is no antecedent"],
-          correctIndex: 1,
-          explanation: "'It' refers back to 'the plate', the noun that shattered.",
-        },
-        {
-          id: "w7-mon-pronoun-agreement-mc-2",
-          prompt: "Which sentence correctly matches the pronoun to its antecedent in number?",
-          options: [
-            "The student brought their pencil cases.",
-            "The students brought her pencil case.",
-            "The team celebrated its victory.",
-            "The teams celebrated its victory.",
-          ],
-          correctIndex: 2,
-          explanation: "'Team' is a singular collective noun, so the singular pronoun 'its' agrees with it. The other options mismatch a singular antecedent with a plural pronoun (or vice versa).",
-        },
-        {
-          id: "w7-mon-pronoun-agreement-mc-3",
-          prompt: "Why is this sentence ambiguous? 'Steve told Sam that he passed the test.'",
-          options: [
-            "It uses the wrong tense",
-            "'He' could refer to either Steve or Sam",
-            "It is missing a comma",
-            "It is not ambiguous at all",
-          ],
-          correctIndex: 1,
-          explanation: "Both 'Steve' and 'Sam' are possible antecedents for 'he', so the reader cannot tell who passed.",
-        },
-        {
-          id: "w7-mon-pronoun-agreement-mc-4",
-          prompt: "Which rewrite fixes the ambiguous pronoun in: 'When Maya met Zara, she was nervous.'?",
-          options: [
-            "When Maya met Zara, she was nervous.",
-            "When Maya met Zara, Maya was nervous.",
-            "When Maya met Zara, her was nervous.",
-            "When Maya met Zara, they was nervous.",
-          ],
-          correctIndex: 1,
-          explanation: "Naming 'Maya' directly removes the ambiguity about who 'she' refers to.",
-        },
-      ],
-      flashcards: [
-        { id: "w7-mon-pronoun-agreement-fc-1", front: "Antecedent", back: "The noun a pronoun refers back to." },
-        { id: "w7-mon-pronoun-agreement-fc-2", front: "Number agreement", back: "Singular antecedent → singular pronoun; plural antecedent → plural pronoun." },
-        { id: "w7-mon-pronoun-agreement-fc-3", front: "Fixing ambiguity", back: "Name the person directly, or rewrite the sentence so only one antecedent is possible." },
-      ],
-    },
     breakMinutes: 5,
-    practice: {
-      kind: "textbook",
-      textbookName: "Start Right Writing 7",
-      pageNumber: 72,
-      exerciseNumber: "Exercise 10A — Pronoun Agreement",
-      description:
-        "Identify the antecedent of each underlined pronoun, then fix any sentences where the pronoun reference is ambiguous.",
-      items: [
-        {
-          id: "w7-mon-pronoun-agreement-ta-1",
-          prompt: "Identify the antecedent of 'they' in: 'The players lifted the trophy as they celebrated.'",
-          placeholder: "Antecedent: ...",
-        },
-        {
-          id: "w7-mon-pronoun-agreement-ta-2",
-          prompt: "Fix the number agreement error: 'Every player must bring their own water bottle and tie it tightly.' Identify what is wrong first.",
-          multiline: true,
-          placeholder: "What is wrong: ...\nCorrected sentence: ...",
-        },
-        {
-          id: "w7-mon-pronoun-agreement-ta-3",
-          prompt: "Explain why this sentence is ambiguous, then rewrite it clearly: 'Steve told Sam that he passed.'",
-          multiline: true,
-          placeholder: "Why it is ambiguous: ...\nRewrite: ...",
-        },
-        {
-          id: "w7-mon-pronoun-agreement-ta-4",
-          prompt: "Rewrite this sentence to remove the ambiguous pronoun reference: 'When the teacher spoke to the student, she smiled.'",
-          multiline: true,
-          placeholder: "Your rewrite...",
-        },
-      ],
-    },
+    // Video, interactive lab, concept check, and Oxford-aligned practice: see src/data/week7English.ts.
+    ...W7_MON_ENGLISH,
   },
   {
     id: "w7-tue-strong-conclusions",

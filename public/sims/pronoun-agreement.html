@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronoun Agreement Lab</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;--ok:#15803d;--bad:#b91c1c;--hi:#e0f2fe;--hi-ink:#0369a1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+.intro{margin:0 0 12px;color:var(--mut)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:1.02rem;margin:0 0 8px}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:var(--mut);margin-bottom:6px}
+.sent{font-size:1.18rem;line-height:1.6;padding:10px 12px;border-radius:10px;background:#f1f5f9;margin:6px 0 10px}
+.ant{background:var(--hi);color:var(--hi-ink);padding:1px 6px;border-radius:6px;font-weight:700}
+.blank{display:inline-block;min-width:72px;text-align:center;border-bottom:2.5px solid var(--ink);font-weight:700;padding:0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:flex;flex-direction:column;gap:8px}
+button{border:1.5px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;border-radius:8px;min-height:44px;font-size:.94rem;font-family:inherit;text-align:left}
+button.primary{background:var(--ink);color:#fff;text-align:center}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:#fee2e2;border-color:var(--bad);color:var(--ink)}
+.msg{min-height:1.4em;font-weight:700;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.note{font-size:.85rem;color:var(--mut);margin:8px 0 0}
+.progress{font-size:.82rem;color:var(--mut);font-weight:700}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Pronoun Agreement Lab</h1>
+<p class="intro">Part 1: match personal, reflexive, and singular "they" pronouns to the highlighted antecedent. Part 2: spot ambiguous pronouns and choose the clearest fix.</p>
+
+<section class="card" aria-labelledby="h1x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h1x">Part 1. Match the Pronoun to its Antecedent</h2>
+  <span class="progress" id="p1Prog"></span>
+ </div>
+ <span class="tag" id="p1Tag"></span>
+ <div class="sent" id="p1Sent"></div>
+ <div class="row" role="group" aria-label="Pronoun choices" id="p1Choices"></div>
+ <div class="msg" id="p1Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextP1">Next sentence</button></div>
+ <p class="note">Tip for compound objects like "Aroha and ___": temporarily drop the other person and test which pronoun sounds right alone.</p>
+</section>
+
+<section class="card" aria-labelledby="h2x">
+ <div class="row" style="justify-content:space-between">
+  <h2 id="h2x">Part 2. Ambiguity Detective</h2>
+  <span class="progress" id="p2Prog"></span>
+ </div>
+ <div class="sent" id="p2Sent"></div>
+ <div class="note" style="margin-bottom:8px;font-weight:700;color:var(--ink)" id="p2Prompt"></div>
+ <div class="col" role="group" aria-label="Rewrite choices" id="p2Choices"></div>
+ <div class="msg" id="p2Msg" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="nextP2">Next puzzle</button></div>
+</section>
+</div>
+<script>
+const P1=[
+ {tag:"Personal pronoun (number)",
+  before:"The ",ant:"two fantails",after:" darted between the branches as ",tail:" chased insects.",
+  choices:["they","it","he","them"],ans:0,
+  why:"'Two fantails' is plural and is the subject of 'chased', so use the plural subject pronoun 'they'."},
+ {tag:"Personal pronoun (object case)",
+  before:"Please pass the relay baton to ",ant:"Maia and",after:" ",tail:" at the corner.",
+  choices:["me","I","myself","we"],ans:0,
+  why:"Drop 'Maia and': you say 'pass the baton to me', not 'to I' or 'to myself'. The subject ('you') is not the same person as 'me'."},
+ {tag:"Reflexive pronoun (subject = object)",
+  before:"",ant:"Tama",after:" taught ",tail:" to play the ukulele over the holidays.",
+  choices:["himself","him","hisself","themselves"],ans:0,
+  why:"Tama is both the doer (subject) and the receiver (object) of 'taught', so use the reflexive pronoun 'himself'."},
+ {tag:"Reflexive vs object check",
+  before:"You can email ",ant:"Coach Wiremu or",after:" ",tail:" if you miss training.",
+  choices:["me","myself","I","ourselves"],ans:0,
+  why:"Sub it out: 'You can email me' (not 'email myself'). Only use 'myself' when 'I' is also the subject."},
+ {tag:"Singular 'they' (indefinite antecedent)",
+  before:"",ant:"Everyone",after:" in Year 7 must pack ",tail:" own raincoat for camp.",
+  choices:["their","his","it","they"],ans:0,
+  why:"When the gender of 'everyone' is unknown or mixed, modern standard English uses singular 'their' smoothly."},
+ {tag:"Collective noun (single unit)",
+  before:"The ",ant:"school choir",after:" won first prize for ",tail:" final song.",
+  choices:["its","their","his","them"],ans:0,
+  why:"'The school choir' acts here as one single group, so the singular possessive 'its' agrees with it."},
+ {tag:"Plural reflexive",
+  before:"",ant:"My sister and I",after:" cooked dinner ",tail:" on Friday night.",
+  choices:["ourselves","ourself","themselves","us"],ans:0,
+  why:"'My sister and I' equals 'we' (plural), so the matching plural reflexive pronoun is 'ourselves'."},
+ {tag:"Singular 'they' (object form)",
+  before:"If ",ant:"somebody",after:" calls while I am out, ask ",tail:" to leave a message.",
+  choices:["them","him","it","themselves"],ans:0,
+  why:"'Somebody' is a single unspecified person in object position after 'ask', so singular 'them' fits naturally."}
+];
+
+const P2=[
+ {sent:"When Maia met Zara at the gate, <span class='ant'>she</span> looked relieved.",
+  prompt:"'She' could mean Maia OR Zara. Pick the rewrite that removes the ambiguity:",
+  choices:[
+   "When Maia met Zara at the gate, Maia looked relieved.",
+   "When Maia met Zara at the gate, her looked relieved.",
+   "When Maia met Zara at the gate, they looked relieved.",
+   "When Maia met Zara at the gate, she herself looked relieved."
+  ],ans:0,
+  why:"Naming 'Maia' directly makes it 100% clear who felt relieved."},
+ {sent:"Steve told Sam that <span class='ant'>he</span> had won the robotics badge.",
+  prompt:"Who won the badge — Steve or Sam? Choose the clearest fix:",
+  choices:[
+   "Steve told Sam, 'I won the robotics badge.'",
+   "Steve told Sam that him had won the robotics badge.",
+   "Steve told Sam that they had won the robotics badge.",
+   "Steve told Sam that himself had won the robotics badge."
+  ],ans:0,
+  why:"Using direct speech ('I won...') or naming the winner removes the double meaning of 'he'."},
+ {sent:"Take the lunchbox out of the backpack and wash <span class='ant'>it</span>.",
+  prompt:"'It' could refer to the lunchbox OR the backpack. Pick the clear version:",
+  choices:[
+   "Take the lunchbox out of the backpack and wash the lunchbox.",
+   "Take the lunchbox out of the backpack and wash them.",
+   "Take the lunchbox out of the backpack and wash itself.",
+   "Take it out of the backpack and wash it."
+  ],ans:0,
+  why:"Repeating the exact noun ('the lunchbox') is much better than leaving the reader guessing."},
+ {sent:"In the library rules, <span class='ant'>they</span> say you can borrow four books.",
+  prompt:"There is no plural noun for 'they' to refer back to (vague 'they'). Choose the clearest rewrite:",
+  choices:[
+   "The library rules state that you can borrow four books.",
+   "In the library rules, it say you can borrow four books.",
+   "In the library rules, themselves say you can borrow four books.",
+   "In the library rules, he says you can borrow four books."
+  ],ans:0,
+  why:"Make 'The library rules' the subject instead of using a vague, unmatched 'they'."},
+ {sent:"Aria dropped her phone onto the concrete step, and <span class='ant'>it</span> cracked.",
+  prompt:"Which noun is the unclear antecedent, and how do we make it unmistakable?",
+  choices:[
+   "Aria dropped her phone onto the concrete step, cracking the screen.",
+   "Aria dropped her phone onto the concrete step, and she cracked.",
+   "Aria dropped her phone onto the concrete step, and they cracked.",
+   "Aria dropped her phone onto the concrete step, and itself cracked."
+  ],ans:0,
+  why:"Both 'phone' and 'concrete step' are singular objects; naming 'the screen' removes the ambiguity."}
+];
+
+const $=id=>document.getElementById(id);
+let i1=0,i2=0,interactions=0,engagedSent=false;
+function engage(){
+  interactions++;
+  if(interactions>=5&&!engagedSent){
+    engagedSent=true;
+    try{window.parent.postMessage({type:"sim-engaged"},window.location.origin);}catch(e){}
+  }
+}
+
+function renderP1(){
+  const q=P1[i1];
+  $("p1Prog").textContent=(i1+1)+" / "+P1.length;
+  $("p1Tag").textContent=q.tag;
+  $("p1Sent").innerHTML=q.before+'<span class="ant">'+q.ant+'</span>'+q.after+'<span class="blank" id="p1Blank">___</span>'+q.tail;
+  $("p1Msg").textContent="";$("p1Msg").className="msg";
+  $("p1Choices").innerHTML=q.choices.map((c,idx)=>'<button data-i="'+idx+'">'+c+'</button>').join("");
+  document.querySelectorAll("#p1Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();
+    const idx=Number(b.dataset.i);
+    $("p1Blank").textContent=q.choices[idx];
+    if(idx===q.ans){
+      b.classList.add("right");
+      $("p1Msg").textContent="Correct! "+q.why;
+      $("p1Msg").className="msg ok";
+    }else{
+      b.classList.add("wrong");
+      $("p1Msg").textContent="Not quite. Check whether the antecedent is singular or plural, and whether it is a subject, object, or reflexive.";
+      $("p1Msg").className="msg bad";
+    }
+  }));
+}
+
+function renderP2(){
+  const q=P2[i2];
+  $("p2Prog").textContent=(i2+1)+" / "+P2.length;
+  $("p2Sent").innerHTML=q.sent;
+  $("p2Prompt").textContent=q.prompt;
+  $("p2Msg").textContent="";$("p2Msg").className="msg";
+  $("p2Choices").innerHTML=q.choices.map((c,idx)=>'<button data-i="'+idx+'">'+c+'</button>').join("");
+  document.querySelectorAll("#p2Choices button").forEach(b=>b.addEventListener("click",()=>{
+    engage();
+    const idx=Number(b.dataset.i);
+    if(idx===q.ans){
+      b.classList.add("right");
+      $("p2Msg").textContent="Clear! "+q.why;
+      $("p2Msg").className="msg ok";
+    }else{
+      b.classList.add("wrong");
+      $("p2Msg").textContent="Still unclear or ungrammatical. Pick the sentence where only one meaning is possible.";
+      $("p2Msg").className="msg bad";
+    }
+  }));
+}
+
+$("nextP1").addEventListener("click",()=>{engage();i1=(i1+1)%P1.length;renderP1();});
+$("nextP2").addEventListener("click",()=>{engage();i2=(i2+1)%P2.length;renderP2();});
+renderP1();
+renderP2();
+</script>
+</body>
+</html>

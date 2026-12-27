@@ -281,6 +281,13 @@ const CURATED_METADATA: Record<string, RawVideoMetadata & { fallbackVideoId?: st
     viewCount: 34_449,
     durationSeconds: 453,
   },
+  // w7-mon-pronoun-agreement, checked 2026-12-27 (oEmbed 200, watch page ~580K views, 4:07).
+  j9kIACViG60: {
+    title: "Pronoun-antecedent agreement | Syntax | Khan Academy",
+    channelTitle: "Khan Academy",
+    viewCount: 580_000,
+    durationSeconds: 247,
+  },
 };
 
 /**
