@@ -6,6 +6,7 @@ import { ArrowRight, Lock, Users } from "lucide-react";
 import { getLessonsForWeek, LESSONS, MODULES, WEEK_META } from "@/data/curriculum";
 import { getWeekDateRange, resolveCurrentWeek } from "@/lib/weeks";
 import { useProgressStore } from "@/store/progressStore";
+import { useWeekStore } from "@/store/weekStore";
 import { useEffectiveParentSettings } from "@/lib/useParentSettings";
 import { useRequireActiveStudent } from "@/lib/useActiveStudent";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
@@ -29,7 +30,10 @@ export default function StudentDashboard() {
   const currentWeek = useMemo(() => resolveCurrentWeek(weekRanges), [weekRanges]);
   const minWeek = WEEK_META[0]?.week ?? 1;
 
-  const [selectedWeek, setSelectedWeek] = useState(currentWeek);
+  // Share selectedWeek with Sidebar so both panes stay in sync when browsing weeks.
+  const storeSelectedWeek = useWeekStore((s) => s.selectedWeek);
+  const setStoreSelectedWeek = useWeekStore((s) => s.setSelectedWeek);
+  const selectedWeek = Math.min(currentWeek, Math.max(minWeek, storeSelectedWeek));
   const [reviewLessonId, setReviewLessonId] = useState<string | null>(null);
 
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
@@ -38,7 +42,7 @@ export default function StudentDashboard() {
   const localizedWeekMeta = weekMeta ? localizeWeekMeta(weekMeta, locale) : undefined;
 
   function changeWeek(week: number) {
-    setSelectedWeek(Math.min(currentWeek, Math.max(minWeek, week)));
+    setStoreSelectedWeek(Math.min(currentWeek, Math.max(minWeek, week)));
   }
 
   // One ready lesson per Maths module (see data/curriculum.ts's Lesson.moduleId) — modules without
@@ -54,6 +58,8 @@ export default function StudentDashboard() {
   if (!activeStudent) return null;
 
   const attempts = attemptsByStudent[activeStudent.id] ?? [];
+  const completedIds = new Set(attempts.map((a) => a.lessonId));
+  const completedCount = lessons.filter((l) => completedIds.has(l.id)).length;
   const reviewAttempt = reviewLessonId ? attempts.find((a) => a.lessonId === reviewLessonId) : undefined;
 
   return (
@@ -77,7 +83,14 @@ export default function StudentDashboard() {
       </section>
 
       <section className="mb-6">
-        <WeekSelector weeks={WEEK_META} selectedWeek={selectedWeek} currentWeek={currentWeek} onChange={changeWeek} />
+        <WeekSelector
+          weeks={WEEK_META}
+          selectedWeek={selectedWeek}
+          currentWeek={currentWeek}
+          onChange={changeWeek}
+          completedCount={completedCount}
+          totalLessons={lessons.length}
+        />
       </section>
 
       {lessons.length === 0 || !weekMeta || !localizedWeekMeta ? (

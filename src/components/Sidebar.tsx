@@ -1,13 +1,13 @@
 "use client";
 
-import { useMemo, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, type ComponentType } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BookOpenText, Calculator, CheckCircle2, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, MessageCircleQuestion, ShieldCheck, Trophy } from "lucide-react";
-import { getLessonsForWeek, WEEK_META } from "@/data/curriculum";
+import { getLessonById, getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
-import { lessonDayKey } from "@/lib/weeks";
+import { getWeekDateRange, lessonDayKey, resolveActiveStudentWeek, resolveCurrentWeek } from "@/lib/weeks";
 import { useWeekStore } from "@/store/weekStore";
 import { useActiveStudentStore } from "@/store/activeStudentStore";
 import { useParentViewStore } from "@/store/parentViewStore";
@@ -38,6 +38,7 @@ export default function Sidebar() {
   const selectedWeek = useWeekStore((s) => s.selectedWeek);
   const maxWeek = useWeekStore((s) => s.maxWeek);
   const setSelectedWeek = useWeekStore((s) => s.setSelectedWeek);
+  const setMaxWeek = useWeekStore((s) => s.setMaxWeek);
   const selectedDay = useWeekStore((s) => s.selectedDay);
   const setSelectedDay = useWeekStore((s) => s.setSelectedDay);
 
@@ -60,6 +61,44 @@ export default function Sidebar() {
 
   const attempts = useProgressStore((s) => (progressStudentId ? s.attemptsByStudent[progressStudentId] : undefined));
   const completedLessonIds = useMemo(() => new Set((attempts ?? []).map((a) => a.lessonId)), [attempts]);
+
+  const weekRanges = useMemo(
+    () => WEEK_META.map((w) => ({ week: w.week, range: getWeekDateRange(getLessonsForWeek(w.week)) })),
+    []
+  );
+  const currentWeek = useMemo(() => resolveCurrentWeek(weekRanges), [weekRanges]);
+  const allWeekNumbers = useMemo(() => WEEK_META.map((w) => w.week), []);
+
+  // In student mode, keep the sidebar synced to the open lesson's week when viewing /lesson/[id],
+  // or default to the newest week the student needs to complete / has in progress on mount or
+  // when student progress loads — without overriding manual `<` / `>` clicks afterwards.
+  const lastAutoSyncKey = useRef<string | null>(null);
+  const lastLessonPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (isParentMode) return;
+    setMaxWeek(currentWeek);
+
+    if (pathname?.startsWith("/lesson/")) {
+      if (lastLessonPath.current !== pathname) {
+        lastLessonPath.current = pathname;
+        const lessonId = pathname.slice("/lesson/".length).split("/")[0];
+        const lesson = getLessonById(lessonId);
+        if (lesson) {
+          setSelectedWeek(lesson.week);
+        }
+      }
+      return;
+    }
+
+    lastLessonPath.current = null;
+    const syncKey = `${progressStudentId ?? "anon"}:${completedLessonIds.size}`;
+    if (lastAutoSyncKey.current !== syncKey) {
+      lastAutoSyncKey.current = syncKey;
+      const targetWeek = resolveActiveStudentWeek(allWeekNumbers, getLessonsForWeek, completedLessonIds, currentWeek);
+      setSelectedWeek(targetWeek);
+    }
+  }, [isParentMode, pathname, progressStudentId, completedLessonIds, allWeekNumbers, currentWeek, setSelectedWeek, setMaxWeek]);
 
   // Portal-specific accent palette. Parent = indigo (the active-day highlight for whichever day is
   // selected in-page). Student = sky for hover, but a distinct deep blue for the active day — kept
@@ -144,9 +183,16 @@ export default function Sidebar() {
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <p className="flex-1 text-center text-xs font-semibold uppercase tracking-wide text-slate-400">
-            {weekMeta ? localizeWeekMeta(weekMeta, locale).title : `${locale === "vi" ? "Tuần" : "Week"} ${selectedWeek}`}
-          </p>
+          <div className="min-w-0 flex-1 text-center">
+            <p className={`text-[11px] font-bold uppercase tracking-wide ${isParentMode ? "text-indigo-600" : "text-sky-600"}`}>
+              {t("weekWord")} {selectedWeek}
+            </p>
+            {weekMeta && (
+              <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                {localizeWeekMeta(weekMeta, locale).title}
+              </p>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => changeWeek(selectedWeek + 1)}

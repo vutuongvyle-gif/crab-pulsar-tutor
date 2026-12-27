@@ -61,12 +61,58 @@ export function resolveCurrentWeek(weekRanges: { week: number; range: WeekDateRa
   return (notYetOver ?? sorted[sorted.length - 1]).week;
 }
 
-export type WeekStatus = "completed" | "current" | "locked";
+export type WeekStatus = "completed" | "in-progress" | "not-started" | "current" | "locked";
 
-export function computeWeekStatus(week: number, currentWeek: number): WeekStatus {
-  if (week < currentWeek) return "completed";
+export function computeWeekStatus(
+  week: number,
+  currentWeek: number,
+  progress?: { completedCount: number; totalCount: number }
+): WeekStatus {
+  if (progress) {
+    if (progress.totalCount > 0 && progress.completedCount >= progress.totalCount) return "completed";
+    if (progress.completedCount > 0) return "in-progress";
+  }
   if (week === currentWeek) return "current";
+  if (week < currentWeek) return "not-started";
   return "locked";
+}
+
+/**
+ * Picks the newest week a student needs to complete or currently has in progress:
+ * 1. If any week up to `currentWeek` is in progress (some lessons done, not all), return the newest one.
+ * 2. Else if the student has fully completed at least one week, return the next incomplete week after
+ *    their latest completed week (up to `currentWeek`).
+ * 3. Else (no lessons completed yet, or everything up to `currentWeek` is complete), return `currentWeek`.
+ */
+export function resolveActiveStudentWeek(
+  weeks: number[],
+  getLessons: (week: number) => Lesson[],
+  completedLessonIds: Set<string>,
+  currentWeek: number
+): number {
+  const eligible = [...weeks].filter((w) => w <= currentWeek).sort((a, b) => a - b);
+  if (eligible.length === 0) return currentWeek;
+
+  const stats = eligible.map((week) => {
+    const lessons = getLessons(week);
+    const total = lessons.length;
+    const done = lessons.filter((l) => completedLessonIds.has(l.id)).length;
+    return { week, done, total };
+  });
+
+  // 1. Newest week currently in progress.
+  const inProgress = [...stats].reverse().find((s) => s.total > 0 && s.done > 0 && s.done < s.total);
+  if (inProgress) return inProgress.week;
+
+  // 2. Student finished one or more weeks -> advance to the next incomplete week after their latest completed week.
+  const latestCompleted = [...stats].reverse().find((s) => s.total > 0 && s.done >= s.total);
+  if (latestCompleted) {
+    const nextIncomplete = stats.find((s) => s.week > latestCompleted.week && s.total > 0 && s.done < s.total);
+    if (nextIncomplete) return nextIncomplete.week;
+  }
+
+  // 3. No lessons completed anywhere (or all weeks up to currentWeek are done) -> show newest active week.
+  return currentWeek;
 }
 
 export type DayStatus = "completed" | "today" | "catch-up" | "upcoming" | "not-completed" | "early-access";

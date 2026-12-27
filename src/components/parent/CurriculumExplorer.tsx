@@ -1060,6 +1060,15 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
     : undefined;
 
   const locale = useLocaleStore((s) => s.locale);
+  const selectedStudentId = useParentViewStore((s) => s.selectedStudentId);
+  const studentAttempts = useProgressStore((s) =>
+    selectedStudentId && selectedStudentId !== "admin" ? s.attemptsByStudent[selectedStudentId] : undefined
+  );
+  const weekCompletedCount = useMemo(() => {
+    if (!studentAttempts) return undefined;
+    const done = new Set(studentAttempts.map((a) => a.lessonId));
+    return weekLessons.filter((l) => done.has(l.id)).length;
+  }, [studentAttempts, weekLessons]);
 
   return (
     <div className="space-y-4">
@@ -1070,6 +1079,8 @@ export default function CurriculumExplorer({ adminView = false }: { adminView?: 
         onChange={changeWeek}
         maxWeek={maxWeek}
         previewMode={adminView}
+        completedCount={weekCompletedCount}
+        totalLessons={weekCompletedCount !== undefined ? weekLessons.length : undefined}
       />
       {dayLesson ? (
         <div className="space-y-4">

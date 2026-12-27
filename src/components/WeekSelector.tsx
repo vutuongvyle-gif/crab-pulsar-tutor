@@ -6,14 +6,18 @@ import { localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT, type DictionaryKey } from "@/lib/i18n";
 import type { WeekMeta } from "@/types/curriculum";
 
-const STATUS_LABEL_KEY: Record<"completed" | "current" | "locked" | "preview", DictionaryKey> = {
+const STATUS_LABEL_KEY: Record<"completed" | "in-progress" | "not-started" | "current" | "locked" | "preview", DictionaryKey> = {
   completed: "weekCompleted",
+  "in-progress": "weekInProgress",
+  "not-started": "weekNotStarted",
   current: "weekCurrent",
   locked: "weekLocked",
   preview: "weekPreview",
 };
 const STATUS_CLASS = {
   completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  "in-progress": "bg-amber-50 text-amber-700 border-amber-200",
+  "not-started": "bg-slate-100 text-slate-600 border-slate-200",
   current: "bg-sky-50 text-sky-700 border-sky-200",
   locked: "bg-slate-100 text-slate-400 border-slate-200",
   preview: "bg-violet-50 text-violet-700 border-violet-200",
@@ -26,6 +30,8 @@ export default function WeekSelector({
   onChange,
   maxWeek,
   previewMode,
+  completedCount,
+  totalLessons,
 }: {
   weeks: WeekMeta[];
   selectedWeek: number;
@@ -41,13 +47,21 @@ export default function WeekSelector({
    * Used by the parent portal's Admin View, where no student progression applies.
    */
   previewMode?: boolean;
+  /** Actual number of lessons completed by the active student in `selectedWeek`. */
+  completedCount?: number;
+  /** Total lessons in `selectedWeek`. */
+  totalLessons?: number;
 }) {
   const locale = useLocale();
   const t = useT();
   const minWeek = weeks[0]?.week ?? 1;
   const upperBound = maxWeek ?? currentWeek;
   const meta = weeks.find((w) => w.week === selectedWeek);
-  const status = previewMode ? "preview" : computeWeekStatus(selectedWeek, currentWeek);
+  const progress =
+    completedCount !== undefined && totalLessons !== undefined
+      ? { completedCount, totalCount: totalLessons }
+      : undefined;
+  const status = previewMode ? "preview" : computeWeekStatus(selectedWeek, currentWeek, progress);
 
   return (
     <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3">
