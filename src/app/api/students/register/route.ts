@@ -1,32 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import { formatGradeLevel, parseYearLevel, SUPPORTED_YEAR_LEVELS } from "@/lib/curriculumService";
+import { hashPassword } from "@/lib/passwordHash";
 import { getSupabaseAdminClient } from "@/lib/supabaseAdmin";
 import { getSupabaseClient } from "@/lib/supabaseClient";
 
 interface RegisterStudentBody {
   name?: string;
+  username?: string;
+  password?: string;
+  passcode?: string;
   gradeLevel?: string | number;
   avatar?: string;
-  passcode?: string;
   parentEmail?: string;
 }
 
-function slugifyName(name: string): string {
-  const base = name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+function normalizeUsername(raw: string): string {
+  return raw
+    .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/[^a-z0-9._-]+/g, "")
     .slice(0, 24);
-  const suffix = Math.random().toString(36).slice(2, 6);
-  return `${base || "student"}-${suffix}`;
 }
 
 /**
- * Self-service student registration for Years 4, 5, 6, and 7.
- * Creates a student profile in Supabase `profiles` with a 4-digit passcode and `year_level`
- * (never returns the passcode in the HTTP response).
+ * Self-service student registration for Years 4, 5, 6, and 7 with username + password.
+ * Stores a scrypt-hashed password in `profiles.passcode` (never returned in the response).
  */
 export async function POST(req: NextRequest) {
   let body: RegisterStudentBody;
@@ -44,10 +42,21 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const passcode = String(body?.passcode ?? "").trim();
-  if (!/^\d{4}$/.test(passcode)) {
+  const username = normalizeUsername(body?.username ?? name);
+  if (!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(username)) {
     return NextResponse.json(
-      { success: false, error: "Passcode must be exactly 4 digits (e.g. 2468)." },
+      {
+        success: false,
+        error: "Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.",
+      },
+      { status: 400 }
+    );
+  }
+
+  const rawPassword = String(body?.password ?? body?.passcode ?? "");
+  if (rawPassword.length < 4 || rawPassword.length > 64) {
+    return NextResponse.json(
+      { success: false, error: "Password must be at least 4 characters." },
       { status: 400 }
     );
   }
@@ -82,39 +91,84 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const id = slugifyName(name);
-  const { data, error } = await client
+  // Check if username / id already exists
+  const existing = await client
+    .from("profiles")
+    .select("id")
+    .eq("id", username)
+    .maybeSingle();
+
+  if (existing.data) {
+    return NextResponse.json(
+      { success: false, error: "That username is already taken. Please pick another one." },
+      { status: 409 }
+    );
+  }
+
+  const passwordHash = hashPassword(rawPassword);
+
+  // Try inserting with extended multi-year columns first; fall back cleanly if migration hasn't run yet.
+  const fullInsert = await client
     .from("profiles")
     .insert({
-      id,
+      id: username,
+      username,
       name,
       grade_level: gradeLevel,
       year_level: yearLevel,
       avatar,
       role: "student",
-      passcode,
+      passcode: passwordHash,
       parent_email: parentEmail,
       archived: false,
     })
-    .select("id, name, grade_level, year_level, avatar")
+    .select("id, name, grade_level, avatar")
     .single();
 
-  if (error || !data) {
-    return NextResponse.json(
-      { success: false, error: error?.message ?? "Failed to register student." },
-      { status: 500 }
-    );
+  let row = fullInsert.data;
+  if (fullInsert.error) {
+    if (/column .* does not exist/i.test(fullInsert.error.message)) {
+      const legacyInsert = await client
+        .from("profiles")
+        .insert({
+          id: username,
+          name,
+          grade_level: gradeLevel,
+          avatar,
+          role: "student",
+          passcode: passwordHash,
+          archived: false,
+        })
+        .select("id, name, grade_level, avatar")
+        .single();
+      if (legacyInsert.error || !legacyInsert.data) {
+        return NextResponse.json(
+          { success: false, error: legacyInsert.error?.message ?? "Failed to register student." },
+          { status: 500 }
+        );
+      }
+      row = legacyInsert.data;
+    } else {
+      return NextResponse.json(
+        { success: false, error: fullInsert.error.message },
+        { status: 500 }
+      );
+    }
+  }
+
+  if (!row) {
+    return NextResponse.json({ success: false, error: "Failed to register student." }, { status: 500 });
   }
 
   return NextResponse.json(
     {
       success: true,
       student: {
-        id: data.id,
-        name: data.name,
-        gradeLevel: data.grade_level,
-        yearLevel: data.year_level,
-        avatar: data.avatar,
+        id: row.id,
+        name: row.name,
+        gradeLevel: row.grade_level,
+        yearLevel,
+        avatar: row.avatar,
       },
     },
     { status: 201 }

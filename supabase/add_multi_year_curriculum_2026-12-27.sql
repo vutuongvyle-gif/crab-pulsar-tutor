@@ -7,10 +7,14 @@
 --     verify the student/parent session, scope by `year_level`, and strip teacher answer keys
 --     before returning JSON to student browsers.
 
--- 1. Extend profiles for multi-year registration (Year 4, 5, 6, 7)
+-- 1. Extend profiles for multi-year registration (Year 4, 5, 6, 7) and username/password login
+alter table profiles add column if not exists username text;
 alter table profiles add column if not exists year_level smallint not null default 7;
 alter table profiles add column if not exists parent_email text;
 alter table profiles add column if not exists auth_user_id uuid;
+
+update profiles set username = lower(id) where username is null;
+create unique index if not exists profiles_username_lower_idx on profiles (lower(username)) where username is not null;
 
 do $$
 begin

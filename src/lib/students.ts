@@ -1,4 +1,6 @@
 import { getSupabaseClient, STUDENT_ID } from "./supabaseClient";
+import { getSupabaseAdminClient } from "./supabaseAdmin";
+import { verifyPassword } from "./passwordHash";
 import type { StudentProfile } from "@/types/student";
 
 /**
@@ -207,10 +209,83 @@ export async function verifyStudentPasscode(studentId: string, passcode: string)
     // Schema-drift safety net: an existing row written before the `passcode` column was added
     // reads back null here, not missing — so it still falls back to the documented default.
     const storedPasscode = row.passcode ?? DEFAULT_STUDENT_PASSCODE;
-    if (storedPasscode !== passcode) return { success: false, error: "Incorrect passcode. Please try again." };
+    if (!verifyPassword(passcode, storedPasscode)) {
+      return { success: false, error: "Incorrect password. Please try again." };
+    }
     return { success: true, student: toStudentProfile(row) };
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : "Unknown error verifying passcode." };
+  }
+}
+
+/**
+ * Verifies a student's username (or profile id / display name) + password against `profiles`.
+ * Supports both scrypt-hashed passwords (new registrations) and legacy 4-digit passcodes
+ * (existing profiles like Steve / 1234).
+ */
+export async function verifyStudentCredentials(
+  identifier: string,
+  password: string
+): Promise<VerifyStudentPasscodeResult> {
+  const cleanId = identifier.trim().toLowerCase();
+  if (!cleanId || !password) {
+    return { success: false, error: "Please enter both username and password." };
+  }
+
+  const supabase = getSupabaseAdminClient() ?? getSupabaseClient();
+  if (!supabase) {
+    const matchesDefault =
+      cleanId === DEFAULT_STUDENT.id.toLowerCase() ||
+      cleanId === DEFAULT_STUDENT.name.toLowerCase();
+    if (matchesDefault && verifyPassword(password, DEFAULT_STUDENT_PASSCODE)) {
+      return { success: true, student: DEFAULT_STUDENT };
+    }
+    return { success: false, error: "Incorrect username or password." };
+  }
+
+  try {
+    // Query active students and match case-insensitively on username, id, or name.
+    // Try selecting `username` first; fall back cleanly if the column hasn't been migrated yet.
+    let rows: (ProfileRow & { username?: string | null })[] = [];
+    const primary = await supabase
+      .from("profiles")
+      .select("id, username, name, grade_level, avatar, xp, streak, passcode")
+      .eq("role", "student")
+      .eq("archived", false);
+
+    if (primary.error && /username/i.test(primary.error.message)) {
+      const fallback = await supabase
+        .from("profiles")
+        .select("id, name, grade_level, avatar, xp, streak, passcode")
+        .eq("role", "student")
+        .eq("archived", false);
+      if (fallback.error) throw new Error(fallback.error.message);
+      rows = (fallback.data ?? []) as ProfileRow[];
+    } else if (primary.error) {
+      throw new Error(primary.error.message);
+    } else {
+      rows = (primary.data ?? []) as (ProfileRow & { username?: string | null })[];
+    }
+
+    const match = rows.find(
+      (r) =>
+        r.id.toLowerCase() === cleanId ||
+        (r.username && r.username.toLowerCase() === cleanId) ||
+        (r.name && r.name.trim().toLowerCase() === cleanId)
+    );
+
+    if (!match) {
+      return { success: false, error: "Incorrect username or password." };
+    }
+
+    const stored = match.passcode ?? DEFAULT_STUDENT_PASSCODE;
+    if (!verifyPassword(password, stored)) {
+      return { success: false, error: "Incorrect username or password." };
+    }
+
+    return { success: true, student: toStudentProfile(match) };
+  } catch (err) {
+    return { success: false, error: err instanceof Error ? err.message : "Unknown error signing in." };
   }
 }
 
