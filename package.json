@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "sync:agents": "node scripts/sync-agent-rules.mjs"
+    "sync:agents": "node scripts/sync-agent-rules.mjs",
+    "sync:curriculum": "npx tsx scripts/sync-curriculum-to-supabase.ts"
   },
   "dependencies": {
     "@google/genai": "^2.27.0",
