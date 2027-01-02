@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Integer Number Line Lab</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --pos: #0284c7;
+      --neg: #e11d48;
+      --zero: #475569;
+      --accent: #0ea5e9;
+      --ok: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    h1 { margin: 0; font-size: 17px; }
+    .tabs { display: flex; gap: 6px; }
+    .tab {
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #f1f5f9; color: var(--text);
+      font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ctx-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      min-height: 40px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: #e0f2fe; border-color: var(--accent); color: #0369a1; }
+    svg { width: 100%; height: auto; display: block; touch-action: none; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+    .ctrl { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .ctrl input[type="range"] { width: 100%; height: 28px; cursor: pointer; }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .btn {
+      min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .readout {
+      margin-top: 10px; padding: 12px; border-radius: 10px;
+      background: #f0f9ff; border: 1px solid #bae6fd; font-size: 14px; line-height: 1.5;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: #ecfdf5; color: var(--ok);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 id="title">Integer Number Line Lab</h1>
+          <span id="status" class="badge">0 / 5 actions</span>
+        </div>
+        <div class="tabs">
+          <button type="button" id="tabExplore" class="tab active">Explore &amp; Compare</button>
+          <button type="button" id="tabOps" class="tab">Add &amp; Subtract</button>
+        </div>
+      </div>
+
+      <div id="ctxRow" class="ctx-row">
+        <button type="button" class="pill active" data-ctx="number">Number Line</button>
+        <button type="button" class="pill" data-ctx="temp">Temperature (°C)</button>
+        <button type="button" class="pill" data-ctx="sea">Sea Level (m)</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <svg id="svg" viewBox="0 0 720 175" aria-label="Interactive integer number line"></svg>
+      </div>
+
+      <!-- Explore Mode Controls -->
+      <div id="explorePanel">
+        <div class="controls">
+          <div class="ctrl">
+            <label><span id="lblA">Point A</span><span id="valA">-3</span></label>
+            <input id="sliderA" type="range" min="-12" max="12" value="-3" step="1" />
+          </div>
+          <div class="ctrl">
+            <label><span id="lblB">Point B (Compare)</span><span id="valB">4</span></label>
+            <input id="sliderB" type="range" min="-12" max="12" value="4" step="1" />
+          </div>
+          <div class="ctrl">
+            <label id="lblToggles">Display Options</label>
+            <div class="btn-row">
+              <button type="button" id="btnOpp" class="btn active">−A</button>
+              <button type="button" id="btnAbs" class="btn active">|A|</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Operations Mode Controls -->
+      <div id="opsPanel" class="hidden">
+        <div class="controls">
+          <div class="ctrl">
+            <label><span id="lblStart">Start (a)</span><span id="valStart">-3</span></label>
+            <input id="sliderStart" type="range" min="-10" max="10" value="-3" step="1" />
+          </div>
+          <div class="ctrl">
+            <label id="lblOp">Operation</label>
+            <div class="btn-row">
+              <button type="button" id="opPlus" class="btn active">+</button>
+              <button type="button" id="opMinus" class="btn">−</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <label><span id="lblDelta">Second Integer (b)</span><span id="valDelta">-4</span></label>
+            <input id="sliderDelta" type="range" min="-10" max="10" value="-4" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div id="readout" class="readout"></div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const lang = params.get("lang") === "vi" ? "vi" : "en";
+
+    const T = {
+      en: {
+        title: "Integer Number Line Lab",
+        tabExplore: "Explore & Compare",
+        tabOps: "Add & Subtract",
+        ctxNumber: "Number Line",
+        ctxTemp: "Temperature (°C)",
+        ctxSea: "Sea Level (m)",
+        lblA: "Point A",
+        lblB: "Point B (Compare)",
+        lblToggles: "Overlays",
+        lblStart: "Start (a)",
+        lblOp: "Operation",
+        lblDelta: "Second Integer (b)",
+        done: "Engaged ✓",
+        actions: (n) => `${Math.min(n, 5)} / 5 actions`,
+        opp: "Opposite of A",
+        dist: "Distance from 0",
+        cmp: (a, sym, b) => `Compare: <strong>${a} ${sym} ${b}</strong> (${a < b ? `${a} is to the left of ${b}` : a > b ? `${a} is to the right of ${b}` : "same position"})`,
+        ctxDesc: {
+          number: (a) => `Integer ${a}`,
+          temp: (a) => a < 0 ? `${Math.abs(a)}°C below freezing (${a}°C)` : a > 0 ? `${a}°C above freezing (+${a}°C)` : "Freezing point (0°C)",
+          sea: (a) => a < 0 ? `${Math.abs(a)} m below sea level (${a} m)` : a > 0 ? `${a} m above sea level (+${a} m)` : "At sea level (0 m)",
+        },
+        opNote: (a, op, b, res, step) => {
+          const bStr = b < 0 ? `(${b})` : `${b}`;
+          const dir = step > 0 ? `move ${step} right` : step < 0 ? `move ${Math.abs(step)} left` : "stay in place";
+          const rule = op === "-" && b < 0 ? ` · Subtracting ${b} is the same as adding +${Math.abs(b)}!` : op === "+" && b < 0 ? ` · Adding ${b} moves left by ${Math.abs(b)}.` : "";
+          return `<strong>${a} ${op} ${bStr} = ${res}</strong><br/>Start at <strong>${a}</strong>, then <strong>${dir}</strong> → land on <strong>${res}</strong>.${rule}`;
+        }
+      },
+      vi: {
+        title: "Phòng thí nghiệm Trục số Nguyên",
+        tabExplore: "Khám phá & So sánh",
+        tabOps: "Cộng & Trừ số nguyên",
+        ctxNumber: "Trục số",
+        ctxTemp: "Nhiệt độ (°C)",
+        ctxSea: "Mực nước biển (m)",
+        lblA: "Điểm A",
+        lblB: "Điểm B (So sánh)",
+        lblToggles: "Hiển thị",
+        lblStart: "Số thứ nhất (a)",
+        lblOp: "Phép tính",
+        lblDelta: "Số thứ hai (b)",
+        done: "Đã tương tác ✓",
+        actions: (n) => `${Math.min(n, 5)} / 5 thao tác`,
+        opp: "Số đối của A",
+        dist: "Khoảng cách đến 0",
+        cmp: (a, sym, b) => `So sánh: <strong>${a} ${sym} ${b}</strong> (${a < b ? `${a} nằm bên trái ${b}` : a > b ? `${a} nằm bên phải ${b}` : "trùng nhau"})`,
+        ctxDesc: {
+          number: (a) => `Số nguyên ${a}`,
+          temp: (a) => a < 0 ? `Dưới 0°C ${Math.abs(a)} độ (${a}°C)` : a > 0 ? `Trên 0°C ${a} độ (+${a}°C)` : "Điểm đóng băng (0°C)",
+          sea: (a) => a < 0 ? `Dưới mực nước biển ${Math.abs(a)} m (${a} m)` : a > 0 ? `Trên mực nước biển ${a} m (+${a} m)` : "Ngang mực nước biển (0 m)",
+        },
+        opNote: (a, op, b, res, step) => {
+          const bStr = b < 0 ? `(${b})` : `${b}`;
+          const dir = step > 0 ? `di chuyển sang phải ${step} đơn vị` : step < 0 ? `di chuyển sang trái ${Math.abs(step)} đơn vị` : "đứng yên";
+          const rule = op === "-" && b < 0 ? ` · Trừ cho ${b} bằng cộng với số đối +${Math.abs(b)}!` : op === "+" && b < 0 ? ` · Cộng với số âm ${b} là đi sang trái ${Math.abs(b)} đơn vị.` : "";
+          return `<strong>${a} ${op} ${bStr} = ${res}</strong><br/>Bắt đầu tại <strong>${a}</strong>, ${dir} → dừng tại <strong>${res}</strong>.${rule}`;
+        }
+      }
+    }[lang];
+
+    document.getElementById("title").textContent = T.title;
+    document.getElementById("tabExplore").textContent = T.tabExplore;
+    document.getElementById("tabOps").textContent = T.tabOps;
+    document.querySelector('[data-ctx="number"]').textContent = T.ctxNumber;
+    document.querySelector('[data-ctx="temp"]').textContent = T.ctxTemp;
+    document.querySelector('[data-ctx="sea"]').textContent = T.ctxSea;
+    document.getElementById("lblA").textContent = T.lblA;
+    document.getElementById("lblB").textContent = T.lblB;
+    document.getElementById("lblToggles").textContent = T.lblToggles;
+    document.getElementById("lblStart").textContent = T.lblStart;
+    document.getElementById("lblOp").textContent = T.lblOp;
+    document.getElementById("lblDelta").textContent = T.lblDelta;
+
+    const state = {
+      mode: "explore",
+      ctx: "number",
+      a: -3,
+      b: 4,
+      showOpp: true,
+      showAbs: true,
+      start: -3,
+      op: "-",
+      delta: -4,
+      actions: 0,
+      engaged: false,
+    };
+
+    function recordAction() {
+      state.actions += 1;
+      const status = document.getElementById("status");
+      status.textContent = state.actions >= 5 ? T.done : T.actions(state.actions);
+      if (state.actions >= 5 && !state.engaged) {
+        state.engaged = true;
+        try {
+          window.parent.postMessage({ type: "sim-engaged" }, window.location.origin);
+        } catch (_) {}
+      }
+    }
+
+    function xFor(v, minV, maxV) {
+      const pad = 40;
+      return pad + ((v - minV) / (maxV - minV)) * (720 - pad * 2);
+    }
+
+    function render() {
+      const svg = document.getElementById("svg");
+      const minV = state.mode === "explore" ? -12 : -15;
+      const maxV = state.mode === "explore" ? 12 : 15;
+      const yAxis = 115;
+
+      let out = `
+        <line x1="20" y1="${yAxis}" x2="700" y2="${yAxis}" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="706,${yAxis} 695,${yAxis - 6} 695,${yAxis + 6}" fill="#334155"/>
+        <polygon points="14,${yAxis} 25,${yAxis - 6} 25,${yAxis + 6}" fill="#334155"/>
+      `;
+
+      for (let v = minV; v <= maxV; v++) {
+        const x = xFor(v, minV, maxV);
+        const isZero = v === 0;
+        const showLabel = state.mode === "explore" || v % 3 === 0 || v === 0;
+        out += `<line x1="${x}" y1="${yAxis - (isZero ? 12 : 6)}" x2="${x}" y2="${yAxis + (isZero ? 12 : 6)}" stroke="${isZero ? "#0f172a" : "#94a3b8"}" stroke-width="${isZero ? 3 : 1.5}"/>`;
+        if (showLabel) {
+          out += `<text x="${x}" y="${yAxis + 28}" text-anchor="middle" font-size="${isZero ? 13 : 11}" font-weight="${isZero ? 800 : 600}" fill="${v < 0 ? "#e11d48" : v > 0 ? "#0284c7" : "#0f172a"}">${v}</text>`;
+        }
+      }
+
+      if (state.mode === "explore") {
+        const xA = xFor(state.a, minV, maxV);
+        const xB = xFor(state.b, minV, maxV);
+        const x0 = xFor(0, minV, maxV);
+
+        if (state.showAbs && state.a !== 0) {
+          const mid = (x0 + xA) / 2;
+          out += `<path d="M ${x0} ${yAxis - 16} Q ${mid} ${yAxis - 52} ${xA} ${yAxis - 16}" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+          out += `<text x="${mid}" y="${yAxis - 44}" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">|${state.a}| = ${Math.abs(state.a)}</text>`;
+        }
+
+        if (state.showOpp) {
+          const opp = -state.a;
+          const xOpp = xFor(opp, minV, maxV);
+          out += `<circle cx="${xOpp}" cy="${yAxis}" r="7" fill="#fff" stroke="#f59e0b" stroke-width="3"/>`;
+          out += `<text x="${xOpp}" y="${yAxis - 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">−A (${opp})</text>`;
+        }
+
+        out += `<circle cx="${xB}" cy="${yAxis}" r="8" fill="#6366f1"/>`;
+        out += `<text x="${xB}" y="${yAxis + 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5">B = ${state.b}</text>`;
+
+        out += `<circle cx="${xA}" cy="${yAxis}" r="10" fill="${state.a < 0 ? "#e11d48" : "#0284c7"}" stroke="#fff" stroke-width="2.5"/>`;
+        out += `<text x="${xA}" y="${yAxis - 68}" text-anchor="middle" font-size="13" font-weight="800" fill="${state.a < 0 ? "#e11d48" : "#0284c7"}">A = ${state.a}</text>`;
+
+        const sym = state.a < state.b ? "<" : state.a > state.b ? ">" : "=";
+        document.getElementById("readout").innerHTML =
+          `<div><strong>${T.ctxDesc[state.ctx](state.a)}</strong></div>` +
+          `<div>${T.opp}: <strong>${-state.a}</strong> · ${T.dist}: <strong>|${state.a}| = ${Math.abs(state.a)}</strong></div>` +
+          `<div>${T.cmp(state.a, sym, state.b)}</div>`;
+      } else {
+        const step = state.op === "+" ? state.delta : -state.delta;
+        const rawRes = state.start + step;
+        const clampedStart = Math.max(minV, Math.min(maxV, state.start));
+        const clampedRes = Math.max(minV, Math.min(maxV, rawRes));
+        const x1 = xFor(clampedStart, minV, maxV);
+        const x2 = xFor(clampedRes, minV, maxV);
+        const mid = (x1 + x2) / 2;
+        const arcColor = step >= 0 ? "#0284c7" : "#e11d48";
+
+        if (step !== 0) {
+          out += `<path d="M ${x1} ${yAxis - 12} Q ${mid} ${yAxis - 72} ${x2} ${yAxis - 14}" fill="none" stroke="${arcColor}" stroke-width="3.5"/>`;
+          const dirSign = x2 > x1 ? 1 : -1;
+          out += `<polygon points="${x2},${yAxis - 10} ${x2 - dirSign * 10},${yAxis - 20} ${x2 - dirSign * 3},${yAxis - 24}" fill="${arcColor}"/>`;
+          out += `<text x="${mid}" y="${yAxis - 56}" text-anchor="middle" font-size="13" font-weight="800" fill="${arcColor}">${step > 0 ? `+${step}` : step}</text>`;
+        }
+
+        out += `<circle cx="${x1}" cy="${yAxis}" r="8" fill="#64748b"/>`;
+        out += `<text x="${x1}" y="${yAxis + 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${state.start}</text>`;
+
+        out += `<circle cx="${x2}" cy="${yAxis}" r="10" fill="${arcColor}" stroke="#fff" stroke-width="2.5"/>`;
+        out += `<text x="${x2}" y="${yAxis - 22}" text-anchor="middle" font-size="13" font-weight="800" fill="${arcColor}">${rawRes}</text>`;
+
+        document.getElementById("readout").innerHTML = T.opNote(state.start, state.op, state.delta, rawRes, step);
+      }
+
+      svg.innerHTML = out;
+    }
+
+    document.getElementById("tabExplore").addEventListener("click", () => {
+      state.mode = "explore";
+      document.getElementById("tabExplore").classList.add("active");
+      document.getElementById("tabOps").classList.remove("active");
+      document.getElementById("explorePanel").classList.remove("hidden");
+      document.getElementById("opsPanel").classList.add("hidden");
+      document.getElementById("ctxRow").classList.remove("hidden");
+      recordAction();
+      render();
+    });
+
+    document.getElementById("tabOps").addEventListener("click", () => {
+      state.mode = "ops";
+      document.getElementById("tabOps").classList.add("active");
+      document.getElementById("tabExplore").classList.remove("active");
+      document.getElementById("opsPanel").classList.remove("hidden");
+      document.getElementById("explorePanel").classList.add("hidden");
+      document.getElementById("ctxRow").classList.add("hidden");
+      recordAction();
+      render();
+    });
+
+    document.querySelectorAll("[data-ctx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ctx = btn.dataset.ctx;
+        document.querySelectorAll("[data-ctx]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        recordAction();
+        render();
+      });
+    });
+
+    const sliderA = document.getElementById("sliderA");
+    sliderA.addEventListener("input", () => { state.a = Number(sliderA.value); document.getElementById("valA").textContent = state.a; render(); });
+    sliderA.addEventListener("change", () => recordAction());
+
+    const sliderB = document.getElementById("sliderB");
+    sliderB.addEventListener("input", () => { state.b = Number(sliderB.value); document.getElementById("valB").textContent = state.b; render(); });
+    sliderB.addEventListener("change", () => recordAction());
+
+    document.getElementById("btnOpp").addEventListener("click", (e) => {
+      state.showOpp = !state.showOpp;
+      e.currentTarget.classList.toggle("active", state.showOpp);
+      recordAction();
+      render();
+    });
+    document.getElementById("btnAbs").addEventListener("click", (e) => {
+      state.showAbs = !state.showAbs;
+      e.currentTarget.classList.toggle("active", state.showAbs);
+      recordAction();
+      render();
+    });
+
+    const sliderStart = document.getElementById("sliderStart");
+    sliderStart.addEventListener("input", () => { state.start = Number(sliderStart.value); document.getElementById("valStart").textContent = state.start; render(); });
+    sliderStart.addEventListener("change", () => recordAction());
+
+    const sliderDelta = document.getElementById("sliderDelta");
+    sliderDelta.addEventListener("input", () => { state.delta = Number(sliderDelta.value); document.getElementById("valDelta").textContent = state.delta; render(); });
+    sliderDelta.addEventListener("change", () => recordAction());
+
+    document.getElementById("opPlus").addEventListener("click", () => {
+      state.op = "+";
+      document.getElementById("opPlus").classList.add("active");
+      document.getElementById("opMinus").classList.remove("active");
+      recordAction();
+      render();
+    });
+    document.getElementById("opMinus").addEventListener("click", () => {
+      state.op = "-";
+      document.getElementById("opMinus").classList.add("active");
+      document.getElementById("opPlus").classList.remove("active");
+      recordAction();
+      render();
+    });
+
+    document.getElementById("opMinus").classList.add("active");
+    document.getElementById("opPlus").classList.remove("active");
+    document.getElementById("status").textContent = T.actions(0);
+    render();
+  </script>
+</body>
+</html>

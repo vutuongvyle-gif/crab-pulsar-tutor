@@ -38,6 +38,7 @@ import { W6_FRI_NESTED_LOOPS } from "./week6NestedLoops";
 import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthesis";
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
 import { W7_SUN_STANDARD, W7_THU_STANDARD, W7_WED_STANDARD } from "./week7Quadrilaterals";
+import { WEEK11_LESSONS } from "./week11Integers";
 import { DAY_ORDER } from "@/lib/weeks";
 
 /**
@@ -135,6 +136,14 @@ export const WEEK_META: WeekMeta[] = [
     titleVi: "Hệ thống năng lượng & Nhiệm vụ tổng hợp",
     theme: "Modules 5–7 wrap-up: renewables, microgrids, space power and a capstone mission.",
     themeVi: "Tổng kết Module 5–7: năng lượng tái tạo, lưới điện nhỏ, nguồn điện không gian và nhiệm vụ tổng hợp.",
+  },
+  {
+    week: 11,
+    title: "Integers & The Number Line",
+    titleVi: "Số nguyên & Trục số",
+    theme: "Positive and negative integers, opposites, adding/subtracting integers, states of matter, and NZ reading/persuasive writing.",
+    themeVi: "Số nguyên dương và âm, số đối, cộng trừ số nguyên, các thể của chất và kỹ năng đọc hiểu/lập luận.",
+    videos: { en: "OAoLCXpao6s", vi: "Gn3Ov-ax-iU" },
   },
 ];
 
@@ -5792,7 +5801,7 @@ const WEEK9_LESSONS: Lesson[] = [
   },
 ];
 
-LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESSONS, ...WEEK7_LESSONS, ...WEEK8_LESSONS, ...WEEK9_LESSONS);
+LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESSONS, ...WEEK7_LESSONS, ...WEEK8_LESSONS, ...WEEK9_LESSONS, ...WEEK11_LESSONS);
 
 // Modules 5–7: second sessions (Weeks 3–9 Fri/Sat/Sun) and Week 10. Sorted so every week stays in
 // Monday–Sunday order with session 2 right after session 1 (Array.sort is stable, so existing

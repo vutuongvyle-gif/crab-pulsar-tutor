@@ -4,11 +4,12 @@ import { getBankExercisesForLesson } from "@/lib/bankExercises";
 
 const weeks = [...new Set(LESSONS.map((l) => l.week))];
 
-describe("curriculum data integrity (Weeks 1–10)", () => {
-  it("has 91 lessons, and Week 10 has 7", () => {
-    expect(LESSONS).toHaveLength(91);
+describe("curriculum data integrity (Weeks 1–11)", () => {
+  it("has 98 lessons, and Week 10 and Week 11 each have 7", () => {
+    expect(LESSONS).toHaveLength(98);
     expect(getLessonsForWeek(10)).toHaveLength(7);
-    expect(Math.max(...weeks)).toBe(10);
+    expect(getLessonsForWeek(11)).toHaveLength(7);
+    expect(Math.max(...weeks)).toBe(11);
   });
 
   it("has unique lesson ids", () => {
