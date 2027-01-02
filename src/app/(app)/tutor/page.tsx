@@ -51,18 +51,20 @@ export default function TutorPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <section className="mb-6">
-        <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-sky-600">
+        <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-400">
           <Sparkles className="h-4 w-4" /> {t("tutorPageTitle")}
         </p>
-        <p className="mt-1 text-sm text-slate-500">{t("tutorPageSubtitle")}</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t("tutorPageSubtitle")}</p>
       </section>
 
       <section className="mb-6 flex gap-2">
         <button
           type="button"
           onClick={() => setTab("core")}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold ${
-            tab === "core" ? "bg-sky-600 text-white" : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            tab === "core"
+              ? "bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950"
+              : "border border-slate-200 bg-white/85 text-slate-600 hover:bg-white dark:border-slate-800 dark:bg-slate-900/75 dark:text-slate-300 dark:hover:bg-slate-800"
           }`}
         >
           <Calculator className="mr-1.5 inline h-4 w-4" /> {t("tutorPageCoreTab")}
@@ -70,10 +72,10 @@ export default function TutorPage() {
         <button
           type="button"
           onClick={() => setTab("extra-practice")}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
             tab === "extra-practice"
-              ? "bg-sky-600 text-white"
-              : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              ? "bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950"
+              : "border border-slate-200 bg-white/85 text-slate-600 hover:bg-white dark:border-slate-800 dark:bg-slate-900/75 dark:text-slate-300 dark:hover:bg-slate-800"
           }`}
         >
           <BookOpen className="mr-1.5 inline h-4 w-4" /> {t("tutorPageExtraPracticeTab")}
@@ -103,10 +105,10 @@ export default function TutorPage() {
                     setSelectedDayIndex(i);
                     setSelectedExerciseId(null);
                   }}
-                  className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold ${
+                  className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${
                     selectedDayIndex === i
-                      ? "bg-sky-100 text-sky-700"
-                      : "border border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
+                      ? "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-inset dark:ring-sky-400/30"
+                      : "border border-slate-200 bg-white/85 text-slate-500 hover:bg-white dark:border-slate-800 dark:bg-slate-900/75 dark:text-slate-400 dark:hover:bg-slate-800"
                   }`}
                 >
                   {t(opt.labelKey)}
@@ -115,18 +117,20 @@ export default function TutorPage() {
             </div>
 
             {coreExercises.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-500">
+              <p className="surface-card rounded-xl border-dashed p-4 text-sm text-slate-500 dark:text-slate-400">
                 {t("tutorPageNoExercises")}
               </p>
             ) : (
-              <div className="max-h-[60vh] space-y-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2">
+              <div className="surface-card max-h-[60vh] space-y-1 overflow-y-auto rounded-xl p-2">
                 {coreExercises.map((ex, i) => (
                   <button
                     key={ex.id}
                     type="button"
                     onClick={() => setSelectedExerciseId(ex.id)}
-                    className={`block w-full rounded-lg px-3 py-2 text-left text-sm ${
-                      selectedExercise?.id === ex.id ? "bg-sky-50 font-semibold text-sky-700" : "text-slate-600 hover:bg-slate-50"
+                    className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition ${
+                      selectedExercise?.id === ex.id
+                        ? "bg-slate-900 font-semibold text-white dark:bg-slate-800 dark:text-white dark:ring-1 dark:ring-inset dark:ring-sky-400/35"
+                        : "text-slate-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:bg-slate-800/60"
                     }`}
                   >
                     {i + 1}. {ex.bookRef?.unitTitle ?? ex.worksheetData?.questionEn.slice(0, 40) ?? ex.id}
@@ -158,7 +162,7 @@ export default function TutorPage() {
                 />
               </>
             ) : (
-              <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+              <p className="surface-card rounded-2xl border-dashed p-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 {t("tutorPageSelectExercise")}
               </p>
             )}
@@ -166,9 +170,9 @@ export default function TutorPage() {
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,320px)_1fr]">
-          <div className="space-y-1 rounded-xl border border-slate-200 bg-white p-2">
+          <div className="surface-card space-y-1 rounded-xl p-2">
             {topicKeys.length === 0 ? (
-              <p className="p-3 text-sm text-slate-500">{t("tutorPageNoTopics")}</p>
+              <p className="p-3 text-sm text-slate-500 dark:text-slate-400">{t("tutorPageNoTopics")}</p>
             ) : (
               topicKeys.map((key) => {
                 const first = EXTRA_PRACTICE_BANK[key]?.[0];
@@ -187,8 +191,10 @@ export default function TutorPage() {
                       setSelectedTopicKey(key);
                       setExtraPracticePrompt(null);
                     }}
-                    className={`block w-full rounded-lg px-3 py-2 text-left text-sm ${
-                      selectedTopic === key ? "bg-sky-50 font-semibold text-sky-700" : "text-slate-600 hover:bg-slate-50"
+                    className={`block w-full rounded-lg px-3 py-2 text-left text-sm transition ${
+                      selectedTopic === key
+                        ? "bg-slate-900 font-semibold text-white dark:bg-slate-800 dark:text-white dark:ring-1 dark:ring-inset dark:ring-sky-400/35"
+                        : "text-slate-600 hover:bg-slate-100/80 dark:text-slate-300 dark:hover:bg-slate-800/60"
                     }`}
                   >
                     {label}
@@ -200,7 +206,7 @@ export default function TutorPage() {
 
           <div className="space-y-4">
             {topicItems.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+              <p className="surface-card rounded-2xl border-dashed p-6 text-center text-sm text-slate-500 dark:text-slate-400">
                 {t("tutorPageSelectTopic")}
               </p>
             ) : (

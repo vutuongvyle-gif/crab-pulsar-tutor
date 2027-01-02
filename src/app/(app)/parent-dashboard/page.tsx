@@ -103,8 +103,12 @@ export default function ParentDashboardPage() {
     <div className="mx-auto max-w-5xl">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-violet-600">Parent / Teacher Portal</p>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">Serena & Loc&apos;s Dashboard</h1>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-violet-600 dark:text-violet-400">
+            Parent / Teacher Portal
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 dark:text-slate-50">
+            Serena & Loc&apos;s Dashboard
+          </h1>
         </div>
         <div className="flex items-center gap-3">
           {students.length > 0 && (
@@ -116,7 +120,7 @@ export default function ParentDashboardPage() {
                 // Analytics & Admin tabs have no real student to act on in Admin view.
                 if (next === "admin") setTab("explorer");
               }}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
             >
               <option value="admin">👑 Admin (All Unlocked)</option>
               {students.map((s) => (
@@ -129,19 +133,21 @@ export default function ParentDashboardPage() {
           <button
             type="button"
             onClick={logOut}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <LogOut className="h-3.5 w-3.5" /> Log out
           </button>
         </div>
       </div>
 
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-slate-200">
+      <div className="mb-6 flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800">
         <button
           type="button"
           onClick={() => setTab("explorer")}
-          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
-            tab === "explorer" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold transition ${
+            tab === "explorer"
+              ? "border-sky-600 text-sky-700 dark:border-sky-400 dark:text-sky-300"
+              : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
           }`}
         >
           <BookOpenText className="h-4 w-4" /> Curriculum Explorer
@@ -150,8 +156,10 @@ export default function ParentDashboardPage() {
           <button
             type="button"
             onClick={() => setTab("analytics")}
-            className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
-              tab === "analytics" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+            className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold transition ${
+              tab === "analytics"
+                ? "border-sky-600 text-sky-700 dark:border-sky-400 dark:text-sky-300"
+                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
             }`}
           >
             <LineChart className="h-4 w-4" /> Analytics & Telemetry
@@ -161,8 +169,10 @@ export default function ParentDashboardPage() {
           <button
             type="button"
             onClick={() => setTab("admin")}
-            className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
-              tab === "admin" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+            className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold transition ${
+              tab === "admin"
+                ? "border-sky-600 text-sky-700 dark:border-sky-400 dark:text-sky-300"
+                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
             }`}
           >
             <ShieldAlert className="h-4 w-4" /> Admin & Reset
@@ -171,8 +181,10 @@ export default function ParentDashboardPage() {
         <button
           type="button"
           onClick={() => setTab("students")}
-          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold ${
-            tab === "students" ? "border-sky-600 text-sky-700" : "border-transparent text-slate-400 hover:text-slate-600"
+          className={`flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold transition ${
+            tab === "students"
+              ? "border-sky-600 text-sky-700 dark:border-sky-400 dark:text-sky-300"
+              : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
           }`}
         >
           <Users className="h-4 w-4" /> Manage Students

@@ -478,11 +478,14 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
   return (
     <div className="mx-auto max-w-3xl" lang={locale}>
       <div className="print:hidden mb-6">
-        <Link href="/student" className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700">
+        <Link
+          href="/student"
+          className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100"
+        >
           <ArrowLeft className="h-4 w-4" /> {t("lessonBackToTimetable")}
         </Link>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-400 dark:text-slate-500">
           {STAGES.map((s, i) => (
             <span key={s} className="flex items-center gap-2">
               {/* A lesson already completed before unlocks free navigation to every real stage
@@ -493,32 +496,34 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                   type="button"
                   onClick={() => goTo(s)}
                   aria-label={`${t("lessonReviewStage")}: ${t(STAGE_LABEL_KEY[s])}`}
-                  className="cursor-pointer rounded-full bg-sky-100 px-2.5 py-1 text-sky-700 transition hover:bg-sky-200"
+                  className="cursor-pointer rounded-full bg-sky-100 px-2.5 py-1 text-sky-700 transition hover:bg-sky-200 dark:bg-sky-500/20 dark:text-sky-300 dark:hover:bg-sky-500/30"
                 >
                   {t(STAGE_LABEL_KEY[s])}
                 </button>
               ) : (
                 <span
                   className={`rounded-full px-2.5 py-1 ${
-                    i === stageIndex ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-400"
+                    i === stageIndex
+                      ? "bg-sky-600 font-semibold text-white dark:bg-sky-500 dark:text-slate-950"
+                      : "bg-slate-100 text-slate-500 dark:bg-slate-900/80 dark:text-slate-400 dark:ring-1 dark:ring-inset dark:ring-slate-800"
                   }`}
                 >
                   {t(STAGE_LABEL_KEY[s])}
                 </span>
               )}
-              {i < STAGES.length - 1 && <span className="text-slate-300">→</span>}
+              {i < STAGES.length - 1 && <span className="text-slate-300 dark:text-slate-600">→</span>}
             </span>
           ))}
         </div>
 
-        <h1 className="mt-4 text-2xl font-bold text-slate-900">{displayLesson.title}</h1>
-        <p className="text-sm text-slate-500">
-          {lesson.day} · {lesson.weekLabel} · {lesson.subject.toUpperCase()}
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 dark:text-slate-50">{displayLesson.title}</h1>
+        <p className="mt-1 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          {lesson.day} · {lesson.weekLabel} · {lesson.subject}
         </p>
 
         {priorAttempt && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 p-3 text-sm text-emerald-800 backdrop-blur-md dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-emerald-200">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <p>
               {t("lessonAlreadyCompletedPrefix")}{" "}
               {new Date(priorAttempt.dateISO).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-NZ", {
@@ -533,7 +538,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                 </>
               )}
               <br />
-              <span className="text-emerald-700/80">{t("lessonAlreadyCompletedHint")}</span>
+              <span className="text-emerald-700/80 dark:text-emerald-300/80">{t("lessonAlreadyCompletedHint")}</span>
             </p>
           </div>
         )}
@@ -541,25 +546,27 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
       {stage === "intro" && (
         <section className="space-y-6">
-          <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 text-sky-900">
-            <p className="flex items-center gap-2 font-semibold">
-              <Sparkles className="h-4 w-4" /> {t("lessonTutorSays")}
+          <div className="rounded-2xl border border-sky-200/80 bg-sky-50/90 p-5 text-sky-950 backdrop-blur-md dark:border-sky-500/25 dark:bg-slate-900/80 dark:text-slate-100">
+            <p className="flex items-center gap-2 font-semibold text-sky-900 dark:text-sky-300">
+              <Sparkles className="h-4 w-4 text-sky-600 dark:text-sky-400" /> {t("lessonTutorSays")}
             </p>
-            <p className="mt-2 text-sm leading-relaxed">
+            <p className="mt-2 text-sm leading-relaxed text-sky-950/90 dark:text-slate-200">
               {locale === "vi" ? (
                 <>
                   Con đã sẵn sàng học chưa, {activeStudent.name}? Hôm nay chúng ta học về{" "}
-                  <strong>{displayLesson.title}</strong>.{displayLesson.learningIntentions.length > 0 && " Chúng ta sẽ cùng tìm hiểu:"}
+                  <strong className="text-sky-950 dark:text-white">{displayLesson.title}</strong>.
+                  {displayLesson.learningIntentions.length > 0 && " Chúng ta sẽ cùng tìm hiểu:"}
                 </>
               ) : (
                 <>
                   Are you ready to start learning today, {activeStudent.name}? Today is about{" "}
-                  <strong>{displayLesson.title}</strong>.{displayLesson.learningIntentions.length > 0 && " We are going to walk through:"}
+                  <strong className="text-sky-950 dark:text-white">{displayLesson.title}</strong>.
+                  {displayLesson.learningIntentions.length > 0 && " We are going to walk through:"}
                 </>
               )}
             </p>
             {displayLesson.learningIntentions.length > 0 && (
-              <ul className="mt-2 list-inside list-disc text-sm leading-relaxed">
+              <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-relaxed text-sky-950/90 dark:text-slate-300">
                 {displayLesson.learningIntentions.map((li) => (
                   <li key={li}>
                     <MathText text={li} />
@@ -568,17 +575,17 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
               </ul>
             )}
             {lesson.video.durationMinutes > 0 && (
-              <p className="mt-2 text-sm leading-relaxed">
+              <p className="mt-2 text-sm leading-relaxed text-sky-900/90 dark:text-slate-300">
                 {t("lessonVideoIntroPrefix")} {lesson.video.durationMinutes} {t("lessonVideoIntroSuffix")}{" "}
                 {t("lessonVideoHint")}
               </p>
             )}
 
             {tutorLoading && (
-              <p className="mt-3 text-xs italic text-sky-700/70">{t("lessonTutorThinking")}</p>
+              <p className="mt-3 text-xs italic text-sky-700/70 dark:text-sky-300/70">{t("lessonTutorThinking")}</p>
             )}
             {tutorGreeting && (
-              <p className="mt-3 rounded-lg bg-white/60 p-3 text-sm italic leading-relaxed text-sky-900">
+              <p className="mt-3 rounded-lg bg-white/70 p-3 text-sm italic leading-relaxed text-sky-950 dark:bg-slate-800/80 dark:text-sky-200">
                 &ldquo;{tutorGreeting}&rdquo;
               </p>
             )}
@@ -589,11 +596,11 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           {hasMediaCards && displayLesson.media && <MediaLinks media={displayLesson.media} locale={locale} />}
 
           {displayLesson.conceptBrief && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
-                <Lightbulb className="h-4 w-4 text-amber-500" aria-hidden /> {t("lessonConceptBrief")}
+            <div className="surface-card rounded-2xl p-5">
+              <p className="mb-2 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                <Lightbulb className="h-4 w-4 text-amber-500 dark:text-amber-400" aria-hidden /> {t("lessonConceptBrief")}
               </p>
-              <p className="text-sm leading-relaxed text-slate-700">
+              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 <MathText text={displayLesson.conceptBrief} />
               </p>
             </div>
@@ -619,11 +626,11 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           )}
 
           {visualModel && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <p className="mb-2 flex items-center gap-2 font-semibold text-slate-800">
-              <BookMarked className="h-4 w-4 text-sky-600" /> {t("lessonVisualModel")}
+          <div className="surface-card rounded-2xl p-5">
+            <p className="mb-2 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+              <BookMarked className="h-4 w-4 text-sky-600 dark:text-sky-400" /> {t("lessonVisualModel")}
             </p>
-            <div className="text-sm leading-relaxed text-slate-600">
+            <div className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {/* Line by line: MathText renders $...$ as KaTeX but collapses newlines. */}
               {visualModel.description.split("\n").map((line, i) => (
                 <span key={i} className="block min-h-[1em]">
@@ -737,10 +744,10 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           ))}
 
           {lesson.externalResources && lesson.externalResources.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="mb-1 font-semibold text-slate-800">Go further (free resources)</p>
+            <div className="surface-card rounded-2xl p-5">
+              <p className="mb-1 font-semibold text-slate-900 dark:text-slate-100">Go further (free resources)</p>
               {gateResources && (
-                <p className="mb-3 text-sm text-slate-500">
+                <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">
                   Open each one, then tick it when you&apos;re done ({resources.filter((r) => resourcesDone.has(r.url)).length}/
                   {resources.length}). The Concept Check unlocks when all are ticked.
                 </p>
@@ -762,11 +769,11 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                         href={res.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-semibold text-sky-700 hover:underline"
+                        className="text-sm font-semibold text-sky-700 hover:underline dark:text-sky-400"
                       >
                         {res.label}
                       </a>
-                      {res.description && <p className="text-sm text-slate-500">{res.description}</p>}
+                      {res.description && <p className="text-sm text-slate-500 dark:text-slate-400">{res.description}</p>}
                     </div>
                   </li>
                 ))}
@@ -775,18 +782,18 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           )}
 
           {visualModel && visualModel.glossary.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <p className="mb-3 flex items-center gap-2 font-semibold text-slate-800">
-                <Languages className="h-4 w-4 text-sky-600" /> {t("lessonGlossary")}
+            <div className="surface-card rounded-2xl p-5">
+              <p className="mb-3 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                <Languages className="h-4 w-4 text-sky-600 dark:text-sky-400" /> {t("lessonGlossary")}
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {visualModel.glossary.map((term) => (
-                  <div key={term.en} className="rounded-lg bg-slate-50 p-3 text-sm">
-                    <p className="font-semibold text-slate-800">
+                  <div key={term.en} className="rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/70">
+                    <p className="font-semibold text-slate-800 dark:text-slate-100">
                       {term.en}
-                      {term.vi && <span className="font-normal text-slate-400"> / {term.vi}</span>}
+                      {term.vi && <span className="font-normal text-slate-400 dark:text-slate-400"> / {term.vi}</span>}
                     </p>
-                    {term.note && <p className="mt-0.5 text-slate-500">{term.note}</p>}
+                    {term.note && <p className="mt-0.5 text-slate-500 dark:text-slate-300">{term.note}</p>}
                   </div>
                 ))}
               </div>
@@ -805,8 +812,11 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           />
 
           {!conceptCheckUnlocked && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700" role="status">
-              <p className="mb-1 font-semibold">{t("lessonGateTitle")}</p>
+            <div
+              className="rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-sm text-slate-700 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300"
+              role="status"
+            >
+              <p className="mb-1 font-semibold text-slate-900 dark:text-slate-100">{t("lessonGateTitle")}</p>
               <ul className="space-y-1">
                 {(
                   [
@@ -818,7 +828,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                   .filter(([key]) => gateMissing.includes(key))
                   .map(([key, label]) => (
                     <li key={key} className="flex items-center gap-2">
-                      <Lock className="h-3.5 w-3.5 text-slate-400" aria-hidden /> {label}
+                      <Lock className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" aria-hidden /> {label}
                     </li>
                   ))}
               </ul>
@@ -830,7 +840,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             onClick={() => goTo("concept-check")}
             disabled={!conceptCheckUnlocked}
             title={conceptCheckUnlocked ? undefined : t("lessonGateLocked")}
-            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300"
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
           >
             {conceptCheckUnlocked ? (
               <>
@@ -849,8 +859,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
         <section className="space-y-6">
           {displayLesson.conceptCheck.multipleChoice.length > 0 && (
             <div className="space-y-4">
-              <p className="flex items-center gap-2 font-semibold text-slate-800">
-                <ListChecks className="h-4 w-4 text-sky-600" /> {t("lessonQuickQuiz")}
+              <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                <ListChecks className="h-4 w-4 text-sky-600 dark:text-sky-400" /> {t("lessonQuickQuiz")}
               </p>
               {displayLesson.conceptCheck.multipleChoice.map((item, i) => (
                 <MultipleChoiceCard
@@ -870,7 +880,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {displayLesson.conceptCheck.flashcards.length > 0 && (
             <div>
-              <p className="mb-3 font-semibold text-slate-800">{t("lessonFlashcards")}</p>
+              <p className="mb-3 font-semibold text-slate-900 dark:text-slate-100">{t("lessonFlashcards")}</p>
               <FlashcardDeck
                 cards={displayLesson.conceptCheck.flashcards}
                 onReviewed={(id) => setReviewedCards((prev) => new Set(prev).add(id))}
@@ -882,7 +892,9 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {(displayLesson.conceptCheck.openChecks?.length ?? 0) > 0 && (
             <div className="space-y-3">
-              <p className="font-semibold text-slate-800">{locale === "vi" ? "Tự kiểm tra" : "Think it through"}</p>
+              <p className="font-semibold text-slate-900 dark:text-slate-100">
+                {locale === "vi" ? "Tự kiểm tra" : "Think it through"}
+              </p>
               {displayLesson.conceptCheck.openChecks!.map((item) => (
                 <OpenCheckCard key={item.id} item={item} locale={locale} />
               ))}
@@ -892,13 +904,13 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           {displayLesson.conceptCheck.multipleChoice.length === 0 &&
             displayLesson.conceptCheck.flashcards.length === 0 &&
             (displayLesson.conceptCheck.openChecks?.length ?? 0) === 0 && (
-            <p className="text-sm text-slate-500">{t("lessonConceptCheckMissing")}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{t("lessonConceptCheckMissing")}</p>
           )}
 
           <button
             type="button"
             onClick={() => goTo("break")}
-            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             {t("lessonTakeBreak")} <Coffee className="h-4 w-4" />
           </button>
@@ -911,7 +923,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           <button
             type="button"
             onClick={() => goTo("practice")}
-            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700"
+            className="flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             {t("lessonContinuePractice")} <ArrowRight className="h-4 w-4" />
           </button>
@@ -925,8 +937,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
               {/* On-screen preview only — print:hidden so it never shows up alongside PrintableWorksheet below. */}
               <div className="print:hidden space-y-4">
                 <div className="flex items-center justify-between">
-                  <p className="flex items-center gap-2 font-semibold text-slate-800">
-                    <NotebookPen className="h-4 w-4 text-sky-600" /> {t("lessonPrintableWorksheet")}
+                  <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                    <NotebookPen className="h-4 w-4 text-sky-600 dark:text-sky-400" /> {t("lessonPrintableWorksheet")}
                   </p>
                   <PrintWorksheetButton />
                 </div>
@@ -938,7 +950,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           ) : (
             <div className="print:hidden space-y-4">
               {(displayLesson.practice.textbookName || displayLesson.practice.description) && (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 text-amber-900 backdrop-blur-md dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-100">
                 {displayLesson.practice.textbookName && (
                   <p className="font-semibold leading-relaxed">
                     {t("workbookBannerOpen")} <strong>{displayLesson.practice.textbookName}</strong>{" "}
@@ -947,7 +959,13 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
                   </p>
                 )}
                 {displayLesson.practice.description && (
-                  <p className={displayLesson.practice.textbookName ? "mt-2 text-sm text-amber-800" : "text-sm text-amber-800"}>
+                  <p
+                    className={
+                      displayLesson.practice.textbookName
+                        ? "mt-2 text-sm text-amber-800 dark:text-amber-200/90"
+                        : "text-sm text-amber-800 dark:text-amber-200/90"
+                    }
+                  >
                     <MathText text={displayLesson.practice.description} />
                   </p>
                 )}
@@ -967,7 +985,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
               {displayLesson.practice.items.length === 0 ? (
                 !displayLesson.practice.onlineLinks?.length &&
                 !displayLesson.practice.printables?.length && (
-                  <p className="text-sm text-slate-500">{t("lessonPracticeMissing")}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{t("lessonPracticeMissing")}</p>
                 )
               ) : (
                 <div className="space-y-3">
@@ -1021,8 +1039,8 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
             <>
               <div className="print:hidden space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="flex items-center gap-2 font-semibold text-slate-800">
-                    <NotebookPen className="h-4 w-4 text-sky-600" /> {t("printableTestTitle")}
+                  <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                    <NotebookPen className="h-4 w-4 text-sky-600 dark:text-sky-400" /> {t("printableTestTitle")}
                   </p>
                   <PrintWorksheetButton target="paper" />
                 </div>
@@ -1042,7 +1060,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {practiceBankExercises.length > 0 && (
             <div className="print:hidden space-y-3">
-              <p className="font-semibold text-slate-800">{t("lessonExtraPracticeTitle")}</p>
+              <p className="font-semibold text-slate-900 dark:text-slate-100">{t("lessonExtraPracticeTitle")}</p>
               <div className="space-y-3">
                 {practiceBankExercises.map((item, i) => (
                   <GradedExerciseField
@@ -1059,9 +1077,9 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
 
           {printBankExercises.length > 0 && (
             <>
-              <div className="print:hidden space-y-3 rounded-2xl border border-slate-200 bg-white p-4">
-                <p className="font-semibold text-slate-800">{t("lessonBankExercisesTitle")}</p>
-                <p className="text-sm text-slate-600">
+              <div className="surface-card print:hidden space-y-3 rounded-2xl p-4">
+                <p className="font-semibold text-slate-900 dark:text-slate-100">{t("lessonBankExercisesTitle")}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   <strong>{printBankExercises.length}</strong> {t("lessonBankExercisesPrintIntro")}
                 </p>
                 <PrintWorksheetButton label={t("printMorePractice")} target="bank" />
@@ -1087,7 +1105,7 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
           <button
             type="button"
             onClick={handleFinishSession}
-            className="print:hidden flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="print:hidden flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
           >
             <CheckCircle2 className="h-4 w-4" /> {t("lessonFinishSession")}
           </button>
@@ -1095,17 +1113,17 @@ function LessonSessionInner({ lesson, draft }: { lesson: Lesson; draft: LessonDr
       )}
 
       {finished && (
-        <section className="print:hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-          <p className="mt-2 text-lg font-bold text-emerald-900">
+        <section className="print:hidden rounded-2xl border border-emerald-200 bg-emerald-50/90 p-6 text-center backdrop-blur-md dark:border-emerald-500/30 dark:bg-emerald-950/60">
+          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+          <p className="mt-2 text-lg font-bold text-emerald-900 dark:text-emerald-100">
             {t("lessonGreatWork")} {activeStudent.name}!
           </p>
-          <p className="text-sm text-emerald-700">
+          <p className="text-sm text-emerald-700 dark:text-emerald-300">
             {parentNotified === false ? t("lessonFinishedNotifyFailed") : t("lessonFinishedNotified")}
           </p>
           <Link
             href="/student"
-            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="mt-4 inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
           >
             {t("lessonBackToTimetable")}
           </Link>
