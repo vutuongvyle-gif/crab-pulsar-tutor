@@ -38,6 +38,7 @@ next-env.d.ts
 
 # Private textbook sources and OCR output (copyrighted, family use only)
 /*.pdf
+ai-docs/
 toan6-ocr-work/
 docs/textbook-ingestion/ocr/
 # Oxford grammar course ingestion: the book map paraphrases the book; the PDF, page images and OCR stay outside git
