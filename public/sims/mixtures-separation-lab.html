@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mixtures &amp; Separation Lab</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --accent:#0284c7; --ok:#059669; --bad:#e11d48; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .wrap { max-width:740px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    .header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+    h1 { margin:0; font-size:17px; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:#ecfdf5; color:var(--ok); }
+    .sec { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; margin:10px 0 6px; }
+    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+    .btn { min-height:44px; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#f8fafc; font-weight:700; font-size:13px; cursor:pointer; text-align:left; }
+    .btn.active { background:#e0f2fe; border-color:var(--accent); color:#0369a1; }
+    .result { margin-top:12px; padding:12px; border-radius:10px; border:1px solid var(--border); font-size:14px; line-height:1.5; background:#f8fafc; }
+    .result.ok { background:#ecfdf5; border-color:#a7f3d0; color:#065f46; }
+    .result.warn { background:#fff1f2; border-color:#fecdd3; color:#9f1239; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <h1 id="title">Mixtures &amp; Separation Lab</h1>
+        <span id="status" class="badge">0 / 5 actions</span>
+      </div>
+      <div class="sec" id="s1">1. Choose a Mixture</div>
+      <div class="row" id="mixRow"></div>
+      <div class="sec" id="s2">2. Test a Separation Method</div>
+      <div class="row" id="toolRow"></div>
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+  <script>
+    const lang = new URLSearchParams(window.location.search).get("lang") === "vi" ? "vi" : "en";
+    const MIXES = [
+      { id:"sand_water", en:"Sand + Water (Suspension)", vi:"Cát + Nước (Huyền phù)", best:"filter",
+        enInfo:"Insoluble solid particles suspended in liquid.", viInfo:"Chất rắn không tan lơ lửng trong chất lỏng." },
+      { id:"salt_water", en:"Salt + Water (Solution)", vi:"Muối + Nước (Dung dịch)", best:"evap",
+        enInfo:"Dissolved solid particles pass straight through filter paper.", viInfo:"Hạt muối tan hoàn toàn, lọt qua giấy lọc." },
+      { id:"oil_water", en:"Oil + Water (Immiscible)", vi:"Dầu ăn + Nước (Không tan)", best:"funnel",
+        enInfo:"Two liquids that do not mix; oil floats on top because it is less dense.", viInfo:"Hai chất lỏng không tan vào nhau; dầu nhẹ hơn nổi lên trên." },
+      { id:"iron_sand", en:"Iron Filings + Sand", vi:"Mạt sắt + Cát", best:"magnet",
+        enInfo:"Two solids — iron is magnetic while sand is non-magnetic.", viInfo:"Hai chất rắn — sắt bị nam châm hút còn cát thì không." },
+    ];
+    const TOOLS = [
+      { id:"filter", en:"Filtration (Filter Paper)", vi:"Lọc (Giấy lọc)" },
+      { id:"evap", en:"Evaporation (Heating)", vi:"Cô cạn (Bay hơi)" },
+      { id:"funnel", en:"Separating Funnel", vi:"Chiết (Phễu chiết)" },
+      { id:"magnet", en:"Magnet", vi:"Nam châm" },
+    ];
+    const T = {
+      en: { title:"Mixtures & Separation Lab", s1:"1. Choose a Mixture", s2:"2. Test a Separation Method", done:"Engaged ✓", actions:n=>`${Math.min(n,5)} / 5 actions`,
+        pick:"Select a mixture and test a separation method to observe what happens.",
+        success:(m,t)=>`<strong>Match!</strong> ${t} separates <strong>${m.en}</strong> cleanly.<br/>Why: ${m.enInfo}`,
+        fail:(m,t)=>`<strong>Not the best method:</strong> ${t} will not cleanly separate <strong>${m.en}</strong>.<br/>Clue: ${m.enInfo}` },
+      vi: { title:"Phòng thí nghiệm Tách Chất Khỏi Hỗn Hợp", s1:"1. Chọn hỗn hợp", s2:"2. Thử phương pháp tách", done:"Đã tương tác ✓", actions:n=>`${Math.min(n,5)} / 5 thao tác`,
+        pick:"Chọn một hỗn hợp và thử một phương pháp tách để quan sát kết quả.",
+        success:(m,t)=>`<strong>Chính xác!</strong> Phương pháp <strong>${t}</strong> tách sạch <strong>${m.vi}</strong>.<br/>Giải thích: ${m.viInfo}`,
+        fail:(m,t)=>`<strong>Chưa phù hợp:</strong> Phương pháp <strong>${t}</strong> không tách hiệu quả <strong>${m.vi}</strong>.<br/>Gợi ý: ${m.viInfo}` },
+    }[lang];
+
+    document.getElementById("title").textContent = T.title;
+    document.getElementById("s1").textContent = T.s1;
+    document.getElementById("s2").textContent = T.s2;
+    let curMix = MIXES[0], curTool = null, actions = 0, engaged = false;
+
+    function act(){
+      actions += 1;
+      document.getElementById("status").textContent = actions >= 5 ? T.done : T.actions(actions);
+      if(actions >= 5 && !engaged){ engaged = true; try { window.parent.postMessage({ type:"sim-engaged" }, window.location.origin); } catch(_){} }
+    }
+
+    function render(){
+      const mr = document.getElementById("mixRow");
+      mr.innerHTML = MIXES.map(m => `<button type="button" class="btn ${curMix.id===m.id?'active':''}" data-m="${m.id}">${m[lang]}</button>`).join("");
+      mr.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curMix = MIXES.find(x=>x.id===b.dataset.m); curTool = null; act(); render(); }));
+
+      const tr = document.getElementById("toolRow");
+      tr.innerHTML = TOOLS.map(t => `<button type="button" class="btn ${curTool&&curTool.id===t.id?'active':''}" data-t="${t.id}">${t[lang]}</button>`).join("");
+      tr.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curTool = TOOLS.find(x=>x.id===b.dataset.t); act(); render(); }));
+
+      const res = document.getElementById("result");
+      if(!curTool){ res.className="result"; res.textContent=T.pick; }
+      else if(curTool.id === curMix.best){ res.className="result ok"; res.innerHTML=T.success(curMix, curTool[lang]); }
+      else { res.className="result warn"; res.innerHTML=T.fail(curMix, curTool[lang]); }
+    }
+    document.getElementById("status").textContent = T.actions(0);
+    render();
+  </script>
+</body>
+</html>

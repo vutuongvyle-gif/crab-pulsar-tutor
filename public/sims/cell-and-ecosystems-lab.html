@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cells &amp; Living World Lab</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --accent:#059669; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .wrap { max-width:740px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; }
+    .header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+    h1 { margin:0; font-size:17px; }
+    .badge { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:#ecfdf5; color:var(--accent); }
+    .tabs { display:flex; gap:6px; }
+    .tab, .btn { min-height:44px; padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:#f1f5f9; font-weight:700; font-size:13px; cursor:pointer; }
+    .tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn.active { background:#ecfdf5; border-color:var(--accent); color:#065f46; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-top:10px; }
+    .info { margin-top:12px; padding:12px; border-radius:10px; background:#f0fdf4; border:1px solid #bbf7d0; font-size:14px; line-height:1.5; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <div>
+          <h1 id="title">Cells &amp; Living World Lab</h1>
+          <span id="status" class="badge">0 / 5 actions</span>
+        </div>
+        <div class="tabs">
+          <button type="button" id="tCell" class="tab active">Plant vs Animal Cell</button>
+          <button type="button" id="tKing" class="tab">5 Kingdoms</button>
+        </div>
+      </div>
+
+      <div id="cellPane">
+        <div class="grid" id="orgGrid"></div>
+      </div>
+      <div id="kingPane" class="hidden">
+        <div class="grid" id="kingGrid"></div>
+      </div>
+      <div id="info" class="info"></div>
+    </div>
+  </div>
+  <script>
+    const lang = new URLSearchParams(window.location.search).get("lang") === "vi" ? "vi" : "en";
+    const ORGS = [
+      { id:"nucleus", en:"Nucleus", vi:"Nhân tế bào", where:{en:"Plant & Animal", vi:"Thực vật & Động vật"},
+        enD:"Controls cell activities and stores genetic instructions (DNA).", viD:"Điều khiển mọi hoạt động sống của tế bào và chứa vật chất di truyền (DNA)." },
+      { id:"membrane", en:"Cell Membrane", vi:"Màng tế bào", where:{en:"Plant & Animal", vi:"Thực vật & Động vật"},
+        enD:"Thin boundary controlling what enters and leaves the cell.", viD:"Lớp màng mỏng kiểm soát các chất đi vào và đi ra khỏi tế bào." },
+      { id:"cyto", en:"Cytoplasm", vi:"Tế bào chất", where:{en:"Plant & Animal", vi:"Thực vật & Động vật"},
+        enD:"Jelly-like fluid where most chemical reactions take place.", viD:"Chất keo lỏng nơi diễn ra hầu hết các hoạt động trao đổi chất." },
+      { id:"wall", en:"Cell Wall", vi:"Thành tế bào", where:{en:"Plant ONLY", vi:"CHỈ có ở Thực vật"},
+        enD:"Rigid outer cellulose layer that gives plant cells fixed shape and support.", viD:"Lớp vỏ cứng bằng cellulose giúp tế bào thực vật có hình dạng cố định." },
+      { id:"chloro", en:"Chloroplast", vi:"Lục lạp", where:{en:"Plant ONLY", vi:"CHỈ có ở Thực vật"},
+        enD:"Contains green chlorophyll to absorb sunlight for photosynthesis.", viD:"Chứa diệp lục hấp thụ ánh sáng mặt trời để quang hợp tạo chất hữu cơ." },
+      { id:"vac", en:"Large Central Vacuole", vi:"Không bào trung tâm lớn", where:{en:"Plant (large)", vi:"Thực vật (rất lớn)"},
+        enD:"Stores water and nutrients and keeps plant cells firm.", viD:"Dự trữ nước, chất dinh dưỡng và giữ cho tế bào thực vật căng cứng." },
+    ];
+    const KINGS = [
+      { id:"monera", en:"Monera (Bacteria)", vi:"Giới Khởi sinh (Vi khuẩn)",
+        enD:"Single-celled prokaryotes (no nucleus). Example: E. coli, Lactobacillus.", viD:"Sinh vật đơn bào nhân sơ (chưa có nhân hoàn chỉnh). Ví dụ: vi khuẩn E. coli." },
+      { id:"protista", en:"Protista", vi:"Giới Nguyên sinh",
+        enD:"Mostly single-celled eukaryotes (with nucleus). Example: Amoeba, Paramecium, algae.", viD:"Đa số là đơn bào nhân thực. Ví dụ: trùng roi, trùng giày, tảo lục đơn bào." },
+      { id:"fungi", en:"Fungi", vi:"Giới Nấm",
+        enD:"Eukaryotes that absorb nutrients from dead/living matter (no photosynthesis). Example: mushrooms, yeast.", viD:"Sinh vật nhân thực dị dưỡng (không quang hợp). Ví dụ: nấm rơm, nấm men." },
+      { id:"plantae", en:"Plantae", vi:"Giới Thực vật",
+        enD:"Multicellular eukaryotes with cell walls and chloroplasts (photosynthesis). Example: kōwhai, ferns, rice.", viD:"Sinh vật đa bào nhân thực có thành tế bào và lục lạp (quang hợp). Ví dụ: cây kōwhai, dương xỉ, lúa." },
+      { id:"animalia", en:"Animalia", vi:"Giới Động vật",
+        enD:"Multicellular eukaryotes without cell walls; move and consume food. Example: kiwi, tūī, dolphins.", viD:"Sinh vật đa bào nhân thực không có thành tế bào, tự di chuyển và dị dưỡng. Ví dụ: chim kiwi, cá heo." },
+    ];
+    const T = {
+      en: { title:"Cells & Living World Lab", tCell:"Plant vs Animal Cell", tKing:"5 Kingdoms", done:"Engaged ✓", actions:n=>`${Math.min(n,5)} / 5 actions` },
+      vi: { title:"Phòng thí nghiệm Tế Bào & 5 Giới Sinh Vật", tCell:"Tế bào Thực vật & Động vật", tKing:"5 Giới sinh vật", done:"Đã tương tác ✓", actions:n=>`${Math.min(n,5)} / 5 thao tác` },
+    }[lang];
+
+    document.getElementById("title").textContent = T.title;
+    document.getElementById("tCell").textContent = T.tCell;
+    document.getElementById("tKing").textContent = T.tKing;
+
+    let mode = "cell", curO = ORGS[0], curK = KINGS[0], actions = 0, engaged = false;
+    function act(){
+      actions += 1;
+      document.getElementById("status").textContent = actions >= 5 ? T.done : T.actions(actions);
+      if(actions >= 5 && !engaged){ engaged = true; try { window.parent.postMessage({ type:"sim-engaged" }, window.location.origin); } catch(_){} }
+    }
+    function render(){
+      const og = document.getElementById("orgGrid");
+      og.innerHTML = ORGS.map(o => `<button type="button" class="btn ${curO.id===o.id?'active':''}" data-o="${o.id}">${o[lang]}</button>`).join("");
+      og.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curO = ORGS.find(x=>x.id===b.dataset.o); act(); render(); }));
+
+      const kg = document.getElementById("kingGrid");
+      kg.innerHTML = KINGS.map(k => `<button type="button" class="btn ${curK.id===k.id?'active':''}" data-k="${k.id}">${k[lang]}</button>`).join("");
+      kg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { curK = KINGS.find(x=>x.id===b.dataset.k); act(); render(); }));
+
+      const info = document.getElementById("info");
+      if(mode === "cell"){
+        info.innerHTML = `<strong>${curO[lang]}</strong> (${curO.where[lang]})<br/>${lang==="vi"?curO.viD:curO.enD}`;
+      } else {
+        info.innerHTML = `<strong>${curK[lang]}</strong><br/>${lang==="vi"?curK.viD:curK.enD}`;
+      }
+    }
+    document.getElementById("tCell").addEventListener("click", () => {
+      mode="cell";
+      document.getElementById("tCell").classList.add("active");
+      document.getElementById("tKing").classList.remove("active");
+      document.getElementById("cellPane").classList.remove("hidden");
+      document.getElementById("kingPane").classList.add("hidden");
+      act(); render();
+    });
+    document.getElementById("tKing").addEventListener("click", () => {
+      mode="king";
+      document.getElementById("tKing").classList.add("active");
+      document.getElementById("tCell").classList.remove("active");
+      document.getElementById("kingPane").classList.remove("hidden");
+      document.getElementById("cellPane").classList.add("hidden");
+      act(); render();
+    });
+    document.getElementById("status").textContent = T.actions(0);
+    render();
+  </script>
+</body>
+</html>

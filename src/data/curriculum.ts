@@ -39,6 +39,9 @@ import { W9_SUN_STANDARD, W9_THU_STANDARD, W9_WED_STANDARD } from "./week9Synthe
 import { W8_SUN_STANDARD, W8_THU_STANDARD, W8_WED_STANDARD } from "./week8Area";
 import { W7_SUN_STANDARD, W7_THU_STANDARD, W7_WED_STANDARD } from "./week7Quadrilaterals";
 import { WEEK11_LESSONS } from "./week11Integers";
+import { WEEK12_LESSONS } from "./week12IntegersPart2";
+import { WEEK13_LESSONS } from "./week13FractionsPart1";
+import { WEEK14_LESSONS } from "./week14FractionsPart2";
 import { DAY_ORDER } from "@/lib/weeks";
 
 /**
@@ -144,6 +147,30 @@ export const WEEK_META: WeekMeta[] = [
     theme: "Positive and negative integers, opposites, adding/subtracting integers, states of matter, and NZ reading/persuasive writing.",
     themeVi: "Số nguyên dương và âm, số đối, cộng trừ số nguyên, các thể của chất và kỹ năng đọc hiểu/lập luận.",
     videos: { en: "OAoLCXpao6s", vi: "Gn3Ov-ax-iU" },
+  },
+  {
+    week: 12,
+    title: "Multiplying & Dividing Integers + Mixtures",
+    titleVi: "Nhân chia số nguyên & Hỗn hợp",
+    theme: "Sign rules for integer multiplication/division, divisors in Z, BEDMAS, mixtures & separation, and narrative craft.",
+    themeVi: "Quy tắc dấu phép nhân chia số nguyên, ước bội trong Z, thứ tự phép tính, hỗn hợp tách chất và viết truyện.",
+    videos: { en: "K_tPbVPfHgk", vi: "sw_n4k58WuU" },
+  },
+  {
+    week: 13,
+    title: "Extending & Comparing Fractions + Cells",
+    titleVi: "Mở rộng phân số, So sánh & Tế bào",
+    theme: "Extending fractions to Z, equivalent fractions, simplifying, comparing fractions, plant/animal cells, and figurative language.",
+    themeVi: "Mở rộng khái niệm phân số, phân số bằng nhau, rút gọn, quy đồng so sánh phân số và tế bào.",
+    videos: { en: "CA9XLJpQp3c", vi: "wtTXdIMJ1zU" },
+  },
+  {
+    week: 14,
+    title: "Fraction Operations, Word Problems & 5 Kingdoms",
+    titleVi: "Phép tính phân số, Giải toán & 5 Giới sinh vật",
+    theme: "Adding, subtracting, multiplying, dividing fractions, mixed numbers, core fraction word problems, 5 kingdoms, and speeches.",
+    themeVi: "Cộng, trừ, nhân, chia phân số, hỗn số, hai bài toán cơ bản về phân số và phân loại 5 giới sinh vật.",
+    videos: { en: "5juto2ze8Lg", vi: "zHAxobhiDLU" },
   },
 ];
 
@@ -5801,7 +5828,7 @@ const WEEK9_LESSONS: Lesson[] = [
   },
 ];
 
-LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESSONS, ...WEEK7_LESSONS, ...WEEK8_LESSONS, ...WEEK9_LESSONS, ...WEEK11_LESSONS);
+LESSONS.push(...WEEK3_LESSONS, ...WEEK4_LESSONS, ...WEEK5_LESSONS, ...WEEK6_LESSONS, ...WEEK7_LESSONS, ...WEEK8_LESSONS, ...WEEK9_LESSONS, ...WEEK11_LESSONS, ...WEEK12_LESSONS, ...WEEK13_LESSONS, ...WEEK14_LESSONS);
 
 // Modules 5–7: second sessions (Weeks 3–9 Fri/Sat/Sun) and Week 10. Sorted so every week stays in
 // Monday–Sunday order with session 2 right after session 1 (Array.sort is stable, so existing
