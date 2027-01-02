@@ -1,13 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 import "mafs/core.css";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import RaiseHandButton from "@/components/RaiseHandButton";
 
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Crab Pulsar Tutor",
-  description: "Auckland Mind, Global Edge — Year 7-10 Dual-Curriculum Quest for Auckland, NZ families.",
+  description: "Auckland Mind, Global Edge — Year 4–7 Dual-Curriculum (NZ & Vietnam) Tutor for families.",
   icons: {
     icon: [{ url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" }],
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
@@ -22,15 +29,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0284c7",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <html lang="en" className={inter.variable}>
+      <body className="min-h-screen bg-[#fafafa] text-neutral-950 antialiased selection:bg-neutral-900 selection:text-white">
         {children}
         <RaiseHandButton />
         <LanguageSwitcher />

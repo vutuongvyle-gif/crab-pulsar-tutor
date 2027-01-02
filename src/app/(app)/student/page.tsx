@@ -66,19 +66,19 @@ export default function StudentDashboard() {
     <div className="mx-auto max-w-5xl">
       <section className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-sky-600">Crab Pulsar Tutor</p>
-          <h1 className="mt-1 text-3xl font-bold text-slate-900">
-            {locale === "vi" ? "Xin chào" : "Kia ora"}, {activeStudent.name}! {activeStudent.avatar}
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">Crab Pulsar Tutor</p>
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-3xl">
+            {locale === "vi" ? "Xin chào" : "Kia ora"}, {activeStudent.name} {activeStudent.avatar}
           </h1>
-          <p className="mt-1 text-sm font-medium italic text-slate-500">
-            Auckland Mind, Global Edge — {activeStudent.gradeLevel} {t("studentSlogan")}
+          <p className="mt-1 text-sm text-neutral-500">
+            {activeStudent.gradeLevel} · {t("studentSlogan")}
           </p>
         </div>
         <Link
           href="/"
-          className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-700 shadow-2xs transition hover:border-neutral-300 hover:bg-neutral-50"
         >
-          <Users className="h-3.5 w-3.5" /> {t("studentSwitchStudent")}
+          <Users className="h-3.5 w-3.5 text-neutral-500" /> {t("studentSwitchStudent")}
         </Link>
       </section>
 
@@ -94,7 +94,7 @@ export default function StudentDashboard() {
       </section>
 
       {lessons.length === 0 || !weekMeta || !localizedWeekMeta ? (
-        <section className="mb-10 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+        <section className="mb-10 rounded-2xl border border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-500">
           {t("weekWord")} {selectedWeek} {t("studentWeekContentMissing")}
         </section>
       ) : (
@@ -127,8 +127,8 @@ export default function StudentDashboard() {
       )}
 
       <section>
-        <h2 className="mb-3 text-lg font-bold text-slate-800">{t("studentMathsModules")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mb-3 text-base font-semibold tracking-tight text-neutral-900">{t("studentMathsModules")}</h2>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((module) => {
             const lesson = moduleLessonById.get(module.id);
             const clickable = Boolean(lesson && lesson.status === "ready");
@@ -136,26 +136,35 @@ export default function StudentDashboard() {
             const body = (
               <>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-400">Module {module.order}</span>
-                  {!clickable && <Lock className="h-3.5 w-3.5 text-slate-300" />}
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                    Module {module.order}
+                  </span>
+                  {!clickable ? (
+                    <Lock className="h-3.5 w-3.5 text-neutral-300" />
+                  ) : (
+                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                      {locale === "vi" ? "Sẵn sàng" : "Ready"}
+                    </span>
+                  )}
                 </div>
-                <p className="mt-1 font-semibold text-slate-800">{module.name}</p>
-                <p className="text-xs text-slate-400">{module.vietnameseName}</p>
-                <p className="mt-2 text-sm text-slate-600">{module.description}</p>
-                <p className="mt-2 text-[11px] font-medium text-sky-600">{module.nzLevel}</p>
+                <p className="mt-2 font-semibold tracking-tight text-neutral-950">{module.name}</p>
+                <p className="text-xs text-neutral-500">{module.vietnameseName}</p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{module.description}</p>
+                <p className="mt-2.5 text-[11px] font-medium text-neutral-500">{module.nzLevel}</p>
                 {clickable ? (
-                  <span className="mt-3 flex items-center gap-1 text-sm font-semibold text-cyan-600 group-hover:text-cyan-700">
-                    {t("modulesOpenLesson")} <ArrowRight className="h-3.5 w-3.5" />
+                  <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 group-hover:text-sky-700">
+                    {t("modulesOpenLesson")}{" "}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 ) : (
-                  <span className="mt-3 inline-block text-[11px] font-medium text-slate-400">{t("hubComingSoon")}</span>
+                  <span className="mt-3 inline-block text-[11px] font-medium text-neutral-400">{t("hubComingSoon")}</span>
                 )}
               </>
             );
 
             if (!clickable || !lesson) {
               return (
-                <div key={module.id} className="rounded-2xl border border-slate-200 bg-white p-4 opacity-70 shadow-sm">
+                <div key={module.id} className="surface-card rounded-2xl p-5 opacity-70">
                   {body}
                 </div>
               );
@@ -166,7 +175,7 @@ export default function StudentDashboard() {
                 key={module.id}
                 href={`/lesson/${lesson.id}`}
                 onClick={() => changeWeek(lesson.week)}
-                className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md"
+                className="surface-card surface-card-hover group flex flex-col rounded-2xl p-5"
               >
                 {body}
               </Link>

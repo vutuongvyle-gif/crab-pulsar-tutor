@@ -64,24 +64,24 @@ export default function WeekSelector({
   const status = previewMode ? "preview" : computeWeekStatus(selectedWeek, currentWeek, progress);
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3">
+    <div className="surface-card flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3">
       <button
         type="button"
         onClick={() => onChange(selectedWeek - 1)}
         disabled={selectedWeek <= minWeek}
         aria-label="Previous week"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 transition hover:border-neutral-300 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-30"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
 
-      <div className="text-center">
-        <p className="text-sm font-bold text-slate-800">
+      <div className="min-w-0 text-center">
+        <p className="truncate text-sm font-semibold tracking-tight text-neutral-950">
           {t("weekWord")} {selectedWeek}
           {meta ? ` — ${localizeWeekMeta(meta, locale).title}` : ""}
         </p>
         <span
-          className={`mt-1 inline-block rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STATUS_CLASS[status]}`}
+          className={`mt-1 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${STATUS_CLASS[status]}`}
         >
           {t(STATUS_LABEL_KEY[status])}
         </span>
@@ -93,7 +93,7 @@ export default function WeekSelector({
         disabled={selectedWeek >= upperBound}
         aria-label="Next week"
         title={selectedWeek >= upperBound ? "Next week unlocks once this week is underway" : undefined}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 transition hover:border-neutral-300 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-30"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

@@ -331,37 +331,39 @@ export default function Sidebar() {
   return (
     <>
       {/* Compact mobile top bar: menu toggle + quick week switcher */}
-      <header className="print:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur sm:hidden">
+      <header className="print:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-neutral-200/80 bg-[#fafafa]/95 px-3 py-2 backdrop-blur-md sm:hidden">
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? (locale === "vi" ? "Đóng menu" : "Close menu") : (locale === "vi" ? "Mở menu" : "Open menu")}
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-2xs hover:bg-neutral-50 active:bg-neutral-100"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Link href="/student" className="flex min-w-0 items-center gap-1.5">
-            <GraduationCap className="h-5 w-5 shrink-0 text-sky-600" />
-            <span className="truncate text-sm font-bold text-slate-800">Crab Pulsar</span>
+          <Link href="/student" className="flex min-w-0 items-center gap-2">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-neutral-950 text-white">
+              <GraduationCap className="h-4 w-4" />
+            </span>
+            <span className="truncate text-sm font-semibold tracking-tight text-neutral-950">Crab Pulsar</span>
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1 py-0.5">
+        <div className="flex shrink-0 items-center gap-1 rounded-xl border border-neutral-200 bg-white px-1 py-0.5 shadow-2xs">
           <button
             type="button"
             onClick={() => changeWeek(selectedWeek - 1)}
             disabled={selectedWeek <= minWeek}
             aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
-            className="rounded p-1 text-slate-500 hover:bg-white hover:text-slate-800 disabled:opacity-30"
+            className="rounded-lg p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`px-1.5 text-xs font-bold ${isParentMode ? "text-indigo-600" : "text-sky-700"}`}
+            className={`px-1.5 text-xs font-semibold ${isParentMode ? "text-indigo-600" : "text-neutral-900"}`}
           >
             {t("weekWord")} {selectedWeek}
           </button>
@@ -370,7 +372,7 @@ export default function Sidebar() {
             onClick={() => changeWeek(selectedWeek + 1)}
             disabled={selectedWeek >= maxWeek}
             aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
-            className="rounded p-1 text-slate-500 hover:bg-white hover:text-slate-800 disabled:opacity-30"
+            className="rounded-lg p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -384,38 +386,40 @@ export default function Sidebar() {
             type="button"
             aria-label={locale === "vi" ? "Đóng menu" : "Close menu"}
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-neutral-950/35 backdrop-blur-[1px]"
           />
           <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-white px-3 py-4 shadow-xl">
-            <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="mb-3 flex items-center justify-between border-b border-neutral-100 pb-3">
               <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-1">
-                <GraduationCap className="h-5 w-5 text-sky-600" />
-                <span className="text-base font-bold text-slate-800">Crab Pulsar Tutor</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-950 text-white">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-semibold tracking-tight text-neutral-950">Crab Pulsar Tutor</span>
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label={locale === "vi" ? "Đóng menu" : "Close menu"}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                className="flex h-9 w-9 items-center justify-center rounded-xl text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {/* Brief 2x2 quick links so the week & weekday list stays front and center */}
-            <div className="mb-3 grid grid-cols-2 gap-1.5 border-b border-slate-100 pb-3">
+            <div className="mb-3 grid grid-cols-2 gap-1.5 border-b border-neutral-100 pb-3">
               <Link
                 href="/student"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+                className="flex items-center gap-1.5 rounded-xl bg-neutral-50 px-2.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
               >
-                <LayoutDashboard className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+                <LayoutDashboard className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
                 <span className="truncate">{t("sidebarMyDashboard")}</span>
               </Link>
               <Link
                 href="/progress"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700"
+                className="flex items-center gap-1.5 rounded-xl bg-neutral-50 px-2.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
               >
                 <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-500" />
                 <span className="truncate">{t("sidebarMyProgress")}</span>
@@ -423,19 +427,19 @@ export default function Sidebar() {
               <Link
                 href="/tutor"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-violet-50 hover:text-violet-700"
+                className="flex items-center gap-1.5 rounded-xl bg-neutral-50 px-2.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
               >
-                <MessageCircleQuestion className="h-3.5 w-3.5 shrink-0 text-violet-500" />
+                <MessageCircleQuestion className="h-3.5 w-3.5 shrink-0 text-sky-600" />
                 <span className="truncate">{t("sidebarAiMathTutor")}</span>
               </Link>
               <Link
                 href="/parent-dashboard"
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold ${
-                  isParentMode ? "bg-indigo-50 text-indigo-700" : "bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium ${
+                  isParentMode ? "bg-neutral-900 text-white" : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
                 }`}
               >
-                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+                <ShieldCheck className={`h-3.5 w-3.5 shrink-0 ${isParentMode ? "text-white" : "text-neutral-500"}`} />
                 <span className="truncate">{t("sidebarParentDashboard")}</span>
               </Link>
             </div>
@@ -445,11 +449,13 @@ export default function Sidebar() {
         </div>
       )}
 
-      {/* Desktop sticky sidebar (unchanged) */}
-      <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 sm:flex">
-        <Link href="/" className="mb-6 flex items-center gap-2 px-2">
-          <GraduationCap className="h-6 w-6 text-sky-600" />
-          <span className="text-lg font-bold text-slate-800">Crab Pulsar Tutor</span>
+      {/* Desktop sticky sidebar */}
+      <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-neutral-200/80 bg-white px-4 py-6 sm:flex">
+        <Link href="/" className="mb-6 flex items-center gap-2.5 px-2">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-950 text-white">
+            <GraduationCap className="h-4 w-4" />
+          </span>
+          <span className="text-sm font-semibold tracking-tight text-neutral-950">Crab Pulsar Tutor</span>
         </Link>
 
         <Link
