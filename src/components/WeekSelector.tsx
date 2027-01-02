@@ -15,12 +15,18 @@ const STATUS_LABEL_KEY: Record<"completed" | "in-progress" | "not-started" | "cu
   preview: "weekPreview",
 };
 const STATUS_CLASS = {
-  completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "in-progress": "bg-amber-50 text-amber-700 border-amber-200",
-  "not-started": "bg-slate-100 text-slate-600 border-slate-200",
-  current: "bg-sky-50 text-sky-700 border-sky-200",
-  locked: "bg-slate-100 text-slate-400 border-slate-200",
-  preview: "bg-violet-50 text-violet-700 border-violet-200",
+  completed:
+    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30",
+  "in-progress":
+    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-400/30",
+  "not-started":
+    "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700",
+  current:
+    "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-400/30",
+  locked:
+    "bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-900 dark:text-slate-500 dark:border-slate-800",
+  preview:
+    "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-400/30",
 } as const;
 
 export default function WeekSelector({
@@ -70,13 +76,13 @@ export default function WeekSelector({
         onClick={() => onChange(selectedWeek - 1)}
         disabled={selectedWeek <= minWeek}
         aria-label="Previous week"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 transition hover:border-neutral-300 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-30"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
 
       <div className="min-w-0 text-center">
-        <p className="truncate text-sm font-semibold tracking-tight text-neutral-950">
+        <p className="truncate text-sm font-semibold tracking-tight text-slate-950 dark:text-slate-100">
           {t("weekWord")} {selectedWeek}
           {meta ? ` — ${localizeWeekMeta(meta, locale).title}` : ""}
         </p>
@@ -93,7 +99,7 @@ export default function WeekSelector({
         disabled={selectedWeek >= upperBound}
         aria-label="Next week"
         title={selectedWeek >= upperBound ? "Next week unlocks once this week is underway" : undefined}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-600 transition hover:border-neutral-300 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-30"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

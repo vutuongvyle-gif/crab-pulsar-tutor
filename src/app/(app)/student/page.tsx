@@ -62,23 +62,53 @@ export default function StudentDashboard() {
   const completedCount = lessons.filter((l) => completedIds.has(l.id)).length;
   const reviewAttempt = reviewLessonId ? attempts.find((a) => a.lessonId === reviewLessonId) : undefined;
 
+  const progressPercent = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+
   return (
     <div className="mx-auto max-w-5xl">
+      {/* Compact Mission Status Bar */}
+      <div className="surface-card mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-sky-500 dark:bg-sky-400" />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-sky-700 dark:text-sky-300">
+            {t("weekWord")} {selectedWeek}
+          </span>
+          {localizedWeekMeta && (
+            <span className="truncate text-xs font-medium text-slate-600 dark:text-slate-300">
+              · {localizedWeekMeta.title}
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
+            <div
+              className="h-full rounded-full bg-sky-500 transition-all duration-500 dark:bg-sky-400"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+          <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+            {completedCount}/{lessons.length}
+          </span>
+        </div>
+      </div>
+
       <section className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">Crab Pulsar Tutor</p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-neutral-950 sm:text-3xl">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+            Crab Pulsar Tutor
+          </p>
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-slate-950 dark:text-slate-50 sm:text-3xl">
             {locale === "vi" ? "Xin chào" : "Kia ora"}, {activeStudent.name} {activeStudent.avatar}
           </h1>
-          <p className="mt-1 text-sm text-neutral-500">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             {activeStudent.gradeLevel} · {t("studentSlogan")}
           </p>
         </div>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-700 shadow-2xs transition hover:border-neutral-300 hover:bg-neutral-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/85 px-3.5 py-2 text-xs font-medium text-slate-700 backdrop-blur-md transition hover:border-slate-300 hover:bg-white dark:border-slate-800 dark:bg-slate-900/75 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-900"
         >
-          <Users className="h-3.5 w-3.5 text-neutral-500" /> {t("studentSwitchStudent")}
+          <Users className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" /> {t("studentSwitchStudent")}
         </Link>
       </section>
 
@@ -94,7 +124,7 @@ export default function StudentDashboard() {
       </section>
 
       {lessons.length === 0 || !weekMeta || !localizedWeekMeta ? (
-        <section className="mb-10 rounded-2xl border border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-500">
+        <section className="surface-card mb-10 rounded-2xl border-dashed p-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t("weekWord")} {selectedWeek} {t("studentWeekContentMissing")}
         </section>
       ) : (
@@ -127,7 +157,9 @@ export default function StudentDashboard() {
       )}
 
       <section>
-        <h2 className="mb-3 text-base font-semibold tracking-tight text-neutral-900">{t("studentMathsModules")}</h2>
+        <h2 className="mb-3 text-base font-semibold tracking-tight text-slate-950 dark:text-slate-100">
+          {t("studentMathsModules")}
+        </h2>
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((module) => {
             const lesson = moduleLessonById.get(module.id);
@@ -136,28 +168,32 @@ export default function StudentDashboard() {
             const body = (
               <>
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                     Module {module.order}
                   </span>
                   {!clickable ? (
-                    <Lock className="h-3.5 w-3.5 text-neutral-300" />
+                    <Lock className="h-3.5 w-3.5 text-slate-300 dark:text-slate-600" />
                   ) : (
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-1 dark:ring-inset dark:ring-emerald-400/25">
                       {locale === "vi" ? "Sẵn sàng" : "Ready"}
                     </span>
                   )}
                 </div>
-                <p className="mt-2 font-semibold tracking-tight text-neutral-950">{module.name}</p>
-                <p className="text-xs text-neutral-500">{module.vietnameseName}</p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{module.description}</p>
-                <p className="mt-2.5 text-[11px] font-medium text-neutral-500">{module.nzLevel}</p>
+                <p className="mt-2 font-semibold tracking-tight text-slate-950 dark:text-slate-100">{module.name}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{module.vietnameseName}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{module.description}</p>
+                <p className="mt-2.5 font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  {module.nzLevel}
+                </p>
                 {clickable ? (
-                  <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 group-hover:text-sky-700">
+                  <span className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-sky-700 dark:text-sky-300 dark:group-hover:text-sky-200">
                     {t("modulesOpenLesson")}{" "}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 ) : (
-                  <span className="mt-3 inline-block text-[11px] font-medium text-neutral-400">{t("hubComingSoon")}</span>
+                  <span className="mt-3 inline-block text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                    {t("hubComingSoon")}
+                  </span>
                 )}
               </>
             );

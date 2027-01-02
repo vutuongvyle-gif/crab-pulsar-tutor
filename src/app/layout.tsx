@@ -5,6 +5,7 @@ import "katex/dist/katex.min.css";
 import "mafs/core.css";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import RaiseHandButton from "@/components/RaiseHandButton";
+import ThemeSync from "@/components/ThemeSync";
 
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
@@ -29,15 +30,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#020617",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen bg-[#fafafa] text-neutral-950 antialiased selection:bg-neutral-900 selection:text-white">
+    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
+      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+        <ThemeSync />
         {children}
         <RaiseHandButton />
         <LanguageSwitcher />

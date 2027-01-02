@@ -1,9 +1,21 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpenText, Calculator, CheckCircle2, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, Menu, MessageCircleQuestion, ShieldCheck, Trophy, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  GraduationCap,
+  LayoutDashboard,
+  Menu,
+  MessageCircleQuestion,
+  Moon,
+  ShieldCheck,
+  Sun,
+  Trophy,
+  X,
+} from "lucide-react";
 import { getLessonById, getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
@@ -12,16 +24,10 @@ import { useWeekStore } from "@/store/weekStore";
 import { useActiveStudentStore } from "@/store/activeStudentStore";
 import { useParentViewStore } from "@/store/parentViewStore";
 import { useProgressStore } from "@/store/progressStore";
+import { useThemeStore } from "@/store/themeStore";
 import { useSyncRemoteProgress } from "@/lib/useSyncRemoteProgress";
-import type { Subject } from "@/types/curriculum";
 
-const SUBJECT_ICON: Record<Subject, ComponentType<{ className?: string }>> = {
-  english: BookOpenText,
-  maths: Calculator,
-  stem: FlaskConical,
-};
-
-/** Weekday placeholders shown when a week has no authored Lesson objects yet (Weeks 3-9). */
+/** Weekday placeholders shown when a week has no authored Lesson objects yet. */
 const FALLBACK_DAYS: { en: string; vi: string }[] = [
   { en: "Monday", vi: "Thứ Hai" },
   { en: "Tuesday", vi: "Thứ Ba" },
@@ -29,6 +35,10 @@ const FALLBACK_DAYS: { en: string; vi: string }[] = [
   { en: "Thursday", vi: "Thứ Năm" },
   { en: "Friday", vi: "Thứ Sáu" },
 ];
+
+function shortDayTag(day: string): string {
+  return day.slice(0, 3).toUpperCase();
+}
 
 export default function Sidebar() {
   const locale = useLocale();
@@ -41,6 +51,9 @@ export default function Sidebar() {
   const setMaxWeek = useWeekStore((s) => s.setMaxWeek);
   const selectedDay = useWeekStore((s) => s.selectedDay);
   const setSelectedDay = useWeekStore((s) => s.setSelectedDay);
+
+  const theme = useThemeStore((s) => s.theme);
+  const toggleTheme = useThemeStore((s) => s.toggleTheme);
 
   // Parent portal: lesson clicks must stay in-page (no /lesson/[id] navigation).
   const isParentMode = pathname?.startsWith("/parent-dashboard") ?? false;
@@ -100,28 +113,13 @@ export default function Sidebar() {
     }
   }, [isParentMode, pathname, progressStudentId, completedLessonIds, allWeekNumbers, currentWeek, setSelectedWeek, setMaxWeek]);
 
-  // Portal-specific accent palette. Parent = indigo (the active-day highlight for whichever day is
-  // selected in-page). Student = sky for hover, but a distinct deep blue for the active day — kept
-  // apart from the sky hover tone so "currently open lesson" doesn't look like a plain hover state.
-  const accent = isParentMode
-    ? {
-        activeBg: "bg-indigo-50",
-        activeBorder: "border-l-4 border-indigo-600",
-        activeText: "text-indigo-700",
-        activeIcon: "text-indigo-600",
-        hoverBg: "hover:bg-indigo-50",
-        hoverText: "group-hover:text-indigo-700",
-        hoverIcon: "group-hover:text-indigo-600",
-      }
-    : {
-        activeBg: "bg-blue-50",
-        activeBorder: "border-l-4 border-blue-700",
-        activeText: "text-blue-800",
-        activeIcon: "text-blue-700",
-        hoverBg: "hover:bg-sky-50",
-        hoverText: "group-hover:text-sky-700",
-        hoverIcon: "group-hover:text-sky-600",
-      };
+  // Mission Control quiet rounded pill styling — no thick left accent bar.
+  const activeItemClass = isParentMode
+    ? "bg-indigo-600 text-white shadow-xs dark:bg-indigo-500/20 dark:text-indigo-100 dark:ring-1 dark:ring-inset dark:ring-indigo-400/40"
+    : "bg-slate-900 text-white shadow-xs dark:bg-slate-800/90 dark:text-white dark:ring-1 dark:ring-inset dark:ring-sky-400/35";
+
+  const inactiveItemClass =
+    "text-slate-600 hover:bg-slate-100/80 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100";
 
   const minWeek = WEEK_META[0]?.week ?? 1;
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
@@ -153,41 +151,58 @@ export default function Sidebar() {
     router.replace(`/parent-dashboard?${params.toString()}`, { scroll: false });
   }
 
+  const themeToggleLabel =
+    theme === "dark"
+      ? locale === "vi"
+        ? "Chuyển sang giao diện sáng (Mặt Trời)"
+        : "Switch to Light theme (Sun)"
+      : locale === "vi"
+        ? "Chuyển sang giao diện tối (Tinh vân Con Cua)"
+        : "Switch to Dark theme (Crab Pulsar)";
+
+  const workspaceLinks = [
+    { href: "/student", label: t("sidebarMyDashboard"), icon: LayoutDashboard, active: pathname === "/student" },
+    { href: "/progress", label: t("sidebarMyProgress"), icon: Trophy, active: pathname === "/progress" },
+    { href: "/tutor", label: t("sidebarAiMathTutor"), icon: MessageCircleQuestion, active: pathname === "/tutor" },
+  ];
+
   const weekNavContent = (
-    <nav className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
-      <div className="flex items-center justify-between gap-1 px-2">
-        <button
-          type="button"
-          onClick={() => changeWeek(selectedWeek - 1)}
-          disabled={selectedWeek <= minWeek}
-          aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-        <div className="min-w-0 flex-1 text-center">
-          <p className={`text-[11px] font-bold uppercase tracking-wide ${isParentMode ? "text-indigo-600" : "text-sky-600"}`}>
+    <nav className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pr-0.5">
+      <div className="px-2">
+        <div className="flex items-center justify-between gap-1">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
             {t("weekWord")} {selectedWeek}
-          </p>
-          {weekMeta && (
-            <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-              {localizeWeekMeta(weekMeta, locale).title}
-            </p>
-          )}
+          </span>
+          <div className="flex items-center gap-0.5">
+            <button
+              type="button"
+              onClick={() => changeWeek(selectedWeek - 1)}
+              disabled={selectedWeek <= minWeek}
+              aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
+              className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-30 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => changeWeek(selectedWeek + 1)}
+              disabled={selectedWeek >= maxWeek}
+              aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
+              className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-30 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => changeWeek(selectedWeek + 1)}
-          disabled={selectedWeek >= maxWeek}
-          aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
+        {weekMeta && (
+          <p className="mt-0.5 truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+            {localizeWeekMeta(weekMeta, locale).title}
+          </p>
+        )}
       </div>
 
       {weekLessons.length === 0 ? (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-0.5">
           {FALLBACK_DAYS.map((day) => {
             const isActive = isParentMode && selectedDay === day.en.toLowerCase();
             const label = weekMeta
@@ -200,23 +215,14 @@ export default function Sidebar() {
 
             const inner = (
               <>
-                <Calculator
-                  className={`mt-0.5 h-4 w-4 shrink-0 ${
-                    isActive ? accent.activeIcon : "text-slate-300"
+                <span
+                  className={`w-9 shrink-0 font-mono text-[10px] font-semibold tracking-wider ${
+                    isActive ? "text-sky-200 dark:text-sky-300" : "text-slate-400 dark:text-slate-500"
                   }`}
-                />
-                <span className="flex-1">
-                  <span className="block text-xs font-semibold text-slate-400">
-                    {locale === "vi" ? day.vi : day.en}
-                  </span>
-                  <span
-                    className={`block leading-snug ${
-                      isActive ? `font-semibold ${accent.activeText}` : "font-medium text-slate-500"
-                    }`}
-                  >
-                    {label}
-                  </span>
+                >
+                  {shortDayTag(day.en)}
                 </span>
+                <span className="min-w-0 flex-1 truncate text-xs font-medium">{label}</span>
               </>
             );
 
@@ -227,10 +233,8 @@ export default function Sidebar() {
                   type="button"
                   onClick={() => selectDay(day.en)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
-                    isActive
-                      ? `${accent.activeBg}/80 ${accent.activeBorder}`
-                      : `${accent.hoverBg} ${accent.hoverText}`
+                  className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                    isActive ? activeItemClass : inactiveItemClass
                   }`}
                 >
                   {inner}
@@ -239,51 +243,47 @@ export default function Sidebar() {
             }
 
             return (
-              <div key={day.en} className="flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm">
+              <div key={day.en} className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-400 dark:text-slate-500">
                 {inner}
               </div>
             );
           })}
         </div>
       ) : (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-0.5">
           {weekLessons.map((lesson) => {
-            const Icon = SUBJECT_ICON[lesson.subject];
             const title = localizeLesson(lesson, locale).title;
             const isActive = isParentMode
               ? selectedDay === lessonDayKey(lesson)
               : pathname === `/lesson/${lesson.id}`;
+            const isDone = completedLessonIds.has(lesson.id);
 
             const inner = (
               <>
-                <Icon
-                  className={`mt-0.5 h-4 w-4 shrink-0 ${
-                    isActive ? accent.activeIcon : `text-slate-400 ${accent.hoverIcon}`
+                <span
+                  className={`mt-0.5 w-9 shrink-0 font-mono text-[10px] font-semibold tracking-wider ${
+                    isActive ? "text-sky-200 dark:text-sky-300" : "text-slate-400 dark:text-slate-500"
                   }`}
-                />
-                <span className="flex-1">
-                  <span className="block text-xs font-semibold text-slate-400">
-                    {lesson.day}
-                    {lesson.session === 2 && " · S2"}
-                  </span>
-                  <span
-                    className={`block leading-snug ${
-                      isActive
-                        ? `font-bold ${accent.activeText}`
-                        : `font-medium text-slate-700 ${accent.hoverText}`
-                    }`}
-                  >
-                    {title}
-                  </span>
+                >
+                  {shortDayTag(lesson.day)}
+                  {lesson.session === 2 ? "·2" : ""}
+                </span>
+                <span
+                  className={`min-w-0 flex-1 text-[13px] leading-snug ${
+                    isActive ? "font-semibold" : "font-medium"
+                  }`}
+                >
+                  {title}
                 </span>
                 {lesson.status === "coming-soon" && (
-                  <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                  <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400 dark:bg-slate-800 dark:text-slate-500">
                     {t("sidebarSoon")}
                   </span>
                 )}
-                {completedLessonIds.has(lesson.id) && (
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                {isDone && (
+                  <span
+                    className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400"
+                    title={locale === "vi" ? "Đã hoàn thành" : "Completed"}
                     aria-label={locale === "vi" ? "Đã hoàn thành" : "Completed"}
                   />
                 )}
@@ -298,10 +298,8 @@ export default function Sidebar() {
                   type="button"
                   onClick={() => selectDay(lessonDayKey(lesson))}
                   aria-current={isActive ? "true" : undefined}
-                  className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
-                    isActive
-                      ? `${accent.activeBg}/80 ${accent.activeBorder}`
-                      : `${accent.hoverBg} ${accent.hoverText}`
+                  className={`flex w-full cursor-pointer items-start gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                    isActive ? activeItemClass : inactiveItemClass
                   }`}
                 >
                   {inner}
@@ -315,8 +313,8 @@ export default function Sidebar() {
                 href={`/lesson/${lesson.id}`}
                 onClick={() => setMobileOpen(false)}
                 aria-current={isActive ? "page" : undefined}
-                className={`group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors ${
-                  isActive ? `${accent.activeBg} ${accent.activeBorder}` : accent.hoverBg
+                className={`flex items-start gap-2 rounded-lg px-2.5 py-2 transition-colors ${
+                  isActive ? activeItemClass : inactiveItemClass
                 }`}
               >
                 {inner}
@@ -330,116 +328,128 @@ export default function Sidebar() {
 
   return (
     <>
-      {/* Compact mobile top bar: menu toggle + quick week switcher */}
-      <header className="print:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-neutral-200/80 bg-[#fafafa]/95 px-3 py-2 backdrop-blur-md sm:hidden">
+      {/* Compact mobile top bar: menu toggle + quick week switcher + theme toggle */}
+      <header className="print:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200/80 bg-white/85 px-3 py-2 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/80 sm:hidden">
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? (locale === "vi" ? "Đóng menu" : "Close menu") : (locale === "vi" ? "Mở menu" : "Open menu")}
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-white text-neutral-700 shadow-2xs hover:bg-neutral-50 active:bg-neutral-100"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
           <Link href="/student" className="flex min-w-0 items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-neutral-950 text-white">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/30">
               <GraduationCap className="h-4 w-4" />
             </span>
-            <span className="truncate text-sm font-semibold tracking-tight text-neutral-950">Crab Pulsar</span>
+            <span className="truncate text-sm font-semibold tracking-tight text-slate-950 dark:text-slate-100">
+              Crab Pulsar
+            </span>
           </Link>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 rounded-xl border border-neutral-200 bg-white px-1 py-0.5 shadow-2xs">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-white px-1 py-0.5 dark:border-slate-800 dark:bg-slate-900">
+            <button
+              type="button"
+              onClick={() => changeWeek(selectedWeek - 1)}
+              disabled={selectedWeek <= minWeek}
+              aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
+              className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="px-1.5 font-mono text-[11px] font-semibold text-slate-900 dark:text-slate-100"
+            >
+              W{selectedWeek}
+            </button>
+            <button
+              type="button"
+              onClick={() => changeWeek(selectedWeek + 1)}
+              disabled={selectedWeek >= maxWeek}
+              aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
+              className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-30 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
           <button
             type="button"
-            onClick={() => changeWeek(selectedWeek - 1)}
-            disabled={selectedWeek <= minWeek}
-            aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
-            className="rounded-lg p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800"
           >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            className={`px-1.5 text-xs font-semibold ${isParentMode ? "text-indigo-600" : "text-neutral-900"}`}
-          >
-            {t("weekWord")} {selectedWeek}
-          </button>
-          <button
-            type="button"
-            onClick={() => changeWeek(selectedWeek + 1)}
-            disabled={selectedWeek >= maxWeek}
-            aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
-            className="rounded-lg p-1 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-30"
-          >
-            <ChevronRight className="h-4 w-4" />
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
         </div>
       </header>
 
       {/* Mobile slide-over navigation drawer */}
       {mobileOpen && (
-        <div className="print:hidden fixed inset-0 z-50 flex sm:hidden" role="dialog" aria-modal="true" aria-label={locale === "vi" ? "Điều hướng" : "Navigation"}>
+        <div
+          className="print:hidden fixed inset-0 z-50 flex sm:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label={locale === "vi" ? "Điều hướng" : "Navigation"}
+        >
           <button
             type="button"
             aria-label={locale === "vi" ? "Đóng menu" : "Close menu"}
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-neutral-950/35 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-white px-3 py-4 shadow-xl">
-            <div className="mb-3 flex items-center justify-between border-b border-neutral-100 pb-3">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white/95 px-3 py-4 shadow-2xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
+            <div className="mb-3 flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800/80">
               <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-1">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-950 text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/30">
                   <GraduationCap className="h-4 w-4" />
                 </span>
-                <span className="text-sm font-semibold tracking-tight text-neutral-950">Crab Pulsar Tutor</span>
+                <span className="text-sm font-semibold tracking-tight text-slate-950 dark:text-slate-100">
+                  Crab Pulsar Tutor
+                </span>
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label={locale === "vi" ? "Đóng menu" : "Close menu"}
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Brief 2x2 quick links so the week & weekday list stays front and center */}
-            <div className="mb-3 grid grid-cols-2 gap-1.5 border-b border-neutral-100 pb-3">
-              <Link
-                href="/student"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-1.5 rounded-xl bg-neutral-50 px-2.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
-              >
-                <LayoutDashboard className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
-                <span className="truncate">{t("sidebarMyDashboard")}</span>
-              </Link>
-              <Link
-                href="/progress"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-1.5 rounded-xl bg-neutral-50 px-2.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
-              >
-                <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-500" />
-                <span className="truncate">{t("sidebarMyProgress")}</span>
-              </Link>
-              <Link
-                href="/tutor"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-1.5 rounded-xl bg-neutral-50 px-2.5 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
-              >
-                <MessageCircleQuestion className="h-3.5 w-3.5 shrink-0 text-sky-600" />
-                <span className="truncate">{t("sidebarAiMathTutor")}</span>
-              </Link>
+            <div className="mb-3 grid grid-cols-2 gap-1.5 border-b border-slate-200/80 pb-3 dark:border-slate-800/80">
+              {workspaceLinks.map(({ href, label, icon: Icon, active }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                    active ? activeItemClass : "bg-slate-100/70 text-slate-700 hover:bg-slate-200/70 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                  <span className="truncate">{label}</span>
+                </Link>
+              ))}
               <Link
                 href="/parent-dashboard"
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium ${
-                  isParentMode ? "bg-neutral-900 text-white" : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950"
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                  isParentMode
+                    ? activeItemClass
+                    : "bg-slate-100/70 text-slate-700 hover:bg-slate-200/70 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`}
               >
-                <ShieldCheck className={`h-3.5 w-3.5 shrink-0 ${isParentMode ? "text-white" : "text-neutral-500"}`} />
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 opacity-80" />
                 <span className="truncate">{t("sidebarParentDashboard")}</span>
               </Link>
             </div>
@@ -449,56 +459,64 @@ export default function Sidebar() {
         </div>
       )}
 
-      {/* Desktop sticky sidebar */}
-      <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-neutral-200/80 bg-white px-4 py-6 sm:flex">
-        <Link href="/" className="mb-6 flex items-center gap-2.5 px-2">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-950 text-white">
-            <GraduationCap className="h-4 w-4" />
-          </span>
-          <span className="text-sm font-semibold tracking-tight text-neutral-950">Crab Pulsar Tutor</span>
-        </Link>
+      {/* Desktop sticky sidebar — Option 3 Mission Control */}
+      <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white/80 px-3.5 py-5 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/75 sm:flex">
+        <div className="mb-5 flex items-center justify-between gap-2 px-1.5">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-sky-500/15 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/30">
+              <GraduationCap className="h-4 w-4" />
+            </span>
+            <span className="truncate text-sm font-semibold tracking-tight text-slate-950 dark:text-slate-100">
+              Crab Pulsar
+            </span>
+          </Link>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 bg-white/80 text-slate-600 transition hover:border-slate-300 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900/80 dark:text-amber-300 dark:hover:border-slate-700 dark:hover:text-amber-200"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+        </div>
 
-        <Link
-          href="/student"
-          className="group mb-1 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
-        >
-          <LayoutDashboard className="h-4 w-4 shrink-0 text-sky-500" />
-          <span className="font-semibold text-slate-700 group-hover:text-sky-700">{t("sidebarMyDashboard")}</span>
-        </Link>
+        {/* Workspace group */}
+        <p className="mb-1.5 px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+          {locale === "vi" ? "Không gian học" : "Workspace"}
+        </p>
+        <div className="mb-5 flex flex-col gap-0.5">
+          {workspaceLinks.map(({ href, label, icon: Icon, active }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
+                active ? activeItemClass : inactiveItemClass
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0 opacity-80" />
+              <span className="truncate">{label}</span>
+            </Link>
+          ))}
+        </div>
 
-        <Link
-          href="/progress"
-          className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-amber-50"
-        >
-          <Trophy className="h-4 w-4 shrink-0 text-amber-500" />
-          <span className="font-semibold text-slate-700 group-hover:text-amber-700">{t("sidebarMyProgress")}</span>
-        </Link>
-
-        <Link
-          href="/tutor"
-          className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-violet-50"
-        >
-          <MessageCircleQuestion className="h-4 w-4 shrink-0 text-violet-500" />
-          <span className="font-semibold text-slate-700 group-hover:text-violet-700">{t("sidebarAiMathTutor")}</span>
-        </Link>
-
+        {/* Weekly lesson list */}
         {weekNavContent}
 
-        <Link
-          href="/parent-dashboard"
-          className={`group mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm ${
-            isParentMode ? "bg-indigo-50" : "hover:bg-indigo-50"
-          }`}
-        >
-          <ShieldCheck className={`h-4 w-4 shrink-0 ${isParentMode ? "text-indigo-600" : "text-indigo-500"}`} />
-          <span
-            className={`font-semibold ${
-              isParentMode ? "text-indigo-700" : "text-slate-700 group-hover:text-indigo-700"
+        {/* Parent portal footer */}
+        <div className="mt-4 border-t border-slate-200/80 pt-3 dark:border-slate-800/80">
+          <Link
+            href="/parent-dashboard"
+            aria-current={isParentMode ? "page" : undefined}
+            className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
+              isParentMode ? activeItemClass : inactiveItemClass
             }`}
           >
-            {t("sidebarParentDashboard")}
-          </span>
-        </Link>
+            <ShieldCheck className="h-4 w-4 shrink-0 opacity-80" />
+            <span className="truncate">{t("sidebarParentDashboard")}</span>
+          </Link>
+        </div>
       </aside>
     </>
   );

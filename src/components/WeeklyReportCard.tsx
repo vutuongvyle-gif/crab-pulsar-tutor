@@ -89,32 +89,32 @@ export default function WeeklyReportCard({
   if (completedCount === 0) return null;
 
   return (
-    <div className="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-5">
-      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-violet-600">
+    <div className="surface-card rounded-2xl p-5">
+      <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-600 dark:text-violet-400">
         <Sparkles className="h-3.5 w-3.5" /> Pulsar Weekly Report Card
       </p>
 
       {cached ? (
         <div className="mt-2 space-y-3">
           <div className="flex items-center gap-2">
-            <Medal className="h-5 w-5 text-amber-500" />
-            <p className="text-lg font-bold text-slate-900">{cached.pulsarBadge}</p>
-            <span className="ml-auto rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-semibold text-violet-700">
+            <Medal className="h-5 w-5 text-amber-500 dark:text-amber-400" />
+            <p className="text-lg font-bold text-slate-900 dark:text-slate-100">{cached.pulsarBadge}</p>
+            <span className="ml-auto rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-semibold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
               Mastery {cached.masteryScore}%
             </span>
           </div>
-          <p className="text-sm text-slate-700">{cached.summaryEn}</p>
-          <details className="rounded-xl border border-violet-100 bg-white/60 p-3">
-            <summary className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-violet-600">
+          <p className="text-sm text-slate-700 dark:text-slate-300">{cached.summaryEn}</p>
+          <details className="rounded-xl border border-slate-200/80 bg-white/60 p-3 dark:border-slate-800 dark:bg-slate-900/60">
+            <summary className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-violet-600 dark:text-violet-400">
               <Target className="h-3.5 w-3.5" /> Đánh giá chi tiết (Tiếng Việt)
             </summary>
-            <p className="mt-2 text-sm italic text-slate-700">{cached.summaryVi}</p>
+            <p className="mt-2 text-sm italic text-slate-700 dark:text-slate-300">{cached.summaryVi}</p>
           </details>
           <button
             type="button"
             onClick={generate}
             disabled={generating}
-            className="flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-800 disabled:opacity-50"
+            className="flex items-center gap-1.5 text-xs font-semibold text-violet-600 hover:text-violet-800 disabled:opacity-50 dark:text-violet-400 dark:hover:text-violet-300"
           >
             {generating && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             {generating ? "Regenerating..." : "Regenerate with latest progress"}
@@ -122,19 +122,19 @@ export default function WeeklyReportCard({
         </div>
       ) : (
         <div className="mt-3">
-          <p className="text-sm text-slate-600">Get an AI-generated evaluation of your week so far.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Get an AI-generated evaluation of your week so far.</p>
           <button
             type="button"
             onClick={generate}
             disabled={generating}
-            className="mt-3 flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-50"
+            className="mt-3 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
             {generating && <Loader2 className="h-4 w-4 animate-spin" />}
             Generate This Week&apos;s Report Card
           </button>
         </div>
       )}
-      {error && <p className="mt-2 text-xs font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-2 text-xs font-medium text-rose-600 dark:text-rose-400">{error}</p>}
     </div>
   );
 }
