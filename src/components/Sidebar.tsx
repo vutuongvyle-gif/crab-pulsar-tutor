@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type ComponentType } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpenText, Calculator, CheckCircle2, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, MessageCircleQuestion, ShieldCheck, Trophy } from "lucide-react";
+import { BookOpenText, Calculator, CheckCircle2, ChevronLeft, ChevronRight, FlaskConical, GraduationCap, LayoutDashboard, Menu, MessageCircleQuestion, ShieldCheck, Trophy, X } from "lucide-react";
 import { getLessonById, getLessonsForWeek, WEEK_META } from "@/data/curriculum";
 import { localizeLesson, localizeWeekMeta } from "@/lib/localizeLesson";
 import { useLocale, useT } from "@/lib/i18n";
@@ -127,6 +127,17 @@ export default function Sidebar() {
   const weekMeta = WEEK_META.find((w) => w.week === selectedWeek);
   const weekLessons = getLessonsForWeek(selectedWeek);
 
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   function changeWeek(week: number) {
     setSelectedWeek(Math.min(maxWeek, Math.max(minWeek, week)));
   }
@@ -135,230 +146,354 @@ export default function Sidebar() {
   function selectDay(day: string) {
     const lower = day.toLowerCase();
     setSelectedDay(lower);
+    setMobileOpen(false);
     const params = new URLSearchParams();
     params.set("week", String(selectedWeek));
     params.set("day", lower);
     router.replace(`/parent-dashboard?${params.toString()}`, { scroll: false });
   }
 
+  const weekNavContent = (
+    <nav className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
+      <div className="flex items-center justify-between gap-1 px-2">
+        <button
+          type="button"
+          onClick={() => changeWeek(selectedWeek - 1)}
+          disabled={selectedWeek <= minWeek}
+          aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
+          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+        <div className="min-w-0 flex-1 text-center">
+          <p className={`text-[11px] font-bold uppercase tracking-wide ${isParentMode ? "text-indigo-600" : "text-sky-600"}`}>
+            {t("weekWord")} {selectedWeek}
+          </p>
+          {weekMeta && (
+            <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              {localizeWeekMeta(weekMeta, locale).title}
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => changeWeek(selectedWeek + 1)}
+          disabled={selectedWeek >= maxWeek}
+          aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
+          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+
+      {weekLessons.length === 0 ? (
+        <div className="flex flex-col gap-1">
+          {FALLBACK_DAYS.map((day) => {
+            const isActive = isParentMode && selectedDay === day.en.toLowerCase();
+            const label = weekMeta
+              ? locale === "vi"
+                ? weekMeta.titleVi ?? weekMeta.title
+                : weekMeta.title
+              : locale === "vi"
+                ? `Tuần ${selectedWeek}`
+                : `Week ${selectedWeek}`;
+
+            const inner = (
+              <>
+                <Calculator
+                  className={`mt-0.5 h-4 w-4 shrink-0 ${
+                    isActive ? accent.activeIcon : "text-slate-300"
+                  }`}
+                />
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold text-slate-400">
+                    {locale === "vi" ? day.vi : day.en}
+                  </span>
+                  <span
+                    className={`block leading-snug ${
+                      isActive ? `font-semibold ${accent.activeText}` : "font-medium text-slate-500"
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </span>
+              </>
+            );
+
+            if (isParentMode) {
+              return (
+                <button
+                  key={day.en}
+                  type="button"
+                  onClick={() => selectDay(day.en)}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
+                    isActive
+                      ? `${accent.activeBg}/80 ${accent.activeBorder}`
+                      : `${accent.hoverBg} ${accent.hoverText}`
+                  }`}
+                >
+                  {inner}
+                </button>
+              );
+            }
+
+            return (
+              <div key={day.en} className="flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm">
+                {inner}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-1">
+          {weekLessons.map((lesson) => {
+            const Icon = SUBJECT_ICON[lesson.subject];
+            const title = localizeLesson(lesson, locale).title;
+            const isActive = isParentMode
+              ? selectedDay === lessonDayKey(lesson)
+              : pathname === `/lesson/${lesson.id}`;
+
+            const inner = (
+              <>
+                <Icon
+                  className={`mt-0.5 h-4 w-4 shrink-0 ${
+                    isActive ? accent.activeIcon : `text-slate-400 ${accent.hoverIcon}`
+                  }`}
+                />
+                <span className="flex-1">
+                  <span className="block text-xs font-semibold text-slate-400">
+                    {lesson.day}
+                    {lesson.session === 2 && " · S2"}
+                  </span>
+                  <span
+                    className={`block leading-snug ${
+                      isActive
+                        ? `font-bold ${accent.activeText}`
+                        : `font-medium text-slate-700 ${accent.hoverText}`
+                    }`}
+                  >
+                    {title}
+                  </span>
+                </span>
+                {lesson.status === "coming-soon" && (
+                  <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                    {t("sidebarSoon")}
+                  </span>
+                )}
+                {completedLessonIds.has(lesson.id) && (
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                    aria-label={locale === "vi" ? "Đã hoàn thành" : "Completed"}
+                  />
+                )}
+              </>
+            );
+
+            // Parent portal: in-page selector, never a route push to /lesson/[id].
+            if (isParentMode) {
+              return (
+                <button
+                  key={lesson.id}
+                  type="button"
+                  onClick={() => selectDay(lessonDayKey(lesson))}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
+                    isActive
+                      ? `${accent.activeBg}/80 ${accent.activeBorder}`
+                      : `${accent.hoverBg} ${accent.hoverText}`
+                  }`}
+                >
+                  {inner}
+                </button>
+              );
+            }
+
+            return (
+              <Link
+                key={lesson.id}
+                href={`/lesson/${lesson.id}`}
+                onClick={() => setMobileOpen(false)}
+                aria-current={isActive ? "page" : undefined}
+                className={`group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors ${
+                  isActive ? `${accent.activeBg} ${accent.activeBorder}` : accent.hoverBg
+                }`}
+              >
+                {inner}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </nav>
+  );
+
   return (
-    <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 sm:flex">
-      <Link href="/" className="mb-6 flex items-center gap-2 px-2">
-        <GraduationCap className="h-6 w-6 text-sky-600" />
-        <span className="text-lg font-bold text-slate-800">Crab Pulsar Tutor</span>
-      </Link>
+    <>
+      {/* Compact mobile top bar: menu toggle + quick week switcher */}
+      <header className="print:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur sm:hidden">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? (locale === "vi" ? "Đóng menu" : "Close menu") : (locale === "vi" ? "Mở menu" : "Open menu")}
+            aria-expanded={mobileOpen}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+          <Link href="/student" className="flex min-w-0 items-center gap-1.5">
+            <GraduationCap className="h-5 w-5 shrink-0 text-sky-600" />
+            <span className="truncate text-sm font-bold text-slate-800">Crab Pulsar</span>
+          </Link>
+        </div>
 
-      <Link
-        href="/student"
-        className="group mb-1 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
-      >
-        <LayoutDashboard className="h-4 w-4 shrink-0 text-sky-500" />
-        <span className="font-semibold text-slate-700 group-hover:text-sky-700">{t("sidebarMyDashboard")}</span>
-      </Link>
-
-      <Link
-        href="/progress"
-        className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-amber-50"
-      >
-        <Trophy className="h-4 w-4 shrink-0 text-amber-500" />
-        <span className="font-semibold text-slate-700 group-hover:text-amber-700">{t("sidebarMyProgress")}</span>
-      </Link>
-
-      <Link
-        href="/tutor"
-        className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-violet-50"
-      >
-        <MessageCircleQuestion className="h-4 w-4 shrink-0 text-violet-500" />
-        <span className="font-semibold text-slate-700 group-hover:text-violet-700">{t("sidebarAiMathTutor")}</span>
-      </Link>
-
-      <nav className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
-        <div className="flex items-center justify-between gap-1 px-2">
+        <div className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1 py-0.5">
           <button
             type="button"
             onClick={() => changeWeek(selectedWeek - 1)}
             disabled={selectedWeek <= minWeek}
             aria-label={locale === "vi" ? "Tuần trước" : "Previous week"}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
+            className="rounded p-1 text-slate-500 hover:bg-white hover:text-slate-800 disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <div className="min-w-0 flex-1 text-center">
-            <p className={`text-[11px] font-bold uppercase tracking-wide ${isParentMode ? "text-indigo-600" : "text-sky-600"}`}>
-              {t("weekWord")} {selectedWeek}
-            </p>
-            {weekMeta && (
-              <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                {localizeWeekMeta(weekMeta, locale).title}
-              </p>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className={`px-1.5 text-xs font-bold ${isParentMode ? "text-indigo-600" : "text-sky-700"}`}
+          >
+            {t("weekWord")} {selectedWeek}
+          </button>
           <button
             type="button"
             onClick={() => changeWeek(selectedWeek + 1)}
             disabled={selectedWeek >= maxWeek}
             aria-label={locale === "vi" ? "Tuần sau" : "Next week"}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
+            className="rounded p-1 text-slate-500 hover:bg-white hover:text-slate-800 disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
+      </header>
 
-        {weekLessons.length === 0 ? (
-          <div className="flex flex-col gap-1">
-            {FALLBACK_DAYS.map((day) => {
-              const isActive = isParentMode && selectedDay === day.en.toLowerCase();
-              const label = weekMeta
-                ? locale === "vi"
-                  ? weekMeta.titleVi ?? weekMeta.title
-                  : weekMeta.title
-                : locale === "vi"
-                  ? `Tuần ${selectedWeek}`
-                  : `Week ${selectedWeek}`;
+      {/* Mobile slide-over navigation drawer */}
+      {mobileOpen && (
+        <div className="print:hidden fixed inset-0 z-50 flex sm:hidden" role="dialog" aria-modal="true" aria-label={locale === "vi" ? "Điều hướng" : "Navigation"}>
+          <button
+            type="button"
+            aria-label={locale === "vi" ? "Đóng menu" : "Close menu"}
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+          />
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-white px-3 py-4 shadow-xl">
+            <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-1">
+                <GraduationCap className="h-5 w-5 text-sky-600" />
+                <span className="text-base font-bold text-slate-800">Crab Pulsar Tutor</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label={locale === "vi" ? "Đóng menu" : "Close menu"}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-              const inner = (
-                <>
-                  <Calculator
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      isActive ? accent.activeIcon : "text-slate-300"
-                    }`}
-                  />
-                  <span className="flex-1">
-                    <span className="block text-xs font-semibold text-slate-400">
-                      {locale === "vi" ? day.vi : day.en}
-                    </span>
-                    <span
-                      className={`block leading-snug ${
-                        isActive ? `font-semibold ${accent.activeText}` : "font-medium text-slate-500"
-                      }`}
-                    >
-                      {label}
-                    </span>
-                  </span>
-                </>
-              );
+            {/* Brief 2x2 quick links so the week & weekday list stays front and center */}
+            <div className="mb-3 grid grid-cols-2 gap-1.5 border-b border-slate-100 pb-3">
+              <Link
+                href="/student"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700"
+              >
+                <LayoutDashboard className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+                <span className="truncate">{t("sidebarMyDashboard")}</span>
+              </Link>
+              <Link
+                href="/progress"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700"
+              >
+                <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                <span className="truncate">{t("sidebarMyProgress")}</span>
+              </Link>
+              <Link
+                href="/tutor"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-violet-50 hover:text-violet-700"
+              >
+                <MessageCircleQuestion className="h-3.5 w-3.5 shrink-0 text-violet-500" />
+                <span className="truncate">{t("sidebarAiMathTutor")}</span>
+              </Link>
+              <Link
+                href="/parent-dashboard"
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold ${
+                  isParentMode ? "bg-indigo-50 text-indigo-700" : "bg-slate-50 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+                <span className="truncate">{t("sidebarParentDashboard")}</span>
+              </Link>
+            </div>
 
-              if (isParentMode) {
-                return (
-                  <button
-                    key={day.en}
-                    type="button"
-                    onClick={() => selectDay(day.en)}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
-                      isActive
-                        ? `${accent.activeBg}/80 ${accent.activeBorder}`
-                        : `${accent.hoverBg} ${accent.hoverText}`
-                    }`}
-                  >
-                    {inner}
-                  </button>
-                );
-              }
+            {weekNavContent}
+          </aside>
+        </div>
+      )}
 
-              return (
-                <div key={day.en} className="flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm">
-                  {inner}
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="flex flex-col gap-1">
-            {weekLessons.map((lesson) => {
-              const Icon = SUBJECT_ICON[lesson.subject];
-              const title = localizeLesson(lesson, locale).title;
-              const isActive = isParentMode
-                ? selectedDay === lessonDayKey(lesson)
-                : pathname === `/lesson/${lesson.id}`;
+      {/* Desktop sticky sidebar (unchanged) */}
+      <aside className="print:hidden sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6 sm:flex">
+        <Link href="/" className="mb-6 flex items-center gap-2 px-2">
+          <GraduationCap className="h-6 w-6 text-sky-600" />
+          <span className="text-lg font-bold text-slate-800">Crab Pulsar Tutor</span>
+        </Link>
 
-              const inner = (
-                <>
-                  <Icon
-                    className={`mt-0.5 h-4 w-4 shrink-0 ${
-                      isActive ? accent.activeIcon : `text-slate-400 ${accent.hoverIcon}`
-                    }`}
-                  />
-                  <span className="flex-1">
-                    <span className="block text-xs font-semibold text-slate-400">
-                      {lesson.day}
-                      {lesson.session === 2 && " · S2"}
-                    </span>
-                    <span
-                      className={`block leading-snug ${
-                        isActive
-                          ? `font-bold ${accent.activeText}`
-                          : `font-medium text-slate-700 ${accent.hoverText}`
-                      }`}
-                    >
-                      {title}
-                    </span>
-                  </span>
-                  {lesson.status === "coming-soon" && (
-                    <span className="mt-0.5 shrink-0 rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                      {t("sidebarSoon")}
-                    </span>
-                  )}
-                  {completedLessonIds.has(lesson.id) && (
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
-                      aria-label={locale === "vi" ? "Đã hoàn thành" : "Completed"}
-                    />
-                  )}
-                </>
-              );
+        <Link
+          href="/student"
+          className="group mb-1 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-sky-50"
+        >
+          <LayoutDashboard className="h-4 w-4 shrink-0 text-sky-500" />
+          <span className="font-semibold text-slate-700 group-hover:text-sky-700">{t("sidebarMyDashboard")}</span>
+        </Link>
 
-              // Parent portal: in-page selector, never a route push to /lesson/[id].
-              if (isParentMode) {
-                return (
-                  <button
-                    key={lesson.id}
-                    type="button"
-                    onClick={() => selectDay(lessonDayKey(lesson))}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`group flex w-full cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
-                      isActive
-                        ? `${accent.activeBg}/80 ${accent.activeBorder}`
-                        : `${accent.hoverBg} ${accent.hoverText}`
-                    }`}
-                  >
-                    {inner}
-                  </button>
-                );
-              }
+        <Link
+          href="/progress"
+          className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-amber-50"
+        >
+          <Trophy className="h-4 w-4 shrink-0 text-amber-500" />
+          <span className="font-semibold text-slate-700 group-hover:text-amber-700">{t("sidebarMyProgress")}</span>
+        </Link>
 
-              return (
-                <Link
-                  key={lesson.id}
-                  href={`/lesson/${lesson.id}`}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`group flex items-start gap-2.5 rounded-lg px-2 py-2 text-sm transition-colors ${
-                    isActive ? `${accent.activeBg} ${accent.activeBorder}` : accent.hoverBg
-                  }`}
-                >
-                  {inner}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </nav>
+        <Link
+          href="/tutor"
+          className="group mb-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm hover:bg-violet-50"
+        >
+          <MessageCircleQuestion className="h-4 w-4 shrink-0 text-violet-500" />
+          <span className="font-semibold text-slate-700 group-hover:text-violet-700">{t("sidebarAiMathTutor")}</span>
+        </Link>
 
-      <Link
-        href="/parent-dashboard"
-        className={`group mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm ${
-          isParentMode ? "bg-indigo-50" : "hover:bg-indigo-50"
-        }`}
-      >
-        <ShieldCheck className={`h-4 w-4 shrink-0 ${isParentMode ? "text-indigo-600" : "text-indigo-500"}`} />
-        <span
-          className={`font-semibold ${
-            isParentMode ? "text-indigo-700" : "text-slate-700 group-hover:text-indigo-700"
+        {weekNavContent}
+
+        <Link
+          href="/parent-dashboard"
+          className={`group mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm ${
+            isParentMode ? "bg-indigo-50" : "hover:bg-indigo-50"
           }`}
         >
-          {t("sidebarParentDashboard")}
-        </span>
-      </Link>
-    </aside>
+          <ShieldCheck className={`h-4 w-4 shrink-0 ${isParentMode ? "text-indigo-600" : "text-indigo-500"}`} />
+          <span
+            className={`font-semibold ${
+              isParentMode ? "text-indigo-700" : "text-slate-700 group-hover:text-indigo-700"
+            }`}
+          >
+            {t("sidebarParentDashboard")}
+          </span>
+        </Link>
+      </aside>
+    </>
   );
 }
